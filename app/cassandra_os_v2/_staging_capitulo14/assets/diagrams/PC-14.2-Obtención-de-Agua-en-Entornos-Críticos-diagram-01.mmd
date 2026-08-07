@@ -1,0 +1,14 @@
+﻿> flowchart TD
+>     A[Necesidad de agua] --> B{¿Hay agua disponible?}
+>     B -->|Sí| C[Evaluar fuente: origen, olor, color, riesgo humano/animal]
+>     B -->|No| D[Buscar indicadores: relieve, vegetación, animales, lluvia, rocío]
+>     D --> E[Recolectar: lluvia, pozo de drenaje, plantas, condensación]
+>     C --> F{¿Riesgo extremo?}
+>     E --> F
+>     F -->|Salinidad / químicos / cadáver / minería / pesticida| G[Evitar o destilar si aplica]
+>     F -->|Sedimento / biológico probable| H[Decantar y filtrar]
+>     F -->|Bajo riesgo pero desconocida| I[Desinfectar]
+>     H --> I
+>     I --> J[Almacenar como agua tratada]
+>     J --> K[Proteger recipiente y registrar consumo]
+>

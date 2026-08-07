@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Integral de Vermicompostaje PC-1.3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2d5016 0%, #1a2f0d 100%);
+            color: #e8f5e9;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .header-main {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(0,0,0,0.8);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #ffd700;
+        }
+
+        .header-main h1 {
+            color: #ffd700;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(76,175,80,0.3);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(76,175,80,0.5);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb300 100%);
+            color: #1a2f0d;
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel {
+            background: rgba(0,0,0,0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 2px solid #4caf50;
+        }
+
+        .panel h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #4caf50;
+            padding-bottom: 10px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, rgba(76,175,80,0.2) 0%, rgba(45,80,22,0.2) 100%);
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(76,175,80,0.4);
+        }
+
+        .kpi-title {
+            color: #81c784;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .kpi-value {
+            color: #ffd700;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .kpi-trend {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .kpi-trend.up { color: #4caf50; }
+        .kpi-trend.down { color: #f44336; }
+        .kpi-trend.stable { color: #ff9800; }
+
+        .spreadsheet {
+            background: rgba(255,255,255,0.95);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .spreadsheet-toolbar {
+            background: #2d5016;
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+        }
+
+        .btn.danger {
+            background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            color: #1a2f0d;
+        }
+
+        th {
+            background: #2d5016;
+            color: #ffd700;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            color: #1a2f0d;
+            font-size: 0.95em;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 5px rgba(76,175,80,0.3);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #81c784;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            height: 400px;
+        }
+
+        .chart-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .export-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 5px solid;
+        }
+
+        .alert.success {
+            background: rgba(76,175,80,0.2);
+            border-color: #4caf50;
+            color: #81c784;
+        }
+
+        .alert.warning {
+            background: rgba(255,152,0,0.2);
+            border-color: #ff9800;
+            color: #ffb74d;
+        }
+
+        .alert.danger {
+            background: rgba(244,67,54,0.2);
+            border-color: #f44336;
+            color: #ef5350;
+        }
+
+        .table-container {
+            max-height: 600px;
+            overflow-y: auto;
+            overflow-x: auto;
+        }
+
+        .formula-display {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .template-section {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .template-section h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+
+        .stat-label {
+            color: #81c784;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            color: #ffd700;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .canvas-chart {
+            width: 100%;
+            height: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .header-main h1 {
+                font-size: 1.8em;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #81c784;
+        }
+
+        .spinner {
+            border: 4px solid rgba(76,175,80,0.3);
+            border-top: 4px solid #4caf50;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-main">
+        <h1>🪱 SISTEMA INTEGRAL DE VERMICOMPOSTAJE PC-1.3 🪱</h1>
+        <p style="color: #81c784; font-size: 1.2em; margin-top: 10px;">
+            Simulador + Hoja de Cálculo + Dashboard KPIs + Exportación de Datos
+        </p>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('dashboard')">📊 Dashboard KPIs</button>
+        <button class="tab-btn" onclick="switchTab('spreadsheet')">📋 Hoja de Cálculo</button>
+        <button class="tab-btn" onclick="switchTab('simulator')">🎮 Simulador</button>
+        <button class="tab-btn" onclick="switchTab('templates')">📝 Plantillas</button>
+        <button class="tab-btn" onclick="switchTab('formulas')">🧮 Fórmulas & KPIs</button>
+    </div>
+
+    <!-- TAB 1: DASHBOARD KPIs -->
+    <div id="dashboard" class="tab-content active">
+        <div class="panel">
+            <h2>📊 Dashboard de Indicadores Clave (KPIs)</h2>
+            
+            <div class="dashboard-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">🪱 Población Total</div>
+                    <div class="kpi-value" id="kpi-population">0g</div>
+                    <div class="kpi-trend up" id="kpi-pop-trend">↑ 0%</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-title">💧 Lixiviado Producido</div>
+                    <div class="kpi-value" id="kpi-leachate">0 ml</div>
+                    <div class="kpi-trend stable" id="kpi-leachate-trend">→ 0%</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-title">🌰 Humus Total</div>
+                    <div class="kpi-value" id="kpi-humus">0 kg</div>
+                    <div class="kpi-trend up" id="kpi-humus-trend">↑ 0%</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-title">💚 Salud Promedio</div>
+                    <div class="kpi-value" id="kpi-health">100%</div>
+                    <div class="kpi-trend stable" id="kpi-health-trend">→ 0%</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-title">⏱️ Días Activos</div>
+                    <div class="kpi-value" id="kpi-days">0</div>
+                    <div class="kpi-trend up">↑ Continuo</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-title">🎯 Tasa de Conversión</div>
+                    <div class="kpi-value" id="kpi-conversion">0%</div>
+                    <div class="kpi-trend stable" id="kpi-conversion-trend">→ 0%</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-title">📈 Eficiencia</div>
+                    <div class="kpi-value" id="kpi-efficiency">0%</div>
+                    <div class="kpi-trend up" id="kpi-efficiency-trend">↑ 0%</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-title">🔄 Tasa Reproducción</div>
+                    <div class="kpi-value" id="kpi-reproduction">0%</div>
+                    <div class="kpi-trend up" id="kpi-reproduction-trend">↑ 0%</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="mainChart" class="canvas-chart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="trendChart" class="canvas-chart"></canvas>
+            </div>
+
+            <div class="quick-stats">
+                <div class="stat-box">
+                    <div class="stat-label">Total Alimentación</div>
+                    <div class="stat-value" id="stat-total-food">0 kg</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Ratio Conversión Real</div>
+                    <div class="stat-value" id="stat-conversion-ratio">0:1</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Proyección Mensual</div>
+                    <div class="stat-value" id="stat-monthly-projection">0 kg</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">ROI Nutricional</div>
+                    <div class="stat-value" id="stat-roi">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: HOJA DE CÁLCULO -->
+    <div id="spreadsheet" class="tab-content">
+        <div class="panel">
+            <h2>📋 Registro de Datos - Hoja de Cálculo Dinámica</h2>
+            
+            <div class="spreadsheet-toolbar">
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="btn" onclick="addNewEntry()">
+                        ➕ Nueva Entrada
+                    </button>
+                    <button class="btn secondary" onclick="calculateAll()">
+                        🧮 Recalcular Todo
+                    </button>
+                    <button class="btn secondary" onclick="importData()">
+                        📥 Importar CSV/JSON
+                    </button>
+                </div>
+                
+                <div class="export-options">
+                    <button class="btn" onclick="exportToCSV()">
+                        📄 Exportar CSV
+                    </button>
+                    <button class="btn" onclick="exportToJSON()">
+                        📦 Exportar JSON
+                    </button>
+                    <button class="btn" onclick="exportToPDF()">
+                        📑 Exportar PDF
+                    </button>
+                    <button class="btn secondary" onclick="printSpreadsheet()">
+                        🖨️ Imprimir
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha</th>
+                            <th>Alimentación (g)</th>
+                            <th>Humedad (%)</th>
+                            <th>Temp (°C)</th>
+                            <th>Población (g)</th>
+                            <th>Lixiviado (ml)</th>
+                            <th>Humus (g)</th>
+                            <th>Salud (%)</th>
+                            <th>Notas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Filas se generarán dinámicamente -->
+                    </tbody>
+                    <tfoot>
+                        <tr style="background: #f5f5f5; font-weight: bold;">
+                            <td colspan="2">TOTALES/PROMEDIOS</td>
+                            <td id="total-food">0g</td>
+                            <td id="avg-humidity">0%</td>
+                            <td id="avg-temp">0°C</td>
+                            <td id="final-pop">0g</td>
+                            <td id="total-leachate">0ml</td>
+                            <td id="total-humus">0g</td>
+                            <td id="avg-health">0%</td>
+                            <td colspan="2"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: SIMULADOR -->
+    <div id="simulator" class="tab-content">
+        <div class="alert success">
+            <strong>🎮 Simulador Integrado</strong><br>
+            Los datos del simulador se sincronizan automáticamente con la hoja de cálculo y el dashboard.
+        </div>
+        
+        <div class="panel">
+            <h2>🪱 Simulador de Vermicompostaje</h2>
+            <div style="text-align: center; padding: 40px;">
+                <p style="font-size: 1.2em; margin-bottom: 20px;">
+                    El simulador completo está disponible como herramienta separada.
+                </p>
+                <p style="color: #81c784; margin-bottom: 30px;">
+                    Aquí puedes ingresar datos manualmente o el simulador los agregará automáticamente.
+                </p>
+                <button class="btn" onclick="switchTab('spreadsheet')">
+                    📋 Ir a Ingresar Datos
+                </button>
+                <button class="btn secondary" onclick="loadSimulatorData()">
+                    🔄 Sincronizar con Simulador
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: PLANTILLAS -->
+    <div id="templates" class="tab-content">
+        <div class="panel">
+            <h2>📝 Plantillas para Registro Manual</h2>
+            
+            <div class="template-section">
+                <h3>📄 Plantilla Obsidian Markdown</h3>
+                <p style="color: #81c784; margin-bottom: 15px;">
+                    Copia este formato para tus notas diarias en Obsidian:
+                </p>
+                <textarea readonly style="height: 250px; font-family: monospace; background: #1a2f0d; color: #e8f5e9; border: 2px solid #4caf50;">
+# 🪱 Registro Vermicompostaje - {{date}}
+
+## 📊 Mediciones Diarias
+- **Humedad:** ____%
+- **Temperatura:** ____°C
+- **Población estimada:** ____g
+- **Alimentación:** ____g
+
+## 💧 Producción
+- **Lixiviado cosechado:** ____ml
+- **Humus disponible:** ____g
+
+## 💚 Observaciones de Salud
+- Estado general: [ ] Excelente [ ] Bueno [ ] Regular [ ] Crítico
+- Lombrices activas: [ ] Sí [ ] No
+- Olor: [ ] Tierra fresca [ ] Sin olor [ ] Amoniacal [ ] Pútrido
+
+## 🔍 Inspección Visual
+- Color de la cama: _________________
+- Lombrices visibles: [ ] Muchas [ ] Moderadas [ ] Pocas
+- Presencia de plagas: [ ] No [ ] Moscas [ ] Hormigas [ ] Otros
+
+## 📝 Notas y Acciones
+- 
+- 
+- 
+
+## 🎯 Próximas Acciones
+- [ ] 
+- [ ] 
+
+---
+Tags: #vermicompost #registro #dia-{{day}}
+                </textarea>
+                <button class="btn" onclick="downloadObsidianTemplate()">
+                    📥 Descargar Plantilla .md
+                </button>
+            </div>
+
+            <div class="template-section">
+                <h3>📋 Plantilla para Imprimir (Papel)</h3>
+                <button class="btn" onclick="printPaperTemplate()">
+                    🖨️ Generar Plantilla PDF
+                </button>
+                <button class="btn secondary" onclick="downloadPaperTemplate()">
+                    📄 Descargar Plantilla Vacía
+                </button>
+                <p style="color: #81c784; margin-top: 15px;">
+                    Genera hojas de registro para llenar a mano. Luego digitaliza los datos en la hoja de cálculo.
+                </p>
+            </div>
+
+            <div class="template-section">
+                <h3>📊 Plantilla Excel/Calc Compatible</h3>
+                <button class="btn" onclick="exportToExcel()">
+                    📗 Descargar Plantilla .xlsx
+                </button>
+                <p style="color: #81c784; margin-top: 15px;">
+                    Plantilla compatible con Excel, LibreOffice Calc, Google Sheets con fórmulas incluidas.
+                </p>
+            </div>
+
+            <div class="template-section">
+                <h3>🔄 Importar Datos desde Plantilla</h3>
+                <input type="file" id="importFile" accept=".csv,.json,.md" style="display: none;" onchange="processImportedFile(event)">
+                <button class="btn" onclick="document.getElementById('importFile').click()">
+                    📂 Seleccionar Archivo
+                </button>
+                <p style="color: #81c784; margin-top: 15px;">
+                    Formatos soportados: CSV, JSON, Markdown con formato específico
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 5: FÓRMULAS Y KPIs -->
+    <div id="formulas" class="tab-content">
+        <div class="panel">
+            <h2>🧮 Fórmulas y Cálculo de KPIs</h2>
+            
+            <div class="template-section">
+                <h3>📐 Fórmulas Principales</h3>
+                
+                <div class="formula-display">
+                    <strong>1. Tasa de Conversión (Alimento → Humus)</strong><br>
+                    <code>Tasa_Conversión = (Humus_Producido / Alimento_Total) × 100</code><br>
+                    <em>Rango óptimo: 30-40%</em>
+                </div>
+
+                <div class="formula-display">
+                    <strong>2. Eficiencia del Sistema</strong><br>
+                    <code>Eficiencia = ((Salud_Promedio / 100) × (Población_Actual / Población_Objetivo)) × 100</code><br>
+                    <em>Rango óptimo: >70%</em>
+                </div>
+
+                <div class="formula-display">
+                    <strong>3. Tasa de Reproducción</strong><br>
+                    <code>Tasa_Reproducción = ((Población_Final - Población_Inicial) / Población_Inicial) × 100</code><br>
+                    <em>Esperado: ~100% cada 90 días</em>
+                </div>
+
+                <div class="formula-display">
+                    <strong>4. Producción de Lixiviado (Proyección)</strong><br>
+                    <code>Lixiviado_Mensual = (Lixiviado_Total / Días_Transcurridos) × 30</code><br>
+                    <em>Esperado: 100-200ml/mes por sistema 20L</em>
+                </div>
+
+                <div class="formula-display">
+                    <strong>5. ROI Nutricional</strong><br>
+                    <code>ROI = ((Valor_Humus + Valor_Lixiviado) / Costo_Operación) × 100</code><br>
+                    <em>Donde: Valor_Humus = kg × $20/kg, Valor_Lixiviado = L × $5/L</em>
+                </div>
+
+                <div class="formula-display">
+                    <strong>6. Índice de Salud Compuesto</strong><br>
+                    <code>Salud_Compuesta = (Humedad_Score + Temp_Score + Población_Score) / 3</code><br>
+                    <code>Donde cada Score = 100 si está en rango óptimo, decrece linealmente fuera del rango</code>
+                </div>
+
+                <div class="formula-display">
+                    <strong>7. Capacidad de Procesamiento</strong><br>
+                    <code>Capacidad = Población(kg) × 1 kg/día</code><br>
+                    <em>1 kg de lombrices procesa ~1 kg de residuos/día</em>
+                </div>
+
+                <div class="formula-display">
+                    <strong>8. Proyección de Cosecha</strong><br>
+                    <code>Humus_Proyectado(90días) = Alimento_Diario_Promedio × 0.35 × 90</code><br>
+                    <em>Asumiendo tasa de conversión del 35%</em>
+                </div>
+            </div>
+
+            <div class="template-section">
+                <h3>📊 KPIs y Sus Umbrales</h3>
+                <table style="width: 100%; background: rgba(255,255,255,0.1);">
+                    <thead>
+                        <tr>
+                            <th>KPI</th>
+                            <th>Crítico</th>
+                            <th>Advertencia</th>
+                            <th>Óptimo</th>
+                            <th>Excelente</th>
+                        </tr>
+                    </thead>
+                    <tbody style="color: #e8f5e9;">
+                        <tr>
+                            <td>Salud del Sistema</td>
+                            <td style="color: #f44336;"><30%</td>
+                            <td style="color: #ff9800;">30-60%</td>
+                            <td style="color: #8bc34a;">60-85%</td>
+                            <td style="color: #4caf50;">>85%</td>
+                        </tr>
+                        <tr>
+                            <td>Humedad</td>
+                            <td style="color: #f44336;"><50% o >90%</td>
+                            <td style="color: #ff9800;">50-60% o 85-90%</td>
+                            <td style="color: #8bc34a;">60-75%</td>
+                            <td style="color: #4caf50;">70-80%</td>
+                        </tr>
+                        <tr>
+                            <td>Temperatura</td>
+                            <td style="color: #f44336;"><10°C o >30°C</td>
+                            <td style="color: #ff9800;">10-15°C o 25-30°C</td>
+                            <td style="color: #8bc34a;">15-20°C o 20-25°C</td>
+                            <td style="color: #4caf50;">18-22°C</td>
+                        </tr>
+                        <tr>
+                            <td>Tasa Conversión</td>
+                            <td style="color: #f44336;"><15%</td>
+                            <td style="color: #ff9800;">15-25%</td>
+                            <td style="color: #8bc34a;">25-35%</td>
+                            <td style="color: #4caf50;">>35%</td>
+                        </tr>
+                        <tr>
+                            <td>Eficiencia</td>
+                            <td style="color: #f44336;"><40%</td>
+                            <td style="color: #ff9800;">40-60%</td>
+                            <td style="color: #8bc34a;">60-80%</td>
+                            <td style="color: #4caf50;">>80%</td>
+                        </tr>
+                        <tr>
+                            <td>Crecimiento Población</td>
+                            <td style="color: #f44336;">Negativo</td>
+                            <td style="color: #ff9800;">0-30%/trimestre</td>
+                            <td style="color: #8bc34a;">30-80%/trimestre</td>
+                            <td style="color: #4caf50;">>80%/trimestre</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="template-section">
+                <h3>🔄 Automatización de Cálculos</h3>
+                <p style="color: #81c784; margin-bottom: 15px;">
+                    El sistema calcula automáticamente todos los KPIs al agregar nuevos datos.
+                </p>
+                <button class="btn" onclick="runAutomatedAnalysis()">
+                    🤖 Ejecutar Análisis Automatizado
+                </button>
+                <button class="btn secondary" onclick="generateReport()">
+                    📊 Generar Reporte Completo
+                </button>
+                <div id="analysisResults" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // GESTIÓN DE DATOS GLOBAL
+        // ========================================
+        let dataStore = {
+            entries: [],
+            config: {
+                targetPopulation: 1000,
+                humusValuePerKg: 20,
+                leachateValuePerLiter: 5,
+                operationCostPerMonth: 5
+            }
+        };
+
+        // ========================================
+        // NAVEGACIÓN ENTRE TABS
+        // ========================================
+        function switchTab(tabName) {
+            // Ocultar todos los tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remover clase active de botones
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activar tab seleccionado
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Si es dashboard o spreadsheet, actualizar datos
+            if (tabName === 'dashboard') {
+                updateDashboard();
+            } else if (tabName === 'spreadsheet') {
+                renderTable();
+            }
+        }
+
+        // ========================================
+        // HOJA DE CÁLCULO - GESTIÓN DE DATOS
+        // ========================================
+        function addNewEntry() {
+            const entry = {
+                id: dataStore.entries.length + 1,
+                date: new Date().toISOString().split('T')[0],
+                food: 0,
+                humidity: 70,
+                temperature: 20,
+                population: dataStore.entries.length > 0 ? 
+                    dataStore.entries[dataStore.entries.length - 1].population : 300,
+                leachate: 0,
+                humus: 0,
+                health: 100,
+                notes: ''
+            };
+            
+            dataStore.entries.push(entry);
+            renderTable();
+            saveToLocalStorage();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            dataStore.entries.forEach((entry, index) => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${entry.id}</td>
+                    <td><input type="date" value="${entry.date}" 
+                        onchange="updateEntry(${index}, 'date', this.value)"></td>
+                    <td><input type="number" value="${entry.food}" 
+                        onchange="updateEntry(${index}, 'food', parseFloat(this.value))"></td>
+                    <td><input type="number" value="${entry.humidity}" min="0" max="100" 
+                        onchange="updateEntry(${index}, 'humidity', parseFloat(this.value))"></td>
+                    <td><input type="number" value="${entry.temperature}" 
+                        onchange="updateEntry(${index}, 'temperature', parseFloat(this.value))"></td>
+                    <td><input type="number" value="${entry.population}" 
+                        onchange="updateEntry(${index}, 'population', parseFloat(this.value))"></td>
+                    <td><input type="number" value="${entry.leachate}" 
+                        onchange="updateEntry(${index}, 'leachate', parseFloat(this.value))"></td>
+                    <td><input type="number" value="${entry.humus}" 
+                        onchange="updateEntry(${index}, 'humus', parseFloat(this.value))"></td>
+                    <td><input type="number" value="${entry.health}" min="0" max="100" 
+                        onchange="updateEntry(${index}, 'health', parseFloat(this.value))"></td>
+                    <td><input type="text" value="${entry.notes}" 
+                        onchange="updateEntry(${index}, 'notes', this.value)"></td>
+                    <td>
+                        <button class="btn danger" style="padding: 5px 10px; font-size: 0.85em;" 
+                            onclick="deleteEntry(${index})">🗑️</button>
+                    </td>
+                `;
+            });
+            
+            updateTotals();
+        }
+
+        function updateEntry(index, field, value) {
+            dataStore.entries[index][field] = value;
+            saveToLocalStorage();
+            calculateAll();
+        }
+
+        function deleteEntry(index) {
+            if (confirm('¿Eliminar esta entrada?')) {
+                dataStore.entries.splice(index, 1);
+                renderTable();
+                saveToLocalStorage();
+                updateDashboard();
+            }
+        }
+
+        function updateTotals() {
+            if (dataStore.entries.length === 0) return;
+            
+            const totals = dataStore.entries.reduce((acc, entry) => {
+                acc.food += entry.food || 0;
+                acc.humidity += entry.humidity || 0;
+                acc.temperature += entry.temperature || 0;
+                acc.leachate += entry.leachate || 0;
+                acc.humus += entry.humus || 0;
+                acc.health += entry.health || 0;
+                return acc;
+            }, { food: 0, humidity: 0, temperature: 0, leachate: 0, humus: 0, health: 0 });
+            
+            const count = dataStore.entries.length;
+            
+            document.getElementById('total-food').textContent = totals.food.toFixed(0) + 'g';
+            document.getElementById('avg-humidity').textContent = (totals.humidity / count).toFixed(1) + '%';
+            document.getElementById('avg-temp').textContent = (totals.temperature / count).toFixed(1) + '°C';
+            document.getElementById('final-pop').textContent = 
+                dataStore.entries[count - 1].population.toFixed(0) + 'g';
+            document.getElementById('total-leachate').textContent = totals.leachate.toFixed(0) + 'ml';
+            document.getElementById('total-humus').textContent = totals.humus.toFixed(0) + 'g';
+            document.getElementById('avg-health').textContent = (totals.health / count).toFixed(1) + '%';
+        }
+
+        function calculateAll() {
+            updateTotals();
+            updateDashboard();
+        }
+
+        // ========================================
+        // DASHBOARD - ACTUALIZACIÓN DE KPIs
+        // ========================================
+        function updateDashboard() {
+            if (dataStore.entries.length === 0) {
+                resetDashboard();
+                return;
+            }
+            
+            const entries = dataStore.entries;
+            const lastEntry = entries[entries.length - 1];
+            const firstEntry = entries[0];
+            
+            // KPI 1: Población
+            const currentPop = lastEntry.population;
+            const popChange = entries.length > 1 ? 
+                ((currentPop - entries[entries.length - 2].population) / entries[entries.length - 2].population * 100) : 0;
+            
+            document.getElementById('kpi-population').textContent = currentPop.toFixed(0) + 'g';
+            updateTrend('kpi-pop-trend', popChange);
+            
+            // KPI 2: Lixiviado
+            const totalLeachate = entries.reduce((sum, e) => sum + (e.leachate || 0), 0);
+            document.getElementById('kpi-leachate').textContent = totalLeachate.toFixed(0) + ' ml';
+            
+            // KPI 3: Humus
+            const totalHumus = entries.reduce((sum, e) => sum + (e.humus || 0), 0);
+            document.getElementById('kpi-humus').textContent = (totalHumus / 1000).toFixed(2) + ' kg';
+            
+            // KPI 4: Salud Promedio
+            const avgHealth = entries.reduce((sum, e) => sum + (e.health || 0), 0) / entries.length;
+            document.getElementById('kpi-health').textContent = avgHealth.toFixed(1) + '%';
+            
+            // KPI 5: Días Activos
+            const daysDiff = Math.floor((new Date(lastEntry.date) - new Date(firstEntry.date)) / (1000 * 60 * 60 * 24));
+            document.getElementById('kpi-days').textContent = daysDiff;
+            
+            // KPI 6: Tasa de Conversión
+            const totalFood = entries.reduce((sum, e) => sum + (e.food || 0), 0);
+            const conversionRate = totalFood > 0 ? (totalHumus / totalFood * 100) : 0;
+            document.getElementById('kpi-conversion').textContent = conversionRate.toFixed(1) + '%';
+            updateTrend('kpi-conversion-trend', conversionRate - 30); // Óptimo es 30-40%
+            
+            // KPI 7: Eficiencia
+            const efficiency = (avgHealth / 100) * (currentPop / dataStore.config.targetPopulation) * 100;
+            document.getElementById('kpi-efficiency').textContent = efficiency.toFixed(1) + '%';
+            updateTrend('kpi-efficiency-trend', efficiency - 70);
+            
+            // KPI 8: Tasa de Reproducción
+            const reproductionRate = firstEntry.population > 0 ? 
+                ((currentPop - firstEntry.population) / firstEntry.population * 100) : 0;
+            document.getElementById('kpi-reproduction').textContent = reproductionRate.toFixed(1) + '%';
+            updateTrend('kpi-reproduction-trend', reproductionRate);
+            
+            // Quick Stats
+            document.getElementById('stat-total-food').textContent = (totalFood / 1000).toFixed(2) + ' kg';
+            document.getElementById('stat-conversion-ratio').textContent = 
+                totalFood > 0 ? `${(totalHumus / totalFood).toFixed(2)}:1` : '0:1';
+            
+            const monthlyProjection = daysDiff > 0 ? (totalHumus / daysDiff * 30 / 1000) : 0;
+            document.getElementById('stat-monthly-projection').textContent = monthlyProjection.toFixed(2) + ' kg/mes';
+            
+            const humusValue = (totalHumus / 1000) * dataStore.config.humusValuePerKg;
+            const leachateValue = (totalLeachate / 1000) * dataStore.config.leachateValuePerLiter;
+            const operationCost = (daysDiff / 30) * dataStore.config.operationCostPerMonth;
+            const roi = operationCost > 0 ? ((humusValue + leachateValue - operationCost) / operationCost * 100) : 0;
+            document.getElementById('stat-roi').textContent = roi.toFixed(0) + '%';
+            
+            // Actualizar gráficos
+            updateCharts();
+        }
+
+        function updateTrend(elementId, change) {
+            const element = document.getElementById(elementId);
+            if (change > 0) {
+                element.className = 'kpi-trend up';
+                element.textContent = `↑ ${Math.abs(change).toFixed(1)}%`;
+            } else if (change < 0) {
+                element.className = 'kpi-trend down';
+                element.textContent = `↓ ${Math.abs(change).toFixed(1)}%`;
+            } else {
+                element.className = 'kpi-trend stable';
+                element.textContent = '→ 0%';
+            }
+        }
+
+        function resetDashboard() {
+            document.getElementById('kpi-population').textContent = '0g';
+            document.getElementById('kpi-leachate').textContent = '0 ml';
+            document.getElementById('kpi-humus').textContent = '0 kg';
+            document.getElementById('kpi-health').textContent = '100%';
+            document.getElementById('kpi-days').textContent = '0';
+            document.getElementById('kpi-conversion').textContent = '0%';
+            document.getElementById('kpi-efficiency').textContent = '0%';
+            document.getElementById('kpi-reproduction').textContent = '0%';
+        }
+
+        // ========================================
+        // GRÁFICOS CON CANVAS
+        // ========================================
+        function updateCharts() {
+            drawMainChart();
+            drawTrendChart();
+        }
+
+        function drawMainChart() {
+            const canvas = document.getElementById('mainChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width = canvas.offsetWidth;
+            const height = canvas.height = canvas.offsetHeight;
+            
+            // Limpiar
+            ctx.clearRect(0, 0, width, height);
+            
+            if (dataStore.entries.length === 0) {
+                ctx.fillStyle = '#666';
+                ctx.font = '20px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Sin datos para graficar', width / 2, height / 2);
+                return;
+            }
+            
+            // Configuración
+            const padding = 50;
+            const chartWidth = width - padding * 2;
+            const chartHeight = height - padding * 2;
+            
+            // Datos
+            const entries = dataStore.entries;
+            const maxPop = Math.max(...entries.map(e => e.population));
+            const maxHealth = 100;
+            
+            // Dibujar ejes
+            ctx.strokeStyle = '#4caf50';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.lineTo(width - padding, height - padding);
+            ctx.stroke();
+            
+            // Título
+            ctx.fillStyle = '#ffd700';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Evolución: Población vs Salud', width / 2, 30);
+            
+            // Etiquetas ejes
+            ctx.fillStyle = '#81c784';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'right';
+            ctx.fillText('Población (g)', padding - 10, padding - 10);
+            ctx.fillText('Salud (%)', width - padding + 40, padding - 10);
+            
+            // Graficar Población
+            ctx.strokeStyle = '#2196F3';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            entries.forEach((entry, i) => {
+                const x = padding + (i / (entries.length - 1)) * chartWidth;
+                const y = height - padding - (entry.population / maxPop) * chartHeight;
+                
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            // Graficar Salud
+            ctx.strokeStyle = '#ff9800';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            entries.forEach((entry, i) => {
+                const x = padding + (i / (entries.length - 1)) * chartWidth;
+                const y = height - padding - (entry.health / maxHealth) * chartHeight;
+                
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            // Leyenda
+            ctx.fillStyle = '#2196F3';
+            ctx.fillRect(padding, height - 30, 15, 15);
+            ctx.fillStyle = '#e8f5e9';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Población', padding + 20, height - 18);
+            
+            ctx.fillStyle = '#ff9800';
+            ctx.fillRect(padding + 120, height - 30, 15, 15);
+            ctx.fillStyle = '#e8f5e9';
+            ctx.fillText('Salud', padding + 140, height - 18);
+        }
+
+        function drawTrendChart() {
+            const canvas = document.getElementById('trendChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width = canvas.offsetWidth;
+            const height = canvas.height = canvas.offsetHeight;
+            
+            ctx.clearRect(0, 0, width, height);
+            
+            if (dataStore.entries.length === 0) return;
+            
+            const padding = 50;
+            const chartWidth = width - padding * 2;
+            const chartHeight = height - padding * 2;
+            
+            // Datos acumulados
+            const entries = dataStore.entries;
+            let accumulatedHumus = 0;
+            let accumulatedLeachate = 0;
+            
+            const humusData = entries.map(e => {
+                accumulatedHumus += e.humus || 0;
+                return accumulatedHumus;
+            });
+            
+            const leachateData = entries.map(e => {
+                accumulatedLeachate += e.leachate || 0;
+                return accumulatedLeachate;
+            });
+            
+            const maxHumus = Math.max(...humusData, 1);
+            const maxLeachate = Math.max(...leachateData, 1);
+            
+            // Ejes
+            ctx.strokeStyle = '#4caf50';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.lineTo(width - padding, height - padding);
+            ctx.stroke();
+            
+            // Título
+            ctx.fillStyle = '#ffd700';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Producción Acumulada: Humus y Lixiviado', width / 2, 30);
+            
+            // Graficar Humus
+            ctx.strokeStyle = '#8d6e63';
+            ctx.fillStyle = 'rgba(141,110,99,0.3)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            humusData.forEach((value, i) => {
+                const x = padding + (i / (entries.length - 1)) * chartWidth;
+                const y = height - padding - (value / maxHumus) * chartHeight;
+                
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            
+            ctx.lineTo(width - padding, height - padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // Graficar Lixiviado
+            ctx.strokeStyle = '#03a9f4';
+            ctx.fillStyle = 'rgba(3,169,244,0.3)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            leachateData.forEach((value, i) => {
+                const x = padding + (i / (entries.length - 1)) * chartWidth;
+                const y = height - padding - (value / maxLeachate) * chartHeight;
+                
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            
+            ctx.lineTo(width - padding, height - padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            
+            // Leyenda
+            ctx.fillStyle = '#8d6e63';
+            ctx.fillRect(padding, height - 30, 15, 15);
+            ctx.fillStyle = '#e8f5e9';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Humus (g)', padding + 20, height - 18);
+            
+            ctx.fillStyle = '#03a9f4';
+            ctx.fillRect(padding + 120, height - 30, 15, 15);
+            ctx.fillText('Lixiviado (ml)', padding + 140, height - 18);
+        }
+
+        // ========================================
+        // EXPORTACIÓN DE DATOS
+        // ========================================
+        function exportToCSV() {
+            if (dataStore.entries.length === 0) {
+                alert('No hay datos para exportar');
+                return;
+            }
+            
+            const headers = ['ID', 'Fecha', 'Alimentación(g)', 'Humedad(%)', 'Temperatura(°C)', 
+                            'Población(g)', 'Lixiviado(ml)', 'Humus(g)', 'Salud(%)', 'Notas'];
+            
+            let csv = headers.join(',') + '\n';
+            
+            dataStore.entries.forEach(entry => {
+                const row = [
+                    entry.id,
+                    entry.date,
+                    entry.food,
+                    entry.humidity,
+                    entry.temperature,
+                    entry.population,
+                    entry.leachate,
+                    entry.humus,
+                    entry.health,
+                    `"${entry.notes.replace(/"/g, '""')}"`
+                ];
+                csv += row.join(',') + '\n';
+            });
+            
+            downloadFile(csv, 'vermicompostaje_datos.csv', 'text/csv');
+        }
+
+        function exportToJSON() {
+            if (dataStore.entries.length === 0) {
+                alert('No hay datos para exportar');
+                return;
+            }
+            
+            const exportData = {
+                metadata: {
+                    exportDate: new Date().toISOString(),
+                    version: '1.0',
+                    protocol: 'PC-1.3',
+                    totalEntries: dataStore.entries.length
+                },
+                config: dataStore.config,
+                entries: dataStore.entries
+            };
+            
+            const json = JSON.stringify(exportData, null, 2);
+            downloadFile(json, 'vermicompostaje_datos.json', 'application/json');
+        }
+
+        function exportToPDF() {
+            alert('Generando PDF...\n\nEsta función abrirá la ventana de impresión.\nSelecciona "Guardar como PDF" en tu navegador.');
+            
+            // Preparar contenido para impresión
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Reporte Vermicompostaje PC-1.3</title>
+                    <style>
+                        body { font-family: Arial; padding: 20px; }
+                        h1 { color: #2d5016; }
+                        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                        th { background: #2d5016; color: white; }
+                        .summary { background: #f5f5f5; padding: 15px; margin: 20px 0; }
+                    </style>
+                </head>
+                <body>
+                    <h1>🪱 Reporte de Vermicompostaje - Protocolo PC-1.3</h1>
+                    <p><strong>Fecha de generación:</strong> ${new Date().toLocaleDateString()}</p>
+                    
+                    <div class="summary">
+                        <h2>Resumen Ejecutivo</h2>
+                        <p><strong>Total de registros:</strong> ${dataStore.entries.length}</p>
+                        <p><strong>Período:</strong> ${dataStore.entries[0]?.date} - ${dataStore.entries[dataStore.entries.length - 1]?.date}</p>
+                        <p><strong>Población final:</strong> ${dataStore.entries[dataStore.entries.length - 1]?.population}g</p>
+                        <p><strong>Humus total producido:</strong> ${(dataStore.entries.reduce((s, e) => s + e.humus, 0) / 1000).toFixed(2)} kg</p>
+                        <p><strong>Lixiviado total:</strong> ${dataStore.entries.reduce((s, e) => s + e.leachate, 0).toFixed(0)} ml</p>
+                    </div>
+                    
+                    <h2>Datos Detallados</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Alim.(g)</th>
+                                <th>Hum.(%)</th>
+                                <th>Temp.(°C)</th>
+                                <th>Pob.(g)</th>
+                                <th>Lix.(ml)</th>
+                                <th>Hum.(g)</th>
+                                <th>Salud(%)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${dataStore.entries.map(e => `
+                                <tr>
+                                    <td>${e.date}</td>
+                                    <td>${e.food}</td>
+                                    <td>${e.humidity}</td>
+                                    <td>${e.temperature}</td>
+                                    <td>${e.population}</td>
+                                    <td>${e.leachate}</td>
+                                    <td>${e.humus}</td>
+                                    <td>${e.health}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        function exportToExcel() {
+            alert('Exportando a formato Excel-compatible...');
+            exportToCSV(); // CSV es compatible con Excel
+        }
+
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], { type: type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function printSpreadsheet() {
+            window.print();
+        }
+
+        // ========================================
+        // IMPORTACIÓN DE DATOS
+        // ========================================
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+
+        function processImportedFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const content = e.target.result;
+                const extension = file.name.split('.').pop().toLowerCase();
+                
+                try {
+                    if (extension === 'json') {
+                        importFromJSON(content);
+                    } else if (extension === 'csv') {
+                        importFromCSV(content);
+                    } else if (extension === 'md') {
+                        importFromMarkdown(content);
+                    } else {
+                        alert('Formato no soportado');
+                    }
+                } catch (error) {
+                    alert('Error al importar: ' + error.message);
+                }
+            };
+            
+            reader.readAsText(file);
+        }
+
+        function importFromJSON(content) {
+            const data = JSON.parse(content);
+            
+            if (data.entries && Array.isArray(data.entries)) {
+                if (confirm(`¿Importar ${data.entries.length} registros? Esto reemplazará los datos actuales.`)) {
+                    dataStore.entries = data.entries;
+                    if (data.config) dataStore.config = data.config;
+                    renderTable();
+                    updateDashboard();
+                    saveToLocalStorage();
+                    alert('Datos importados exitosamente');
+                }
+            }
+        }
+
+        function importFromCSV(content) {
+            const lines = content.split('\n');
+            const headers = lines[0].split(',');
+            const entries = [];
+            
+            for (let i = 1; i < lines.length; i++) {
+                if (!lines[i].trim()) continue;
+                
+                const values = lines[i].split(',');
+                const entry = {
+                    id: parseInt(values[0]) || entries.length + 1,
+                    date: values[1],
+                    food: parseFloat(values[2]) || 0,
+                    humidity: parseFloat(values[3]) || 70,
+                    temperature: parseFloat(values[4]) || 20,
+                    population: parseFloat(values[5]) || 300,
+                    leachate: parseFloat(values[6]) || 0,
+                    humus: parseFloat(values[7]) || 0,
+                    health: parseFloat(values[8]) || 100,
+                    notes: values[9] ? values[9].replace(/"/g, '') : ''
+                };
+                entries.push(entry);
+            }
+            
+            if (confirm(`¿Importar ${entries.length} registros desde CSV?`)) {
+                dataStore.entries = entries;
+                renderTable();
+                updateDashboard();
+                saveToLocalStorage();
+                alert('Datos CSV importados exitosamente');
+            }
+        }
+
+        function importFromMarkdown(content) {
+            // Buscar patrones en formato Obsidian
+            const entries = [];
+            const datePattern = /# 🪱 Registro Vermicompostaje - (\d{4}-\d{2}-\d{2})/g;
+            const humidityPattern = /Humedad:\*\* (\d+)%/;
+            const tempPattern = /Temperatura:\*\* (\d+)°C/;
+            const popPattern = /Población estimada:\*\* (\d+)g/;
+            const foodPattern = /Alimentación:\*\* (\d+)g/;
+            
+            const sections = content.split('# 🪱 Registro');
+            
+            sections.forEach((section, index) => {
+                if (index === 0) return; // Skip header
+                
+                const dateMatch = section.match(/(\d{4}-\d{2}-\d{2})/);
+                const humidityMatch = section.match(humidityPattern);
+                const tempMatch = section.match(tempPattern);
+                const popMatch = section.match(popPattern);
+                const foodMatch = section.match(foodPattern);
+                
+                if (dateMatch) {
+                    entries.push({
+                        id: entries.length + 1,
+                        date: dateMatch[1],
+                        food: foodMatch ? parseInt(foodMatch[1]) : 0,
+                        humidity: humidityMatch ? parseInt(humidityMatch[1]) : 70,
+                        temperature: tempMatch ? parseInt(tempMatch[1]) : 20,
+                        population: popMatch ? parseInt(popMatch[1]) : 300,
+                        leachate: 0,
+                        humus: 0,
+                        health: 100,
+                        notes: 'Importado desde Markdown'
+                    });
+                }
+            });
+            
+            if (entries.length > 0) {
+                if (confirm(`¿Importar ${entries.length} registros desde Markdown?`)) {
+                    dataStore.entries = [...dataStore.entries, ...entries];
+                    renderTable();
+                    updateDashboard();
+                    saveToLocalStorage();
+                    alert('Datos Markdown importados exitosamente');
+                }
+            } else {
+                alert('No se encontraron registros válidos en el archivo Markdown');
+            }
+        }
+
+        // ========================================
+        // PLANTILLAS
+        // ========================================
+        function downloadObsidianTemplate() {
+            const template = `# 🪱 Registro Vermicompostaje - {{date:YYYY-MM-DD}}
+
+## 📊 Mediciones Diarias
+- **Humedad:** ____%
+- **Temperatura:** ____°C
+- **Población estimada:** ____g
+- **Alimentación:** ____g
+
+## 💧 Producción
+- **Lixiviado cosechado:** ____ml
+- **Humus disponible:** ____g
+
+## 💚 Observaciones de Salud
+- Estado general: [ ] Excelente [ ] Bueno [ ] Regular [ ] Crítico
+- Lombrices activas: [ ] Sí [ ] No
+- Olor: [ ] Tierra fresca [ ] Sin olor [ ] Amoniacal [ ] Pútrido
+
+## 🔍 Inspección Visual
+- Color de la cama: _________________
+- Lombrices visibles: [ ] Muchas [ ] Moderadas [ ] Pocas
+- Presencia de plagas: [ ] No [ ] Moscas [ ] Hormigas [ ] Otros: ________
+
+## 📝 Notas y Acciones
+- 
+- 
+- 
+
+## 🎯 Próximas Acciones
+- [ ] 
+- [ ] 
+- [ ] 
+
+## 🧮 Cálculos Automáticos
+\`\`\`dataview
+TABLE
+  Humedad as "Humedad (%)",
+  Temperatura as "Temp (°C)",
+  Población as "Población (g)",
+  Alimentación as "Alimento (g)"
+FROM #vermicompost 
+WHERE file.day = this.file.day
+\`\`\`
+
+---
+Tags: #vermicompost #registro #protocolo-pc13
+Anterior: [[{{date-1d:YYYY-MM-DD}}]]
+Siguiente: [[{{date+1d:YYYY-MM-DD}}]]`;
+
+            downloadFile(template, 'plantilla_vermicompost_obsidian.md', 'text/markdown');
+        }
+
+        function printPaperTemplate() {
+            const template = `
+                <html>
+                <head>
+                    <title>Plantilla de Registro - Vermicompostaje PC-1.3</title>
+                    <style>
+                        @media print {
+                            body { margin: 0; }
+                        }
+                        body { font-family: Arial; padding: 20px; }
+                        .page { page-break-after: always; border: 2px solid #000; padding: 20px; }
+                        h1 { text-align: center; color: #2d5016; }
+                        .section { margin: 20px 0; }
+                        .field { margin: 10px 0; display: flex; }
+                        .field label { width: 150px; font-weight: bold; }
+                        .field .line { flex: 1; border-bottom: 1px solid #000; }
+                        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+                        th { background: #2d5016; color: white; }
+                        .checkbox { display: inline-block; width: 15px; height: 15px; border: 2px solid #000; margin-right: 10px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="page">
+                        <h1>🪱 REGISTRO VERMICOMPOSTAJE - PROTOCOLO PC-1.3</h1>
+                        
+                        <div class="section">
+                            <h2>📅 Información General</h2>
+                            <div class="field"><label>Fecha:</label><div class="line"></div></div>
+                            <div class="field"><label>Sistema ID:</label><div class="line"></div></div>
+                            <div class="field"><label>Operador:</label><div class="line"></div></div>
+                        </div>
+
+                        <div class="section">
+                            <h2>📊 Mediciones Diarias</h2>
+                            <table>
+                                <tr>
+                                    <th>Parámetro</th>
+                                    <th>Valor</th>
+                                    <th>Rango Óptimo</th>
+                                </tr>
+                                <tr>
+                                    <td>Humedad</td>
+                                    <td>_____%</td>
+                                    <td>70-80%</td>
+                                </tr>
+                                <tr>
+                                    <td>Temperatura</td>
+                                    <td>_____°C</td>
+                                    <td>15-25°C</td>
+                                </tr>
+                                <tr>
+                                    <td>Población estimada</td>
+                                    <td>_____g</td>
+                                    <td>Variable</td>
+                                </tr>
+                                <tr>
+                                    <td>Alimentación</td>
+                                    <td>_____g</td>
+                                    <td>Según población</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="section">
+                            <h2>💧 Producción</h2>
+                            <div class="field"><label>Lixiviado cosechado:</label><div class="line"></div> ml</div>
+                            <div class="field"><label>Humus disponible:</label><div class="line"></div> g</div>
+                        </div>
+
+                        <div class="section">
+                            <h2>💚 Observaciones de Salud</h2>
+                            <p><strong>Estado general:</strong></p>
+                            <div class="checkbox"></div> Excelente
+                            <div class="checkbox"></div> Bueno
+                            <div class="checkbox"></div> Regular
+                            <div class="checkbox"></div> Crítico
+                            
+                            <p><strong>Lombrices activas:</strong></p>
+                            <div class="checkbox"></div> Sí
+                            <div class="checkbox"></div> No
+                            
+                            <p><strong>Olor:</strong></p>
+                            <div class="checkbox"></div> Tierra fresca
+                            <div class="checkbox"></div> Sin olor
+                            <div class="checkbox"></div> Amoniacal
+                            <div class="checkbox"></div> Pútrido
+                        </div>
+
+                        <div class="section">
+                            <h2>📝 Notas y Observaciones</h2>
+                            <div style="border: 1px solid #000; min-height: 100px; padding: 10px;"></div>
+                        </div>
+
+                        <div class="section">
+                            <h2>🎯 Acciones Realizadas</h2>
+                            <div class="checkbox"></div> Alimentación
+                            <div class="checkbox"></div> Riego
+                            <div class="checkbox"></div> Mezcla/Aireación
+                            <div class="checkbox"></div> Cosecha
+                            <div class="checkbox"></div> Otro: ___________
+                        </div>
+                    </div>
+                </body>
+                </html>
+            `;
+            
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(template);
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        function downloadPaperTemplate() {
+            printPaperTemplate();
+        }
+
+        // ========================================
+        // ANÁLISIS AUTOMATIZADO
+        // ========================================
+        function runAutomatedAnalysis() {
+            if (dataStore.entries.length === 0) {
+                alert('No hay datos para analizar');
+                return;
+            }
+            
+            const resultsDiv = document.getElementById('analysisResults');
+            resultsDiv.innerHTML = '<div class="loading"><div class="spinner"></div><p>Analizando datos...</p></div>';
+            
+            setTimeout(() => {
+                const analysis = performAnalysis();
+                displayAnalysisResults(analysis);
+            }, 1000);
+        }
+
+        function performAnalysis() {
+            const entries = dataStore.entries;
+            const lastEntry = entries[entries.length - 1];
+            const firstEntry = entries[0];
+            
+            // Calcular todos los KPIs
+            const totalFood = entries.reduce((s, e) => s + (e.food || 0), 0);
+            const totalHumus = entries.reduce((s, e) => s + (e.humus || 0), 0);
+            const totalLeachate = entries.reduce((s, e) => s + (e.leachate || 0), 0);
+            const avgHealth = entries.reduce((s, e) => s + (e.health || 0), 0) / entries.length;
+            const avgHumidity = entries.reduce((s, e) => s + (e.humidity || 0), 0) / entries.length;
+            const avgTemp = entries.reduce((s, e) => s + (e.temperature || 0), 0) / entries.length;
+            
+            const daysDiff = Math.floor((new Date(lastEntry.date) - new Date(firstEntry.date)) / (1000 * 60 * 60 * 24));
+            
+            const conversionRate = totalFood > 0 ? (totalHumus / totalFood * 100) : 0;
+            const reproductionRate = firstEntry.population > 0 ? 
+                ((lastEntry.population - firstEntry.population) / firstEntry.population * 100) : 0;
+            
+            const efficiency = (avgHealth / 100) * (lastEntry.population / dataStore.config.targetPopulation) * 100;
+            
+            // Análisis de problemas
+            const problems = [];
+            const warnings = [];
+            const recommendations = [];
+            
+            if (avgHumidity < 60) {
+                problems.push('Humedad promedio BAJA (<60%). Riesgo de desecación.');
+                recommendations.push('Aumentar frecuencia de riego. Añadir alimentos húmedos.');
+            } else if (avgHumidity > 85) {
+                problems.push('Humedad promedio ALTA (>85%). Riesgo de ahogamiento.');
+                recommendations.push('Añadir material de cama seco (cartón, papel). Mejorar drenaje.');
+            }
+            
+            if (avgTemp < 15) {
+                warnings.push('Temperatura promedio BAJA (<15°C). Actividad reducida.');
+                recommendations.push('Mover sistema a zona más cálida. Aislar en invierno.');
+            } else if (avgTemp > 25) {
+                warnings.push('Temperatura promedio ALTA (>25°C). Estrés térmico.');
+                recommendations.push('Mover a zona más fresca. Enfriar por evaporación.');
+            }
+            
+            if (conversionRate < 25) {
+                warnings.push('Tasa de conversión BAJA (<25%). Sistema poco eficiente.');
+                recommendations.push('Revisar: ¿Población suficiente? ¿Condiciones óptimas? ¿Alimento adecuado?');
+            }
+            
+            if (reproductionRate < 0) {
+                problems.push('Población DECRECIENTE. Sistema en crisis.');
+                recommendations.push('URGENTE: Diagnóstico completo. Verificar todos los parámetros. Posible toxicidad.');
+            } else if (reproductionRate < 30 && daysDiff > 90) {
+                warnings.push('Crecimiento poblacional LENTO (<30% en 90+ días).');
+                recommendations.push('Optimizar condiciones: humedad, temperatura, alimentación regular.');
+            }
+            
+            if (avgHealth < 70) {
+                problems.push('Salud promedio BAJA (<70%). Sistema no óptimo.');
+                recommendations.push('Revisar: humedad, temperatura, sobrealimentación, pH, plagas.');
+            }
+            
+            // Proyecciones
+            const humusProjection90days = (totalHumus / daysDiff) * 90;
+            const leachateProjectionMonthly = (totalLeachate / daysDiff) * 30;
+            const populationProjection90days = lastEntry.population * (1 + (reproductionRate / 100));
+            
+            return {
+                kpis: {
+                    totalFood,
+                    totalHumus,
+                    totalLeachate,
+                    avgHealth,
+                    avgHumidity,
+                    avgTemp,
+                    daysDiff,
+                    conversionRate,
+                    reproductionRate,
+                    efficiency
+                },
+                problems,
+                warnings,
+                recommendations,
+                projections: {
+                    humus90days: humusProjection90days,
+                    leachateMonthly: leachateProjectionMonthly,
+                    population90days: populationProjection90days
+                },
+                status: problems.length === 0 ? 
+                    (warnings.length === 0 ? 'EXCELENTE' : 'BUENO CON PRECAUCIONES') : 
+                    'REQUIERE ATENCIÓN'
+            };
+        }
+
+        function displayAnalysisResults(analysis) {
+            const resultsDiv = document.getElementById('analysisResults');
+            
+            let statusClass = 'success';
+            if (analysis.status === 'REQUIERE ATENCIÓN') statusClass = 'danger';
+            else if (analysis.status === 'BUENO CON PRECAUCIONES') statusClass = 'warning';
+            
+            let html = `
+                <div class="alert ${statusClass}">
+                    <h3>Estado General: ${analysis.status}</h3>
+                </div>
+                
+                <div class="template-section">
+                    <h3>📊 KPIs Calculados</h3>
+                    <div class="quick-stats">
+                        <div class="stat-box">
+                            <div class="stat-label">Días Analizados</div>
+                            <div class="stat-value">${analysis.kpis.daysDiff}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Salud Promedio</div>
+                            <div class="stat-value">${analysis.kpis.avgHealth.toFixed(1)}%</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Tasa Conversión</div>
+                            <div class="stat-value">${analysis.kpis.conversionRate.toFixed(1)}%</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Eficiencia</div>
+                            <div class="stat-value">${analysis.kpis.efficiency.toFixed(1)}%</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            if (analysis.problems.length > 0) {
+                html += `
+                    <div class="alert danger">
+                        <h3>🚨 Problemas Críticos Detectados:</h3>
+                        <ul>
+                            ${analysis.problems.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (analysis.warnings.length > 0) {
+                html += `
+                    <div class="alert warning">
+                        <h3>⚠️ Advertencias:</h3>
+                        <ul>
+                            ${analysis.warnings.map(w => `<li>${w}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (analysis.recommendations.length > 0) {
+                html += `
+                    <div class="alert success">
+                        <h3>💡 Recomendaciones:</h3>
+                        <ul>
+                            ${analysis.recommendations.map(r => `<li>${r}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            html += `
+                <div class="template-section">
+                    <h3>📈 Proyecciones (basadas en datos actuales)</h3>
+                    <div class="quick-stats">
+                        <div class="stat-box">
+                            <div class="stat-label">Humus en 90 días</div>
+                            <div class="stat-value">${(analysis.projections.humus90days / 1000).toFixed(2)} kg</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Lixiviado mensual</div>
+                            <div class="stat-value">${analysis.projections.leachateMonthly.toFixed(0)} ml</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Población en 90 días</div>
+                            <div class="stat-value">${analysis.projections.population90days.toFixed(0)} g</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            resultsDiv.innerHTML = html;
+        }
+
+        function generateReport() {
+            if (dataStore.entries.length === 0) {
+                alert('No hay datos para generar reporte');
+                return;
+            }
+            
+            runAutomatedAnalysis();
+            
+            setTimeout(() => {
+                if (confirm('¿Exportar reporte completo como PDF?')) {
+                    exportToPDF();
+                }
+            }, 1500);
+        }
+
+        // ========================================
+        // SINCRONIZACIÓN CON SIMULADOR
+        // ========================================
+        function loadSimulatorData() {
+            alert('Función de sincronización con simulador separado.\n\nSi tienes datos del simulador en localStorage, se cargarán automáticamente.\n\nO puedes importar desde archivo JSON exportado del simulador.');
+            
+            // Intentar cargar desde localStorage del simulador
+            try {
+                const simData = localStorage.getItem('vermicompost_simulator_export');
+                if (simData) {
+                    const data = JSON.parse(simData);
+                    if (confirm(`Se encontraron ${data.length} registros del simulador. ¿Importar?`)) {
+                        dataStore.entries = [...dataStore.entries, ...data];
+                        renderTable();
+                        updateDashboard();
+                        saveToLocalStorage();
+                        alert('Datos del simulador importados exitosamente');
+                    }
+                } else {
+                    alert('No se encontraron datos del simulador en localStorage.\nUsa "Importar JSON" para cargar archivo exportado.');
+                }
+            } catch (e) {
+                alert('Error al cargar datos del simulador: ' + e.message);
+            }
+        }
+
+        // ========================================
+        // PERSISTENCIA LOCAL
+        // ========================================
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem('vermicompost_data', JSON.stringify(dataStore));
+            } catch (e) {
+                console.log('No se puede guardar en localStorage');
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const saved = localStorage.getItem('vermicompost_data');
+                if (saved) {
+                    dataStore = JSON.parse(saved);
+                    renderTable();
+                    updateDashboard();
+                }
+            } catch (e) {
+                console.log('No hay datos guardados');
+            }
+        }
+
+        // ========================================
+        // INICIALIZACIÓN
+        // ========================================
+        window.addEventListener('load', () => {
+            loadFromLocalStorage();
+            
+            // Si no hay datos, crear entrada de ejemplo
+            if (dataStore.entries.length === 0) {
+                dataStore.entries = [
+                    {
+                        id: 1,
+                        date: new Date().toISOString().split('T')[0],
+                        food: 100,
+                        humidity: 70,
+                        temperature: 20,
+                        population: 300,
+                        leachate: 0,
+                        humus: 0,
+                        health: 100,
+                        notes: 'Sistema iniciado'
+                    }
+                ];
+            }
+            
+            renderTable();
+            updateDashboard();
+            
+            // Auto-guardar cada minuto
+            setInterval(saveToLocalStorage, 60000);
+        });
+
+        // Redimensionar gráficos al cambiar tamaño de ventana
+        window.addEventListener('resize', () => {
+            if (document.getElementById('dashboard').classList.contains('active')) {
+                updateCharts();
+            }
+        });
+    </script>
+</body>
+</html>

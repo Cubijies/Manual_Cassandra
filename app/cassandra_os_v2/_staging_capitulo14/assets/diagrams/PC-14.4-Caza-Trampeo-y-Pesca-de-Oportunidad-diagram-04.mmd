@@ -1,0 +1,15 @@
+﻿> flowchart LR
+>     A[Animal sano o sospechoso] --> B{Evaluación visual}
+>     B -->|Sospechoso| C[Rechazar]
+>     B -->|Apto relativo| D[Procesamiento limpio]
+>     D --> E{¿Intestino/bilis intactos?}
+>     E -->|No| F[Alta contaminación]
+>     E -->|Sí| G[Carne limpia relativa]
+>     F --> H[Recorte severo / cocción extrema / rechazo]
+>     G --> I[Cocción completa]
+>     I --> J[Consumo pronto]
+>     I --> K[Conservación: humo/secado/sal]
+>     K --> L{¿Seco y protegido?}
+>     L -->|Sí| M[Almacenamiento corto con vigilancia]
+>     L -->|No| N[Moho / putrefacción / rechazo]
+>

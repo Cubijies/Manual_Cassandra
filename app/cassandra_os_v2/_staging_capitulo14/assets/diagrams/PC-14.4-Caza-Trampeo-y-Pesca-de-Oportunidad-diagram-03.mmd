@@ -1,0 +1,13 @@
+﻿> flowchart LR
+>     A[Animal capturado] --> B{¿Sano?}
+>     B -->|No| C[Rechazar]
+>     B -->|Sí| D[Procesamiento]
+>     D --> E{¿Vísceras intactas?}
+>     E -->|No| F[Contaminación]
+>     E -->|Sí| G[Carne limpia]
+>     F --> H[Cocción extrema o rechazo]
+>     G --> I[Cocción / conservación]
+>     I --> J{¿Protegida de moscas y manos?}
+>     J -->|Sí| K[Consumo con riesgo reducido]
+>     J -->|No| F
+>

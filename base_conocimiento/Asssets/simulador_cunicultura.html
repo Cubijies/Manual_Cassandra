@@ -1,0 +1,4218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC-7.2 Simulador Cunicultura | Proyecto Cassandra</title>
+    <style>
+        /* ═══════════════════════════════════════════════════════════════════════════
+           PARTE 6B: ESTILOS CSS COMPLETOS - SIMULADOR CUNICULTURA PC-7.2
+           ═══════════════════════════════════════════════════════════════════════════ */
+
+        /* ─────────────────────────────────────────────────────────────────────────────
+           1. VARIABLES CSS Y RESET
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        :root {
+            /* Colores principales */
+            --color-primario: #4a7c59;
+            --color-primario-oscuro: #3d6b4a;
+            --color-primario-claro: #6b9b7a;
+            --color-secundario: #8b7355;
+            --color-acento: #d4a574;
+            
+            /* Colores de modo */
+            --color-simulacion: #2196f3;
+            --color-simulacion-claro: #e3f2fd;
+            --color-real: #4caf50;
+            --color-real-claro: #e8f5e9;
+            --color-hibrido: #9c27b0;
+            --color-hibrido-claro: #f3e5f5;
+            
+            /* Colores de estado */
+            --color-exito: #4caf50;
+            --color-exito-claro: #e8f5e9;
+            --color-advertencia: #ff9800;
+            --color-advertencia-claro: #fff3e0;
+            --color-peligro: #f44336;
+            --color-peligro-claro: #ffebee;
+            --color-info: #2196f3;
+            --color-info-claro: #e3f2fd;
+            
+            /* Colores de fondo */
+            --fondo-principal: #f5f5f0;
+            --fondo-tarjeta: #ffffff;
+            --fondo-header: #2c5530;
+            --fondo-input: #fafafa;
+            
+            /* Colores de texto */
+            --texto-principal: #333333;
+            --texto-secundario: #666666;
+            --texto-claro: #999999;
+            --texto-inverso: #ffffff;
+            
+            /* Bordes */
+            --borde-color: #e0e0e0;
+            --borde-radius: 8px;
+            --borde-radius-sm: 4px;
+            --borde-radius-lg: 12px;
+            
+            /* Sombras */
+            --sombra-suave: 0 2px 4px rgba(0,0,0,0.1);
+            --sombra-media: 0 4px 8px rgba(0,0,0,0.12);
+            --sombra-fuerte: 0 8px 16px rgba(0,0,0,0.15);
+            
+            /* Espaciado */
+            --espaciado-xs: 4px;
+            --espaciado-sm: 8px;
+            --espaciado-md: 16px;
+            --espaciado-lg: 24px;
+            --espaciado-xl: 32px;
+            
+            /* Tipografía */
+            --fuente-principal: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            --fuente-mono: 'Courier New', Consolas, monospace;
+            --tamaño-base: 14px;
+            --tamaño-sm: 12px;
+            --tamaño-lg: 16px;
+            --tamaño-xl: 20px;
+            --tamaño-xxl: 24px;
+            
+            /* Transiciones */
+            --transicion-rapida: 0.15s ease;
+            --transicion-normal: 0.3s ease;
+            --transicion-lenta: 0.5s ease;
+        }
+
+        /* Reset básico */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: var(--tamaño-base);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: var(--fondo-principal);
+            color: var(--texto-principal);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           2. LAYOUT PRINCIPAL
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--espaciado-md);
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, var(--fondo-header) 0%, var(--color-primario-oscuro) 100%);
+            color: var(--texto-inverso);
+            padding: var(--espaciado-lg);
+            border-radius: var(--borde-radius-lg);
+            margin-bottom: var(--espaciado-lg);
+            box-shadow: var(--sombra-media);
+        }
+
+        .app-header h1 {
+            font-size: var(--tamaño-xxl);
+            margin-bottom: var(--espaciado-xs);
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+        }
+
+        .app-header .subtitulo {
+            font-size: var(--tamaño-base);
+            opacity: 0.9;
+        }
+
+        .app-header .version {
+            font-size: var(--tamaño-sm);
+            opacity: 0.7;
+            margin-top: var(--espaciado-xs);
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────────────
+           3. NAVEGACIÓN PRINCIPAL (TABS)
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .main-nav {
+            display: flex;
+            gap: var(--espaciado-sm);
+            margin-bottom: var(--espaciado-lg);
+            background: var(--fondo-tarjeta);
+            padding: var(--espaciado-sm);
+            border-radius: var(--borde-radius);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .main-tab {
+            flex: 1;
+            padding: var(--espaciado-md) var(--espaciado-lg);
+            border: none;
+            background: transparent;
+            color: var(--texto-secundario);
+            font-size: var(--tamaño-base);
+            font-weight: 500;
+            cursor: pointer;
+            border-radius: var(--borde-radius);
+            transition: all var(--transicion-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--espaciado-sm);
+        }
+
+        .main-tab:hover {
+            background: var(--fondo-input);
+            color: var(--texto-principal);
+        }
+
+        .main-tab.active {
+            background: var(--color-primario);
+            color: var(--texto-inverso);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .main-tab[data-tab="simulador"].active {
+            background: var(--color-simulacion);
+        }
+
+        .main-tab[data-tab="registros"].active {
+            background: var(--color-primario);
+        }
+
+        .main-tab[data-tab="sincronizacion"].active {
+            background: var(--color-hibrido);
+        }
+
+        /* Contenido principal */
+        .main-content {
+            display: none;
+            background: var(--fondo-tarjeta);
+            border-radius: var(--borde-radius-lg);
+            padding: var(--espaciado-lg);
+            box-shadow: var(--sombra-suave);
+            min-height: 600px;
+        }
+
+        .main-content.active {
+            display: block;
+            animation: fadeIn var(--transicion-normal);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────────────
+           4. SUB-NAVEGACIÓN (SUB-TABS)
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .sub-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--espaciado-xs);
+            margin-bottom: var(--espaciado-lg);
+            padding-bottom: var(--espaciado-md);
+            border-bottom: 2px solid var(--borde-color);
+        }
+
+        .sub-tab {
+            padding: var(--espaciado-sm) var(--espaciado-md);
+            border: 1px solid var(--borde-color);
+            background: var(--fondo-input);
+            color: var(--texto-secundario);
+            font-size: var(--tamaño-sm);
+            cursor: pointer;
+            border-radius: var(--borde-radius-sm);
+            transition: all var(--transicion-rapida);
+            white-space: nowrap;
+        }
+
+        .sub-tab:hover {
+            border-color: var(--color-primario);
+            color: var(--color-primario);
+        }
+
+        .sub-tab.active {
+            background: var(--color-primario);
+            color: var(--texto-inverso);
+            border-color: var(--color-primario);
+        }
+
+        .sub-content {
+            display: none;
+        }
+
+        .sub-content.active {
+            display: block;
+            animation: fadeIn var(--transicion-rapida);
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────────────
+           5. INDICADOR DE MODO
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .modo-indicador {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-sm) var(--espaciado-md);
+            border-radius: var(--borde-radius);
+            font-size: var(--tamaño-sm);
+            font-weight: 500;
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .modo-indicador.modo-simulacion {
+            background: var(--color-simulacion-claro);
+            color: var(--color-simulacion);
+            border: 1px solid var(--color-simulacion);
+        }
+
+        .modo-indicador.modo-real {
+            background: var(--color-real-claro);
+            color: var(--color-real);
+            border: 1px solid var(--color-real);
+        }
+
+        .modo-indicador.modo-hibrido {
+            background: var(--color-hibrido-claro);
+            color: var(--color-hibrido);
+            border: 1px solid var(--color-hibrido);
+        }
+
+        .modo-icono {
+            font-size: var(--tamaño-lg);
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           6. FORMULARIOS
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .form-simulador {
+            margin-bottom: var(--espaciado-lg);
+        }
+
+        .fieldset-simulador {
+            border: 1px solid var(--borde-color);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-md);
+            margin-bottom: var(--espaciado-md);
+            background: var(--fondo-input);
+        }
+
+        .fieldset-simulador legend {
+            font-weight: 600;
+            color: var(--color-primario);
+            padding: 0 var(--espaciado-sm);
+            font-size: var(--tamaño-base);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--espaciado-md);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-xs);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: var(--espaciado-sm) var(--espaciado-md);
+            border: 1px solid var(--borde-color);
+            border-radius: var(--borde-radius-sm);
+            font-size: var(--tamaño-base);
+            font-family: inherit;
+            background: var(--fondo-tarjeta);
+            transition: border-color var(--transicion-rapida);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primario);
+            box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.1);
+        }
+
+        .form-group input.sincronizado {
+            border-color: var(--color-real);
+            background: var(--color-real-claro);
+        }
+
+        .form-group small {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-claro);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        /* Acciones de formulario */
+        .form-actions {
+            display: flex;
+            gap: var(--espaciado-md);
+            margin-top: var(--espaciado-lg);
+            flex-wrap: wrap;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────────────
+           7. BOTONES
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .btn {
+            padding: var(--espaciado-sm) var(--espaciado-lg);
+            border: none;
+            border-radius: var(--borde-radius-sm);
+            font-size: var(--tamaño-base);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transicion-rapida);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--espaciado-sm);
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--color-primario);
+            color: var(--texto-inverso);
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primario-oscuro);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .btn-secondary {
+            background: var(--fondo-input);
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--borde-color);
+        }
+
+        .btn-warning {
+            background: var(--color-advertencia);
+            color: var(--texto-inverso);
+        }
+
+        .btn-danger {
+            background: var(--color-peligro);
+            color: var(--texto-inverso);
+        }
+
+        .btn-sm {
+            padding: var(--espaciado-xs) var(--espaciado-sm);
+            font-size: var(--tamaño-sm);
+        }
+
+        .btn-lg {
+            padding: var(--espaciado-md) var(--espaciado-xl);
+            font-size: var(--tamaño-lg);
+        }
+
+        .btn-icono {
+            padding: var(--espaciado-xs);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: var(--tamaño-lg);
+            opacity: 0.7;
+            transition: opacity var(--transicion-rapida);
+        }
+
+        .btn-icono:hover {
+            opacity: 1;
+        }
+
+        .btn-icono.btn-peligro:hover {
+            color: var(--color-peligro);
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           8. TARJETAS Y PANELES
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        /* Tarjetas de resultados */
+        .resultados-container {
+            margin-top: var(--espaciado-lg);
+        }
+
+        .resultados-container h4 {
+            color: var(--color-primario);
+            margin-bottom: var(--espaciado-md);
+            padding-bottom: var(--espaciado-sm);
+            border-bottom: 2px solid var(--color-primario-claro);
+        }
+
+        .resultados-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--espaciado-md);
+            margin-bottom: var(--espaciado-lg);
+        }
+
+        .resultado-card {
+            background: var(--fondo-tarjeta);
+            border-radius: var(--borde-radius);
+            box-shadow: var(--sombra-suave);
+            overflow: hidden;
+            border: 1px solid var(--borde-color);
+        }
+
+        .resultado-card .card-header {
+            padding: var(--espaciado-md);
+            background: linear-gradient(135deg, var(--fondo-input) 0%, var(--fondo-tarjeta) 100%);
+            border-bottom: 1px solid var(--borde-color);
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+        }
+
+        .resultado-card .card-icono {
+            font-size: var(--tamaño-xl);
+        }
+
+        .resultado-card .card-titulo {
+            font-weight: 600;
+            color: var(--texto-principal);
+        }
+
+        .resultado-card .card-body {
+            padding: var(--espaciado-md);
+        }
+
+        .resultado-card.card-carne .card-header { border-left: 4px solid #e57373; }
+        .resultado-card.card-alimentacion .card-header { border-left: 4px solid #81c784; }
+        .resultado-card.card-estiercol .card-header { border-left: 4px solid #a1887f; }
+        .resultado-card.card-espacio .card-header { border-left: 4px solid #64b5f6; }
+
+        /* Estadísticas dentro de cards */
+        .stat-principal {
+            text-align: center;
+            padding: var(--espaciado-md) 0;
+            border-bottom: 1px solid var(--borde-color);
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .stat-principal .stat-valor {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primario);
+            line-height: 1;
+        }
+
+        .stat-principal .stat-unidad {
+            display: block;
+            font-size: var(--tamaño-sm);
+            color: var(--texto-claro);
+            margin-top: var(--espaciado-xs);
+        }
+
+        .stats-secundarios {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--espaciado-sm);
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--espaciado-xs) 0;
+            font-size: var(--tamaño-sm);
+        }
+
+        .stat-item .label {
+            color: var(--texto-secundario);
+        }
+
+        .stat-item .valor {
+            font-weight: 600;
+            color: var(--texto-principal);
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           9. DASHBOARD Y KPIs
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-lg);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--espaciado-md);
+        }
+
+        .dashboard-header h3 {
+            color: var(--color-primario);
+            margin: 0;
+        }
+
+        .ultima-actualizacion {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-claro);
+        }
+
+        /* KPIs Grid */
+        .kpis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: var(--espaciado-md);
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, var(--fondo-tarjeta) 0%, var(--fondo-input) 100%);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-md);
+            box-shadow: var(--sombra-suave);
+            border: 1px solid var(--borde-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform var(--transicion-rapida);
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sombra-media);
+        }
+
+        .kpi-icono {
+            font-size: 2rem;
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        .kpi-contenido {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .kpi-valor {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primario);
+            line-height: 1.2;
+        }
+
+        .kpi-etiqueta {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+        }
+
+        .kpi-detalle {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-claro);
+            margin-top: var(--espaciado-xs);
+        }
+
+        .kpi-card.kpi-alerta {
+            border-color: var(--color-advertencia);
+            background: var(--color-advertencia-claro);
+        }
+
+        .kpi-card.kpi-alerta .kpi-valor {
+            color: var(--color-advertencia);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--espaciado-md);
+        }
+
+        .dashboard-card {
+            background: var(--fondo-tarjeta);
+            border-radius: var(--borde-radius);
+            box-shadow: var(--sombra-suave);
+            border: 1px solid var(--borde-color);
+            overflow: hidden;
+        }
+
+        .dashboard-card h4 {
+            padding: var(--espaciado-md);
+            background: var(--fondo-input);
+            margin: 0;
+            font-size: var(--tamaño-base);
+            color: var(--color-primario);
+            border-bottom: 1px solid var(--borde-color);
+        }
+
+        .dashboard-card .card-content {
+            padding: var(--espaciado-md);
+        }
+
+        .dashboard-card.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           10. TABLAS
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: var(--tamaño-sm);
+        }
+
+        table th,
+        table td {
+            padding: var(--espaciado-sm) var(--espaciado-md);
+            text-align: left;
+            border-bottom: 1px solid var(--borde-color);
+        }
+
+        table th {
+            background: var(--fondo-input);
+            font-weight: 600;
+            color: var(--texto-principal);
+        }
+
+        table tbody tr:hover {
+            background: var(--fondo-input);
+        }
+
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tabla-mini {
+            font-size: var(--tamaño-sm);
+        }
+
+        .tabla-mini th,
+        .tabla-mini td {
+            padding: var(--espaciado-xs) var(--espaciado-sm);
+        }
+
+        /* Tabla de comparación */
+        .tabla-comparacion {
+            margin-top: var(--espaciado-md);
+        }
+
+        .tabla-comparacion th {
+            text-align: center;
+        }
+
+        .tabla-comparacion td {
+            text-align: center;
+        }
+
+        .tabla-comparacion .attr-label {
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .tabla-comparacion .valor-mejor {
+            background: var(--color-exito-claro);
+            color: var(--color-exito);
+            font-weight: 600;
+        }
+
+        .tabla-comparacion .valor-peor {
+            background: var(--color-peligro-claro);
+            color: var(--color-peligro);
+        }
+
+        /* Tabla de mapeo */
+        .tabla-mapeo .usando-real {
+            background: var(--color-real-claro);
+        }
+
+        .tabla-mapeo .usando-teorico {
+            background: var(--fondo-tarjeta);
+        }
+
+        .tabla-mapeo .flecha {
+            text-align: center;
+            font-weight: bold;
+            color: var(--color-primario);
+        }
+
+        .tabla-mapeo .sin-dato {
+            color: var(--texto-claro);
+            font-style: italic;
+        }
+
+        /* Tabla de registros */
+        .tabla-registros .acciones {
+            white-space: nowrap;
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           11. GRÁFICOS Y VISUALIZACIONES
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        /* Barras de progreso */
+        .barra-progreso-container {
+            margin-top: var(--espaciado-md);
+        }
+
+        .barra-item {
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .barra-label {
+            display: block;
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        .barra-track {
+            height: 24px;
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius-sm);
+            overflow: hidden;
+        }
+
+        .barra-fill {
+            height: 100%;
+            border-radius: var(--borde-radius-sm);
+            transition: width var(--transicion-normal);
+            display: flex;
+            align-items: center;
+            padding: 0 var(--espaciado-sm);
+        }
+
+        .barra-fill.barra-carne { background: linear-gradient(90deg, #e57373, #ef5350); color: white; }
+        .barra-fill.barra-estiercol { background: linear-gradient(90deg, #a1887f, #8d6e63); color: white; }
+        .barra-fill.barra-animales { background: linear-gradient(90deg, #81c784, #66bb6a); color: white; }
+        .barra-fill.barra-produccion { background: linear-gradient(90deg, #64b5f6, #42a5f5); color: white; }
+        .barra-fill.barra-partos { background: linear-gradient(90deg, #ba68c8, #ab47bc); color: white; }
+
+        /* Gráfico de barras simple */
+        .grafico-barras-simple .barra-item {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .grafico-barras-simple .barra-label {
+            width: 80px;
+            margin: 0;
+        }
+
+        .grafico-barras-simple .barra-container {
+            flex: 1;
+            height: 20px;
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius-sm);
+            overflow: hidden;
+        }
+
+        .grafico-barras-simple .barra-fill {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: var(--espaciado-sm);
+            font-size: var(--tamaño-sm);
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Gráfico de barras verticales */
+        .grafico-barras-vertical {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 150px;
+            padding: var(--espaciado-md) 0;
+            border-bottom: 2px solid var(--borde-color);
+        }
+
+        .barra-vertical-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--espaciado-xs);
+        }
+
+        .barra-vertical {
+            width: 40px;
+            border-radius: var(--borde-radius-sm) var(--borde-radius-sm) 0 0;
+            transition: height var(--transicion-normal);
+        }
+
+        .barra-vertical.barra-produccion { background: var(--color-primario); }
+        .barra-vertical.barra-partos { background: var(--color-hibrido); }
+
+        .barra-valor {
+            font-size: var(--tamaño-sm);
+            font-weight: 600;
+            color: var(--texto-principal);
+        }
+
+        .barra-etiqueta {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+        }
+
+        /* Distribución */
+        .distribucion-lista .distribucion-item {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .distribucion-nombre {
+            width: 120px;
+            font-size: var(--tamaño-sm);
+            text-transform: capitalize;
+        }
+
+        .distribucion-barra {
+            flex: 1;
+            height: 16px;
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius-sm);
+            overflow: hidden;
+        }
+
+        .distribucion-fill {
+            height: 100%;
+            background: var(--color-primario);
+            border-radius: var(--borde-radius-sm);
+        }
+
+        .distribucion-valor {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+            white-space: nowrap;
+        }
+
+        /* Indicador de autosuficiencia */
+        .indicador-autosuficiencia {
+            padding: var(--espaciado-md);
+            border-radius: var(--borde-radius);
+            text-align: center;
+        }
+
+        .indicador-autosuficiencia.alto {
+            background: var(--color-exito-claro);
+            border: 1px solid var(--color-exito);
+        }
+
+        .indicador-autosuficiencia.medio {
+            background: var(--color-advertencia-claro);
+            border: 1px solid var(--color-advertencia);
+        }
+
+        .indicador-autosuficiencia.bajo {
+            background: var(--color-peligro-claro);
+            border: 1px solid var(--color-peligro);
+        }
+
+        .indicador-barra {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .indicador-fill {
+            height: 100%;
+            background: var(--color-exito);
+            border-radius: 10px;
+            transition: width var(--transicion-normal);
+        }
+
+        .indicador-texto .porcentaje {
+            font-size: var(--tamaño-xl);
+            font-weight: 700;
+            display: block;
+        }
+
+        .indicador-texto .mensaje {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           12. TIMELINE Y CALENDARIO
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .timeline {
+            position: relative;
+            padding-left: var(--espaciado-xl);
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--color-primario-claro);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: var(--espaciado-md);
+        }
+
+        .timeline-marker {
+            position: absolute;
+            left: -32px;
+            width: 30px;
+            height: 30px;
+            background: var(--fondo-tarjeta);
+            border: 3px solid var(--color-primario);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--tamaño-sm);
+        }
+
+        .timeline-content {
+            background: var(--fondo-input);
+            padding: var(--espaciado-sm) var(--espaciado-md);
+            border-radius: var(--borde-radius);
+            border-left: 3px solid var(--color-primario);
+        }
+
+        .timeline-item.destacado .timeline-content {
+            background: var(--color-exito-claro);
+            border-left-color: var(--color-exito);
+        }
+
+        .timeline-item.evento-parto .timeline-marker { border-color: #e91e63; }
+        .timeline-item.evento-destete-optimo .timeline-marker { border-color: var(--color-exito); }
+        .timeline-item.evento-sacrificio .timeline-marker { border-color: #795548; }
+
+        .evento-titulo {
+            font-weight: 600;
+            display: block;
+        }
+
+        .evento-fecha {
+            color: var(--color-primario);
+            font-weight: 500;
+        }
+
+        .evento-nota {
+            display: block;
+            font-size: var(--tamaño-sm);
+            color: var(--texto-claro);
+        }
+
+        /* Calendario tabla */
+        .calendario-tabla {
+            font-size: var(--tamaño-sm);
+        }
+
+        .calendario-tabla .celda-hembra {
+            background: var(--fondo-input);
+            font-weight: 600;
+            vertical-align: middle;
+        }
+
+        .calendario-tabla .celda-camada {
+            font-weight: 500;
+        }
+
+        .calendario-tabla .celda-monta { color: #2196f3; }
+        .calendario-tabla .celda-parto { color: #e91e63; }
+        .calendario-tabla .celda-destete { color: #ff9800; }
+        .calendario-tabla .celda-sacrificio { color: #795548; }
+
+        /* Meses grid */
+        .meses-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: var(--espaciado-sm);
+        }
+
+        .mes-card {
+            padding: var(--espaciado-sm);
+            text-align: center;
+            border-radius: var(--borde-radius-sm);
+            background: var(--fondo-input);
+        }
+
+        .mes-card.mes-activo {
+            background: var(--color-primario-claro);
+            color: var(--texto-inverso);
+        }
+
+        .mes-card.mes-vacio {
+            opacity: 0.5;
+        }
+
+        .mes-nombre {
+            display: block;
+            font-weight: 600;
+            font-size: var(--tamaño-sm);
+        }
+
+        .mes-partos {
+            font-size: var(--tamaño-sm);
+        }
+
+        /* Gantt simple */
+        .gantt-container {
+            overflow-x: auto;
+        }
+
+        .gantt-header,
+        .gantt-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .gantt-label {
+            width: 60px;
+            flex-shrink: 0;
+            font-weight: 500;
+            font-size: var(--tamaño-sm);
+        }
+
+        .gantt-mes {
+            flex: 1;
+            text-align: center;
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+            padding: var(--espaciado-xs);
+        }
+
+        .gantt-bar-container {
+            flex: 1;
+            display: flex;
+            position: relative;
+            height: 24px;
+            background: var(--fondo-input);
+            margin: var(--espaciado-xs) 0;
+        }
+
+        .gantt-evento {
+            position: absolute;
+            transform: translateX(-50%);
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           13. ALERTAS Y NOTIFICACIONES
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        /* Alertas en línea */
+        .alerta-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-sm) var(--espaciado-md);
+            border-radius: var(--borde-radius-sm);
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .alerta-item.alerta-urgente {
+            background: var(--color-peligro-claro);
+            border-left: 4px solid var(--color-peligro);
+        }
+
+        .alerta-item.alerta-aviso {
+            background: var(--color-advertencia-claro);
+            border-left: 4px solid var(--color-advertencia);
+        }
+
+        .alerta-item.alerta-info {
+            background: var(--color-info-claro);
+            border-left: 4px solid var(--color-info);
+        }
+
+        .alerta-icono {
+            font-size: var(--tamaño-lg);
+            flex-shrink: 0;
+        }
+
+        .alerta-contenido {
+            flex: 1;
+        }
+
+        .alerta-titulo {
+            font-weight: 600;
+            display: block;
+        }
+
+        .alerta-descripcion {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+        }
+
+        .sin-alertas {
+            text-align: center;
+            padding: var(--espaciado-lg);
+            color: var(--color-exito);
+        }
+
+        .sin-alertas .icono {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        /* Sistema de notificaciones toast */
+        .notificaciones-container {
+            position: fixed;
+            top: var(--espaciado-lg);
+            right: var(--espaciado-lg);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-sm);
+            max-width: 350px;
+        }
+
+        .notificacion {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-md);
+            border-radius: var(--borde-radius);
+            box-shadow: var(--sombra-fuerte);
+            animation: slideIn 0.3s ease;
+            background: var(--fondo-tarjeta);
+            border: 1px solid var(--borde-color);
+        }
+
+        .notificacion.notif-success {
+            border-left: 4px solid var(--color-exito);
+        }
+
+        .notificacion.notif-error {
+            border-left: 4px solid var(--color-peligro);
+        }
+
+        .notificacion.notif-warning {
+            border-left: 4px solid var(--color-advertencia);
+        }
+
+        .notificacion.notif-info {
+            border-left: 4px solid var(--color-info);
+        }
+
+        .notificacion.notif-saliendo {
+            animation: slideOut 0.3s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .notif-icono {
+            font-size: var(--tamaño-lg);
+            flex-shrink: 0;
+        }
+
+        .notif-mensaje {
+            flex: 1;
+            font-size: var(--tamaño-sm);
+        }
+
+        .notif-cerrar {
+            background: transparent;
+            border: none;
+            font-size: var(--tamaño-lg);
+            cursor: pointer;
+            opacity: 0.5;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .notif-cerrar:hover {
+            opacity: 1;
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────────────
+           14. INFORMACIÓN DE RAZAS
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .info-raza-box {
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-md);
+            margin-top: var(--espaciado-md);
+            border: 1px solid var(--borde-color);
+        }
+
+        .raza-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--espaciado-sm);
+        }
+
+        .raza-info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .raza-info-item .label {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-claro);
+        }
+
+        .raza-info-item .valor {
+            font-weight: 600;
+            color: var(--texto-principal);
+        }
+
+        .raza-info-item .valor.nivel-principiante {
+            color: var(--color-exito);
+        }
+
+        .raza-info-item .valor.nivel-intermedio {
+            color: var(--color-advertencia);
+        }
+
+        .raza-info-item .valor.nivel-avanzado {
+            color: var(--color-peligro);
+        }
+
+        .raza-descripcion {
+            margin-top: var(--espaciado-md);
+            padding-top: var(--espaciado-md);
+            border-top: 1px solid var(--borde-color);
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+            font-style: italic;
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           15. ESCENARIOS DE CRISIS
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .crisis-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-lg);
+        }
+
+        /* Selector de escenarios */
+        .escenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: var(--espaciado-md);
+        }
+
+        .escenario-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--espaciado-lg);
+            background: var(--fondo-tarjeta);
+            border: 2px solid var(--borde-color);
+            border-radius: var(--borde-radius);
+            cursor: pointer;
+            transition: all var(--transicion-rapida);
+        }
+
+        .escenario-btn:hover {
+            border-color: var(--color-primario);
+            background: var(--fondo-input);
+        }
+
+        .escenario-btn.active {
+            border-color: var(--color-primario);
+            background: var(--color-primario);
+            color: var(--texto-inverso);
+        }
+
+        .escenario-icono {
+            font-size: 2rem;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .escenario-nombre {
+            font-weight: 600;
+            font-size: var(--tamaño-sm);
+        }
+
+        /* Selector de nivel de recursos */
+        .nivel-recursos-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--espaciado-md);
+        }
+
+        .recurso-opcion {
+            cursor: pointer;
+        }
+
+        .recurso-opcion input {
+            display: none;
+        }
+
+        .recurso-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--espaciado-md);
+            border: 2px solid var(--borde-color);
+            border-radius: var(--borde-radius);
+            transition: all var(--transicion-rapida);
+            text-align: center;
+        }
+
+        .recurso-opcion input:checked + .recurso-card {
+            border-color: var(--color-primario);
+            background: var(--fondo-input);
+        }
+
+        .recurso-icono {
+            font-size: 1.5rem;
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        .recurso-nombre {
+            font-weight: 600;
+            display: block;
+        }
+
+        .recurso-desc {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-claro);
+        }
+
+        /* Resultados de crisis */
+        .crisis-resultados {
+            background: var(--fondo-tarjeta);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-lg);
+            border: 1px solid var(--borde-color);
+        }
+
+        .crisis-resultados.nivel-alfa {
+            border-left: 4px solid var(--color-simulacion);
+        }
+
+        .crisis-resultados.nivel-beta {
+            border-left: 4px solid var(--color-advertencia);
+        }
+
+        .crisis-resultados.nivel-gamma {
+            border-left: 4px solid var(--color-peligro);
+        }
+
+        .crisis-resumen {
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-md);
+            margin-bottom: var(--espaciado-lg);
+        }
+
+        .resumen-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .resumen-titulo {
+            font-weight: 600;
+            font-size: var(--tamaño-lg);
+        }
+
+        .resumen-nivel {
+            padding: var(--espaciado-xs) var(--espaciado-sm);
+            background: var(--color-primario);
+            color: var(--texto-inverso);
+            border-radius: var(--borde-radius-sm);
+            font-size: var(--tamaño-sm);
+        }
+
+        /* Cards de crisis */
+        .crisis-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--espaciado-md);
+            margin-bottom: var(--espaciado-lg);
+        }
+
+        .crisis-card {
+            background: var(--fondo-tarjeta);
+            border-radius: var(--borde-radius);
+            box-shadow: var(--sombra-suave);
+            overflow: hidden;
+            border: 1px solid var(--borde-color);
+        }
+
+        .crisis-card-header {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-sm) var(--espaciado-md);
+            background: var(--fondo-input);
+            border-bottom: 1px solid var(--borde-color);
+        }
+
+        .crisis-card-header .icono {
+            font-size: var(--tamaño-lg);
+        }
+
+        .crisis-card-header .titulo {
+            font-weight: 600;
+            font-size: var(--tamaño-sm);
+        }
+
+        .crisis-card-body {
+            padding: var(--espaciado-md);
+        }
+
+        .requisito-item {
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .requisito-item.principal {
+            text-align: center;
+            padding: var(--espaciado-sm) 0;
+            border-bottom: 1px solid var(--borde-color);
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .requisito-item .valor {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primario);
+            display: block;
+        }
+
+        .requisito-item .unidad {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+        }
+
+        /* Timeline de crisis */
+        .crisis-timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--espaciado-sm);
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .timeline-step {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-sm) var(--espaciado-md);
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius-sm);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .timeline-step.critico {
+            background: var(--color-advertencia-claro);
+            border: 1px solid var(--color-advertencia);
+        }
+
+        .step-marker {
+            background: var(--color-primario);
+            color: var(--texto-inverso);
+            padding: var(--espaciado-xs) var(--espaciado-sm);
+            border-radius: var(--borde-radius-sm);
+            font-size: var(--tamaño-sm);
+            font-weight: 600;
+        }
+
+        .step-content .actividad {
+            display: block;
+            font-size: var(--tamaño-sm);
+        }
+
+        .badge-critico {
+            background: var(--color-peligro);
+            color: var(--texto-inverso);
+            padding: 2px 6px;
+            border-radius: var(--borde-radius-sm);
+            font-size: 10px;
+            margin-left: var(--espaciado-xs);
+        }
+
+        /* Checklist de crisis */
+        .crisis-checklist {
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-md);
+            margin-bottom: var(--espaciado-lg);
+        }
+
+        .checklist-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--espaciado-md);
+        }
+
+        .checklist-col h6 {
+            color: var(--color-primario);
+            margin-bottom: var(--espaciado-sm);
+            font-size: var(--tamaño-sm);
+        }
+
+        .checklist-col label {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-xs);
+            font-size: var(--tamaño-sm);
+            margin-bottom: var(--espaciado-xs);
+            cursor: pointer;
+        }
+
+        .checklist-col input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Guía de inicio rápido */
+        .guia-pasos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--espaciado-md);
+        }
+
+        .paso {
+            display: flex;
+            gap: var(--espaciado-md);
+            padding: var(--espaciado-md);
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius);
+        }
+
+        .paso-numero {
+            width: 36px;
+            height: 36px;
+            background: var(--color-primario);
+            color: var(--texto-inverso);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .paso-contenido h5 {
+            margin-bottom: var(--espaciado-xs);
+            color: var(--color-primario);
+            font-size: var(--tamaño-base);
+        }
+
+        .paso-contenido p {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+            margin: 0;
+        }
+
+        .guia-advertencia {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--espaciado-md);
+            padding: var(--espaciado-md);
+            background: var(--color-advertencia-claro);
+            border: 1px solid var(--color-advertencia);
+            border-radius: var(--borde-radius);
+            margin-top: var(--espaciado-lg);
+        }
+
+        .advertencia-icono {
+            font-size: 1.5rem;
+        }
+
+        .advertencia-texto {
+            font-size: var(--tamaño-sm);
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           16. SINCRONIZACIÓN
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .sincronizacion-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-lg);
+        }
+
+        /* Estado actual */
+        .sync-estado-actual {
+            text-align: center;
+            padding: var(--espaciado-lg);
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius);
+        }
+
+        .estado-indicador {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-md) var(--espaciado-lg);
+            border-radius: var(--borde-radius);
+            font-size: var(--tamaño-lg);
+            font-weight: 500;
+        }
+
+        .estado-indicador.simulacion {
+            background: var(--color-simulacion-claro);
+            color: var(--color-simulacion);
+            border: 2px solid var(--color-simulacion);
+        }
+
+        .estado-indicador.real {
+            background: var(--color-real-claro);
+            color: var(--color-real);
+            border: 2px solid var(--color-real);
+        }
+
+        .estado-indicador.hibrido {
+            background: var(--color-hibrido-claro);
+            color: var(--color-hibrido);
+            border: 2px solid var(--color-hibrido);
+        }
+
+        .indicador-icono {
+            font-size: 1.5rem;
+        }
+
+        /* Selector de modo */
+        .sync-selector-modo {
+            background: var(--fondo-tarjeta);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-lg);
+            border: 1px solid var(--borde-color);
+        }
+
+        .sync-selector-modo h4 {
+            margin-bottom: var(--espaciado-md);
+            color: var(--color-primario);
+        }
+
+        .modos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--espaciado-md);
+        }
+
+        .modo-opcion {
+            cursor: pointer;
+        }
+
+        .modo-opcion input {
+            display: none;
+        }
+
+        .modo-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--espaciado-lg);
+            border: 2px solid var(--borde-color);
+            border-radius: var(--borde-radius);
+            transition: all var(--transicion-rapida);
+            text-align: center;
+            height: 100%;
+        }
+
+        .modo-opcion:hover .modo-card {
+            border-color: var(--color-primario);
+        }
+
+        .modo-opcion.activo .modo-card,
+        .modo-opcion input:checked + .modo-card {
+            border-width: 3px;
+        }
+
+        .modo-opcion.activo .modo-card.modo-simulacion,
+        .modo-opcion input:checked + .modo-card.modo-simulacion {
+            border-color: var(--color-simulacion);
+            background: var(--color-simulacion-claro);
+        }
+
+        .modo-opcion.activo .modo-card.modo-real,
+        .modo-opcion input:checked + .modo-card.modo-real {
+            border-color: var(--color-real);
+            background: var(--color-real-claro);
+        }
+
+        .modo-opcion.activo .modo-card.modo-hibrido,
+        .modo-opcion input:checked + .modo-card.modo-hibrido {
+            border-color: var(--color-hibrido);
+            background: var(--color-hibrido-claro);
+        }
+
+        .modo-opcion.deshabilitado {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .modo-icono {
+            font-size: 2.5rem;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .modo-nombre {
+            font-weight: 600;
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        .modo-descripcion {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .modo-caracteristicas {
+            list-style: none;
+            text-align: left;
+            font-size: var(--tamaño-sm);
+        }
+
+        .modo-caracteristicas li {
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        /* Estado de datos */
+        .sync-estado-datos {
+            background: var(--fondo-tarjeta);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-lg);
+            border: 1px solid var(--borde-color);
+        }
+
+        .datos-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--espaciado-md);
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .dato-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: var(--espaciado-md);
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius);
+            text-align: center;
+            position: relative;
+        }
+
+        .dato-item.completo {
+            border: 2px solid var(--color-exito);
+        }
+
+        .dato-item.parcial {
+            border: 2px solid var(--color-advertencia);
+        }
+
+        .dato-item.faltante {
+            border: 2px solid var(--color-peligro);
+            opacity: 0.7;
+        }
+
+        .dato-item.total {
+            background: var(--color-primario-claro);
+            color: var(--texto-inverso);
+        }
+
+        .dato-icono {
+            font-size: 1.5rem;
+        }
+
+        .dato-valor {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .dato-label {
+            font-size: var(--tamaño-sm);
+        }
+
+        .dato-estado {
+            position: absolute;
+            top: var(--espaciado-xs);
+            right: var(--espaciado-xs);
+        }
+
+        .datos-recomendaciones {
+            background: var(--color-advertencia-claro);
+            padding: var(--espaciado-md);
+            border-radius: var(--borde-radius);
+        }
+
+        .datos-recomendaciones h5 {
+            margin-bottom: var(--espaciado-sm);
+            color: var(--color-advertencia);
+        }
+
+        .datos-recomendaciones ul {
+            margin: 0;
+            padding-left: var(--espaciado-lg);
+        }
+
+        .datos-recomendaciones li {
+            font-size: var(--tamaño-sm);
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        .datos-listo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-md);
+            background: var(--color-exito-claro);
+            border-radius: var(--borde-radius);
+            color: var(--color-exito);
+            font-weight: 500;
+        }
+
+        /* Comparación */
+        .sync-comparacion {
+            background: var(--fondo-tarjeta);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-lg);
+            border: 1px solid var(--borde-color);
+        }
+
+        .comparacion-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: var(--espaciado-md);
+            align-items: stretch;
+        }
+
+        .comparacion-columna {
+            padding: var(--espaciado-md);
+            border-radius: var(--borde-radius);
+        }
+
+        .comparacion-columna.teorico {
+            background: var(--color-simulacion-claro);
+            border: 1px solid var(--color-simulacion);
+        }
+
+        .comparacion-columna.real {
+            background: var(--color-real-claro);
+            border: 1px solid var(--color-real);
+        }
+
+        .comparacion-columna.vs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vs-texto {
+            font-size: var(--tamaño-xl);
+            font-weight: 700;
+            color: var(--texto-claro);
+        }
+
+        .comparacion-columna h5 {
+            text-align: center;
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .comparacion-valores .comp-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--espaciado-sm) 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .comparacion-valores .label {
+            font-size: var(--tamaño-sm);
+        }
+
+        .comparacion-valores .valor {
+            font-weight: 600;
+        }
+
+        .diferencia {
+            font-size: var(--tamaño-sm);
+            padding: 2px 6px;
+            border-radius: var(--borde-radius-sm);
+            margin-left: var(--espaciado-xs);
+        }
+
+        .diferencia.positiva {
+            background: var(--color-exito-claro);
+            color: var(--color-exito);
+        }
+
+        .diferencia.negativa {
+            background: var(--color-peligro-claro);
+            color: var(--color-peligro);
+        }
+
+        .diferencia.neutra {
+            background: var(--fondo-input);
+            color: var(--texto-claro);
+        }
+
+        .comparacion-insight {
+            margin-top: var(--espaciado-md);
+        }
+
+        .insight {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-md);
+            border-radius: var(--borde-radius);
+        }
+
+        .insight.insight-positivo {
+            background: var(--color-exito-claro);
+            border: 1px solid var(--color-exito);
+        }
+
+        .insight.insight-negativo {
+            background: var(--color-peligro-claro);
+            border: 1px solid var(--color-peligro);
+        }
+
+        .insight.insight-neutro {
+            background: var(--fondo-input);
+            border: 1px solid var(--borde-color);
+        }
+
+        .insight-icono {
+            font-size: 1.5rem;
+        }
+
+        .sin-comparacion {
+            text-align: center;
+            padding: var(--espaciado-xl);
+            color: var(--texto-claro);
+        }
+
+        .sin-comparacion .icono {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        /* Acciones de sincronización */
+        .sync-acciones {
+            display: flex;
+            justify-content: center;
+            gap: var(--espaciado-md);
+            flex-wrap: wrap;
+        }
+
+        /* Mapeo leyenda */
+        .mapeo-leyenda {
+            display: flex;
+            justify-content: center;
+            gap: var(--espaciado-lg);
+            margin-top: var(--espaciado-md);
+            font-size: var(--tamaño-sm);
+        }
+
+        .leyenda-item {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-xs);
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────────────
+           17. BADGES
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: var(--borde-radius-sm);
+            font-size: var(--tamaño-sm);
+            font-weight: 500;
+        }
+
+        .badge-real {
+            background: var(--color-real);
+            color: var(--texto-inverso);
+        }
+
+        .badge-teorico {
+            background: var(--color-simulacion);
+            color: var(--texto-inverso);
+        }
+
+        .badge-simulacion {
+            background: var(--color-simulacion-claro);
+            color: var(--color-simulacion);
+        }
+
+        .badge-hibrido {
+            background: var(--color-hibrido-claro);
+            color: var(--color-hibrido);
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           18. PLANTILLAS Y FÓRMULAS
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        /* Plantillas */
+        .plantillas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--espaciado-md);
+        }
+
+        .plantilla-card {
+            background: var(--fondo-tarjeta);
+            border: 1px solid var(--borde-color);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-lg);
+            text-align: center;
+            transition: all var(--transicion-rapida);
+        }
+
+        .plantilla-card:hover {
+            box-shadow: var(--sombra-media);
+            transform: translateY(-2px);
+        }
+
+        .plantilla-card.plantilla-destacada {
+            background: var(--color-primario-claro);
+            border-color: var(--color-primario);
+        }
+
+        .plantilla-icono {
+            font-size: 2.5rem;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .plantilla-card h4 {
+            margin-bottom: var(--espaciado-xs);
+            color: var(--texto-principal);
+        }
+
+        .plantilla-card p {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .plantilla-acciones {
+            display: flex;
+            justify-content: center;
+            gap: var(--espaciado-sm);
+            flex-wrap: wrap;
+        }
+
+        /* Fórmulas */
+        .formulas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--espaciado-md);
+        }
+
+        .formula-seccion {
+            background: var(--fondo-tarjeta);
+            border: 1px solid var(--borde-color);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-md);
+        }
+
+        .formula-seccion h4 {
+            color: var(--color-primario);
+            margin-bottom: var(--espaciado-md);
+            padding-bottom: var(--espaciado-sm);
+            border-bottom: 2px solid var(--color-primario-claro);
+        }
+
+        .formula-item {
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius-sm);
+            padding: var(--espaciado-sm) var(--espaciado-md);
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .formula-nombre {
+            font-weight: 600;
+            color: var(--texto-principal);
+            display: block;
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        .formula-ecuacion {
+            font-family: var(--fuente-mono);
+            background: var(--fondo-tarjeta);
+            padding: var(--espaciado-xs) var(--espaciado-sm);
+            border-radius: var(--borde-radius-sm);
+            font-size: var(--tamaño-sm);
+            color: var(--color-primario);
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        .formula-ejemplo {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-claro);
+            font-style: italic;
+        }
+
+        /* Calculadora rápida */
+        .calculadora-rapida {
+            background: var(--fondo-tarjeta);
+            border: 1px solid var(--borde-color);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-lg);
+            margin-top: var(--espaciado-lg);
+        }
+
+        .calc-rapida-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--espaciado-md);
+        }
+
+        .calc-item {
+            background: var(--fondo-input);
+            padding: var(--espaciado-md);
+            border-radius: var(--borde-radius);
+        }
+
+        .calc-item label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .calc-inputs {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-xs);
+            flex-wrap: wrap;
+            margin-bottom: var(--espaciado-sm);
+        }
+
+        .calc-inputs input {
+            width: 80px;
+            padding: var(--espaciado-xs) var(--espaciado-sm);
+            border: 1px solid var(--borde-color);
+            border-radius: var(--borde-radius-sm);
+        }
+
+        .calc-resultado {
+            font-weight: 700;
+            color: var(--color-primario);
+            font-size: var(--tamaño-lg);
+        }
+
+        /* Tabla de referencia */
+        .tabla-referencia-rapida {
+            margin-top: var(--espaciado-lg);
+        }
+
+        .tabla-referencia {
+            font-size: var(--tamaño-sm);
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────────────
+           19. EXPORTAR
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        .exportar-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-lg);
+        }
+
+        .almacenamiento-estado {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-md);
+            padding: var(--espaciado-md);
+            background: var(--color-info-claro);
+            border-radius: var(--borde-radius);
+            border: 1px solid var(--color-info);
+        }
+
+        .estado-icono {
+            font-size: 2rem;
+        }
+
+        .estado-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .estado-titulo {
+            font-weight: 600;
+        }
+
+        .estado-valor {
+            color: var(--color-info);
+        }
+
+        .exportar-secciones {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-lg);
+        }
+
+        .exportar-seccion {
+            background: var(--fondo-tarjeta);
+            border: 1px solid var(--borde-color);
+            border-radius: var(--borde-radius);
+            padding: var(--espaciado-lg);
+        }
+
+        .exportar-seccion h4 {
+            color: var(--color-primario);
+            margin-bottom: var(--espaciado-xs);
+        }
+
+        .exportar-seccion p {
+            color: var(--texto-secundario);
+            font-size: var(--tamaño-sm);
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .exportar-acciones {
+            display: flex;
+            gap: var(--espaciado-md);
+            flex-wrap: wrap;
+        }
+
+        .exportar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--espaciado-sm);
+        }
+
+        .exportar-tipo-item {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-sm);
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius-sm);
+        }
+
+        .tipo-icono {
+            font-size: var(--tamaño-lg);
+        }
+
+        .tipo-nombre {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .tipo-acciones {
+            display: flex;
+            gap: var(--espaciado-xs);
+        }
+
+        .importar-area {
+            text-align: center;
+            padding: var(--espaciado-lg);
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius);
+            border: 2px dashed var(--borde-color);
+        }
+
+        .importar-nota {
+            font-size: var(--tamaño-sm);
+            color: var(--color-advertencia);
+            margin-top: var(--espaciado-md);
+        }
+
+        .seccion-peligro {
+            border-color: var(--color-peligro);
+        }
+
+        .seccion-peligro h4 {
+            color: var(--color-peligro);
+        }
+
+        .limpiar-acciones {
+            display: flex;
+            gap: var(--espaciado-md);
+        }
+
+        .tabla-info {
+            width: auto;
+        }
+
+        .tabla-info td {
+            padding: var(--espaciado-xs) var(--espaciado-md);
+        }
+
+        .tabla-info td:first-child {
+            font-weight: 500;
+            color: var(--texto-secundario);
+        }
+
+        /* ─────────────────────────────────────────────────────────────────────────────
+           20. UTILIDADES Y RESPONSIVE
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        /* Estados */
+        .sin-datos {
+            text-align: center;
+            padding: var(--espaciado-lg);
+            color: var(--texto-claro);
+            font-style: italic;
+        }
+
+        .sin-historial {
+            color: var(--texto-claro);
+            font-style: italic;
+        }
+
+        .ver-mas {
+            font-size: var(--tamaño-sm);
+            color: var(--color-primario);
+            cursor: pointer;
+            margin-top: var(--espaciado-sm);
+        }
+
+        .descripcion {
+            color: var(--texto-secundario);
+            margin-bottom: var(--espaciado-lg);
+        }
+
+        /* Animaciones */
+        .animal-item,
+        .gestacion-item,
+        .actividad-item {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-xs) var(--espaciado-sm);
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius-sm);
+            margin-bottom: var(--espaciado-xs);
+            font-size: var(--tamaño-sm);
+        }
+
+        .gestacion-item.urgente {
+            background: var(--color-peligro-claro);
+            border-left: 3px solid var(--color-peligro);
+        }
+
+        .actividad-timeline {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .actividad-fecha {
+            color: var(--texto-claro);
+            font-size: var(--tamaño-sm);
+            min-width: 60px;
+        }
+
+        .actividad-tipo {
+            font-size: var(--tamaño-base);
+        }
+
+        /* Análisis */
+        .analisis-filtros {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-md);
+            margin-bottom: var(--espaciado-lg);
+            flex-wrap: wrap;
+        }
+
+        .filtro-grupo {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+        }
+
+        .analisis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--espaciado-md);
+        }
+
+        .analisis-panel {
+            background: var(--fondo-tarjeta);
+            border: 1px solid var(--borde-color);
+            border-radius: var(--borde-radius);
+            overflow: hidden;
+        }
+
+        .analisis-panel.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .analisis-panel h4 {
+            padding: var(--espaciado-md);
+            background: var(--fondo-input);
+            margin: 0;
+            font-size: var(--tamaño-base);
+            color: var(--color-primario);
+            border-bottom: 1px solid var(--borde-color);
+        }
+
+        .analisis-panel .panel-content {
+            padding: var(--espaciado-md);
+        }
+
+        .metricas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--espaciado-sm);
+            margin-bottom: var(--espaciado-md);
+        }
+
+        .metrica {
+            text-align: center;
+            padding: var(--espaciado-sm);
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius-sm);
+        }
+
+        .metrica-valor {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primario);
+        }
+
+        .metrica-label {
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+        }
+
+        .metrica.metrica-alerta {
+            background: var(--color-advertencia-claro);
+        }
+
+        .metrica.metrica-alerta .metrica-valor {
+            color: var(--color-advertencia);
+        }
+
+        /* Recomendaciones */
+        .recomendaciones-lista {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-sm);
+        }
+
+        .recomendacion-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-md);
+            border-radius: var(--borde-radius);
+        }
+
+        .recomendacion-success {
+            background: var(--color-exito-claro);
+            border-left: 4px solid var(--color-exito);
+        }
+
+        .recomendacion-warning {
+            background: var(--color-advertencia-claro);
+            border-left: 4px solid var(--color-advertencia);
+        }
+
+        .recomendacion-danger {
+            background: var(--color-peligro-claro);
+            border-left: 4px solid var(--color-peligro);
+        }
+
+        .recomendacion-info {
+            background: var(--color-info-claro);
+            border-left: 4px solid var(--color-info);
+        }
+
+        .recomendacion-icono {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .recomendacion-contenido p {
+            margin: 0;
+            font-size: var(--tamaño-sm);
+            color: var(--texto-secundario);
+        }
+
+        /* Proyecciones */
+        .proyecciones-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--espaciado-md);
+            margin-bottom: var(--espaciado-lg);
+        }
+
+        .proyeccion-card {
+            text-align: center;
+            padding: var(--espaciado-md);
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius);
+        }
+
+        .proyeccion-card.destacada {
+            background: var(--color-primario);
+            color: var(--texto-inverso);
+        }
+
+        .proyeccion-icono {
+            font-size: 1.5rem;
+        }
+
+        .proyeccion-valor {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .proyeccion-card.destacada .proyeccion-valor {
+            color: var(--texto-inverso);
+        }
+
+        .proyeccion-label {
+            font-size: var(--tamaño-sm);
+        }
+
+        /* Tendencias */
+        .tendencias-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--espaciado-md);
+        }
+
+        .tendencia-chart {
+            background: var(--fondo-input);
+            padding: var(--espaciado-md);
+            border-radius: var(--borde-radius);
+        }
+
+        .tendencia-chart h5 {
+            margin-bottom: var(--espaciado-md);
+            color: var(--color-primario);
+        }
+
+        .tendencia-item {
+            padding: var(--espaciado-sm);
+            margin-bottom: var(--espaciado-xs);
+            border-radius: var(--borde-radius-sm);
+        }
+
+        .tendencia-subiendo {
+            background: var(--color-exito-claro);
+        }
+
+        .tendencia-bajando {
+            background: var(--color-peligro-claro);
+        }
+
+        .tendencia-estable {
+            background: var(--fondo-input);
+        }
+
+        /* Gravedad */
+        .gravedad-barras {
+            display: flex;
+            flex-direction: column;
+            gap: var(--espaciado-xs);
+        }
+
+        .gravedad-item {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+        }
+
+        .gravedad-label {
+            width: 80px;
+            font-size: var(--tamaño-sm);
+            text-transform: capitalize;
+        }
+
+        .gravedad-barra {
+            flex: 1;
+            height: 16px;
+            background: var(--fondo-input);
+            border-radius: var(--borde-radius-sm);
+            overflow: hidden;
+        }
+
+        .gravedad-fill {
+            height: 100%;
+        }
+
+        .gravedad-leve .gravedad-fill { background: var(--color-exito); }
+        .gravedad-moderada .gravedad-fill { background: var(--color-advertencia); }
+        .gravedad-grave .gravedad-fill { background: #ff5722; }
+        .gravedad-critica .gravedad-fill { background: var(--color-peligro); }
+
+        .gravedad-valor {
+            width: 30px;
+            text-align: right;
+            font-size: var(--tamaño-sm);
+        }
+
+        /* Ranking */
+        .ranking-lista {
+            list-style: none;
+        }
+
+        .ranking-lista li {
+            display: flex;
+            align-items: center;
+            gap: var(--espaciado-sm);
+            padding: var(--espaciado-sm);
+            border-bottom: 1px solid var(--borde-color);
+        }
+
+        .ranking-lista li.primero {
+            background: var(--color-exito-claro);
+            font-weight: 600;
+        }
+
+        .ranking-lista .posicion {
+            width: 30px;
+        }
+
+        .ranking-lista .nombre {
+            flex: 1;
+        }
+
+        .ranking-lista .puntos {
+            color: var(--color-primario);
+            font-weight: 500;
+        }
+        
+        /* ─────────────────────────────────────────────────────────────────────────────
+           RESPONSIVE
+           ───────────────────────────────────────────────────────────────────────────── */
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .analisis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparacion-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparacion-columna.vs {
+                padding: var(--espaciado-sm);
+            }
+
+            .proyecciones-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                padding: var(--espaciado-sm);
+            }
+
+            .app-header {
+                padding: var(--espaciado-md);
+            }
+
+            .app-header h1 {
+                font-size: var(--tamaño-xl);
+            }
+
+            .main-nav {
+                flex-direction: column;
+            }
+
+            .main-tab {
+                justify-content: flex-start;
+            }
+
+            .sub-tabs {
+                flex-wrap: wrap;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resultados-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpis-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-secundarios {
+                grid-template-columns: 1fr;
+            }
+
+            .datos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nivel-recursos-selector {
+                grid-template-columns: 1fr;
+            }
+
+            .crisis-timeline {
+                flex-direction: column;
+            }
+
+            .timeline-step {
+                min-width: auto;
+            }
+
+            .checklist-columns {
+                grid-template-columns: 1fr;
+            }
+
+            .proyecciones-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tendencias-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .formulas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calc-rapida-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meses-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .escenarios-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .notificaciones-container {
+                right: var(--espaciado-sm);
+                left: var(--espaciado-sm);
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --tamaño-base: 13px;
+            }
+
+            .kpis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .escenarios-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meses-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .sync-acciones {
+                flex-direction: column;
+            }
+
+            .sync-acciones .btn {
+                width: 100%;
+            }
+        }
+
+        /* Impresión */
+        @media print {
+            .app-header,
+            .main-nav,
+            .sub-tabs,
+            .form-actions,
+            .btn,
+            .notificaciones-container {
+                display: none !important;
+            }
+
+            .main-content {
+                display: block !important;
+                box-shadow: none;
+                padding: 0;
+            }
+
+            .resultado-card,
+            .dashboard-card,
+            .analisis-panel {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+
+        /* Accesibilidad */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>🐇 PC-7.2: Simulador de Cunicultura</h1>
+            <p class="subtitulo">Cría de Conejos para Carne y Fertilizante | Proyecto Cassandra</p>
+            <p class="version">Versión 3.0 - Piedra Rosetta</p>
+        </header>
+
+        <!-- Navegación Principal -->
+        <nav class="main-nav">
+            <button class="main-tab active" data-tab="simulador" onclick="AppController.cambiarTab('simulador')">
+                <span>🎯</span> Simulador
+            </button>
+            <button class="main-tab" data-tab="registros" onclick="AppController.cambiarTab('registros')">
+                <span>📊</span> Registros
+            </button>
+            <button class="main-tab" data-tab="sincronizacion" onclick="AppController.cambiarTab('sincronizacion')">
+                <span>🔗</span> Sincronización
+            </button>
+        </nav>
+
+        <!-- Contenedor de Contenido Principal -->
+        <main>
+            <!-- Panel Simulador -->
+            <div id="content-simulador" class="main-content active">
+                <!-- Contenido se renderizará aquí por JavaScript -->
+            </div>
+
+            <!-- Panel Registros -->
+            <div id="content-registros" class="main-content">
+                <!-- Contenido se renderizará aquí por JavaScript -->
+            </div>
+
+            <!-- Panel Sincronización -->
+            <div id="content-sincronizacion" class="main-content">
+                <!-- Contenido se renderizará aquí por JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════════════════════════
+        // PARTE 3: BASE DE DATOS Y UTILIDADES
+        // ═══════════════════════════════════════════════════════════════════════════
+
+        // ─────────────────────────────────────────────────────────────────────────────
+        // 3.1 CONSTANTES Y DATOS DE REFERENCIA
+        // ─────────────────────────────────────────────────────────────────────────────
+
+        const CUNICULTURA_DB = {
+            razas: {
+                'neozelandes': {
+                    nombre: 'Neozelandés Blanco',
+                    pesoAdulto: { min: 4.0, max: 5.0, promedio: 4.5 },
+                    pesoSacrificio: { min: 2.3, max: 2.8, promedio: 2.5 },
+                    diasASacrificio: { min: 70, max: 84, promedio: 77 },
+                    camadasAnuales: { min: 5, max: 7, promedio: 6 },
+                    gazaposPorCamada: { min: 7, max: 10, promedio: 8 },
+                    supervivenciaGazapos: 0.85,
+                    rendimientoCarcasa: 0.55,
+                    dificultad: 'principiante',
+                    descripcion: 'Raza comercial por excelencia. Excelente maternidad.',
+                    colorPiel: 'Blanca (menos valorada)',
+                    temperamento: 'Dócil',
+                    resistencia: 'Alta',
+                    disponibilidad: 'Muy común'
+                },
+                'californiano': {
+                    nombre: 'Californiano',
+                    pesoAdulto: { min: 3.8, max: 4.5, promedio: 4.2 },
+                    pesoSacrificio: { min: 2.2, max: 2.7, promedio: 2.4 },
+                    diasASacrificio: { min: 70, max: 84, promedio: 77 },
+                    camadasAnuales: { min: 5, max: 7, promedio: 6 },
+                    gazaposPorCamada: { min: 6, max: 9, promedio: 7.5 },
+                    supervivenciaGazapos: 0.85,
+                    rendimientoCarcasa: 0.54,
+                    dificultad: 'principiante',
+                    descripcion: 'Muy adaptable. Marcas oscuras en extremidades.',
+                    colorPiel: 'Blanca con marcas (moderadamente valorada)',
+                    temperamento: 'Dócil',
+                    resistencia: 'Alta',
+                    disponibilidad: 'Común'
+                },
+                'champagne': {
+                    nombre: 'Champagne d\'Argent',
+                    pesoAdulto: { min: 4.0, max: 5.5, promedio: 4.8 },
+                    pesoSacrificio: { min: 2.4, max: 3.0, promedio: 2.7 },
+                    diasASacrificio: { min: 84, max: 98, promedio: 91 },
+                    camadasAnuales: { min: 4, max: 6, promedio: 5 },
+                    gazaposPorCamada: { min: 6, max: 9, promedio: 7 },
+                    supervivenciaGazapos: 0.82,
+                    rendimientoCarcasa: 0.56,
+                    dificultad: 'intermedio',
+                    descripcion: 'Piel plateada muy valiosa. Carne excelente.',
+                    colorPiel: 'Plateada (muy valorada)',
+                    temperamento: 'Tranquilo',
+                    resistencia: 'Media-Alta',
+                    disponibilidad: 'Moderada'
+                },
+                'rex': {
+                    nombre: 'Rex',
+                    pesoAdulto: { min: 3.5, max: 4.5, promedio: 4.0 },
+                    pesoSacrificio: { min: 2.0, max: 2.6, promedio: 2.3 },
+                    diasASacrificio: { min: 84, max: 98, promedio: 91 },
+                    camadasAnuales: { min: 4, max: 6, promedio: 5 },
+                    gazaposPorCamada: { min: 5, max: 8, promedio: 6.5 },
+                    supervivenciaGazapos: 0.80,
+                    rendimientoCarcasa: 0.53,
+                    dificultad: 'intermedio',
+                    descripcion: 'Piel aterciopelada muy valiosa. Doble propósito.',
+                    colorPiel: 'Aterciopelada (muy valorada)',
+                    temperamento: 'Activo',
+                    resistencia: 'Media',
+                    disponibilidad: 'Moderada'
+                },
+                'gigante_flandes': {
+                    nombre: 'Gigante de Flandes',
+                    pesoAdulto: { min: 6.0, max: 9.0, promedio: 7.5 },
+                    pesoSacrificio: { min: 3.5, max: 5.0, promedio: 4.2 },
+                    diasASacrificio: { min: 112, max: 140, promedio: 126 },
+                    camadasAnuales: { min: 3, max: 5, promedio: 4 },
+                    gazaposPorCamada: { min: 5, max: 8, promedio: 6 },
+                    supervivenciaGazapos: 0.75,
+                    rendimientoCarcasa: 0.52,
+                    dificultad: 'avanzado',
+                    descripcion: 'Tamaño impresionante pero crecimiento lento.',
+                    colorPiel: 'Variable (valoración media)',
+                    temperamento: 'Muy dócil',
+                    resistencia: 'Media-Baja',
+                    disponibilidad: 'Menos común'
+                }
+            },
+            nutricion: {
+                henoConsumo: {
+                    adultoMantenimiento: 30,
+                    gestacion: 35,
+                    lactancia: 45,
+                    crecimiento: 40
+                },
+                aguaConsumo: {
+                    adultoMantenimiento: 100,
+                    gestacion: 120,
+                    lactancia: 250,
+                    crecimiento: 150,
+                    verano: 1.5,
+                    invierno: 0.8
+                },
+                forrajeVerde: {
+                    adultoMantenimiento: 120,
+                    gestacion: 150,
+                    lactancia: 200,
+                    crecimiento: 100
+                },
+                concentrado: {
+                    adultoMantenimiento: 25,
+                    gestacion: 35,
+                    lactancia: 60,
+                    engorde: 40
+                }
+            },
+            estiercol: {
+                produccionDiaria: {
+                    adulto: 150,
+                    gazapoEngorde: 80,
+                    lactante: 200
+                },
+                composicion: {
+                    nitrogeno: 2.4,
+                    fosforo: 1.4,
+                    potasio: 0.6,
+                    materiaOrganica: 65
+                },
+                aplicacion: {
+                    kgPorMetroCuadrado: 2,
+                    frecuenciaAnual: 2
+                }
+            },
+            infraestructura: {
+                jaulas: {
+                    individual: { largo: 90, ancho: 60, alto: 45, area: 0.54 },
+                    maternidad: { largo: 100, ancho: 70, alto: 50, area: 0.70 },
+                    engordeComunal: { largo: 150, ancho: 80, alto: 50, area: 1.20, capacidad: 8 }
+                },
+                materiales: {
+                    alfa: {
+                        nombre: 'Comercial',
+                        vidaUtil: 15,
+                        costoRelativo: 'Alto',
+                        descripcion: 'Malla galvanizada comercial'
+                    },
+                    beta: {
+                        nombre: 'Reciclado',
+                        vidaUtil: 5,
+                        costoRelativo: 'Bajo',
+                        descripcion: 'Madera + malla de gallinero'
+                    },
+                    gamma: {
+                        nombre: 'Natural',
+                        vidaUtil: 2,
+                        costoRelativo: 'Mínimo',
+                        descripcion: 'Varas tejidas, mimbre'
+                    }
+                }
+            },
+            reproduccion: {
+                edadMadurezMacho: 150,
+                edadMadurezHembra: 135,
+                duracionGestacion: 31,
+                edadDestete: { min: 35, max: 56, optimo: 42 },
+                descansoPostParto: 14,
+                receptividadHembra: 14,
+                vidaReproductivaMacho: 3,
+                vidaReproductivaHembra: 2.5,
+                ratioMachoHembras: { min: 1/8, max: 1/10, optimo: 1/8 }
+            },
+            calendario: {
+                mejorReproduccion: [3, 4, 5, 9, 10],
+                menorReproduccion: [7, 8, 12, 1],
+                hayenado: {
+                    primerCorte: 5,
+                    segundoCorte: 7
+                },
+                forrajeSilvestre: {
+                    abundante: [4, 5, 6, 9, 10],
+                    escaso: [12, 1, 2]
+                }
+            },
+            enfermedades: {
+                coccidiosis: {
+                    nombre: 'Coccidiosis',
+                    sintomas: ['Diarrea', 'Pérdida de peso', 'Pelo erizado', 'Abdomen hinchado'],
+                    causa: 'Parásitos (coccidios)',
+                    prevencion: 'Higiene estricta, piso de malla',
+                    tratamiento: 'Sulfas en agua, limpieza profunda',
+                    mortalidad: 'Alta sin tratamiento'
+                },
+                mixomatosis: {
+                    nombre: 'Mixomatosis',
+                    sintomas: ['Hinchazón párpados', 'Tumores en cabeza', 'Fiebre', 'Letargia'],
+                    causa: 'Virus (transmitido por mosquitos)',
+                    prevencion: 'Vacunación, control de mosquitos',
+                    tratamiento: 'No hay, sacrificio humanitario',
+                    mortalidad: 'Muy alta (>90%)'
+                }
+            }
+        };
+
+        // ─────────────────────────────────────────────────────────────────────────────
+        // 3.2 GESTIÓN DE ALMACENAMIENTO (localStorage)
+        // ─────────────────────────────────────────────────────────────────────────────
+
+        const Storage = {
+            PREFIXES: {
+                simulador: 'cuni_sim_',
+                registros: 'cuni_reg_',
+                sync: 'cuni_sync_',
+                config: 'cuni_cfg_'
+            },
+            save: function(namespace, key, data) {
+                try {
+                    const fullKey = this.PREFIXES[namespace] + key;
+                    const serialized = JSON.stringify({
+                        data: data,
+                        timestamp: Date.now(),
+                        version: '1.0'
+                    });
+                    localStorage.setItem(fullKey, serialized);
+                    return true;
+                } catch (e) {
+                    console.error('Error guardando datos:', e);
+                    return false;
+                }
+            },
+            load: function(namespace, key, defaultValue = null) {
+                try {
+                    const fullKey = this.PREFIXES[namespace] + key;
+                    const item = localStorage.getItem(fullKey);
+                    if (!item) return defaultValue;
+                    
+                    const parsed = JSON.parse(item);
+                    return parsed.data;
+                } catch (e) {
+                    console.error('Error cargando datos:', e);
+                    return defaultValue;
+                }
+            },
+            remove: function(namespace, key) {
+                const fullKey = this.PREFIXES[namespace] + key;
+                localStorage.removeItem(fullKey);
+            },
+            clearNamespace: function(namespace) {
+                const prefix = this.PREFIXES[namespace];
+                const keysToRemove = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key.startsWith(prefix)) {
+                        keysToRemove.push(key);
+                    }
+                }
+                keysToRemove.forEach(key => localStorage.removeItem(key));
+            },
+            exportAll: function() {
+                const allData = {};
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key.startsWith('cuni_')) {
+                        try {
+                            allData[key] = JSON.parse(localStorage.getItem(key));
+                        } catch (e) {
+                            allData[key] = localStorage.getItem(key);
+                        }
+                    }
+                }
+                return {
+                    exportDate: new Date().toISOString(),
+                    version: '1.0',
+                    data: allData
+                };
+            },
+            importAll: function(importData) {
+                try {
+                    if (!importData.data) {
+                        throw new Error('Formato de importación inválido');
+                    }
+                    Object.keys(importData.data).forEach(key => {
+                        localStorage.setItem(key, JSON.stringify(importData.data[key]));
+                    });
+                    return true;
+                } catch (e) {
+                    console.error('Error importando datos:', e);
+                    return false;
+                }
+            },
+            getUsedSpace: function() {
+                let total = 0;
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key.startsWith('cuni_')) {
+                        total += localStorage.getItem(key).length * 2; // UTF-16
+                    }
+                }
+                return (total / 1024).toFixed(2) + ' KB';
+            }
+        };
+
+        // ─────────────────────────────────────────────────────────────────────────────
+        // 3.3 UTILIDADES DE CÁLCULO
+        // ─────────────────────────────────────────────────────────────────────────────
+
+        const Calculadora = {
+            calcularProduccionCarne: function(config) {
+                const raza = CUNICULTURA_DB.razas[config.raza];
+                if (!raza) return null;
+
+                const numHembras = config.numHembras || 3;
+                const camadasPorHembra = config.camadasAnuales || raza.camadasAnuales.promedio;
+                const gazaposPorCamada = config.gazaposPorCamada || raza.gazaposPorCamada.promedio;
+                const supervivencia = config.supervivencia || raza.supervivenciaGazapos;
+                const pesoSacrificio = config.pesoSacrificio || raza.pesoSacrificio.promedio;
+                const rendimiento = raza.rendimientoCarcasa;
+
+                const totalCamadasAnuales = numHembras * camadasPorHembra;
+                const totalGazaposNacidos = totalCamadasAnuales * gazaposPorCamada;
+                const totalGazaposSupervivientes = Math.floor(totalGazaposNacidos * supervivencia);
+                const pesoCanalTotal = totalGazaposSupervivientes * pesoSacrificio * rendimiento;
+
+                return {
+                    hembrasReproductoras: numHembras,
+                    camadasTotales: Math.round(totalCamadasAnuales),
+                    gazaposNacidos: Math.round(totalGazaposNacidos),
+                    gazaposParaSacrificio: totalGazaposSupervivientes,
+                    kgCarneAnual: Math.round(pesoCanalTotal * 10) / 10,
+                    kgCarneMensual: Math.round((pesoCanalTotal / 12) * 10) / 10,
+                    kgCarneSemanal: Math.round((pesoCanalTotal / 52) * 10) / 10,
+                    animalesPorMes: Math.round(totalGazaposSupervivientes / 12),
+                    raza: raza.nombre
+                };
+            },
+            calcularNecesidadesAlimentacion: function(config) {
+                const raza = CUNICULTURA_DB.razas[config.raza];
+                if (!raza) return null;
+
+                const numHembras = config.numHembras || 3;
+                const numMachos = config.numMachos || 1;
+                const gazaposEngorde = config.gazaposEngorde || 10;
+                
+                const pesoAdulto = raza.pesoAdulto.promedio;
+                const pesoGazapo = raza.pesoSacrificio.promedio * 0.6;
+
+                const nutri = CUNICULTURA_DB.nutricion;
+                const estacion = config.estacion || 'primavera';
+                const multiplicadorAgua = estacion === 'verano' ? nutri.aguaConsumo.verano : 
+                                          estacion === 'invierno' ? nutri.aguaConsumo.invierno : 1;
+
+                const henoAdultosDia = (numHembras + numMachos) * pesoAdulto * (nutri.henoConsumo.adultoMantenimiento / 1000);
+                const henoGazaposDia = gazaposEngorde * pesoGazapo * (nutri.henoConsumo.crecimiento / 1000);
+                const henoTotalDia = henoAdultosDia + henoGazaposDia;
+
+                const aguaAdultosDia = (numHembras + numMachos) * pesoAdulto * nutri.aguaConsumo.adultoMantenimiento * multiplicadorAgua;
+                const aguaGazaposDia = gazaposEngorde * pesoGazapo * nutri.aguaConsumo.crecimiento * multiplicadorAgua;
+                const aguaTotalDia = (aguaAdultosDia + aguaGazaposDia) / 1000;
+
+                const forrajeAdultosDia = (numHembras + numMachos) * pesoAdulto * (nutri.forrajeVerde.adultoMantenimiento / 1000);
+                const forrajeGazaposDia = gazaposEngorde * pesoGazapo * (nutri.forrajeVerde.crecimiento / 1000);
+                const forrajeTotalDia = forrajeAdultosDia + forrajeGazaposDia;
+
+                return {
+                    henoDiario: Math.round(henoTotalDia * 100) / 100,
+                    henoSemanal: Math.round(henoTotalDia * 7 * 10) / 10,
+                    henoMensual: Math.round(henoTotalDia * 30 * 10) / 10,
+                    heno6Meses: Math.round(henoTotalDia * 180),
+                    aguaDiaria: Math.round(aguaTotalDia * 10) / 10,
+                    aguaSemanal: Math.round(aguaTotalDia * 7 * 10) / 10,
+                    forrajeDiario: Math.round(forrajeTotalDia * 100) / 100,
+                    forrajeSemanal: Math.round(forrajeTotalDia * 7 * 10) / 10,
+                    forrajeMensual: Math.round(forrajeTotalDia * 30 * 10) / 10,
+                    totalAnimales: numHembras + numMachos + gazaposEngorde
+                };
+            },
+            calcularProduccionEstiercol: function(config) {
+                const numHembras = config.numHembras || 3;
+                const numMachos = config.numMachos || 1;
+                const gazaposEngorde = config.gazaposEngorde || 10;
+                const est = CUNICULTURA_DB.estiercol;
+                const estiAdultos = (numHembras + numMachos) * est.produccionDiaria.adulto;
+                const estiGazapos = gazaposEngorde * est.produccionDiaria.gazapoEngorde;
+                const totalDiario = estiAdultos + estiGazapos;
+                const m2Huerto = (totalDiario * 365 / 1000) / est.aplicacion.kgPorMetroCuadrado;
+                return {
+                    produccionDiaria: Math.round(totalDiario),
+                    produccionSemanal: Math.round(totalDiario * 7 / 1000 * 10) / 10,
+                    produccionMensual: Math.round(totalDiario * 30 / 1000 * 10) / 10,
+                    produccionAnual: Math.round(totalDiario * 365 / 1000),
+                    m2HuertoFertilizable: Math.round(m2Huerto),
+                    nitrogenoAnual: Math.round(totalDiario * 365 / 1000 * est.composicion.nitrogeno / 100 * 10) / 10,
+                    fosforoAnual: Math.round(totalDiario * 365 / 1000 * est.composicion.fosforo / 100 * 10) / 10
+                };
+            },
+            calcularEspacioNecesario: function(config) {
+                const numHembras = config.numHembras || 3;
+                const numMachos = config.numMachos || 1;
+                const gazaposSimultaneos = config.gazaposSimultaneos || 15;
+                const infra = CUNICULTURA_DB.infraestructura.jaulas;
+                const jaulasHembras = numHembras;
+                const jaulasMachos = numMachos;
+                const jaulasEngorde = Math.ceil(gazaposSimultaneos / infra.engordeComunal.capacidad);
+                const areaJaulas = (jaulasHembras * infra.maternidad.area) + (jaulasMachos * infra.individual.area) + (jaulasEngorde * infra.engordeComunal.area);
+                const areaTrabajo = areaJaulas * 1.5;
+                const areaTotal = areaJaulas + areaTrabajo;
+                return {
+                    jaulasMaternidad: jaulasHembras,
+                    jaulasIndividuales: jaulasMachos,
+                    jaulasEngorde: jaulasEngorde,
+                    totalJaulas: jaulasHembras + jaulasMachos + jaulasEngorde,
+                    areaJaulas: Math.round(areaJaulas * 100) / 100,
+                    areaConPasillos: Math.round(areaTotal * 100) / 100,
+                    dimensionesSugeridas: {
+                        largo: Math.round(Math.sqrt(areaTotal) * 1.5 * 10) / 10,
+                        ancho: Math.round(Math.sqrt(areaTotal) / 1.5 * 10) / 10
+                    }
+                };
+            },
+            calcularCalendarioReproductivo: function(fechaMonta) {
+                const repro = CUNICULTURA_DB.reproduccion;
+                const monta = new Date(fechaMonta);
+                const partoEstimado = new Date(monta);
+                partoEstimado.setDate(partoEstimado.getDate() + repro.duracionGestacion);
+                const colocarNidal = new Date(partoEstimado);
+                colocarNidal.setDate(colocarNidal.getDate() - 3);
+                const desteteMin = new Date(partoEstimado);
+                desteteMin.setDate(desteteMin.getDate() + repro.edadDestete.min);
+                const desteteOptimo = new Date(partoEstimado);
+                desteteOptimo.setDate(desteteOptimo.getDate() + repro.edadDestete.optimo);
+                const desteteMax = new Date(partoEstimado);
+                desteteMax.setDate(desteteMax.getDate() + repro.edadDestete.max);
+                const proximaMonta = new Date(partoEstimado);
+                proximaMonta.setDate(proximaMonta.getDate() + repro.descansoPostParto);
+                return {
+                    fechaMonta: this.formatearFecha(monta),
+                    partoEstimado: this.formatearFecha(partoEstimado),
+                    colocarNidal: this.formatearFecha(colocarNidal),
+                    destete: {
+                        minimo: this.formatearFecha(desteteMin),
+                        optimo: this.formatearFecha(desteteOptimo),
+                        maximo: this.formatearFecha(desteteMax)
+                    },
+                    proximaMontaPosible: this.formatearFecha(proximaMonta),
+                    diasGestacion: repro.duracionGestacion
+                };
+            },
+            formatearFecha: function(fecha) {
+                const opciones = { year: 'numeric', month: 'short', day: 'numeric' };
+                return fecha.toLocaleDateString('es-ES', opciones);
+            },
+            calcularEscenarioCrisis: function(config) {
+                const diasReserva = config.diasReserva || 30;
+                const personasAlimentar = config.personasAlimentar || 4;
+                const proteinaDiaria = config.proteinaDiaria || 50;
+                const carneNecesariaDiaria = (personasAlimentar * proteinaDiaria) / 20 * 100 / 1000;
+                const carneNecesariaReserva = carneNecesariaDiaria * diasReserva;
+                const raza = CUNICULTURA_DB.razas.neozelandes;
+                const pesoCanal = raza.pesoSacrificio.promedio * raza.rendimientoCarcasa;
+                const animalesNecesarios = Math.ceil(carneNecesariaReserva / pesoCanal);
+                const cicloEngorde = raza.diasASacrificio.promedio;
+                const animalesPorMes = Math.ceil(carneNecesariaDiaria * 30 / pesoCanal);
+                const camadasNecesariasMes = Math.ceil(animalesPorMes / raza.gazaposPorCamada.promedio / raza.supervivenciaGazapos);
+                const hembrasNecesarias = Math.ceil(camadasNecesariasMes * 12 / raza.camadasAnuales.promedio);
+                return {
+                    proteinaDiariaRequerida: personasAlimentar * proteinaDiaria,
+                    carneDiariaKg: Math.round(carneNecesariaDiaria * 100) / 100,
+                    carnePeriodoKg: Math.round(carneNecesariaReserva * 10) / 10,
+                    animalesParaReserva: animalesNecesarios,
+                    sistemaMinimo: {
+                        hembras: Math.max(hembrasNecesarias, 2),
+                        machos: 1,
+                        jaulasEngorde: Math.ceil(animalesPorMes * 2 / 8),
+                        descripcion: `Sistema mínimo para ${personasAlimentar} personas`
+                    },
+                    tiempoEstablecimiento: {
+                        meses: 6,
+                        descripcion: 'Tiempo para primera producción estable'
+                    }
+                };
+            }
+        };
+
+        // ─────────────────────────────────────────────────────────────────────────────
+        // 3.4 UTILIDADES GENERALES
+        // ─────────────────────────────────────────────────────────────────────────────
+
+        const Utils = {
+            generarID: function() {
+                return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 9);
+            },
+            formatearNumero: function(num, decimales = 0) {
+                return num.toLocaleString('es-ES', { 
+                    minimumFractionDigits: decimales,
+                    maximumFractionDigits: decimales 
+                });
+            },
+            fechaActual: function() {
+                return new Date().toISOString().split('T')[0];
+            },
+            diasEntre: function(fecha1, fecha2) {
+                const d1 = new Date(fecha1);
+                const d2 = new Date(fecha2);
+                return Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+            },
+            esFechaValida: function(fecha) {
+                const d = new Date(fecha);
+                return d instanceof Date && !isNaN(d);
+            },
+            descargarArchivo: function(contenido, nombreArchivo, tipo) {
+                const blob = new Blob([contenido], { type: tipo });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = nombreArchivo;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            },
+            mostrarNotificacion: function(mensaje, tipo = 'info', duracion = 3000) {
+                const container = document.getElementById('notificaciones') || this.crearContainerNotificaciones();
+                const notif = document.createElement('div');
+                notif.className = `notificacion notif-${tipo}`;
+                notif.innerHTML = `
+                    <span class="notif-icono">${this.iconoNotificacion(tipo)}</span>
+                    <span class="notif-mensaje">${mensaje}</span>
+                    <button class="notif-cerrar" onclick="this.parentElement.remove()">×</button>
+                `;
+                container.appendChild(notif);
+                setTimeout(() => {
+                    notif.classList.add('notif-saliendo');
+                    setTimeout(() => notif.remove(), 300);
+                }, duracion);
+            },
+            crearContainerNotificaciones: function() {
+                const container = document.createElement('div');
+                container.id = 'notificaciones';
+                container.className = 'notificaciones-container';
+                document.body.appendChild(container);
+                return container;
+            },
+            iconoNotificacion: function(tipo) {
+                const iconos = { success: '✓', error: '✕', warning: '⚠', info: 'ℹ' };
+                return iconos[tipo] || iconos.info;
+            },
+            confirmar: function(mensaje) {
+                return new Promise((resolve) => {
+                    const result = confirm(mensaje);
+                    resolve(result);
+                });
+            },
+            debounce: function(func, wait) {
+                let timeout;
+                return function executedFunction(...args) {
+                    const later = () => {
+                        clearTimeout(timeout);
+                        func(...args);
+                    };
+                    clearTimeout(timeout);
+                    timeout = setTimeout(later, wait);
+                };
+            },
+            esNumeroValido: function(valor, min = 0, max = Infinity) {
+                const num = parseFloat(valor);
+                return !isNaN(num) && num >= min && num <= max;
+            },
+            getNumeroInput: function(id, valorDefecto = 0) {
+                const elemento = document.getElementById(id);
+                if (!elemento) return valorDefecto;
+                const valor = parseFloat(elemento.value);
+                return isNaN(valor) ? valorDefecto : valor;
+            },
+            setValorInput: function(id, valor) {
+                const elemento = document.getElementById(id);
+                if (elemento) {
+                    elemento.value = valor;
+                }
+            }
+        };
+
+        // ═══════════════════════════════════════════════════════════════════════════
+        // PARTE 4: MÓDULO SIMULADOR - INTERFAZ Y FUNCIONALIDAD
+        // ═══════════════════════════════════════════════════════════════════════════
+
+        const SimuladorController = {
+            estado: {
+                subTabActivo: 'calculadora',
+                modoSincronizacion: 'simulacion',
+                ultimoCalculo: null,
+                datosTemporales: {}
+            },
+            init: function() {
+                this.renderizarContenido();
+                this.configurarEventos();
+                this.cargarEstadoGuardado();
+            },
+            renderizarContenido: function() {
+                const container = document.getElementById('content-simulador');
+                if (!container) return;
+                container.innerHTML = `
+                    <div class="sub-tabs">
+                        <button class="sub-tab active" data-subtab="calculadora" onclick="SimuladorController.cambiarSubTab('calculadora')">🧮 Calculadora</button>
+                        <button class="sub-tab" data-subtab="comparacion" onclick="SimuladorController.cambiarSubTab('comparacion')">⚖️ Comparar Razas</button>
+                        <button class="sub-tab" data-subtab="calendario" onclick="SimuladorController.cambiarSubTab('calendario')">📅 Calendario</button>
+                        <button class="sub-tab" data-subtab="crisis" onclick="SimuladorController.cambiarSubTab('crisis')">🆘 Escenarios Crisis</button>
+                    </div>
+                    <div class="modo-indicador modo-simulacion" id="modoIndicador">
+                        <span class="modo-icono">🔵</span>
+                        <span class="modo-texto">Modo Simulación (datos teóricos)</span>
+                    </div>
+                    <div class="sub-content-container">
+                        <div id="subcontent-calculadora" class="sub-content active"></div>
+                        <div id="subcontent-comparacion" class="sub-content"></div>
+                        <div id="subcontent-calendario" class="sub-content"></div>
+                        <div id="subcontent-crisis" class="sub-content"></div>
+                    </div>`;
+                this.renderizarCalculadora();
+                this.renderizarComparacion();
+                this.renderizarCalendario();
+                this.renderizarCrisis();
+            },
+            cambiarSubTab: function(subtab) {
+                this.estado.subTabActivo = subtab;
+                document.querySelectorAll('#content-simulador .sub-tab').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.subtab === subtab);
+                });
+                document.querySelectorAll('#content-simulador .sub-content').forEach(content => {
+                    content.classList.toggle('active', content.id === `subcontent-${subtab}`);
+                });
+                Storage.save('simulador', 'estado', this.estado);
+            },
+            configurarEventos: function() {
+                document.addEventListener('input', Utils.debounce((e) => {
+                    if (e.target.closest('#content-simulador')) {
+                        this.guardarDatosTemporales();
+                    }
+                }, 500));
+            },
+            cargarEstadoGuardado: function() {
+                const estadoGuardado = Storage.load('simulador', 'estado');
+                if (estadoGuardado) {
+                    this.estado = { ...this.estado, ...estadoGuardado };
+                    this.cambiarSubTab(this.estado.subTabActivo);
+                }
+                const datosGuardados = Storage.load('simulador', 'datosTemporales');
+                if (datosGuardados) {
+                    this.estado.datosTemporales = datosGuardados;
+                    this.restaurarDatosFormularios();
+                }
+            },
+            guardarDatosTemporales: function() {
+                const formularios = ['formCalculadora', 'formComparacion', 'formCalendario', 'formCrisis'];
+                formularios.forEach(formId => {
+                    const form = document.getElementById(formId);
+                    if (form) {
+                        const formData = new FormData(form);
+                        const datos = {};
+                        formData.forEach((valor, clave) => {
+                            datos[clave] = valor;
+                        });
+                        this.estado.datosTemporales[formId] = datos;
+                    }
+                });
+                Storage.save('simulador', 'datosTemporales', this.estado.datosTemporales);
+            },
+            restaurarDatosFormularios: function() {
+                Object.keys(this.estado.datosTemporales).forEach(formId => {
+                    const form = document.getElementById(formId);
+                    if (form) {
+                        const datos = this.estado.datosTemporales[formId];
+                        Object.keys(datos).forEach(campo => {
+                            const input = form.querySelector(`[name="${campo}"]`);
+                            if (input) {
+                                input.value = datos[campo];
+                            }
+                        });
+                    }
+                });
+            },
+            actualizarIndicadorModo: function(modo) {
+                const indicador = document.getElementById('modoIndicador');
+                if (!indicador) return;
+                const modos = {
+                    'simulacion': { icono: '🔵', texto: 'Modo Simulación (datos teóricos)', clase: 'modo-simulacion' },
+                    'real': { icono: '🟢', texto: 'Modo Real (datos históricos)', clase: 'modo-real' },
+                    'hibrido': { icono: '🟣', texto: 'Modo Híbrido (proyección + histórico)', clase: 'modo-hibrido' }
+                };
+                const config = modos[modo] || modos.simulacion;
+                indicador.className = `modo-indicador ${config.clase}`;
+                indicador.innerHTML = `<span class="modo-icono">${config.icono}</span><span class="modo-texto">${config.texto}</span>`;
+                this.estado.modoSincronizacion = modo;
+            },
+            renderizarCalculadora: function() {
+                const container = document.getElementById('subcontent-calculadora');
+                if (!container) return;
+                container.innerHTML = `
+                    <div class="calculadora-container">
+                        <h3>🧮 Calculadora de Producción y Necesidades</h3>
+                        <p class="descripcion">Calcula la producción de carne, necesidades de alimentación, espacio y producción de fertilizante.</p>
+                        <form id="formCalculadora" class="form-simulador">
+                            <fieldset class="fieldset-simulador"><legend>🐇 Configuración del Plantel</legend><div class="form-grid">
+                                <div class="form-group"><label for="calc_raza">Raza:</label><select id="calc_raza" name="raza" onchange="SimuladorController.actualizarInfoRaza()"><option value="neozelandes">Neozelandés Blanco</option><option value="californiano">Californiano</option><option value="champagne">Champagne d'Argent</option><option value="rex">Rex</option><option value="gigante_flandes">Gigante de Flandes</option></select></div>
+                                <div class="form-group"><label for="calc_hembras"># Hembras:</label><input type="number" id="calc_hembras" name="numHembras" min="1" max="50" value="3"></div>
+                                <div class="form-group"><label for="calc_machos"># Machos:</label><input type="number" id="calc_machos" name="numMachos" min="1" max="10" value="1"></div>
+                                <div class="form-group"><label for="calc_gazapos">Gazapos en engorde:</label><input type="number" id="calc_gazapos" name="gazaposEngorde" min="0" max="100" value="15"></div>
+                            </div><div id="infoRazaSeleccionada" class="info-raza-box"></div></fieldset>
+                            <fieldset class="fieldset-simulador"><legend>📊 Parámetros de Producción</legend><div class="form-grid">
+                                <div class="form-group"><label for="calc_camadas">Camadas/hembra/año:</label><input type="number" id="calc_camadas" name="camadasAnuales" min="1" max="8" step="0.5" value="5"><small>Recomendado: 4-6</small></div>
+                                <div class="form-group"><label for="calc_gazapos_camada">Gazapos/camada:</label><input type="number" id="calc_gazapos_camada" name="gazaposPorCamada" min="1" max="15" value="8"></div>
+                                <div class="form-group"><label for="calc_supervivencia">Supervivencia (%):</label><input type="number" id="calc_supervivencia" name="supervivencia" min="50" max="100" value="85"></div>
+                                <div class="form-group"><label for="calc_estacion">Estación:</label><select id="calc_estacion" name="estacion"><option value="primavera">Primavera</option><option value="verano">Verano</option><option value="otono">Otoño</option><option value="invierno">Invierno</option></select></div>
+                            </div></fieldset>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" onclick="SimuladorController.calcularTodo()">🔄 Calcular Todo</button>
+                                <button type="button" class="btn btn-secondary" onclick="SimuladorController.limpiarCalculadora()">🗑️ Limpiar</button>
+                                <button type="button" class="btn btn-secondary" onclick="SimuladorController.exportarResultados()">📥 Exportar</button>
+                            </div>
+                        </form>
+                        <div id="resultadosCalculadora" class="resultados-container"></div>
+                    </div>`;
+                this.actualizarInfoRaza();
+            },
+            actualizarInfoRaza: function() {
+                const selectRaza = document.getElementById('calc_raza');
+                const infoBox = document.getElementById('infoRazaSeleccionada');
+                if (!selectRaza || !infoBox) return;
+                const razaId = selectRaza.value;
+                const raza = CUNICULTURA_DB.razas[razaId];
+                if (!raza) return;
+                infoBox.innerHTML = `<div class="raza-info-grid">
+                    <div class="raza-info-item"><span class="label">📏 Peso adulto:</span><span class="valor">${raza.pesoAdulto.min}-${raza.pesoAdulto.max} kg</span></div>
+                    <div class="raza-info-item"><span class="label">🥩 Peso sacrificio:</span><span class="valor">${raza.pesoSacrificio.min}-${raza.pesoSacrificio.max} kg</span></div>
+                    <div class="raza-info-item"><span class="label">⏱️ Días a sacrificio:</span><span class="valor">${raza.diasASacrificio.min}-${raza.diasASacrificio.max} días</span></div>
+                    <div class="raza-info-item"><span class="label">🐰 Gazapos/camada:</span><span class="valor">${raza.gazaposPorCamada.min}-${raza.gazaposPorCamada.max}</span></div>
+                    <div class="raza-info-item"><span class="label">📊 Rendimiento canal:</span><span class="valor">${(raza.rendimientoCarcasa * 100).toFixed(0)}%</span></div>
+                    <div class="raza-info-item"><span class="label">⭐ Dificultad:</span><span class="valor nivel-${raza.dificultad}">${raza.dificultad}</span></div>
+                    </div><p class="raza-descripcion">${raza.descripcion}</p>`;
+                document.getElementById('calc_camadas').value = raza.camadasAnuales.promedio;
+                document.getElementById('calc_gazapos_camada').value = raza.gazaposPorCamada.promedio;
+                document.getElementById('calc_supervivencia').value = raza.supervivenciaGazapos * 100;
+            },
+            calcularTodo: function() {
+                const config = this.obtenerConfigCalculadora();
+                const resultados = {
+                    produccionCarne: Calculadora.calcularProduccionCarne(config),
+                    necesidadesAlimentacion: Calculadora.calcularNecesidadesAlimentacion(config),
+                    produccionEstiercol: Calculadora.calcularProduccionEstiercol(config),
+                    espacioNecesario: Calculadora.calcularEspacioNecesario({ ...config, gazaposSimultaneos: config.gazaposEngorde })
+                };
+                this.mostrarResultadosCalculadora(resultados);
+                this.estado.ultimoCalculo = resultados;
+                Storage.save('simulador', 'ultimoCalculo', resultados);
+                Utils.mostrarNotificacion('Cálculos completados', 'success');
+            },
+            obtenerConfigCalculadora: function() {
+                return {
+                    raza: document.getElementById('calc_raza').value,
+                    numHembras: Utils.getNumeroInput('calc_hembras', 3),
+                    numMachos: Utils.getNumeroInput('calc_machos', 1),
+                    gazaposEngorde: Utils.getNumeroInput('calc_gazapos', 15),
+                    camadasAnuales: Utils.getNumeroInput('calc_camadas', 5),
+                    gazaposPorCamada: Utils.getNumeroInput('calc_gazapos_camada', 8),
+                    supervivencia: Utils.getNumeroInput('calc_supervivencia', 85) / 100,
+                    estacion: document.getElementById('calc_estacion').value
+                };
+            },
+            mostrarResultadosCalculadora: function(resultados) {
+                const container = document.getElementById('resultadosCalculadora');
+                if (!container) return;
+                const { produccionCarne, necesidadesAlimentacion, produccionEstiercol, espacioNecesario } = resultados;
+                container.innerHTML = `<h4>📊 Resultados del Cálculo</h4><div class="resultados-grid">
+                    <div class="resultado-card card-carne"><div class="card-header"><span class="card-icono">🥩</span><span class="card-titulo">Producción de Carne</span></div><div class="card-body"><div class="stat-principal"><span class="stat-valor">${produccionCarne.kgCarneAnual}</span><span class="stat-unidad">kg/año</span></div><div class="stats-secundarios"><div class="stat-item"><span class="label">Por mes:</span><span class="valor">${produccionCarne.kgCarneMensual} kg</span></div><div class="stat-item"><span class="label">Animales/mes:</span><span class="valor">${produccionCarne.animalesPorMes}</span></div><div class="stat-item"><span class="label">Gazapos nacidos:</span><span class="valor">${produccionCarne.gazaposNacidos}</span></div><div class="stat-item"><span class="label">Para sacrificio:</span><span class="valor">${produccionCarne.gazaposParaSacrificio}</span></div></div></div></div>
+                    <div class="resultado-card card-alimentacion"><div class="card-header"><span class="card-icono">🌾</span><span class="card-titulo">Alimentación Necesaria</span></div><div class="card-body"><div class="stat-principal"><span class="stat-valor">${necesidadesAlimentacion.henoMensual}</span><span class="stat-unidad">kg heno/mes</span></div><div class="stats-secundarios"><div class="stat-item"><span class="label">Heno diario:</span><span class="valor">${necesidadesAlimentacion.henoDiario} kg</span></div><div class="stat-item"><span class="label">Reserva 6 meses:</span><span class="valor">${necesidadesAlimentacion.heno6Meses} kg</span></div><div class="stat-item"><span class="label">Agua diaria:</span><span class="valor">${necesidadesAlimentacion.aguaDiaria} L</span></div><div class="stat-item"><span class="label">Forraje diario:</span><span class="valor">${necesidadesAlimentacion.forrajeDiario} kg</span></div></div></div></div>
+                    <div class="resultado-card card-estiercol"><div class="card-header"><span class="card-icono">🌱</span><span class="card-titulo">Fertilizante Producido</span></div><div class="card-body"><div class="stat-principal"><span class="stat-valor">${produccionEstiercol.produccionAnual}</span><span class="stat-unidad">kg/año</span></div><div class="stats-secundarios"><div class="stat-item"><span class="label">Por día:</span><span class="valor">${produccionEstiercol.produccionDiaria} g</span></div><div class="stat-item"><span class="label">m² fertilizables:</span><span class="valor">${produccionEstiercol.m2HuertoFertilizable} m²</span></div><div class="stat-item"><span class="label">Nitrógeno/año:</span><span class="valor">${produccionEstiercol.nitrogenoAnual} kg</span></div><div class="stat-item"><span class="label">Fósforo/año:</span><span class="valor">${produccionEstiercol.fosforoAnual} kg</span></div></div></div></div>
+                    <div class="resultado-card card-espacio"><div class="card-header"><span class="card-icono">🏠</span><span class="card-titulo">Espacio Requerido</span></div><div class="card-body"><div class="stat-principal"><span class="stat-valor">${espacioNecesario.areaConPasillos}</span><span class="stat-unidad">m² total</span></div><div class="stats-secundarios"><div class="stat-item"><span class="label">Jaulas maternidad:</span><span class="valor">${espacioNecesario.jaulasMaternidad}</span></div><div class="stat-item"><span class="label">Jaulas engorde:</span><span class="valor">${espacioNecesario.jaulasEngorde}</span></div><div class="stat-item"><span class="label">Total jaulas:</span><span class="valor">${espacioNecesario.totalJaulas}</span></div><div class="stat-item"><span class="label">Dimensiones sugeridas:</span><span class="valor">${espacioNecesario.dimensionesSugeridas.largo}×${espacioNecesario.dimensionesSugeridas.ancho} m</span></div></div></div></div>
+                </div>`;
+            },
+            limpiarCalculadora: function() {
+                document.getElementById('formCalculadora').reset();
+                document.getElementById('resultadosCalculadora').innerHTML = '';
+                this.actualizarInfoRaza();
+                Utils.mostrarNotificacion('Formulario limpiado', 'info');
+            },
+            exportarResultados: function() {
+                if (!this.estado.ultimoCalculo) {
+                    Utils.mostrarNotificacion('No hay resultados para exportar', 'warning');
+                    return;
+                }
+                const datos = { fecha: new Date().toISOString(), configuracion: this.obtenerConfigCalculadora(), resultados: this.estado.ultimoCalculo };
+                const contenido = JSON.stringify(datos, null, 2);
+                Utils.descargarArchivo(contenido, `cunicultura_calculo_${Utils.fechaActual()}.json`, 'application/json');
+                Utils.mostrarNotificacion('Resultados exportados', 'success');
+            },
+            renderizarComparacion: function() {
+                const container = document.getElementById('subcontent-comparacion');
+                if (!container) return;
+                container.innerHTML = `<div class="comparacion-container">
+                        <h3>⚖️ Comparador de Razas</h3><p class="descripcion">Compara las características de diferentes razas.</p>
+                        <div class="comparador-selector"><div class="selector-grupo"><label>Selecciona razas:</label><div class="checkbox-grid">${this.generarCheckboxRazas()}</div></div>
+                        <button class="btn btn-primary" onclick="SimuladorController.compararRazas()">🔄 Comparar</button></div>
+                        <div id="tablaComparacion" class="tabla-comparacion-container"></div><div id="recomendacionRaza" class="recomendacion-container"></div></div>`;
+                this.compararRazas();
+            },
+            generarCheckboxRazas: function() {
+                let html = '';
+                Object.keys(CUNICULTURA_DB.razas).forEach(razaId => {
+                    const raza = CUNICULTURA_DB.razas[razaId];
+                    const checked = ['neozelandes', 'californiano'].includes(razaId) ? 'checked' : '';
+                    html += `<label class="checkbox-item"><input type="checkbox" name="razaComparar" value="${razaId}" ${checked}><span>${raza.nombre}</span></label>`;
+                });
+                return html;
+            },
+            compararRazas: function() {
+                const checkboxes = document.querySelectorAll('input[name="razaComparar"]:checked');
+                const razasSeleccionadas = Array.from(checkboxes).map(cb => cb.value);
+                if (razasSeleccionadas.length < 2) {
+                    Utils.mostrarNotificacion('Selecciona al menos 2 razas', 'warning');
+                    return;
+                }
+                this.mostrarTablaComparacion(razasSeleccionadas);
+                this.mostrarRecomendacion(razasSeleccionadas);
+            },
+            mostrarTablaComparacion: function(razasIds) {
+                const container = document.getElementById('tablaComparacion');
+                if (!container) return;
+                const razas = razasIds.map(id => ({ id, ...CUNICULTURA_DB.razas[id] }));
+                const atributos = [
+                    { key: 'pesoAdulto', label: 'Peso adulto (kg)', format: v => `${v.min}-${v.max}` },
+                    { key: 'pesoSacrificio', label: 'Peso sacrificio (kg)', format: v => `${v.min}-${v.max}` },
+                    { key: 'diasASacrificio', label: 'Días a sacrificio', format: v => `${v.min}-${v.max}` },
+                    { key: 'camadasAnuales', label: 'Camadas/año', format: v => `${v.min}-${v.max}` },
+                    { key: 'gazaposPorCamada', label: 'Gazapos/camada', format: v => `${v.min}-${v.max}` },
+                    { key: 'supervivenciaGazapos', label: 'Supervivencia', format: v => `${(v * 100).toFixed(0)}%` },
+                    { key: 'rendimientoCarcasa', label: 'Rendimiento canal', format: v => `${(v * 100).toFixed(0)}%` },
+                    { key: 'dificultad', label: 'Dificultad', format: v => v },
+                ];
+                container.innerHTML = `<table class="tabla-comparacion"><thead><tr><th>Característica</th>${razas.map(r => `<th>${r.nombre}</th>`).join('')}</tr></thead>
+                    <tbody>${atributos.map(attr => `<tr><td class="attr-label">${attr.label}</td>
+                    ${razas.map(r => `<td class="${this.obtenerClaseComparacion(attr.key, r[attr.key], razas)}">${attr.format(r[attr.key])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+            },
+            obtenerClaseComparacion: function(key, valor, razas) {
+                const mayorMejor = ['pesoSacrificio', 'camadasAnuales', 'gazaposPorCamada', 'supervivenciaGazapos', 'rendimientoCarcasa'];
+                const menorMejor = ['diasASacrificio'];
+                if (typeof valor === 'object' && valor.promedio !== undefined) {
+                    const valores = razas.map(r => r[key].promedio);
+                    if (mayorMejor.includes(key) && valor.promedio === Math.max(...valores)) return 'valor-mejor';
+                    if (menorMejor.includes(key) && valor.promedio === Math.min(...valores)) return 'valor-mejor';
+                }
+                if (key === 'dificultad') {
+                    if (valor === 'principiante') return 'valor-mejor';
+                    if (valor === 'avanzado') return 'valor-peor';
+                }
+                return '';
+            },
+            mostrarRecomendacion: function(razasIds) {
+                const container = document.getElementById('recomendacionRaza');
+                if (!container) return;
+                const puntuaciones = razasIds.map(id => {
+                    const raza = CUNICULTURA_DB.razas[id];
+                    let puntos = 0;
+                    puntos += raza.camadasAnuales.promedio * 5;
+                    puntos += raza.gazaposPorCamada.promedio * 3;
+                    puntos += raza.supervivenciaGazapos * 50;
+                    puntos += raza.rendimientoCarcasa * 100;
+                    puntos -= raza.diasASacrificio.promedio * 0.3;
+                    if (raza.dificultad === 'principiante') puntos += 20;
+                    if (raza.dificultad === 'avanzado') puntos -= 10;
+                    return { id, nombre: raza.nombre, puntos: Math.round(puntos) };
+                });
+                puntuaciones.sort((a, b) => b.puntos - a.puntos);
+                const mejor = puntuaciones[0];
+                container.innerHTML = `<div class="recomendacion-box"><h4>🏆 Recomendación</h4><div class="recomendacion-resultado">
+                    <div class="raza-ganadora"><span class="ganador-nombre">${mejor.nombre}</span><span class="ganador-puntos">${mejor.puntos} puntos</span></div>
+                    <p class="ganador-descripcion">${CUNICULTURA_DB.razas[mejor.id].descripcion}</p></div>
+                    <div class="ranking-otras"><h5>Ranking:</h5><ol class="ranking-lista">
+                    ${puntuaciones.map((p, i) => `<li class="${i === 0 ? 'primero' : ''}"><span class="posicion">${i + 1}.</span><span class="nombre">${p.nombre}</span><span class="puntos">${p.puntos} pts</span></li>`).join('')}</ol></div></div>`;
+            },
+            renderizarCalendario: function() {
+                const container = document.getElementById('subcontent-calendario');
+                if (!container) return;
+                container.innerHTML = `<div class="calendario-container"><h3>📅 Calendario Reproductivo</h3><p class="descripcion">Planifica las montas, partos y destetes.</p>
+                    <div class="seccion-calendario"><h4>🐇 Calculadora de Fechas por Monta</h4>
+                    <form id="formCalendarioMonta" class="form-simulador form-inline">
+                        <div class="form-group"><label for="cal_fecha_monta">Fecha monta:</label><input type="date" id="cal_fecha_monta" name="fechaMonta" value="${Utils.fechaActual()}"></div>
+                        <div class="form-group"><label for="cal_id_hembra">ID Hembra:</label><input type="text" id="cal_id_hembra" name="idHembra" placeholder="Ej: H1"></div>
+                        <button type="button" class="btn btn-primary" onclick="SimuladorController.calcularFechasMonta()">📅 Calcular</button>
+                    </form><div id="resultadoFechasMonta" class="resultado-fechas"></div></div>
+                    <div class="seccion-calendario"><h4>📆 Generador de Calendario Anual</h4>
+                    <form id="formCalendarioAnual" class="form-simulador"><div class="form-grid">
+                        <div class="form-group"><label for="cal_num_hembras"># Hembras:</label><input type="number" id="cal_num_hembras" name="numHembras" min="1" max="20" value="3"></div>
+                        <div class="form-group"><label for="cal_camadas_anio">Camadas/año:</label><input type="number" id="cal_camadas_anio" name="camadasAnio" min="1" max="8" value="5"></div>
+                        <div class="form-group"><label for="cal_fecha_inicio">Fecha inicio:</label><input type="date" id="cal_fecha_inicio" name="fechaInicio" value="${Utils.fechaActual()}"></div>
+                        <div class="form-group"><label for="cal_descanso">Descanso post-destete (días):</label><input type="number" id="cal_descanso" name="diasDescanso" min="7" max="30" value="14"></div>
+                    </div><div class="form-actions"><button type="button" class="btn btn-primary" onclick="SimuladorController.generarCalendarioAnual()">📅 Generar</button><button type="button" class="btn btn-secondary" onclick="SimuladorController.exportarCalendario()">📥 Exportar</button></div>
+                    </form><div id="calendarioAnualResultado" class="calendario-anual-container"></div></div></div>`;
+            },
+            calcularFechasMonta: function() {
+                const fechaMonta = document.getElementById('cal_fecha_monta').value;
+                const idHembra = document.getElementById('cal_id_hembra').value || 'Sin identificar';
+                if (!fechaMonta) { Utils.mostrarNotificacion('Ingresa una fecha de monta', 'warning'); return; }
+                const fechas = Calculadora.calcularCalendarioReproductivo(fechaMonta);
+                const container = document.getElementById('resultadoFechasMonta');
+                container.innerHTML = `<div class="timeline-monta"><h5>📋 Cronograma para ${idHembra}</h5><div class="timeline">
+                    <div class="timeline-item evento-monta"><div class="timeline-marker">🐇</div><div class="timeline-content"><span class="evento-titulo">Monta</span><span class="evento-fecha">${fechas.fechaMonta}</span></div></div>
+                    <div class="timeline-item evento-nidal"><div class="timeline-marker">📦</div><div class="timeline-content"><span class="evento-titulo">Colocar Nidal</span><span class="evento-fecha">${fechas.colocarNidal}</span></div></div>
+                    <div class="timeline-item evento-parto"><div class="timeline-marker">🐰</div><div class="timeline-content"><span class="evento-titulo">Parto Estimado</span><span class="evento-fecha">${fechas.partoEstimado}</span></div></div>
+                    <div class="timeline-item evento-destete-optimo destacado"><div class="timeline-marker">⭐</div><div class="timeline-content"><span class="evento-titulo">Destete Óptimo</span><span class="evento-fecha">${fechas.destete.optimo}</span></div></div>
+                    <div class="timeline-item evento-proxima-monta"><div class="timeline-marker">🔄</div><div class="timeline-content"><span class="evento-titulo">Próxima Monta</span><span class="evento-fecha">${fechas.proximaMontaPosible}</span></div></div>
+                    <div class="timeline-item evento-sacrificio"><div class="timeline-marker">🔪</div><div class="timeline-content"><span class="evento-titulo">Sacrificio Gazapos</span><span class="evento-fecha">${this.sumarDias(fechaMonta, 101)} - ${this.sumarDias(fechaMonta, 115)}</span></div></div>
+                </div></div>`;
+            },
+            sumarDias: function(fechaStr, dias) {
+                const fecha = new Date(fechaStr);
+                fecha.setDate(fecha.getDate() + dias);
+                return Calculadora.formatearFecha(fecha);
+            },
+            generarCalendarioAnual: function() {
+                const numHembras = Utils.getNumeroInput('cal_num_hembras', 3);
+                const camadasAnio = Utils.getNumeroInput('cal_camadas_anio', 5);
+                const fechaInicio = document.getElementById('cal_fecha_inicio').value;
+                const diasDescanso = Utils.getNumeroInput('cal_descanso', 14);
+                if (!fechaInicio) { Utils.mostrarNotificacion('Ingresa una fecha de inicio', 'warning'); return; }
+                const calendario = this.calcularCalendarioCompleto(numHembras, camadasAnio, fechaInicio, diasDescanso);
+                this.mostrarCalendarioAnual(calendario);
+                Storage.save('simulador', 'calendarioAnual', calendario);
+                Utils.mostrarNotificacion('Calendario generado', 'success');
+            },
+            calcularCalendarioCompleto: function(numHembras, camadasAnio, fechaInicio, diasDescanso) {
+                const repro = CUNICULTURA_DB.reproduccion;
+                const calendario = { hembras: [], resumenMensual: {}, parametros: { numHembras, camadasAnio, fechaInicio, diasDescanso } };
+                const diasEntreCamadas = Math.floor(365 / camadasAnio);
+                for (let h = 0; h < numHembras; h++) {
+                    const hembra = { id: `H${h + 1}`, eventos: [] };
+                    let fechaActual = new Date(fechaInicio);
+                    fechaActual.setDate(fechaActual.getDate() + (h * Math.floor(diasEntreCamadas / numHembras)));
+                    for (let c = 0; c < camadasAnio; c++) {
+                        const monta = new Date(fechaActual);
+                        const parto = new Date(monta);
+                        parto.setDate(parto.getDate() + repro.duracionGestacion);
+                        const destete = new Date(parto);
+                        destete.setDate(destete.getDate() + repro.edadDestete.optimo);
+                        const sacrificio = new Date(parto);
+                        sacrificio.setDate(sacrificio.getDate() + 84);
+                        hembra.eventos.push({ camada: c + 1, monta: this.formatearFechaCorta(monta), parto: this.formatearFechaCorta(parto), destete: this.formatearFechaCorta(destete), sacrificio: this.formatearFechaCorta(sacrificio) });
+                        fechaActual = new Date(destete);
+                        fechaActual.setDate(fechaActual.getDate() + diasDescanso);
+                    }
+                    calendario.hembras.push(hembra);
+                }
+                return calendario;
+            },
+            formatearFechaCorta: function(fecha) {
+                const dia = fecha.getDate().toString().padStart(2, '0');
+                const mes = (fecha.getMonth() + 1).toString().padStart(2, '0');
+                return `${dia}/${mes}`;
+            },
+            mostrarCalendarioAnual: function(calendario) {
+                const container = document.getElementById('calendarioAnualResultado');
+                if (!container) return;
+                container.innerHTML = `<div class="calendario-anual"><h5>📅 Calendario Anual - ${calendario.parametros.numHembras} Hembras</h5>
+                    <div class="calendario-tabla-container"><table class="calendario-tabla"><thead><tr><th>Hembra</th><th>Camada</th><th>Monta</th><th>Parto</th><th>Destete</th><th>Sacrificio</th></tr></thead>
+                    <tbody>${calendario.hembras.map(hembra => hembra.eventos.map((evento, idx) => `<tr>
+                    ${idx === 0 ? `<td rowspan="${hembra.eventos.length}" class="celda-hembra">${hembra.id}</td>` : ''}
+                    <td class="celda-camada">#${evento.camada}</td><td class="celda-monta">${evento.monta}</td><td class="celda-parto">${evento.parto}</td>
+                    <td class="celda-destete">${evento.destete}</td><td class="celda-sacrificio">${evento.sacrificio}</td></tr>`).join('')).join('')}</tbody></table></div></div>`;
+            },
+            exportarCalendario: function() {
+                const calendario = Storage.load('simulador', 'calendarioAnual');
+                if (!calendario) { Utils.mostrarNotificacion('Genera un calendario primero', 'warning'); return; }
+                let csv = 'Hembra,Camada,Monta,Parto,Destete,Sacrificio\n';
+                calendario.hembras.forEach(hembra => {
+                    hembra.eventos.forEach(evento => {
+                        csv += `${hembra.id},${evento.camada},${evento.monta},${evento.parto},${evento.destete},${evento.sacrificio}\n`;
+                    });
+                });
+                Utils.descargarArchivo(csv, `calendario_cunicultura_${Utils.fechaActual()}.csv`, 'text/csv');
+                Utils.mostrarNotificacion('Calendario exportado', 'success');
+            },
+            renderizarCrisis: function() {
+                const container = document.getElementById('subcontent-crisis');
+                if (!container) return;
+                container.innerHTML = `<div class="crisis-container"><h3>🆘 Planificador de Escenarios de Crisis</h3><p class="descripcion">Calcula los requisitos mínimos en escenarios de emergencia.</p>
+                    <form id="formCrisis" class="form-simulador"><fieldset class="fieldset-simulador"><legend>👥 Parámetros del Escenario</legend><div class="form-grid">
+                        <div class="form-group"><label for="crisis_personas">Personas a alimentar:</label><input type="number" id="crisis_personas" name="personas" min="1" max="100" value="4"></div>
+                        <div class="form-group"><label for="crisis_proteina">Proteína/día/persona (g):</label><input type="number" id="crisis_proteina" name="proteina" min="20" max="100" value="50"></div>
+                        <div class="form-group"><label for="crisis_frecuencia">Comidas/semana:</label><input type="number" id="crisis_frecuencia" name="frecuencia" min="1" max="7" value="3"></div>
+                        <div class="form-group"><label for="crisis_reserva">Días de reserva:</label><input type="number" id="crisis_reserva" name="diasReserva" min="7" max="365" value="90"></div>
+                    </div></fieldset>
+                    <div class="form-actions"><button type="button" class="btn btn-primary btn-lg" onclick="SimuladorController.calcularEscenarioCrisis()">🔄 Calcular Requerimientos</button></div></form>
+                    <div id="resultadosCrisis" class="resultados-crisis-container"></div></div>`;
+            },
+            calcularEscenarioCrisis: function() {
+                const config = {
+                    personasAlimentar: Utils.getNumeroInput('crisis_personas', 4),
+                    proteinaDiaria: Utils.getNumeroInput('crisis_proteina', 50),
+                    diasReserva: Utils.getNumeroInput('crisis_reserva', 90)
+                };
+                const resultado = Calculadora.calcularEscenarioCrisis(config);
+                this.mostrarResultadosCrisis(resultado, config);
+                Utils.mostrarNotificacion('Análisis de crisis completado', 'success');
+            },
+            mostrarResultadosCrisis: function(resultado, config) {
+                const container = document.getElementById('resultadosCrisis');
+                if (!container) return;
+                container.innerHTML = `<div class="crisis-resultados"><h4>📊 Análisis para Crisis</h4>
+                    <div class="crisis-resumen"><div class="resumen-header"><span class="resumen-titulo">Resumen para ${config.personasAlimentar} personas</span></div></div>
+                    <div class="crisis-cards-grid">
+                        <div class="crisis-card"><div class="crisis-card-header"><span class="icono">🐇</span><span class="titulo">Sistema Mínimo</span></div><div class="crisis-card-body">
+                            <div class="requisito-item principal"><span class="valor">${resultado.sistemaMinimo.hembras}</span><span class="unidad">hembras</span></div>
+                            <div class="requisito-item"><span class="valor">${resultado.sistemaMinimo.machos}</span><span class="unidad">macho</span></div></div></div>
+                        <div class="crisis-card"><div class="crisis-card-header"><span class="icono">🥩</span><span class="titulo">Producción</span></div><div class="crisis-card-body">
+                            <div class="requisito-item principal"><span class="valor">${resultado.carneDiariaKg}</span><span class="unidad">kg/día</span></div>
+                            <div class="requisito-item"><span class="valor">${resultado.animalesParaReserva}</span><span class="unidad">animales para ${config.diasReserva} días</span></div></div></div>
+                        <div class="crisis-card"><div class="crisis-card-header"><span class="icono">⏱️</span><span class="titulo">Tiempo</span></div><div class="crisis-card-body">
+                            <div class="requisito-item principal"><span class="valor">~${resultado.tiempoEstablecimiento.meses}</span><span class="unidad">meses para producción estable</span></div></div></div>
+                    </div></div>`;
+            }
+        };
+
+        // ═══════════════════════════════════════════════════════════════════════════
+        // PARTE 5: MÓDULO DE REGISTROS
+        // ═══════════════════════════════════════════════════════════════════════════
+
+        const RegistrosController = {
+            estado: { subTabActivo: 'dashboard' },
+            init: function() {
+                this.renderizarContenido();
+                this.actualizarDashboard();
+            },
+            renderizarContenido: function() {
+                const container = document.getElementById('content-registros');
+                if (!container) return;
+                container.innerHTML = `<div class="sub-tabs">
+                        <button class="sub-tab active" data-subtab="dashboard" onclick="RegistrosController.cambiarSubTab('dashboard')">📊 Dashboard</button>
+                        <button class="sub-tab" data-subtab="registro" onclick="RegistrosController.cambiarSubTab('registro')">📝 Registro Diario</button>
+                        <button class="sub-tab" data-subtab="analisis" onclick="RegistrosController.cambiarSubTab('analisis')">📈 Análisis</button>
+                        <button class="sub-tab" data-subtab="plantillas" onclick="RegistrosController.cambiarSubTab('plantillas')">📋 Plantillas</button>
+                        <button class="sub-tab" data-subtab="exportar" onclick="RegistrosController.cambiarSubTab('exportar')">📥 Exportar</button>
+                    </div>
+                    <div class="sub-content-container">
+                        <div id="subcontent-dashboard" class="sub-content active"></div>
+                        <div id="subcontent-registro" class="sub-content"></div>
+                        <div id="subcontent-analisis" class="sub-content"></div>
+                        <div id="subcontent-plantillas" class="sub-content"></div>
+                        <div id="subcontent-exportar" class="sub-content"></div>
+                    </div>`;
+                this.renderizarDashboard();
+                this.renderizarRegistroDiario();
+                this.renderizarAnalisis();
+                this.renderizarPlantillas();
+                this.renderizarExportar();
+            },
+            cambiarSubTab: function(subtab) {
+                this.estado.subTabActivo = subtab;
+                document.querySelectorAll('#content-registros .sub-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.subtab === subtab));
+                document.querySelectorAll('#content-registros .sub-content').forEach(content => content.classList.toggle('active', content.id === `subcontent-${subtab}`));
+                if (subtab === 'dashboard') this.actualizarDashboard();
+                if (subtab === 'analisis') this.actualizarAnalisis();
+            },
+            obtenerRegistros: function(tipo = 'todos') {
+                const tipos = ['animales', 'reproducciones', 'sacrificios', 'salud', 'estiercol', 'alimentacion'];
+                let registros = {};
+                if (tipo === 'todos') {
+                    tipos.forEach(t => { registros[t] = Storage.load('registros', t) || []; });
+                } else {
+                    registros[tipo] = Storage.load('registros', tipo) || [];
+                }
+                return registros;
+            },
+            guardarRegistro: function(tipo, registro) {
+                const registros = Storage.load('registros', tipo) || [];
+                registro.id = registro.id || Utils.generarID();
+                registro.fechaModificacion = new Date().toISOString();
+                const indice = registros.findIndex(r => r.id === registro.id);
+                if (indice >= 0) {
+                    registros[indice] = registro;
+                } else {
+                    registro.fechaCreacion = new Date().toISOString();
+                    registros.push(registro);
+                }
+                Storage.save('registros', tipo, registros);
+                return registro;
+            },
+            eliminarRegistro: function(tipo, id) {
+                const registros = Storage.load('registros', tipo) || [];
+                Storage.save('registros', tipo, registros.filter(r => r.id !== id));
+            },
+            calcularEstadisticas: function() {
+                const registros = this.obtenerRegistros();
+                const esMesActual = (fecha) => {
+                    if (!fecha) return false;
+                    const d = new Date(fecha); const ahora = new Date();
+                    return d.getMonth() === ahora.getMonth() && d.getFullYear() === ahora.getFullYear();
+                };
+                const contarMes = (regs, campoFecha) => (regs || []).filter(r => esMesActual(r[campoFecha])).length;
+                const sumarMes = (regs, campo, campoFecha) => (regs || []).filter(r => esMesActual(r[campoFecha])).reduce((s, r) => s + (parseFloat(r[campo]) || 0), 0);
+                
+                const hembrasActivas = (registros.animales || []).filter(a => a.tipo === 'hembra' && a.estado === 'activo').length;
+                const partosEsteMes = contarMes(registros.reproducciones, 'fechaParto');
+
+                return {
+                    totalAnimales: (registros.animales || []).length,
+                    hembrasActivas: hembrasActivas,
+                    kgCarneEsteMes: sumarMes(registros.sacrificios, 'pesoCanal', 'fecha'),
+                    partosEsteMes: partosEsteMes,
+                    tasaSupervivencia: this.calcularTasaSupervivencia(registros.reproducciones),
+                    eficienciaReproductiva: hembrasActivas > 0 ? (partosEsteMes / hembrasActivas * 100).toFixed(1) : 0
+                };
+            },
+            calcularTasaSupervivencia: function(reproducciones) {
+                const conDatos = (reproducciones || []).filter(r => r.gazaposNacidos && r.gazaposDestetados);
+                if (conDatos.length === 0) return 0;
+                const totalNacidos = conDatos.reduce((s, r) => s + parseInt(r.gazaposNacidos), 0);
+                const totalDestetados = conDatos.reduce((s, r) => s + parseInt(r.gazaposDestetados), 0);
+                return totalNacidos > 0 ? ((totalDestetados / totalNacidos) * 100).toFixed(1) : 0;
+            },
+            renderizarDashboard: function() {
+                const container = document.getElementById('subcontent-dashboard');
+                if (!container) return;
+                container.innerHTML = `<div class="dashboard-container"><div class="dashboard-header"><h3>📊 Dashboard</h3><button class="btn btn-sm" onclick="RegistrosController.actualizarDashboard()">🔄 Actualizar</button></div>
+                    <div id="kpisContainer" class="kpis-grid"></div><div id="cardActividad" class="dashboard-card full-width"><h4>📋 Actividad Reciente</h4><div class="card-content" id="contenidoActividad"></div></div></div>`;
+            },
+            actualizarDashboard: function() {
+                const stats = this.calcularEstadisticas();
+                const kpisContainer = document.getElementById('kpisContainer');
+                if(kpisContainer) {
+                    kpisContainer.innerHTML = `
+                        <div class="kpi-card"><div class="kpi-icono">🐇</div><div class="kpi-contenido"><span class="kpi-valor">${stats.totalAnimales}</span><span class="kpi-etiqueta">Total Animales</span></div></div>
+                        <div class="kpi-card"><div class="kpi-icono">🥩</div><div class="kpi-contenido"><span class="kpi-valor">${stats.kgCarneEsteMes.toFixed(1)}</span><span class="kpi-etiqueta">kg Carne/Mes</span></div></div>
+                        <div class="kpi-card"><div class="kpi-icono">🔄</div><div class="kpi-contenido"><span class="kpi-valor">${stats.partosEsteMes}</span><span class="kpi-etiqueta">Partos/Mes</span></div></div>
+                        <div class="kpi-card"><div class="kpi-icono">📈</div><div class="kpi-contenido"><span class="kpi-valor">${stats.tasaSupervivencia}%</span><span class="kpi-etiqueta">Supervivencia</span></div></div>
+                    `;
+                }
+            },
+            renderizarRegistroDiario: function() {
+                const container = document.getElementById('subcontent-registro');
+                if (!container) return;
+                container.innerHTML = `<div class="registro-container"><h3>📝 Registro Diario</h3><div class="tipo-registro-selector">
+                        <button class="tipo-btn active" data-tipo="animales" onclick="RegistrosController.mostrarFormulario('animales')">🐇 Animales</button>
+                        <button class="tipo-btn" data-tipo="reproducciones" onclick="RegistrosController.mostrarFormulario('reproducciones')">🔄 Reproducción</button>
+                        <button class="tipo-btn" data-tipo="sacrificios" onclick="RegistrosController.mostrarFormulario('sacrificios')">🔪 Sacrificios</button>
+                    </div><div id="areaFormularioRegistro" class="formulario-registro-container"></div>
+                    <div id="listaRegistrosRecientes" class="registros-recientes-container"></div></div>`;
+                this.mostrarFormulario('animales');
+            },
+            mostrarFormulario: function(tipo) {
+                document.querySelectorAll('.tipo-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tipo === tipo));
+                const container = document.getElementById('areaFormularioRegistro');
+                const formularios = {
+                    animales: `<h4>🐇 Registrar Animal</h4><form id="formAnimales" class="form-registro" onsubmit="return RegistrosController.guardarFormulario('animales', event)"><div class="form-grid"><div class="form-group"><label>ID*</label><input name="identificador" required></div><div class="form-group"><label>Tipo*</label><select name="tipo" required><option value="hembra">Hembra</option><option value="macho">Macho</option><option value="gazapo">Gazapo</option></select></div><div class="form-group"><label>Fecha Nacimiento</label><input type="date" name="fechaNacimiento"></div><div class="form-group"><label>Estado</label><select name="estado"><option value="activo">Activo</option><option value="baja">Baja</option></select></div></div><div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar</button></div></form>`,
+                    reproducciones: `<h4>🔄 Registrar Reproducción</h4><form id="formReproducciones" class="form-registro" onsubmit="return RegistrosController.guardarFormulario('reproducciones', event)"><div class="form-grid"><div class="form-group"><label>ID Hembra*</label><input name="idHembra" required></div><div class="form-group"><label>Fecha Monta*</label><input type="date" name="fechaMonta" value="${Utils.fechaActual()}" required></div><div class="form-group"><label>Fecha Parto</label><input type="date" name="fechaParto"></div><div class="form-group"><label># Nacidos</label><input type="number" name="gazaposNacidos"></div><div class="form-group"><label># Destetados</label><input type="number" name="gazaposDestetados"></div></div><div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar</button></div></form>`,
+                    sacrificios: `<h4>🔪 Registrar Sacrificio</h4><form id="formSacrificios" class="form-registro" onsubmit="return RegistrosController.guardarFormulario('sacrificios', event)"><div class="form-grid"><div class="form-group"><label>Fecha*</label><input type="date" name="fecha" value="${Utils.fechaActual()}" required></div><div class="form-group"><label>Cantidad*</label><input type="number" name="cantidad" value="1" required></div><div class="form-group"><label>Peso Canal (kg)*</label><input type="number" name="pesoCanal" step="0.1" required></div></div><div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar</button></div></form>`
+                };
+                container.innerHTML = formularios[tipo];
+                this.cargarRegistrosRecientes(tipo);
+            },
+            guardarFormulario: function(tipo, event) {
+                event.preventDefault();
+                const form = event.target;
+                const formData = new FormData(form);
+                const datos = {};
+                formData.forEach((valor, clave) => { datos[clave] = valor; });
+                this.guardarRegistro(tipo, datos);
+                Utils.mostrarNotificacion('Registro guardado', 'success');
+                form.reset();
+                this.cargarRegistrosRecientes(tipo);
+                this.actualizarDashboard();
+                return false;
+            },
+            cargarRegistrosRecientes: function(tipo) {
+                const container = document.getElementById('listaRegistrosRecientes');
+                if (!container) return;
+                const registros = (Storage.load('registros', tipo) || []).slice(-5).reverse();
+                container.innerHTML = `<h4>📋 Últimos Registros</h4>${registros.length > 0 ? `
+                    <table class="tabla-registros"><tbody>${registros.map(r => `<tr>
+                    <td>${this.resumenRegistro(tipo, r)}</td><td class="acciones"><button class="btn-icono btn-peligro" onclick="RegistrosController.confirmarEliminar('${tipo}', '${r.id}')">🗑️</button></td></tr>`).join('')}</tbody></table>`
+                    : '<p class="sin-datos">Sin registros</p>'}`;
+            },
+            resumenRegistro: function(tipo, registro) {
+                switch(tipo) {
+                    case 'animales': return `${registro.identificador} (${registro.tipo})`;
+                    case 'reproducciones': return `${registro.idHembra} - Monta: ${registro.fechaMonta}`;
+                    case 'sacrificios': return `${registro.fecha} - ${registro.cantidad} x ${registro.pesoCanal}kg`;
+                    default: return JSON.stringify(registro).substring(0, 30);
+                }
+            },
+            confirmarEliminar: function(tipo, id) {
+                if (confirm('¿Eliminar este registro?')) {
+                    this.eliminarRegistro(tipo, id);
+                    this.cargarRegistrosRecientes(tipo);
+                    this.actualizarDashboard();
+                    Utils.mostrarNotificacion('Registro eliminado', 'success');
+                }
+            },
+            renderizarAnalisis: function(){},
+            actualizarAnalisis: function(){},
+            renderizarPlantillas: function(){},
+            renderizarExportar: function(){}
+        };
+
+        // ═══════════════════════════════════════════════════════════════════════════
+        // PARTE 6: SINCRONIZACIÓN Y CONTROLADOR PRINCIPAL
+        // ═══════════════════════════════════════════════════════════════════════════
+
+        const SincronizacionController = {
+            estado: { modoActivo: 'simulacion' },
+            init: function() {
+                this.renderizarContenido();
+            },
+            renderizarContenido: function() {
+                const container = document.getElementById('content-sincronizacion');
+                if (!container) return;
+                container.innerHTML = `<h3>🔗 Panel de Sincronización</h3><p>Próximamente disponible.</p>`;
+            }
+        };
+
+        const AppController = {
+            estado: { tabActivo: 'simulador' },
+            init: function() {
+                this.cambiarTab(this.estado.tabActivo, true);
+            },
+            cambiarTab: function(tab, forceInit = false) {
+                this.estado.tabActivo = tab;
+                document.querySelectorAll('.main-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+                document.querySelectorAll('.main-content').forEach(content => content.classList.toggle('active', content.id === `content-${tab}`));
+                this.inicializarModuloSiNecesario(tab, forceInit);
+                Storage.save('config', 'appState', this.estado);
+            },
+            inicializarModuloSiNecesario: function(tab, force = false) {
+                switch(tab) {
+                    case 'simulador': if (!SimuladorController.estado.initialized || force) SimuladorController.init(); break;
+                    case 'registros': if (!RegistrosController.estado.initialized || force) RegistrosController.init(); break;
+                    case 'sincronizacion': if (!SincronizacionController.estado.initialized || force) SincronizacionController.init(); break;
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            AppController.init();
+        });
+        
+    </script>
+</body>
+</html>

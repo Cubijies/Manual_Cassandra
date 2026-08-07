@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .sec-lbl{font-size:12px;font-weight:bold;fill:#FBF7EA;letter-spacing:0.5px}
+      .nota{font-size:9px;fill:#5C6770;font-style:italic}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">ESTRUCTURA DE COLUMNA COMUNITARIA</text>
+  <text x="40" y="74" class="subtit">NPE-14.16.2 · IMG-01 · 🔴 VITAL · Vanguardia · Núcleo vulnerable · Retaguardia</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ VISTA CENITAL (arriba) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="1020" height="280" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="1020" height="26" fill="#2C3338"/>
+    <text x="510" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#FBF7EA">VISTA CENITAL · COLUMNA EN MOVIMIENTO →</text>
+
+    <!-- senda -->
+    <rect x="40" y="120" width="940" height="80" fill="#C9B98E" stroke="#8B6F47" stroke-width="1.5"/>
+    <path d="M 40 160 L 980 160" stroke="#A89070" stroke-width="0.8" stroke-dasharray="4,4"/>
+    
+    <!-- vegetación bordes -->
+    <g fill="#82E0AA" opacity="0.5">
+      <ellipse cx="100" cy="80" rx="30" ry="15"/>
+      <ellipse cx="300" cy="80" rx="35" ry="15"/>
+      <ellipse cx="500" cy="80" rx="30" ry="15"/>
+      <ellipse cx="700" cy="80" rx="35" ry="15"/>
+      <ellipse cx="900" cy="80" rx="30" ry="15"/>
+      <ellipse cx="200" cy="240" rx="35" ry="15"/>
+      <ellipse cx="450" cy="240" rx="30" ry="15"/>
+      <ellipse cx="650" cy="240" rx="35" ry="15"/>
+      <ellipse cx="880" cy="240" rx="30" ry="15"/>
+    </g>
+
+    <!-- ====== VANGUARDIA (izquierda) ====== -->
+    <g transform="translate(110,160)">
+      <!-- zona vanguardia -->
+      <rect x="-50" y="-50" width="120" height="100" fill="#82E0AA" opacity="0.25" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="10" y="-58" text-anchor="middle" class="sec-lbl" fill="#1E8449">VANGUARDIA</text>
+      <!-- guía con palo y silbato -->
+      <g transform="translate(0,0)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="8" y1="0" x2="20" y2="-15" stroke="#5C3317" stroke-width="2"/>
+      </g>
+      <!-- segundo guía -->
+      <g transform="translate(40,5)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+      <!-- flecha avance -->
+      <g transform="translate(80,0)">
+        <line x1="0" y1="0" x2="20" y2="0" stroke="#1E8449" stroke-width="2.5"/>
+        <polygon points="18,-4 24,0 18,4" fill="#1E8449"/>
+      </g>
+    </g>
+
+    <!-- ====== CUERPO PRINCIPAL ====== -->
+    <g transform="translate(280,160)">
+      <rect x="-50" y="-50" width="130" height="100" fill="#85C1E9" opacity="0.25" stroke="#2874A6" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="15" y="-58" text-anchor="middle" class="sec-lbl" fill="#2874A6">CUERPO 1</text>
+      <!-- adultos con carga -->
+      <g transform="translate(-30,0)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.2"/>
+        <rect x="-5" y="-3" width="10" height="10" fill="#5C3317" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <g transform="translate(0,5)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#8E44AD" stroke="#2C3338" stroke-width="1.2"/>
+        <rect x="-5" y="-3" width="10" height="10" fill="#5C3317" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <g transform="translate(30,-2)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+        <rect x="-5" y="-3" width="10" height="10" fill="#A93226" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <g transform="translate(60,3)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#5D6D7E" stroke="#2C3338" stroke-width="1.2"/>
+        <rect x="-5" y="-3" width="10" height="10" fill="#5C3317" stroke="#2C3338" stroke-width="1"/>
+      </g>
+    </g>
+
+    <!-- ====== NÚCLEO DE VULNERABLES (centro) ====== -->
+    <g transform="translate(500,160)">
+      <rect x="-70" y="-50" width="180" height="100" fill="#F1C40F" opacity="0.3" stroke="#B9770E" stroke-width="2.5"/>
+      <text x="20" y="-58" text-anchor="middle" class="sec-lbl" fill="#B9770E">★ NÚCLEO VULNERABLE ★</text>
+      
+      <!-- niño con cuidador -->
+      <g transform="translate(-50,0)">
+        <!-- cuidador adulto -->
+        <circle cx="0" cy="0" r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- niño -->
+        <circle cx="12" cy="3" r="4" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+        <path d="M 8 7 L 7 18 L 17 18 L 16 7 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1"/>
+        <!-- linea unión (mano) -->
+        <line x1="3" y1="5" x2="9" y2="6" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      
+      <!-- anciano con bastón -->
+      <g transform="translate(-15,2)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -8 -8 q 8 -2 16 0" fill="none" stroke="#FBF7EA" stroke-width="3"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+        <line x1="6" y1="0" x2="10" y2="22" stroke="#5C3317" stroke-width="2"/>
+      </g>
+      
+      <!-- herido asistido por adulto -->
+      <g transform="translate(20,0)">
+        <!-- adulto asistente -->
+        <circle cx="0" cy="0" r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- herido -->
+        <circle cx="15" cy="2" r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <line x1="8" y1="-3" x2="22" y2="-3" stroke="#B83227" stroke-width="3"/>
+        <line x1="8" y1="-3" x2="22" y2="-3" stroke="#FBF7EA" stroke-width="1" stroke-dasharray="2,2"/>
+        <path d="M 8 7 L 7 22 L 22 22 L 23 7 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- línea de apoyo -->
+        <line x1="5" y1="0" x2="11" y2="2" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+      
+      <!-- embarazada -->
+      <g transform="translate(55,1)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -8 5 q 8 5 16 0 L 8 22 L -8 22 Z" fill="#A569BD" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <!-- cuidador embarazada -->
+      <g transform="translate(75,5)">
+        <circle r="5" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+        <path d="M -6 4 L -7 18 L 7 18 L 6 4 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1"/>
+      </g>
+    </g>
+
+    <!-- ====== CUERPO PRINCIPAL 2 ====== -->
+    <g transform="translate(720,160)">
+      <rect x="-50" y="-50" width="120" height="100" fill="#85C1E9" opacity="0.25" stroke="#2874A6" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="10" y="-58" text-anchor="middle" class="sec-lbl" fill="#2874A6">CUERPO 2</text>
+      <g transform="translate(-30,0)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#7E5109" stroke="#2C3338" stroke-width="1.2"/>
+        <rect x="-5" y="-3" width="10" height="10" fill="#5C3317" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <g transform="translate(0,3)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#5D6D7E" stroke="#2C3338" stroke-width="1.2"/>
+        <rect x="-5" y="-3" width="10" height="10" fill="#A9D8E8" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <g transform="translate(30,-2)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.2"/>
+        <rect x="-5" y="-3" width="10" height="10" fill="#5C3317" stroke="#2C3338" stroke-width="1"/>
+      </g>
+    </g>
+
+    <!-- ====== RETAGUARDIA ====== -->
+    <g transform="translate(900,160)">
+      <rect x="-50" y="-50" width="110" height="100" fill="#F5C6C0" opacity="0.4" stroke="#B83227" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="5" y="-58" text-anchor="middle" class="sec-lbl" fill="#B83227">RETAGUARDIA</text>
+      <g transform="translate(0,0)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#7F2A22" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(40,5)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#B83227" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+      <!-- mirada atrás -->
+      <g transform="translate(50,-15)">
+        <text x="0" y="0" font-size="14" fill="#B83227">👁</text>
+      </g>
+    </g>
+
+    <!-- flecha avance gigante en el cielo -->
+    <g transform="translate(510,55)">
+      <line x1="-440" y1="0" x2="430" y2="0" stroke="#2C3338" stroke-width="2" stroke-dasharray="8,5" opacity="0.5"/>
+      <polygon points="425,-7 445,0 425,7" fill="#2C3338" opacity="0.7"/>
+      <text x="0" y="-5" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338" opacity="0.7">SENTIDO DE LA MARCHA</text>
+    </g>
+  </g>
+
+  <!-- ============ ESTRUCTURA LINEAL (abajo) ============ -->
+  <g transform="translate(40,410)">
+    <rect width="1020" height="200" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="1020" height="26" fill="#34495E"/>
+    <text x="510" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#FBF7EA">DIAGRAMA FUNCIONAL · ROLES POR POSICIÓN</text>
+
+    <!-- línea horizontal de cajas -->
+    <g transform="translate(0,50)">
+      <!-- conectores entre cajas -->
+      <line x1="160" y1="55" x2="220" y2="55" stroke="#2C3338" stroke-width="2"/>
+      <polygon points="218,50 230,55 218,60" fill="#2C3338"/>
+      <line x1="380" y1="55" x2="440" y2="55" stroke="#2C3338" stroke-width="2"/>
+      <polygon points="438,50 450,55 438,60" fill="#2C3338"/>
+      <line x1="640" y1="55" x2="700" y2="55" stroke="#2C3338" stroke-width="2"/>
+      <polygon points="698,50 710,55 698,60" fill="#2C3338"/>
+      <line x1="860" y1="55" x2="920" y2="55" stroke="#2C3338" stroke-width="2"/>
+      <polygon points="918,50 930,55 918,60" fill="#2C3338"/>
+
+      <!-- caja vanguardia -->
+      <g transform="translate(20,15)">
+        <rect width="140" height="80" fill="#D5F0DE" stroke="#1E8449" stroke-width="2"/>
+        <rect width="140" height="22" fill="#1E8449"/>
+        <text x="70" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">VANGUARDIA</text>
+        <text x="70" y="38" text-anchor="middle" font-size="10" fill="#2C3338" font-weight="bold">Guía + 2 adultos</text>
+        <text x="70" y="52" text-anchor="middle" font-size="9" fill="#5C6770">Lee ruta · señala riesgos</text>
+        <text x="70" y="65" text-anchor="middle" font-size="9" fill="#5C6770">Marca paso · visible</text>
+      </g>
+
+      <!-- caja cuerpo 1 -->
+      <g transform="translate(230,15)">
+        <rect width="150" height="80" fill="#D6EAF8" stroke="#2874A6" stroke-width="2"/>
+        <rect width="150" height="22" fill="#2874A6"/>
+        <text x="75" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">CUERPO 1</text>
+        <text x="75" y="38" text-anchor="middle" font-size="10" fill="#2C3338" font-weight="bold">Carga crítica</text>
+        <text x="75" y="52" text-anchor="middle" font-size="9" fill="#5C6770">Agua · alimento · botiquín</text>
+        <text x="75" y="65" text-anchor="middle" font-size="9" fill="#5C6770">Distribuida, no en uno solo</text>
+      </g>
+
+      <!-- caja NÚCLEO -->
+      <g transform="translate(450,5)">
+        <rect width="190" height="100" fill="#FDF2E9" stroke="#B9770E" stroke-width="3"/>
+        <rect width="190" height="22" fill="#B9770E"/>
+        <text x="95" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">★ NÚCLEO VULNERABLE</text>
+        <text x="95" y="40" text-anchor="middle" font-size="11" fill="#2C3338" font-weight="bold">Niños · ancianos</text>
+        <text x="95" y="55" text-anchor="middle" font-size="11" fill="#2C3338" font-weight="bold">Embarazadas · heridos</text>
+        <text x="95" y="74" text-anchor="middle" font-size="9" fill="#B9770E" font-weight="bold">Cada uno con CUIDADOR asignado</text>
+        <text x="95" y="88" text-anchor="middle" font-size="9" fill="#5C6770">Ritmo del más lento</text>
+      </g>
+
+      <!-- caja cuerpo 2 -->
+      <g transform="translate(710,15)">
+        <rect width="150" height="80" fill="#D6EAF8" stroke="#2874A6" stroke-width="2"/>
+        <rect width="150" height="22" fill="#2874A6"/>
+        <text x="75" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">CUERPO 2</text>
+        <text x="75" y="38" text-anchor="middle" font-size="10" fill="#2C3338" font-weight="bold">Refuerzo + carga</text>
+        <text x="75" y="52" text-anchor="middle" font-size="9" fill="#5C6770">Reserva · herramientas</text>
+        <text x="75" y="65" text-anchor="middle" font-size="9" fill="#5C6770">Apoya a núcleo si flaquea</text>
+      </g>
+
+      <!-- caja retaguardia -->
+      <g transform="translate(930,15)">
+        <rect width="80" height="80" fill="#F5C6C0" stroke="#B83227" stroke-width="2"/>
+        <rect width="80" height="22" fill="#B83227"/>
+        <text x="40" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">RETAGUARDIA</text>
+        <text x="40" y="38" text-anchor="middle" font-size="9" fill="#2C3338" font-weight="bold">2 adultos</text>
+        <text x="40" y="52" text-anchor="middle" font-size="9" fill="#5C6770">No abandona</text>
+        <text x="40" y="65" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">Cuenta hacia</text>
+        <text x="40" y="76" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">atrás</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ REGLAS BANDA INFERIOR ============ -->
+  <g transform="translate(40,625)">
+    <rect width="1020" height="60" fill="#2C3338"/>
+    <text x="510" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#FBF7EA">★ VANGUARDIA VISIBLE · VULNERABLES AL CENTRO · CARGA DISTRIBUIDA · RETAGUARDIA NO ABANDONA ★</text>
+    <text x="510" y="44" text-anchor="middle" font-size="10" fill="#D9CFB4" font-style="italic">Una columna que pierde la retaguardia, pierde al primer rezagado en silencio</text>
+  </g>
+</svg>

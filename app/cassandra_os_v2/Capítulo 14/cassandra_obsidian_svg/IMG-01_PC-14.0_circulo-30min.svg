@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .accion{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CÍRCULO OPERATIVO · PRIMEROS 30 MINUTOS</text>
+  <text x="40" y="74" class="subtit">PC-14.0 · IMG-01 · 🔴 VITAL · Cuerpo → Perímetro 20 m → Riesgo 100 m</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ VISTA CENITAL TRES CÍRCULOS ============ -->
+  <g transform="translate(40,110)">
+    <rect width="760" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="760" height="28" fill="#2C3338"/>
+    <text x="380" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">VISTA CENITAL · TERRENO ECUATORIANO MIXTO</text>
+
+    <rect y="28" width="760" height="552" fill="#E8DCB0"/>
+
+    <!-- elementos perceptibles del paisaje (en círculo 100m) -->
+    <!-- nube de lluvia (lejos) -->
+    <g transform="translate(120,130)">
+      <ellipse cx="0" cy="0" rx="40" ry="14" fill="#7F8C8D" opacity="0.7"/>
+      <ellipse cx="20" cy="-5" rx="35" ry="12" fill="#95A5A6" opacity="0.7"/>
+      <line x1="-15" y1="14" x2="-18" y2="28" stroke="#5DADE2" stroke-width="1.5"/>
+      <line x1="0" y1="14" x2="-3" y2="28" stroke="#5DADE2" stroke-width="1.5"/>
+      <line x1="15" y1="14" x2="12" y2="28" stroke="#5DADE2" stroke-width="1.5"/>
+      <text x="0" y="-25" font-size="10" font-weight="bold" fill="#5C6770">☁ lluvia ↘</text>
+    </g>
+
+    <!-- árbol muerto -->
+    <g transform="translate(620,180)">
+      <line x1="0" y1="0" x2="-15" y2="-35" stroke="#3D2817" stroke-width="3"/>
+      <line x1="-15" y1="-35" x2="-30" y2="-50" stroke="#3D2817" stroke-width="2"/>
+      <line x1="-15" y1="-35" x2="0" y2="-55" stroke="#3D2817" stroke-width="2"/>
+      <line x1="-15" y1="-35" x2="-25" y2="-25" stroke="#3D2817" stroke-width="2"/>
+      <text x="-15" y="20" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">árbol muerto</text>
+      <text x="-15" y="32" text-anchor="middle" font-size="8" fill="#B83227" font-style="italic">no acampar debajo</text>
+    </g>
+
+    <!-- pendiente / quebrada -->
+    <g transform="translate(630,500)">
+      <path d="M -50 0 L 50 -20 L 50 30 L -50 30 Z" fill="#A89070"/>
+      <line x1="-50" y1="0" x2="50" y2="-20" stroke="#5C3317" stroke-width="2"/>
+      <text x="0" y="-25" text-anchor="middle" font-size="9" font-weight="bold" fill="#5C6770">pendiente</text>
+    </g>
+
+    <!-- agua (charco/río) -->
+    <g transform="translate(140,500)">
+      <ellipse cx="0" cy="0" rx="45" ry="18" fill="#A9D8E8" stroke="#5DADE2" stroke-width="1.5"/>
+      <path d="M -30 -3 q 15 -5 30 0 t 30 0" fill="none" stroke="#5DADE2" stroke-width="1"/>
+      <text x="0" y="-30" text-anchor="middle" font-size="10" font-weight="bold" fill="#2874A6">💧 agua</text>
+    </g>
+
+    <!-- posible refugio (formación rocosa) -->
+    <g transform="translate(180,200)">
+      <path d="M -25 20 q -5 -30 25 -30 q 30 0 25 30 Z" fill="#95A5A6" stroke="#5C6770" stroke-width="2"/>
+      <circle cx="-10" cy="-5" r="6" fill="#1A1A1A"/>
+      <text x="0" y="40" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">refugio rocoso</text>
+    </g>
+
+    <!-- ===== CÍRCULOS CONCÉNTRICOS centrados ===== -->
+    <g transform="translate(380,330)">
+      <!-- C3: Riesgo 100m -->
+      <circle r="240" fill="none" stroke="#B83227" stroke-width="2.5" stroke-dasharray="10,5"/>
+      <rect x="100" y="-260" width="200" height="22" fill="#B83227"/>
+      <text x="200" y="-244" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3 · RIESGO 100 m</text>
+      
+      <!-- C2: Perímetro 20m -->
+      <circle r="130" fill="#FCF3CF" opacity="0.4" stroke="#B9770E" stroke-width="2.5" stroke-dasharray="6,4"/>
+      <rect x="40" y="-148" width="170" height="20" fill="#B9770E"/>
+      <text x="125" y="-133" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">2 · PERÍMETRO 20 m</text>
+
+      <!-- C1: Cuerpo -->
+      <circle r="55" fill="#D5F0DE" opacity="0.6" stroke="#1E8449" stroke-width="3"/>
+      <rect x="-50" y="-78" width="100" height="20" fill="#1E8449"/>
+      <text x="0" y="-63" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">1 · CUERPO</text>
+
+      <!-- ===== PERSONA EN EL CENTRO ===== -->
+      <g>
+        <!-- sombra -->
+        <ellipse cx="0" cy="30" rx="22" ry="6" fill="#5C3317" opacity="0.4"/>
+        <!-- cuerpo -->
+        <ellipse cx="0" cy="0" rx="12" ry="20" fill="#1E5A2E" stroke="#2C3338" stroke-width="2"/>
+        <!-- cabeza -->
+        <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+        <!-- brazos en cruz para "respira/evalúa" -->
+        <line x1="-12" y1="-8" x2="-25" y2="0" stroke="#1E5A2E" stroke-width="5" stroke-linecap="round"/>
+        <line x1="12" y1="-8" x2="25" y2="0" stroke="#1E5A2E" stroke-width="5" stroke-linecap="round"/>
+        <!-- piernas -->
+        <line x1="-4" y1="18" x2="-7" y2="35" stroke="#34495E" stroke-width="5" stroke-linecap="round"/>
+        <line x1="4" y1="18" x2="7" y2="35" stroke="#34495E" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- ===== ACCIONES distribuidas en los círculos ===== -->
+      <!-- Círculo 1: Cuerpo -->
+      <g>
+        <!-- Respira (arriba) -->
+        <g transform="translate(0,-45)">
+          <circle r="13" fill="#1E8449" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="14" fill="#FBF7EA">💨</text>
+        </g>
+        <text x="0" y="-100" text-anchor="middle" class="accion" fill="#1E8449">RESPIRA</text>
+
+        <!-- Evalúa cuerpo (izq) -->
+        <g transform="translate(-40,0)">
+          <circle r="13" fill="#1E8449" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="13" fill="#FBF7EA">+</text>
+        </g>
+        <text x="-75" y="-5" text-anchor="end" class="accion" fill="#1E8449">EVALÚA</text>
+        <text x="-75" y="7" text-anchor="end" font-size="10" fill="#1E8449">CUERPO</text>
+      </g>
+
+      <!-- Círculo 2: Perímetro 20m -->
+      <g>
+        <!-- Busca agua (lado izq) -->
+        <g transform="translate(-95,-50)">
+          <circle r="14" fill="#2874A6" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="12" fill="#FBF7EA">💧</text>
+        </g>
+        <text x="-130" y="-58" text-anchor="end" class="accion" fill="#2874A6">BUSCA</text>
+        <text x="-130" y="-46" text-anchor="end" font-size="10" fill="#2874A6">AGUA</text>
+
+        <!-- Marca retorno (lado derecho perímetro) -->
+        <g transform="translate(95,-50)">
+          <circle r="14" fill="#B9770E" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="14" font-weight="bold" fill="#FBF7EA">↩</text>
+        </g>
+        <text x="130" y="-58" text-anchor="start" class="accion" fill="#B9770E">MARCA</text>
+        <text x="130" y="-46" text-anchor="start" font-size="10" fill="#B9770E">RETORNO</text>
+
+        <!-- Evita cauces (abajo izq perímetro) -->
+        <g transform="translate(-95,60)">
+          <circle r="14" fill="#B9770E" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✕</text>
+        </g>
+        <text x="-130" y="55" text-anchor="end" class="accion" fill="#B9770E">EVITA</text>
+        <text x="-130" y="67" text-anchor="end" font-size="10" fill="#B9770E">CAUCES</text>
+
+        <!-- Busca refugio (abajo der perímetro) -->
+        <g transform="translate(95,60)">
+          <circle r="14" fill="#1E8449" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="12" fill="#FBF7EA">⌂</text>
+        </g>
+        <text x="130" y="55" text-anchor="start" class="accion" fill="#1E8449">REFUGIO</text>
+        <text x="130" y="67" text-anchor="start" font-size="10" fill="#1E8449">posible</text>
+      </g>
+
+      <!-- Círculo 3: Riesgo 100m -->
+      <g>
+        <!-- Mira arriba (arriba lejos) -->
+        <g transform="translate(0,-200)">
+          <circle r="15" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="5" text-anchor="middle" font-size="14" fill="#FBF7EA">↑</text>
+        </g>
+        <text x="0" y="-225" text-anchor="middle" class="accion" fill="#B83227">MIRA ARRIBA</text>
+
+        <!-- Lee viento (lateral) -->
+        <g transform="translate(-180,-90)">
+          <circle r="14" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">≋</text>
+        </g>
+        <text x="-180" y="-115" text-anchor="middle" class="accion" fill="#B83227">LEE VIENTO</text>
+
+        <!-- Identifica ruta (lateral der) -->
+        <g transform="translate(180,-90)">
+          <circle r="14" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="13" fill="#FBF7EA">⤴</text>
+        </g>
+        <text x="180" y="-115" text-anchor="middle" class="accion" fill="#B83227">RUTA</text>
+        <text x="180" y="-103" text-anchor="middle" font-size="10" fill="#B83227">DE ESCAPE</text>
+
+        <!-- Detecta peligros (abajo izq) -->
+        <g transform="translate(-180,90)">
+          <circle r="14" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">!</text>
+        </g>
+        <text x="-180" y="120" text-anchor="middle" class="accion" fill="#B83227">DETECTA</text>
+        <text x="-180" y="132" text-anchor="middle" font-size="10" fill="#B83227">peligros</text>
+
+        <!-- Identifica humanos -->
+        <g transform="translate(180,90)">
+          <circle r="14" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+          <text x="0" y="4" text-anchor="middle" font-size="13" fill="#FBF7EA">👁</text>
+        </g>
+        <text x="180" y="120" text-anchor="middle" class="accion" fill="#B83227">¿HUMANOS?</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ SECUENCIA TEMPORAL ============ -->
+  <g transform="translate(820,110)">
+    <rect width="240" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="240" height="28" fill="#34495E"/>
+    <text x="120" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">ORDEN OPERATIVO</text>
+
+    <!-- línea de tiempo vertical -->
+    <line x1="40" y1="60" x2="40" y2="540" stroke="#2C3338" stroke-width="2"/>
+
+    <!-- pasos numerados -->
+    <g transform="translate(40,80)" font-family="Helvetica">
+      <!-- 0 min -->
+      <g>
+        <circle r="14" fill="#1E8449" stroke="#FBF7EA" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">0</text>
+        <text x="25" y="-3" font-size="11" font-weight="bold" fill="#2C3338">RESPIRA · 30 seg</text>
+        <text x="25" y="10" font-size="9" fill="#5C6770">No reacciones. Inhala.</text>
+      </g>
+
+      <g transform="translate(0,55)">
+        <circle r="14" fill="#1E8449" stroke="#FBF7EA" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1'</text>
+        <text x="25" y="-3" font-size="11" font-weight="bold" fill="#2C3338">EVALÚA CUERPO</text>
+        <text x="25" y="10" font-size="9" fill="#5C6770">Sangre, dolor, fractura</text>
+      </g>
+
+      <g transform="translate(0,110)">
+        <circle r="14" fill="#B9770E" stroke="#FBF7EA" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3'</text>
+        <text x="25" y="-3" font-size="11" font-weight="bold" fill="#2C3338">PERÍMETRO 20 m</text>
+        <text x="25" y="10" font-size="9" fill="#5C6770">Agua, refugio, retorno</text>
+      </g>
+
+      <g transform="translate(0,165)">
+        <circle r="14" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">10'</text>
+        <text x="25" y="-3" font-size="11" font-weight="bold" fill="#2C3338">RIESGO 100 m</text>
+        <text x="25" y="10" font-size="9" fill="#5C6770">Pendiente, viento, ruta</text>
+      </g>
+
+      <g transform="translate(0,220)">
+        <circle r="14" fill="#34495E" stroke="#FBF7EA" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">15'</text>
+        <text x="25" y="-3" font-size="11" font-weight="bold" fill="#2C3338">DECIDE</text>
+        <text x="25" y="10" font-size="9" fill="#5C6770">Quedarme · moverme</text>
+      </g>
+
+      <g transform="translate(0,275)">
+        <circle r="14" fill="#5C3317" stroke="#FBF7EA" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">30'</text>
+        <text x="25" y="-3" font-size="11" font-weight="bold" fill="#2C3338">PRIMERA ACCIÓN</text>
+        <text x="25" y="10" font-size="9" fill="#5C6770">Refugio, marca, agua</text>
+      </g>
+    </g>
+
+    <!-- regla -->
+    <g transform="translate(20,400)">
+      <rect width="200" height="150" fill="#FDF2E9" stroke="#B9770E" stroke-width="1.5"/>
+      <text x="100" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">★ ERROR LETAL</text>
+      <line x1="10" y1="28" x2="190" y2="28" stroke="#B9770E" stroke-width="0.5"/>
+      <text x="100" y="46" text-anchor="middle" font-size="10" fill="#B83227" font-weight="bold">MOVERSE ANTES DE LEER</text>
+      <line x1="10" y1="55" x2="190" y2="55" stroke="#B9770E" stroke-width="0.3" stroke-dasharray="2,2"/>
+      <text x="10" y="74" font-size="9" fill="#2C3338">▸ Caminar por cauce</text>
+      <text x="10" y="88" font-size="9" fill="#2C3338">▸ Bajar pendiente sin ver</text>
+      <text x="10" y="102" font-size="9" fill="#2C3338">▸ Acampar bajo árbol muerto</text>
+      <text x="10" y="116" font-size="9" fill="#2C3338">▸ Beber sin reconocer fuente</text>
+      <text x="100" y="138" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">El orden salva la vida</text>
+    </g>
+  </g>
+</svg>

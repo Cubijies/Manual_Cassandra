@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Secado de Bayas y Cuero de Frutas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* Banner de Aviso */
+        .warning-banner {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 5px solid #c92a2a;
+        }
+
+        .warning-banner h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .warning-banner p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .warning-banner .icon {
+            font-size: 4em;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* Main Content */
+        .content {
+            padding: 40px;
+        }
+
+        /* Selector de Tipo */
+        .type-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .type-card {
+            padding: 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            text-align: center;
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .type-card.selected {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .type-card.berries {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+        }
+
+        .type-card.leather {
+            background: linear-gradient(135deg, #fab1a0 0%, #ff7675 100%);
+        }
+
+        .type-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .type-card .emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        /* Formulario */
+        .form-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        /* Botones */
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        /* Simulación */
+        .simulation {
+            display: none;
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .simulation.active {
+            display: block;
+        }
+
+        .progress-container {
+            margin: 30px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 40px;
+            background: #e9ecef;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #56ab2f 0%, #a8e063 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            opacity: 0.5;
+            transition: all 0.3s;
+        }
+
+        .timeline-item.active {
+            opacity: 1;
+            background: #e7f5ff;
+            border-left-color: #56ab2f;
+        }
+
+        .timeline-item.completed {
+            opacity: 0.8;
+            background: #d3f9d8;
+            border-left-color: #51cf66;
+        }
+
+        .timeline-time {
+            font-weight: 600;
+            color: #667eea;
+            min-width: 100px;
+            font-size: 1.1em;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-content h4 {
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .timeline-content p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Resultados */
+        .results {
+            background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .results h3 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #2d3436;
+            text-align: center;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .result-card .value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .result-card .label {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        /* Consejos */
+        .tips {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .tips h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .tips ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .tips li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .type-selector {
+                grid-template-columns: 1fr;
+            }
+
+            .warning-banner h1 {
+                font-size: 1.8em;
+            }
+
+            .header h2 {
+                font-size: 1.5em;
+            }
+
+            .timeline-item {
+                flex-direction: column;
+            }
+
+            .timeline-time {
+                margin-bottom: 10px;
+            }
+        }
+
+        /* Alertas */
+        .alert {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid;
+        }
+
+        .alert-danger {
+            background: #ffe3e3;
+            border-color: #ff6b6b;
+            color: #c92a2a;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .alert-success {
+            background: #d3f9d8;
+            border-color: #51cf66;
+            color: #2b8a3e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Banner de Aviso Crítico -->
+        <div class="warning-banner">
+            <div class="icon">⚠️</div>
+            <h1>AVISO IMPORTANTE: PROTOCOLO PARA SUPERVIVENCIA</h1>
+            <p><strong>Este simulador está diseñado para escenarios de emergencia y post-tecnología.</strong></p>
+            <p>El protocolo NPE-6.1.2 es un método probado de conservación de alimentos SIN electricidad, refrigeración ni químicos.</p>
+            <p>En situaciones de crisis, esta habilidad puede ser la diferencia entre nutrición y hambre.</p>
+            <p style="margin-top: 15px; font-size: 1.1em; font-weight: 600;">
+                ⚡ Practique ahora • 📚 Aprenda bien • 🛡️ Esté preparado
+            </p>
+        </div>
+
+        <!-- Aviso de Protocolo Completo -->
+        <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 25px; text-align: center; border-bottom: 4px solid #0891b2;">
+            <h2 style="font-size: 1.8em; margin-bottom: 15px;">📚 ANTES DE COMENZAR: LEA EL PROTOCOLO COMPLETO</h2>
+            <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; margin: 15px auto; max-width: 900px; backdrop-filter: blur(10px);">
+                <p style="font-size: 1.2em; margin-bottom: 10px; font-weight: 600;">
+                    ⚠️ ESTE SIMULADOR ES SOLO UNA HERRAMIENTA DE PRÁCTICA
+                </p>
+                <p style="font-size: 1.1em; line-height: 1.6; margin-bottom: 15px;">
+                    Para realizar el proceso real de secado, debe consultar el documento completo:<br>
+                    <strong style="font-size: 1.3em; background: rgba(0,0,0,0.3); padding: 5px 15px; border-radius: 5px; display: inline-block; margin-top: 10px;">
+                        📄 NPE-6.1.2-Protocolo.md
+                    </strong>
+                </p>
+                <div style="text-align: left; max-width: 800px; margin: 20px auto; background: rgba(255,255,255,0.95); color: #1e293b; padding: 20px; border-radius: 10px;">
+                    <h3 style="color: #0891b2; margin-bottom: 15px; font-size: 1.3em;">📋 El Protocolo Completo Incluye:</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0;">✅</span>
+                            <strong>Instrucciones detalladas paso a paso</strong> para cada tipo de fruta
+                        </li>
+                        <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0;">✅</span>
+                            <strong>Medidas de seguridad alimentaria</strong> críticas (prevención de moho)
+                        </li>
+                        <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0;">✅</span>
+                            <strong>Técnicas de preparación específicas</strong> (escaldado, cortes, espesores)
+                        </li>
+                        <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0;">✅</span>
+                            <strong>Construcción de secador solar casero</strong> sin electricidad
+                        </li>
+                        <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0;">✅</span>
+                            <strong>Solución de problemas completa</strong> (troubleshooting)
+                        </li>
+                        <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0;">✅</span>
+                            <strong>Caso práctico real de 8 días</strong> con cronograma detallado
+                        </li>
+                        <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                            <span style="position: absolute; left: 0;">✅</span>
+                            <strong>Almacenamiento y acondicionamiento</strong> para conservación 6-12 meses
+                        </li>
+                    </ul>
+                </div>
+                <p style="font-size: 1.15em; margin-top: 15px; font-weight: 600; background: rgba(239, 68, 68, 0.9); padding: 15px; border-radius: 8px;">
+                    🚨 NO INTENTE el proceso real sin leer el protocolo completo.<br>
+                    El uso incorrecto puede resultar en pérdida de alimentos o riesgos para la salud.
+                </p>
+            </div>
+            <div style="margin-top: 20px; font-size: 1.1em;">
+                <strong>📂 Archivos Necesarios:</strong><br>
+                <span style="background: rgba(255,255,255,0.3); padding: 8px 15px; border-radius: 5px; display: inline-block; margin: 5px;">
+                    📄 NPE-6.1.2-Protocolo.md
+                </span>
+                <span style="background: rgba(255,255,255,0.3); padding: 8px 15px; border-radius: 5px; display: inline-block; margin: 5px;">
+                    🌐 NPE-6.1.2-Simulador.html (este archivo)
+                </span>
+            </div>
+            <p style="margin-top: 15px; font-size: 1em; opacity: 0.9;">
+                💡 <strong>Flujo recomendado:</strong> Lea el protocolo → Use este simulador para practicar → Realice el proceso real
+            </p>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <h2>🫐 Simulador Interactivo: Secado de Bayas y Cuero de Frutas</h2>
+            <p>Protocolo NPE-6.1.2 - Método Sin Electricidad</p>
+        </div>
+
+        <!-- Contenido Principal -->
+        <div class="content">
+            <!-- Selector de Tipo -->
+            <h3 style="margin-bottom: 20px; color: #333; font-size: 1.5em;">Paso 1: Seleccione el Tipo de Producto</h3>
+            <div class="type-selector">
+                <div class="type-card berries" onclick="selectType('berries')">
+                    <div class="emoji">🍓</div>
+                    <h3>Bayas Secas</h3>
+                    <p>Deshidratación de bayas enteras o en rodajas</p>
+                </div>
+                <div class="type-card leather" onclick="selectType('leather')">
+                    <div class="emoji">🧁</div>
+                    <h3>Cuero de Frutas</h3>
+                    <p>Puré de fruta deshidratado en lámina</p>
+                </div>
+            </div>
+
+            <!-- Formulario de Configuración -->
+            <div class="form-section" id="configForm" style="display: none;">
+                <h3 style="margin-bottom: 20px; color: #333;">Paso 2: Configure los Parámetros</h3>
+                
+                <div class="form-group" id="fruitTypeGroup">
+                    <label for="fruitType">Tipo de Fruta:</label>
+                    <select id="fruitType" onchange="updateParameters()">
+                        <option value="">Seleccione...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="weight">Peso de Fruta Fresca (kg):</label>
+                    <input type="number" id="weight" min="0.5" max="50" step="0.5" value="5" onchange="updateParameters()">
+                </div>
+
+                <div class="form-group">
+                    <label for="temperature">Temperatura del Secador (°C):</label>
+                    <input type="number" id="temperature" min="50" max="65" value="57" onchange="updateParameters()">
+                    <small style="color: #666;">Recomendado: 55-60°C</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="humidity">Humedad Ambiental (%):</label>
+                    <select id="humidity" onchange="updateParameters()">
+                        <option value="low">Baja (< 40%)</option>
+                        <option value="medium" selected>Media (40-60%)</option>
+                        <option value="high">Alta (> 60%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="sunlight">Exposición Solar:</label>
+                    <select id="sunlight" onchange="updateParameters()">
+                        <option value="full" selected>Sol directo todo el día</option>
+                        <option value="partial">Sol parcial (nubes ocasionales)</option>
+                        <option value="cloudy">Mayormente nublado</option>
+                    </select>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary" onclick="startSimulation()">▶️ Iniciar Simulación</button>
+                    <button class="btn btn-secondary" onclick="resetSimulation()">🔄 Reiniciar</button>
+                </div>
+            </div>
+
+            <!-- Simulación -->
+            <div class="simulation" id="simulation">
+                <h3 style="margin-bottom: 20px; color: #333; font-size: 1.8em;">Paso 3: Proceso de Secado en Curso</h3>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill">0%</div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px; font-size: 1.1em; color: #666;" id="progressText">
+                        Preparando simulación...
+                    </p>
+                </div>
+
+                <div class="timeline" id="timeline"></div>
+
+                <div class="alert alert-warning" id="warnings" style="display: none;"></div>
+
+                <div id="resultsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedType = null;
+        let simulationInterval = null;
+        let currentProgress = 0;
+        let simulationData = {};
+
+        const fruitData = {
+            berries: {
+                'Fresa (rodajas)': { time: 9, ratio: 11, prep: 'Rodajas 5-6mm' },
+                'Frambuesa (entera)': { time: 18, ratio: 8, prep: 'Entera, muy frágil' },
+                'Arándano (escaldado)': { time: 36, ratio: 5, prep: 'Escaldar 30-60 seg' },
+                'Mora (entera)': { time: 18, ratio: 7, prep: 'Entera, manejar con cuidado' },
+                'Cereza (escaldada)': { time: 30, ratio: 6, prep: 'Escaldar 30-60 seg' }
+            },
+            leather: {
+                'Fresa': { time: 9, ratio: 15, prep: 'Puré espeso 3-5mm' },
+                'Frambuesa': { time: 10, ratio: 18, prep: 'Pasar por colador (semillas)' },
+                'Arándano': { time: 11, ratio: 12, prep: 'Cocinar bien, puré fino' },
+                'Mezcla de Bayas': { time: 10, ratio: 14, prep: 'Puré uniforme 3-5mm' },
+                'Mango': { time: 8, ratio: 10, prep: 'Puré suave 3-5mm' }
+            }
+        };
+
+        function selectType(type) {
+            selectedType = type;
+            document.querySelectorAll('.type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelector(`.type-card.${type}`).classList.add('selected');
+            
+            // Actualizar opciones de fruta
+            const fruitSelect = document.getElementById('fruitType');
+            fruitSelect.innerHTML = '<option value="">Seleccione...</option>';
+            
+            const fruits = Object.keys(fruitData[type]);
+            fruits.forEach(fruit => {
+                const option = document.createElement('option');
+                option.value = fruit;
+                option.textContent = fruit;
+                fruitSelect.appendChild(option);
+            });
+            
+            document.getElementById('configForm').style.display = 'block';
+        }
+
+        function updateParameters() {
+            // Actualización visual de parámetros
+        }
+
+        function startSimulation() {
+            const fruitType = document.getElementById('fruitType').value;
+            const weight = parseFloat(document.getElementById('weight').value);
+            const temperature = parseInt(document.getElementById('temperature').value);
+            const humidity = document.getElementById('humidity').value;
+            const sunlight = document.getElementById('sunlight').value;
+
+            if (!fruitType || !weight) {
+                alert('Por favor complete todos los campos obligatorios');
+                return;
+            }
+
+            // Calcular parámetros de simulación
+            const fruitInfo = fruitData[selectedType][fruitType];
+            let baseTime = fruitInfo.time;
+            
+            // Ajustar tiempo según condiciones
+            if (temperature < 55) baseTime *= 1.3;
+            if (temperature > 60) baseTime *= 0.9;
+            if (humidity === 'high') baseTime *= 1.4;
+            if (humidity === 'low') baseTime *= 0.8;
+            if (sunlight === 'partial') baseTime *= 1.2;
+            if (sunlight === 'cloudy') baseTime *= 1.5;
+
+            const finalWeight = weight / fruitInfo.ratio;
+            
+            simulationData = {
+                fruitType,
+                weight,
+                finalWeight,
+                baseTime,
+                ratio: fruitInfo.ratio,
+                prep: fruitInfo.prep,
+                temperature,
+                humidity,
+                sunlight
+            };
+
+            // Mostrar simulación
+            document.getElementById('simulation').classList.add('active');
+            document.getElementById('simulation').scrollIntoView({ behavior: 'smooth' });
+            
+            runSimulation();
+        }
+
+        function runSimulation() {
+            currentProgress = 0;
+            const totalTime = simulationData.baseTime;
+            const steps = [
+                { time: 0, title: 'Inicio', desc: 'Preparación y carga del secador' },
+                { time: 0.15, title: 'Calentamiento', desc: 'Secador alcanzando temperatura objetivo' },
+                { time: 0.3, title: 'Evaporación Inicial', desc: 'Humedad superficial eliminándose' },
+                { time: 0.5, title: 'Deshidratación Media', desc: 'Proceso de secado avanzando' },
+                { time: 0.7, title: 'Fase Final', desc: 'Eliminando humedad residual' },
+                { time: 0.9, title: 'Verificación', desc: 'Comprobando punto final' },
+                { time: 1.0, title: 'Completado', desc: 'Proceso finalizado con éxito' }
+            ];
+
+            createTimeline(steps, totalTime);
+
+            const duration = 20000; // 20 segundos de simulación
+            const interval = 100;
+            const increment = 100 / (duration / interval);
+
+            simulationInterval = setInterval(() => {
+                currentProgress += increment;
+                
+                if (currentProgress >= 100) {
+                    currentProgress = 100;
+                    clearInterval(simulationInterval);
+                    showResults();
+                }
+
+                updateProgress(currentProgress, steps);
+            }, interval);
+        }
+
+        function createTimeline(steps, totalTime) {
+            const timeline = document.getElementById('timeline');
+            timeline.innerHTML = '';
+
+            steps.forEach((step, index) => {
+                const hours = Math.round(step.time * totalTime);
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                item.id = `step-${index}`;
+                item.innerHTML = `
+                    <div class="timeline-time">${hours}h - ${Math.round(hours * 0.6) + 6}:00</div>
+                    <div class="timeline-content">
+                        <h4>${step.title}</h4>
+                        <p>${step.desc}</p>
+                    </div>
+                `;
+                timeline.appendChild(item);
+            });
+        }
+
+        function updateProgress(progress, steps) {
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressFill').textContent = Math.round(progress) + '%';
+
+            const currentStep = steps.findIndex(step => progress / 100 <= step.time + 0.1);
+            
+            document.getElementById('progressText').textContent = 
+                `Tiempo estimado: ${Math.round(simulationData.baseTime)} horas • Progreso: ${Math.round(progress)}%`;
+
+            steps.forEach((step, index) => {
+                const stepElement = document.getElementById(`step-${index}`);
+                if (index < currentStep) {
+                    stepElement.classList.add('completed');
+                    stepElement.classList.remove('active');
+                } else if (index === currentStep) {
+                    stepElement.classList.add('active');
+                    stepElement.classList.remove('completed');
+                } else {
+                    stepElement.classList.remove('active', 'completed');
+                }
+            });
+
+            // Advertencias
+            showWarnings();
+        }
+
+        function showWarnings() {
+            const warnings = document.getElementById('warnings');
+            let warningText = '';
+
+            if (simulationData.temperature > 60) {
+                warningText += '⚠️ Temperatura alta: puede cocinar la fruta en lugar de secarla.<br>';
+            }
+            if (simulationData.humidity === 'high') {
+                warningText += '⚠️ Humedad alta: riesgo de moho, considere cubrir durante la noche.<br>';
+            }
+            if (simulationData.sunlight === 'cloudy') {
+                warningText += '⚠️ Poco sol: el proceso tomará significativamente más tiempo.<br>';
+            }
+
+            if (warningText) {
+                warnings.innerHTML = '<strong>Advertencias:</strong><br>' + warningText;
+                warnings.style.display = 'block';
+            }
+        }
+
+        function showResults() {
+            const resultsHTML = `
+                <div class="results">
+                    <h3>✅ Simulación Completada</h3>
+                    
+                    <div class="result-grid">
+                        <div class="result-card">
+                            <div class="label">Peso Inicial</div>
+                            <div class="value">${simulationData.weight} kg</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="label">Peso Final</div>
+                            <div class="value">${simulationData.finalWeight.toFixed(2)} kg</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="label">Tiempo Total</div>
+                            <div class="value">${Math.round(simulationData.baseTime)} h</div>
+                        </div>
+                        <div class="result-card">
+                            <div class="label">Ratio</div>
+                            <div class="value">${simulationData.ratio}:1</div>
+                        </div>
+                    </div>
+
+                    <div class="tips">
+                        <h4>💡 Consejos Finales:</h4>
+                        <ul>
+                            <li><strong>Enfriamiento:</strong> Deje enfriar completamente (2-3 horas) antes de evaluar</li>
+                            <li><strong>Prueba táctil:</strong> ${selectedType === 'berries' ? 'Flexible pero sin humedad' : 'No pegajoso, se dobla sin quebrarse'}</li>
+                            <li><strong>Acondicionamiento:</strong> 7 días en frasco hermético, revise diariamente</li>
+                            <li><strong>Almacenamiento:</strong> Lugar fresco, oscuro y seco (6-12 meses)</li>
+                            <li><strong>Preparación:</strong> ${simulationData.prep}</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <strong>🎯 Próximos Pasos:</strong><br>
+                        1. Retire del secador y deje enfriar completamente<br>
+                        2. Verifique el punto final según el protocolo<br>
+                        3. Inicie el acondicionamiento de 7 días<br>
+                        4. Almacene en frascos herméticos
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('resultsContainer').innerHTML = resultsHTML;
+        }
+
+        function resetSimulation() {
+            if (simulationInterval) {
+                clearInterval(simulationInterval);
+            }
+            selectedType = null;
+            currentProgress = 0;
+            document.getElementById('configForm').style.display = 'none';
+            document.getElementById('simulation').classList.remove('active');
+            document.querySelectorAll('.type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById('fruitType').value = '';
+            document.getElementById('resultsContainer').innerHTML = '';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

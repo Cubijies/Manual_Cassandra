@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Gallinero Ecuador - Completo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; color: #333; line-height: 1.6; }
+        .container { max-width: 1400px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); overflow: hidden; }
+        header { background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); color: white; padding: 30px; text-align: center; }
+        header h1 { font-size: 2em; margin-bottom: 10px; }
+        .region-selector { background: #ecf0f1; padding: 20px; border-bottom: 3px solid #3498db; }
+        .region-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .region-btn { padding: 15px 25px; border: 2px solid #bdc3c7; background: white; border-radius: 8px; cursor: pointer; font-size: 1.1em; transition: all 0.3s; font-weight: bold; }
+        .region-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .region-btn.active { background: #3498db; color: white; border-color: #2980b9; }
+        .regional-info { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 15px; border-radius: 8px; margin-top: 15px; font-weight: bold; text-align: center; }
+        .tabs { display: flex; background: #ecf0f1; overflow-x: auto; }
+        .tab-button { flex: 1; min-width: 130px; padding: 15px 10px; text-align: center; cursor: pointer; background: #bdc3c7; border: none; font-size: 0.9em; font-weight: bold; transition: all 0.3s; color: #2c3e50; border-right: 1px solid #95a5a6; }
+        .tab-button:hover { background: #95a5a6; }
+        .tab-button.active { background: white; color: #3498db; box-shadow: inset 0 -4px 0 #3498db; }
+        .tab-content { display: none; padding: 30px; animation: fadeIn 0.3s; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .section { background: #f8f9fa; padding: 25px; margin-bottom: 20px; border-radius: 10px; border-left: 5px solid #3498db; }
+        .section h3 { color: #2c3e50; margin-bottom: 20px; font-size: 1.3em; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; font-size: 0.95em; }
+        input[type="number"], input[type="text"], input[type="date"], select { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; }
+        input:focus, select:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1); }
+        button { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 25px; border: none; border-radius: 8px; font-size: 1em; cursor: pointer; transition: all 0.3s; margin: 10px 5px; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+        .btn-large { font-size: 1.2em; padding: 15px 35px; }
+        .btn-success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .btn-secondary { background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%); }
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 20px 0; }
+        .result-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        .result-card h4 { font-size: 0.9em; margin-bottom: 10px; opacity: 0.9; }
+        .result-card .value { font-size: 2.2em; font-weight: bold; margin: 10px 0; }
+        .result-card .subtext { font-size: 0.85em; opacity: 0.8; }
+        .info-box { background: #e8f4f8; border-left: 4px solid #3498db; padding: 15px; margin: 15px 0; border-radius: 5px; }
+        .warning-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 5px; }
+        .danger-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 15px; margin: 15px 0; border-radius: 5px; }
+        .success-box { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 15px 0; border-radius: 5px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; background: white; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; font-size: 0.9em; }
+        th { background: #3498db; color: white; font-weight: bold; }
+        tr:hover { background: #f5f5f5; }
+        @media print { body { background: white; } .tabs, button, .no-print, .region-selector { display: none !important; } .container { box-shadow: none; } }
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } .result-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐔 SIMULADOR GALLINERO ECUADOR</h1>
+            <p>Protocolo PC-7.1 - Parámetros Zootécnicos ICA</p>
+            <p style="font-size: 0.85em; margin-top: 8px;">Versión 3.0 Post-Guerra</p>
+        </header>
+
+        <div class="region-selector">
+            <h3>🗺️ Seleccione su Región</h3>
+            <div class="region-buttons">
+                <button class="region-btn active" onclick="seleccionarRegion('sierra')" id="btn-sierra">🏔️ SIERRA</button>
+                <button class="region-btn" onclick="seleccionarRegion('costa')" id="btn-costa">🌊 COSTA</button>
+                <button class="region-btn" onclick="seleccionarRegion('amazonia')" id="btn-amazonia">🌳 AMAZONÍA</button>
+                <button class="region-btn" onclick="seleccionarRegion('galapagos')" id="btn-galapagos">🏝️ GALÁPAGOS</button>
+            </div>
+            <div id="regionalInfo" class="regional-info"></div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="cambiarPestana('simulador', this)">📊 Simulador</button>
+            <button class="tab-button" onclick="cambiarPestana('registro', this)">📝 Registro</button>
+            <button class="tab-button" onclick="cambiarPestana('comparacion', this)">📈 Comparación</button>
+            <button class="tab-button" onclick="cambiarPestana('alertas', this)">⚠️ Alertas</button>
+            <button class="tab-button" onclick="cambiarPestana('imprimibles', this)">📄 Imprimibles</button>
+            <button class="tab-button" onclick="cambiarPestana('zootecnico', this)">📊 ICA</button>
+            <button class="tab-button" onclick="cambiarPestana('curvas', this)">📈 Curvas</button>
+            <button class="tab-button" onclick="cambiarPestana('calculadoras', this)">🧮 Calculadoras</button>
+        </div>
+
+        <div id="simulador" class="tab-content active">
+            <div class="section">
+                <h3>🎯 DATOS DE SIMULACIÓN</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nivel de Crisis:</label>
+                        <select id="nivelCrisis">
+                            <option value="sin">🔴 SIN RECURSOS</option>
+                            <option value="limitado">🟡 RECURSOS LIMITADOS</option>
+                            <option value="moderado" selected>🟢 RECURSOS MODERADOS</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tamaño de familia:</label>
+                        <input type="number" id="familiaSize" min="1" max="20" value="4">
+                    </div>
+                    <div class="form-group">
+                        <label>Espacio gallinero (m²):</label>
+                        <input type="number" id="espacioInterior" min="1" max="100" value="4" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Espacio corral (m²):</label>
+                        <input type="number" id="espacioExterior" min="5" max="1000" value="20" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Acceso a granos/pienso:</label>
+                        <select id="accesoGrano">
+                            <option value="no">❌ NO</option>
+                            <option value="limitado">⚠️ LIMITADO</option>
+                            <option value="si" selected>✅ SÍ</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Objetivo principal:</label>
+                        <select id="objetivo">
+                            <option value="huevos" selected>🥚 HUEVOS</option>
+                            <option value="carne">🍖 CARNE</option>
+                            <option value="dual">⚖️ DOBLE PROPÓSITO</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 25px;">
+                    <button class="btn-large" onclick="calcularSimulacion()">🧮 CALCULAR</button>
+                    <button class="btn-secondary" onclick="resetearFormulario()">🔄 Limpiar</button>
+                </div>
+            </div>
+            <div id="resultadosContainer" style="display: none;">
+                <div class="section">
+                    <h3>📊 RESULTADOS</h3>
+                    <div id="resultadosSimulacion"></div>
+                </div>
+                <div class="section">
+                    <h3>📋 RECOMENDACIONES</h3>
+                    <div id="recomendaciones"></div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;" class="no-print">
+                    <button onclick="guardarSimulacion()" class="btn-success">💾 Guardar</button>
+                    <button onclick="window.print()">🖨️ Imprimir</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="registro" class="tab-content">
+            <div class="section">
+                <h3>📝 REGISTRO DIARIO</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Fecha:</label>
+                        <input type="date" id="fechaRegistro">
+                    </div>
+                    <div class="form-group">
+                        <label>Huevos recolectados:</label>
+                        <input type="number" id="huevosRecolectados" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Alimento (gramos):</label>
+                        <input type="number" id="alimentoProporcionado" min="0" value="0" step="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado de salud:</label>
+                        <select id="alertaSalud">
+                            <option value="no">✅ Normal</option>
+                            <option value="vigilar">⚠️ Vigilar</option>
+                            <option value="si">🚨 Atención</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Observaciones:</label>
+                        <input type="text" id="observaciones" placeholder="Notas...">
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="agregarRegistro()" class="btn-success">➕ Agregar</button>
+                    <button onclick="verHistorial()" class="btn-secondary">📊 Historial</button>
+                </div>
+            </div>
+            <div id="historialSection" style="display: none;">
+                <div class="section">
+                    <h3>📜 HISTORIAL</h3>
+                    <div id="tablaRegistros"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="comparacion" class="tab-content">
+            <div class="section">
+                <h3>📈 COMPARACIÓN REAL vs PROYECTADO</h3>
+                <div id="comparacionResultados">
+                    <div class="info-box">
+                        <strong>ℹ️ Información</strong><br>
+                        Primero calcule la simulación y agregue registros diarios.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="alertas" class="tab-content">
+            <div class="section">
+                <h3>⚠️ ALERTAS</h3>
+                <div id="alertasContainer">
+                    <div class="success-box">
+                        ✅ Sistema activo. Agregue registros para alertas personalizadas.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="imprimibles" class="tab-content">
+            <div class="section">
+                <h3>📄 HOJAS IMPRIMIBLES</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-top: 20px;">
+                    <button onclick="imprimirHojaDiaria()" class="btn-success">🖨️ Diario</button>
+                    <button onclick="imprimirHojaMensual()" class="btn-success">🖨️ Mensual</button>
+                    <button onclick="imprimirHojaSalud()" class="btn-success">🖨️ Salud</button>
+                    <button onclick="imprimirHojaEmergencia()" class="btn-success">🖨️ Emergencia</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="zootecnico" class="tab-content">
+            <div class="section">
+                <h3>📊 PARÁMETROS ICA</h3>
+                <p>Estándares de rendimiento por edad</p>
+                <div class="form-group" style="max-width: 300px; margin-top: 15px;">
+                    <label>Edad del lote (semanas):</label>
+                    <input type="number" id="edadLote" min="1" max="120" value="24" onchange="actualizarParametrosICA()">
+                </div>
+                <div id="tablaICA"></div>
+            </div>
+            <div class="section">
+                <h3>🎯 EVALUAR MI LOTE</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Edad (semanas):</label>
+                        <input type="number" id="evalEdad" min="1" max="120" value="24">
+                    </div>
+                    <div class="form-group">
+                        <label>Número de aves:</label>
+                        <input type="number" id="evalAves" min="1" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Huevos totales/día:</label>
+                        <input type="number" id="evalHuevos" min="0" value="7">
+                    </div>
+                    <div class="form-group">
+                        <label>Consumo total/día (g):</label>
+                        <input type="number" id="evalConsumo" min="0" value="1200">
+                    </div>
+                    <div class="form-group">
+                        <label>Mortalidad esta semana:</label>
+                        <input type="number" id="evalMortalidad" min="0" max="100" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Peso promedio (kg):</label>
+                        <input type="number" id="evalPeso" min="0" max="5" step="0.1" value="1.8">
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="evaluarLote()" class="btn-large">🔍 EVALUAR</button>
+                </div>
+                <div id="resultadoEvaluacion"></div>
+            </div>
+        </div>
+
+        <div id="curvas" class="tab-content">
+            <div class="section">
+                <h3>📈 CURVAS DE PRODUCCIÓN</h3>
+                <div class="form-group" style="max-width: 350px;">
+                    <label>Tipo de ave:</label>
+                    <select id="tipoAveCurva" onchange="generarCurva()">
+                        <option value="ponedora">🥚 Ponedora</option>
+                        <option value="carne">🍖 Engorde</option>
+                        <option value="dual">⚖️ Doble Propósito</option>
+                    </select>
+                </div>
+                <div id="graficoCurva" style="background: white; padding: 20px; border-radius: 10px; margin: 20px 0;"></div>
+                <div class="info-box">
+                    <strong>📊 Leyenda:</strong><br>
+                    • <strong>Azul:</strong> Condiciones óptimas<br>
+                    • <strong>Naranja:</strong> Condiciones de crisis<br>
+                    • <strong>Verde:</strong> Tus datos reales
+                </div>
+            </div>
+            <div class="section">
+                <h3>⚖️ CONVERSIÓN ALIMENTICIA</h3>
+                <div id="conversionAlimenticia"></div>
+            </div>
+        </div>
+
+        <div id="calculadoras" class="tab-content">
+            <div class="section">
+                <h3>🧮 NECESIDADES</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Número de aves:</label>
+                        <input type="number" id="calcAves" min="1" value="10">
+                    </div>
+                    <div class="form-group">
+                        <label>Edad (semanas):</label>
+                        <input type="number" id="calcEdad" min="1" max="120" value="24">
+                    </div>
+                    <div class="form-group">
+                        <label>Días a calcular:</label>
+                        <input type="number" id="calcDias" min="1" max="365" value="30">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo:</label>
+                        <select id="calcTipo">
+                            <option value="ponedora">Ponedora</option>
+                            <option value="carne">Engorde</option>
+                            <option value="dual">Doble Propósito</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="calcularNecesidades()" class="btn-large">💡 CALCULAR</button>
+                </div>
+                <div id="resultadoCalculadora"></div>
+            </div>
+
+            <div class="section">
+                <h3>💰 COSTOS POST-GUERRA</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Alimento balanceado (USD/kg):</label>
+                        <input type="number" id="costoAlimento" min="0" step="0.01" value="0.45">
+                    </div>
+                    <div class="form-group">
+                        <label>Maíz (USD/kg):</label>
+                        <input type="number" id="costoMaiz" min="0" step="0.01" value="0.35">
+                    </div>
+                    <div class="form-group">
+                        <label>Pollita (USD/unidad):</label>
+                        <input type="number" id="costoPollita" min="0" step="0.01" value="3.50">
+                    </div>
+                    <div class="form-group">
+                        <label>Vacuna (USD/dosis):</label>
+                        <input type="number" id="costoVacuna" min="0" step="0.01" value="0.15">
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="calcularCostos()" class="btn-success">💵 CALCULAR</button>
+                </div>
+                <div id="resultadoCostos"></div>
+            </div>
+
+            <div class="section">
+                <h3>🌡️ CONFORT TÉRMICO</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Temperatura (°C):</label>
+                        <input type="number" id="temperatura" min="-10" max="50" value="18">
+                    </div>
+                    <div class="form-group">
+                        <label>Humedad (%):</label>
+                        <input type="number" id="humedad" min="0" max="100" value="65">
+                    </div>
+                    <div class="form-group">
+                        <label>Edad aves (semanas):</label>
+                        <input type="number" id="edadConfort" min="1" max="120" value="24">
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="calcularConfort()" class="btn-large">🌡️ EVALUAR</button>
+                </div>
+                <div id="resultadoConfort"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let regionActual = 'sierra';
+        let simulacionActual = {};
+        let registrosDiarios = [];
+        
+        const PARAMETROS_ICA = {
+            ponedora: [
+                [20, 50, 95, 1.4, 0.5, 2.1],
+                [24, 85, 110, 1.6, 0.8, 2.3],
+                [28, 92, 115, 1.7, 1.0, 2.4],
+                [32, 90, 115, 1.8, 1.2, 2.5],
+                [40, 85, 115, 1.9, 1.8, 2.6],
+                [48, 80, 115, 2.0, 2.5, 2.7],
+                [64, 70, 110, 2.1, 4.0, 2.9],
+                [80, 55, 100, 2.1, 6.5, 3.2]
+            ],
+            carne: [
+                [1, 0, 20, 0.06, 1.0, 1.0],
+                [2, 0, 40, 0.18, 1.5, 1.2],
+                [3, 0, 65, 0.38, 2.0, 1.4],
+                [4, 0, 90, 0.68, 2.5, 1.6],
+                [5, 0, 115, 1.05, 3.0, 1.75],
+                [6, 0, 140, 1.50, 3.5, 1.85],
+                [7, 0, 160, 2.00, 4.0, 1.95]
+            ],
+            dual: [
+                [20, 40, 100, 1.8, 0.8, 2.5],
+                [24, 70, 115, 2.0, 1.2, 2.7],
+                [28, 80, 120, 2.2, 1.5, 2.8],
+                [40, 72, 120, 2.4, 2.5, 3.0],
+                [56, 58, 110, 2.5, 4.5, 3.4]
+            ]
+        };
+        
+        const REGIONES = {
+            sierra: {
+                nombre: '🏔️ SIERRA',
+                factorProduccion: 1.0,
+                factorConsumo: 1.0,
+                raza: 'Criolla Serrana',
+                desafios: ['Heladas', 'UV alto', 'Amplitud térmica'],
+                vacunacion: 4,
+                costoX: 1.0,
+                desc: 'Clima frío. Protección heladas'
+            },
+            costa: {
+                nombre: '🌊 COSTA',
+                factorProduccion: 0.95,
+                factorConsumo: 1.1,
+                raza: 'Rhode Island Red',
+                desafios: ['Calor', 'Humedad', 'Parásitos'],
+                vacunacion: 3,
+                costoX: 1.1,
+                desc: 'Cálido-húmedo. Ventilación'
+            },
+            amazonia: {
+                nombre: '🌳 AMAZONÍA',
+                factorProduccion: 0.85,
+                factorConsumo: 1.15,
+                raza: 'Criolla Amazónica',
+                desafios: ['Humedad extrema', 'Hongos', 'Depredadores'],
+                vacunacion: 3,
+                costoX: 1.25,
+                desc: 'Muy difícil. Elevación'
+            },
+            galapagos: {
+                nombre: '🏝️ GALÁPAGOS',
+                factorProduccion: 0.9,
+                factorConsumo: 1.0,
+                raza: 'Criolla Local',
+                desafios: ['Aislamiento', 'Costos', 'Regulaciones'],
+                vacunacion: 3,
+                costoX: 2.5,
+                desc: 'Regulado. Bioseguridad'
+            }
+        };
+
+        window.onload = function() {
+            seleccionarRegion('sierra');
+            document.getElementById('fechaRegistro').valueAsDate = new Date();
+            actualizarParametrosICA();
+            generarCurva();
+        };
+
+        function seleccionarRegion(region) {
+            regionActual = region;
+            document.querySelectorAll('.region-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + region).classList.add('active');
+            const r = REGIONES[region];
+            document.getElementById('regionalInfo').innerHTML = `<strong>${r.nombre}</strong> - ${r.desc}<br><strong>Raza:</strong> ${r.raza}`;
+        }
+
+        function cambiarPestana(nombre, btn) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            document.getElementById(nombre).classList.add('active');
+            btn.classList.add('active');
+            if (nombre === 'comparacion') actualizarComparacion();
+            if (nombre === 'alertas') actualizarAlertas();
+            if (nombre === 'curvas') generarCurva();
+        }
+
+        function calcularSimulacion() {
+            const nivel = document.getElementById('nivelCrisis').value;
+            const familia = parseInt(document.getElementById('familiaSize').value);
+            const espInt = parseFloat(document.getElementById('espacioInterior').value);
+            const espExt = parseFloat(document.getElementById('espacioExterior').value);
+            const acceso = document.getElementById('accesoGrano').value;
+            const objetivo = document.getElementById('objetivo').value;
+            const r = REGIONES[regionActual];
+            
+            const porInt = Math.floor(espInt / 0.4);
+            const porExt = Math.floor(espExt / 1.5);
+            let gallinas = Math.min(porInt, porExt);
+            const fCrisis = nivel === 'sin' ? 0.7 : nivel === 'limitado' ? 0.85 : 1.0;
+            gallinas = Math.max(3, Math.floor(gallinas * fCrisis));
+            
+            let tasa = 0.75;
+            if (acceso === 'no') tasa *= 0.65;
+            if (acceso === 'limitado') tasa *= 0.80;
+            tasa *= r.factorProduccion;
+            
+            const huevosSem = Math.floor(gallinas * tasa * 7);
+            const huevosMes = Math.floor(huevosSem * 4.3);
+            const huevosAnio = Math.floor(huevosMes * 12);
+            const grDia = Math.floor(gallinas * 120 * r.factorConsumo);
+            const kgMes = Math.floor(grDia * 30 / 1000);
+            const kgAnio = Math.floor(kgMes * 12);
+            const estMes = Math.floor(gallinas * 0.085 * 30);
+            const estAnio = Math.floor(estMes * 12);
+            
+            simulacionActual = { region: regionActual, gallinas, huevosSem, huevosMes, huevosAnio, grDia, kgMes, kgAnio, estMes, estAnio, tasa: Math.round(tasa * 100), raza: r.raza, vacuna: r.vacunacion, objetivo };
+            
+            let html = `<div class="result-grid">
+                <div class="result-card"><h4>🐔 Gallinas</h4><div class="value">${gallinas}</div><div class="subtext">${r.nombre}</div></div>
+                <div class="result-card"><h4>🥚 Huevos/Sem</h4><div class="value">${huevosSem}</div><div class="subtext">${huevosMes}/mes</div></div>
+                <div class="result-card"><h4>🌾 Alimento/Mes</h4><div class="value">${kgMes}</div><div class="subtext">kg</div></div>
+                <div class="result-card"><h4>💩 Estiércol/Mes</h4><div class="value">${estMes}</div><div class="subtext">kg</div></div>
+            </div>
+            <table><tr><th>Concepto</th><th>Mensual</th><th>Anual</th></tr>
+            <tr><td>🥚 Huevos</td><td>${huevosMes}</td><td>${huevosAnio}</td></tr>
+            <tr><td>🌾 Alimento (kg)</td><td>${kgMes}</td><td>${kgAnio}</td></tr>
+            <tr><td>💩 Estiércol (kg)</td><td>${estMes}</td><td>${estAnio}</td></tr></table>`;
+            
+            const porPersona = (huevosSem / familia).toFixed(1);
+            html += `<p><strong>Por persona:</strong> ${porPersona} huevos/semana</p>`;
+            if (porPersona >= 3) html += '<div class="success-box">✅ Excelente</div>';
+            else if (porPersona >= 2) html += '<div class="info-box">✔️ Adecuado</div>';
+            else html += '<div class="warning-box">⚠️ Considere más aves</div>';
+            
+            document.getElementById('resultadosSimulacion').innerHTML = html;
+            document.getElementById('recomendaciones').innerHTML = `<div class="info-box"><strong>🐔 Raza:</strong> ${r.raza}</div><div class="warning-box"><strong>⚠️ Desafíos:</strong><br>${r.desafios.map(d => '• ' + d).join('<br>')}</div>`;
+            document.getElementById('resultadosContainer').style.display = 'block';
+        }
+
+        function resetearFormulario() {
+            document.getElementById('nivelCrisis').value = 'moderado';
+            document.getElementById('familiaSize').value = 4;
+            document.getElementById('espacioInterior').value = 4;
+            document.getElementById('espacioExterior').value = 20;
+            document.getElementById('accesoGrano').value = 'si';
+            document.getElementById('resultadosContainer').style.display = 'none';
+        }
+
+        function agregarRegistro() {
+            const fecha = document.getElementById('fechaRegistro').value;
+            if (!fecha) { alert('⚠️ Seleccione fecha'); return; }
+            registrosDiarios.push({
+                fecha, 
+                huevos: parseInt(document.getElementById('huevosRecolectados').value) || 0,
+                alimento: parseInt(document.getElementById('alimentoProporcionado').value) || 0,
+                salud: document.getElementById('alertaSalud').value,
+                obs: document.getElementById('observaciones').value,
+                timestamp: Date.now()
+            });
+            document.getElementById('huevosRecolectados').value = 0;
+            document.getElementById('alimentoProporcionado').value = 0;
+            document.getElementById('observaciones').value = '';
+            const f = new Date(fecha);
+            f.setDate(f.getDate() + 1);
+            document.getElementById('fechaRegistro').valueAsDate = f;
+            alert('✅ Guardado');
+        }
+
+        function verHistorial() {
+            if (!registrosDiarios.length) { alert('ℹ️ No hay registros'); return; }
+            document.getElementById('historialSection').style.display = 'block';
+            const regs = [...registrosDiarios].sort((a,b) => new Date(b.fecha) - new Date(a.fecha));
+            let html = '<table><tr><th>Fecha</th><th>🥚</th><th>🌾(g)</th><th>Estado</th><th>Obs</th></tr>';
+            regs.slice(0, 20).forEach(r => {
+                const badge = r.salud === 'no' ? '✅' : r.salud === 'vigilar' ? '⚠️' : '🚨';
+                html += `<tr><td>${r.fecha}</td><td><strong>${r.huevos}</strong></td><td>${r.alimento}</td><td>${badge}</td><td>${r.obs || '-'}</td></tr>`;
+            });
+            html += '</table>';
+            const total = regs.reduce((s, r) => s + r.huevos, 0);
+            html += `<div class="info-box"><strong>Total:</strong> ${total} huevos (${regs.length} días)</div>`;
+            document.getElementById('tablaRegistros').innerHTML = html;
+        }
+
+        function actualizarComparacion() {
+            if (!simulacionActual.huevosSem || !registrosDiarios.length) {
+                document.getElementById('comparacionResultados').innerHTML = '<div class="warning-box">Necesita simulación y registros</div>';
+                return;
+            }
+            const dias = registrosDiarios.length;
+            const totalH = registrosDiarios.reduce((s, r) => s + r.huevos, 0);
+            const promSem = (totalH / dias) * 7;
+            const esp = simulacionActual.huevosSem;
+            const dif = ((promSem - esp) / esp * 100).toFixed(1);
+            let html = `<div class="result-grid"><div class="result-card"><h4>📊 Producción</h4><div>Esperado: ${esp}/sem</div><div>Real: ${promSem.toFixed(1)}/sem</div><div class="value">${dif > 0 ? '+' : ''}${dif}%</div></div></div>`;
+            if (Math.abs(dif) <= 10) html += '<div class="success-box">✅ Excelente</div>';
+            else if (dif < -20) html += '<div class="danger-box">🚨 Baja producción</div>';
+            document.getElementById('comparacionResultados').innerHTML = html;
+        }
+
+        function actualizarAlertas() {
+            let html = '';
+            const hace7 = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+            const recientes = registrosDiarios.filter(r => new Date(r.fecha) >= hace7);
+            if (recientes.length === 0 && registrosDiarios.length > 0) html += '<div class="warning-box">⚠️ Sin registros en 7 días</div>';
+            const problemas = recientes.filter(r => r.salud !== 'no');
+            if (problemas.length > 0) html += `<div class="danger-box">🚨 ${problemas.length} alerta(s) de salud</div>`;
+            if (!html) html = '<div class="success-box">✅ No hay alertas</div>';
+            document.getElementById('alertasContainer').innerHTML = html;
+        }
+
+        function actualizarParametrosICA() {
+            const edad = parseInt(document.getElementById('edadLote').value);
+            const tipo = simulacionActual.objetivo || 'huevos';
+            let tipoParam = tipo === 'carne' ? 'carne' : tipo === 'dual' ? 'dual' : 'ponedora';
+            const params = PARAMETROS_ICA[tipoParam];
+            let paramActual = params[0];
+            for (let p of params) { if (edad >= p[0]) paramActual = p; }
+            const [sem, postura, consumo, peso, mort] = paramActual;
+            let html = `<div class="result-grid">
+                <div class="result-card"><h4>🥚 Postura</h4><div class="value">${postura}%</div><div class="subtext">${edad} sem</div></div>
+                <div class="result-card"><h4>🌾 Consumo</h4><div class="value">${consumo}g</div><div class="subtext">por día</div></div>
+                <div class="result-card"><h4>⚖️ Peso</h4><div class="value">${peso}kg</div></div>
+                <div class="result-card"><h4>💀 Mortalidad</h4><div class="value">${mort}%</div></div>
+            </div><table><tr><th>Edad</th><th>Postura%</th><th>Consumo</th><th>Peso</th><th>Mort%</th></tr>`;
+            params.forEach(p => {
+                const rowClass = p[0] === sem ? 'style="background: #d4edda; font-weight: bold;"' : '';
+                html += `<tr ${rowClass}><td>${p[0]}</td><td>${p[1]}%</td><td>${p[2]}g</td><td>${p[3]}kg</td><td>${p[4]}%</td></tr>`;
+            });
+            html += '</table>';
+            document.getElementById('tablaICA').innerHTML = html;
+        }
+
+        function evaluarLote() {
+            const edad = parseInt(document.getElementById('evalEdad').value);
+            const aves = parseInt(document.getElementById('evalAves').value);
+            const huevos = parseInt(document.getElementById('evalHuevos').value);
+            const consumo = parseInt(document.getElementById('evalConsumo').value);
+            const peso = parseFloat(document.getElementById('evalPeso').value);
+            const posturaReal = (huevos / aves * 100).toFixed(1);
+            const consumoReal = (consumo / aves).toFixed(0);
+            
+            const tipo = simulacionActual.objetivo || 'huevos';
+            let tipoParam = tipo === 'carne' ? 'carne' : tipo === 'dual' ? 'dual' : 'ponedora';
+            const params = PARAMETROS_ICA[tipoParam];
+            let paramEsp = params[0];
+            for (let p of params) { if (edad >= p[0]) paramEsp = p; }
+            const [, posturaEsp, consumoEsp, pesoEsp] = paramEsp;
+            
+            const diffPostura = ((posturaReal - posturaEsp) / posturaEsp * 100).toFixed(1);
+            const diffConsumo = ((consumoReal - consumoEsp) / consumoEsp * 100).toFixed(1);
+            const diffPeso = ((peso - pesoEsp) / pesoEsp * 100).toFixed(1);
+            
+            let html = `<div class="result-grid">
+                <div class="result-card"><h4>🥚 Postura</h4><div class="value">${posturaReal}%</div><div class="subtext">Esp: ${posturaEsp}% (${diffPostura > 0 ? '+' : ''}${diffPostura}%)</div></div>
+                <div class="result-card"><h4>🌾 Consumo</h4><div class="value">${consumoReal}g</div><div class="subtext">Esp: ${consumoEsp}g (${diffConsumo > 0 ? '+' : ''}${diffConsumo}%)</div></div>
+                <div class="result-card"><h4>⚖️ Peso</h4><div class="value">${peso}kg</div><div class="subtext">Esp: ${pesoEsp}kg (${diffPeso > 0 ? '+' : ''}${diffPeso}%)</div></div>
+            </div>`;
+            
+            if (parseFloat(posturaReal) < posturaEsp * 0.8) html += '<div class="danger-box">🚨 POSTURA BAJA: Revisar nutrición y salud</div>';
+            else if (parseFloat(posturaReal) >= posturaEsp) html += '<div class="success-box">✅ Excelente postura</div>';
+            else html += '<div class="warning-box">⚠️ Postura bajo lo esperado</div>';
+            
+            document.getElementById('resultadoEvaluacion').innerHTML = html;
+        }
+
+        function generarCurva() {
+            const tipo = document.getElementById('tipoAveCurva').value;
+            let datosOpt, datosCrisis;
+            if (tipo === 'ponedora') {
+                datosOpt = [0,10,25,45,65,80,90,92,91,89,86,83,80,77,74,70,66,62];
+                datosCrisis = datosOpt.map(v => v * 0.75);
+            } else if (tipo === 'carne') {
+                datosOpt = [0.06,0.18,0.38,0.68,1.05,1.50,2.00,2.50];
+                datosCrisis = datosOpt.map(v => v * 0.85);
+            } else {
+                datosOpt = [0,8,20,40,60,75,82,80,78,75,72,68,64,60];
+                datosCrisis = datosOpt.map(v => v * 0.70);
+            }
+            
+            let html = '<canvas id="canvasCurva" width="700" height="350"></canvas>';
+            document.getElementById('graficoCurva').innerHTML = html;
+            
+            const canvas = document.getElementById('canvasCurva');
+            const ctx = canvas.getContext('2d');
+            const pad = 50;
+            const w = canvas.width - 2 * pad;
+            const h = canvas.height - 2 * pad;
+            
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(pad, pad);
+            ctx.lineTo(pad, canvas.height - pad);
+            ctx.lineTo(canvas.width - pad, canvas.height - pad);
+            ctx.stroke();
+            
+            const maxVal = Math.max(...datosOpt);
+            const maxSem = datosOpt.length;
+            
+            ctx.strokeStyle = '#3498db';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            datosOpt.forEach((v, i) => {
+                const x = pad + (i / maxSem) * w;
+                const y = canvas.height - pad - (v / maxVal) * h;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            ctx.strokeStyle = '#e67e22';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            datosCrisis.forEach((v, i) => {
+                const x = pad + (i / maxSem) * w;
+                const y = canvas.height - pad - (v / maxVal) * h;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+            
+            const convHtml = `<div class="info-box"><strong>Conversión Alimenticia:</strong><br>
+                <table><tr><th>Tipo</th><th>Óptima</th><th>Crisis</th></tr>
+                <tr><td>Ponedoras</td><td>&lt; 2.2</td><td>2.2 - 2.8</td></tr>
+                <tr><td>Engorde</td><td>&lt; 1.8</td><td>1.8 - 2.3</td></tr>
+                <tr><td>Doble Prop.</td><td>&lt; 2.8</td><td>2.8 - 3.5</td></tr></table></div>`;
+            document.getElementById('conversionAlimenticia').innerHTML = convHtml;
+        }
+
+        function calcularNecesidades() {
+            const aves = parseInt(document.getElementById('calcAves').value);
+            const edad = parseInt(document.getElementById('calcEdad').value);
+            const dias = parseInt(document.getElementById('calcDias').value);
+            const tipo = document.getElementById('calcTipo').value;
+            let tipoParam = tipo === 'carne' ? 'carne' : tipo === 'dual' ? 'dual' : 'ponedora';
+            const params = PARAMETROS_ICA[tipoParam];
+            let paramActual = params[0];
+            for (let p of params) { if (edad >= p[0]) paramActual = p; }
+            const [, postura, consumoDia] = paramActual;
+            const r = REGIONES[regionActual];
+            
+            const alimentoTotal = Math.round(aves * consumoDia * r.factorConsumo * dias / 1000);
+            const huevosEsp = tipo !== 'carne' ? Math.round(aves * (postura/100) * dias * r.factorProduccion) : 0;
+            const aguaL = Math.round(aves * 0.25 * dias);
+            const estiercol = Math.round(aves * 0.085 * dias);
+            
+            let html = `<div class="result-grid">
+                <div class="result-card"><h4>🌾 Alimento</h4><div class="value">${alimentoTotal}</div><div class="subtext">kg</div></div>
+                <div class="result-card"><h4>💧 Agua</h4><div class="value">${aguaL}</div><div class="subtext">litros</div></div>
+                ${tipo !== 'carne' ? `<div class="result-card"><h4>🥚 Huevos</h4><div class="value">${huevosEsp}</div></div>` : ''}
+                <div class="result-card"><h4>💩 Estiércol</h4><div class="value">${estiercol}</div><div class="subtext">kg</div></div>
+            </div>`;
+            document.getElementById('resultadoCalculadora').innerHTML = html;
+        }
+
+        function calcularCostos() {
+            if (!simulacionActual.gallinas) { alert('⚠️ Calcule primero la simulación'); return; }
+            const precioAl = parseFloat(document.getElementById('costoAlimento').value);
+            const precioMaiz = parseFloat(document.getElementById('costoMaiz').value);
+            const precioPollita = parseFloat(document.getElementById('costoPollita').value);
+            const precioVac = parseFloat(document.getElementById('costoVacuna').value);
+            const aves = simulacionActual.gallinas;
+            const kgMes = simulacionActual.kgMes;
+            const r = REGIONES[regionActual];
+            
+            const alMes = (kgMes * precioAl * r.costoX).toFixed(2);
+            const maizMes = (kgMes * 0.4 * precioMaiz * r.costoX).toFixed(2);
+            const vacMes = (aves * precioVac / r.vacunacion).toFixed(2);
+            const otrosMes = (aves * 0.5).toFixed(2);
+            const totalBal = (parseFloat(alMes) + parseFloat(vacMes) + parseFloat(otrosMes)).toFixed(2);
+            const totalMaiz = (parseFloat(maizMes) + parseFloat(vacMes) + parseFloat(otrosMes)).toFixed(2);
+            const ingresos = (simulacionActual.huevosMes * 0.15).toFixed(2);
+            const utilBal = (parseFloat(ingresos) - parseFloat(totalBal)).toFixed(2);
+            const utilMaiz = (parseFloat(ingresos) - parseFloat(totalMaiz)).toFixed(2);
+            
+            let html = `<table><tr><th>Concepto</th><th>Balanceado</th><th>Maíz</th></tr>
+                <tr><td>🌾 Alimento</td><td>${alMes}</td><td>${maizMes}</td></tr>
+                <tr><td>💉 Vacunas</td><td>${vacMes}</td><td>${vacMes}</td></tr>
+                <tr><td>💊 Otros</td><td>${otrosMes}</td><td>${otrosMes}</td></tr>
+                <tr style="font-weight: bold;"><td>TOTAL</td><td>${totalBal}</td><td>${totalMaiz}</td></tr>
+                <tr style="background: #d4edda;"><td>💵 Ingresos</td><td>${ingresos}</td><td>${ingresos}</td></tr>
+                <tr style="font-weight: bold; font-size: 1.1em;"><td>UTILIDAD</td><td style="color: ${utilBal > 0 ? 'green' : 'red'}">${utilBal}</td><td style="color: ${utilMaiz > 0 ? 'green' : 'red'}">${utilMaiz}</td></tr>
+            </table>`;
+            document.getElementById('resultadoCostos').innerHTML = html;
+        }
+
+        function calcularConfort() {
+            const temp = parseFloat(document.getElementById('temperatura').value);
+            const hum = parseFloat(document.getElementById('humedad').value);
+            const edad = parseInt(document.getElementById('edadConfort').value);
+            let tempOpt, tempMin, tempMax;
+            if (edad < 4) { tempOpt = 32 - (edad * 3); tempMin = tempOpt - 3; tempMax = tempOpt + 3; }
+            else if (edad < 20) { tempOpt = 20; tempMin = 18; tempMax = 24; }
+            else { tempOpt = 18; tempMin = 15; tempMax = 25; }
+            
+            const thi = temp - (0.55 - 0.0055 * hum) * (temp - 14.5);
+            let statusTemp, colorTemp, recs = [];
+            
+            if (temp < tempMin) {
+                statusTemp = '🥶 FRÍO';
+                colorTemp = 'danger';
+                recs.push('URGENTE: Aumentar temperatura', '• Cerrar ventanas', '• Lámparas de calor');
+            } else if (temp > tempMax) {
+                statusTemp = '🥵 CALOR';
+                colorTemp = 'danger';
+                recs.push('URGENTE: Reducir temperatura', '• Aumentar ventilación', '• Agua fresca');
+            } else {
+                statusTemp = '✅ ÓPTIMA';
+                colorTemp = 'success';
+            }
+            
+            let html = `<div class="result-grid">
+                <div class="result-card"><h4>🌡️ Temp</h4><div class="value">${temp}°C</div><div class="subtext">Ópt: ${tempOpt}°C</div></div>
+                <div class="result-card"><h4>💧 Humedad</h4><div class="value">${hum}%</div><div class="subtext">Ópt: 65%</div></div>
+                <div class="result-card"><h4>📊 THI</h4><div class="value">${thi.toFixed(1)}</div></div>
+            </div><div class="${colorTemp}-box"><strong>Estado:</strong> ${statusTemp}</div>`;
+            if (recs.length) html += `<div class="warning-box">${recs.join('<br>')}</div>`;
+            document.getElementById('resultadoConfort').innerHTML = html;
+        }
+
+        function guardarSimulacion() {
+            alert('✅ Datos guardados en memoria de sesión\n⚠️ Se perderán al cerrar el navegador');
+        }
+
+        function imprimirHojaDiaria() {
+            const w = window.open('', '', 'width=800,height=600');
+            w.document.write(`<html><head><title>Registro Diario</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse;margin:20px 0}th,td{border:1px solid black;padding:8px}th{background:#ddd}</style></head><body>
+            <h2>📝 REGISTRO DIARIO</h2><p><strong>Semana:</strong> ___/___/___</p>
+            <table><tr><th>Fecha</th><th>Huevos</th><th>Alimento(g)</th><th>Agua✓</th><th>Observaciones</th></tr>
+            ${Array(7).fill('<tr><td></td><td></td><td></td><td></td><td></td></tr>').join('')}</table></body></html>`);
+            w.document.close();
+            w.print();
+        }
+
+        function imprimirHojaMensual() {
+            const w = window.open('', '', 'width=800,height=600');
+            w.document.write(`<html><head><title>Registro Mensual</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid black;padding:5px;text-align:center}th{background:#ddd}</style></head><body>
+            <h2>📊 REGISTRO MENSUAL</h2><p><strong>Mes/Año:</strong> ________ / ____</p>
+            <table><tr><th>Día</th><th>Huevos</th><th>Día</th><th>Huevos</th></tr>
+            ${Array(16).fill(0).map((_, i) => `<tr><td>${i+1}</td><td></td><td>${i+17}</td><td></td></tr>`).join('')}</table></body></html>`);
+            w.document.close();
+            w.print();
+        }
+
+        function imprimirHojaSalud() {
+            const w = window.open('', '', 'width=800,height=600');
+            w.document.write(`<html><head><title>Checklist Salud</title><style>body{font-family:Arial;padding:20px}</style></head><body>
+            <h2>🏥 CHECKLIST DE SALUD</h2><h3>Observación:</h3>☐ Activas<br>☐ Comen bien<br>☐ Ojos brillantes<br>☐ Plumas limpias<br>
+            <h3>🚨 Alertas:</h3>• Diarrea con sangre<br>• Dificultad respirar<br>• Parálisis<br>→ AISLAR + Buscar ayuda</body></html>`);
+            w.document.close();
+            w.print();
+        }
+
+        function imprimirHojaEmergencia() {
+            const r = REGIONES[regionActual];
+            const w = window.open('', '', 'width=800,height=600');
+            w.document.write(`<html><head><title>Emergencias</title><style>body{font-family:Arial;padding:20px}h2{color:#dc3545}</style></head><body>
+            <h2>🚨 EMERGENCIAS - ${r.nombre}</h2><h3>1. DEPREDADOR</h3>1. Asegurar aves<br>2. Reforzar aberturas<br>3. Reparar HOY<br>
+            <h3>2. AVE HERIDA</h3>1. AISLAR<br>2. Limpiar herida<br>3. Desinfectar<br><h3>Desafíos:</h3>${r.desafios.map(d => '• ' + d + '<br>').join('')}
+            <h3>📞 CONTACTOS:</h3>Veterinario: ________ Tel: ______</body></html>`);
+            w.document.close();
+            w.print();
+        }
+    </script>
+</body>
+</html>

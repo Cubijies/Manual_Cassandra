@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏹 Simulador de Curtido de Cueros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            height: fit-content;
+        }
+
+        .phase-list {
+            list-style: none;
+        }
+
+        .phase-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid #ccc;
+        }
+
+        .phase-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .phase-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-left-color: #f5576c;
+        }
+
+        .phase-item.completed {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border-left-color: #2ecc71;
+        }
+
+        .main-area {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .workspace {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            min-height: 500px;
+        }
+
+        .workspace h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .skin-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 20px auto;
+            border: 5px solid #2c3e50;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .skin-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: all 1s ease;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            animation: float 2s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(-20px); opacity: 0.5; }
+        }
+
+        .process-bar {
+            width: 100%;
+            height: 40px;
+            background: #e0e0e0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .process-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-complete {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+        }
+
+        .btn-skip {
+            background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+            color: white;
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-display {
+            font-size: 3em;
+            text-align: center;
+            color: #667eea;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+        }
+
+        .info-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #3498db;
+        }
+
+        .log-console {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .log-line {
+            margin: 3px 0;
+            padding: 3px 0;
+        }
+
+        .log-success { color: #2ecc71; }
+        .log-warning { color: #f39c12; }
+        .log-error { color: #e74c3c; }
+
+        .quality-display {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .quality-bar {
+            width: 100%;
+            height: 50px;
+            background: #e0e0e0;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .quality-fill {
+            height: 100%;
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏹 Simulador Interactivo de Curtido de Cueros</h1>
+            <p>Escenario Post-Guerra | Proceso Completo en 8 Fases</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Sidebar con lista de fases -->
+            <div class="sidebar">
+                <h3 style="margin-bottom: 15px; color: #2c3e50;">📋 Fases del Proceso</h3>
+                <ul class="phase-list" id="phaseList"></ul>
+                
+                <div style="margin-top: 30px; padding: 15px; background: white; border-radius: 10px;">
+                    <h4 style="color: #667eea; margin-bottom: 10px;">🎯 Progreso Global</h4>
+                    <div class="process-bar">
+                        <div class="process-fill" id="globalProgress">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Área principal -->
+            <div class="main-area">
+                <!-- Estadísticas -->
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <h4>⏱️ TIEMPO</h4>
+                        <div class="stat-value" id="statTime">0d</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>💧 AGUA</h4>
+                        <div class="stat-value" id="statWater">0L</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>🌳 RECURSOS</h4>
+                        <div class="stat-value" id="statResources">0kg</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>⭐ CALIDAD</h4>
+                        <div class="stat-value" id="statQuality">10%</div>
+                    </div>
+                </div>
+
+                <!-- Espacio de trabajo -->
+                <div class="workspace">
+                    <h2 id="phaseTitle">Fase 0: Pre-procesamiento</h2>
+                    <p id="phaseDescription" style="color: #666; margin-bottom: 20px;"></p>
+
+                    <!-- Visualización de la piel -->
+                    <div class="skin-container">
+                        <div class="skin-layer" id="skinLayer"></div>
+                        <div class="particles" id="particles"></div>
+                    </div>
+
+                    <!-- Temporizador -->
+                    <div class="timer-display" id="timer">00:00</div>
+
+                    <!-- Barra de proceso de fase -->
+                    <div class="process-bar">
+                        <div class="process-fill" id="phaseProgress">0%</div>
+                    </div>
+
+                    <!-- Panel de información -->
+                    <div class="info-panel" id="infoPanel"></div>
+
+                    <!-- Controles -->
+                    <div class="controls">
+                        <button class="btn btn-start" id="btnStart" onclick="startProcess()">
+                            ▶️ Iniciar Proceso
+                        </button>
+                        <button class="btn btn-complete" id="btnComplete" onclick="completePhase()" disabled>
+                            ✅ Completar Fase
+                        </button>
+                        <button class="btn btn-skip" id="btnSkip" onclick="skipPhase()">
+                            ⏭️ Saltar Fase (-5%)
+                        </button>
+                        <button class="btn btn-reset" onclick="resetSimulation()">
+                            🔄 Reiniciar
+                        </button>
+                    </div>
+
+                    <!-- Medidor de calidad -->
+                    <div class="quality-display">
+                        <h3 style="color: #2c3e50; margin-bottom: 10px;">📊 Calidad del Cuero</h3>
+                        <div class="quality-bar">
+                            <div class="quality-fill" id="qualityBar" style="width: 10%;">POBRE - 10%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consola de logs -->
+                <div class="log-console" id="logConsole"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ESTADO GLOBAL
+        const state = {
+            currentPhase: 0,
+            time: 0,
+            water: 0,
+            resources: 0,
+            quality: 10,
+            completed: [],
+            processing: false,
+            progress: 0,
+            timer: null,
+            elapsed: 0
+        };
+
+        // CONFIGURACIÓN DE FASES
+        const phases = [
+            {
+                name: 'Pre-procesamiento',
+                emoji: '🔹',
+                time: 2,
+                water: 20,
+                resources: 2,
+                quality: 5,
+                desc: 'Preservación de la piel fresca con sal',
+                color: '#8B4513',
+                info: '⚠️ URGENTE: Máximo 48 horas. Usa 2kg de sal para preservar.'
+            },
+            {
+                name: 'Descarnado',
+                emoji: '🔪',
+                time: 0.5,
+                water: 30,
+                resources: 0,
+                quality: 15,
+                desc: 'Eliminación de carne y grasa',
+                color: '#D2691E',
+                info: '🔪 Presiona a 45° hacia abajo. Objetivo: superficie blanca uniforme.'
+            },
+            {
+                name: 'Depilado',
+                emoji: '🧹',
+                time: 1,
+                water: 25,
+                resources: 5,
+                quality: 10,
+                desc: 'Remoción de pelo con lejía',
+                color: '#F5DEB3',
+                info: '⚠️ Lejía cáustica. Protección obligatoria. Tiempo: 2-4 horas.'
+            },
+            {
+                name: 'Neutralización',
+                emoji: '⚖️',
+                time: 0.5,
+                water: 15,
+                resources: 1,
+                quality: 5,
+                desc: 'Neutralización con vinagre',
+                color: '#F0E68C',
+                info: '🧪 Vinagre diluido (1:3). Duración: 4-8 horas.'
+            },
+            {
+                name: 'Curtido',
+                emoji: '🌿',
+                time: 28,
+                water: 60,
+                resources: 7,
+                quality: 30,
+                desc: 'Tratamiento con taninos',
+                color: '#CD853F',
+                info: '🌳 Proceso más largo (4-8 semanas). Clave para durabilidad.'
+            },
+            {
+                name: 'Secado',
+                emoji: '☀️',
+                time: 7,
+                water: 0,
+                resources: 0,
+                quality: 15,
+                desc: 'Secado controlado con movimiento',
+                color: '#D2691E',
+                info: '💪 Flexiona cada 2-3 horas. Evita sol directo.'
+            },
+            {
+                name: 'Suavizado',
+                emoji: '💪',
+                time: 2,
+                water: 0,
+                resources: 0,
+                quality: 10,
+                desc: 'Breaking para flexibilidad',
+                color: '#C19A6B',
+                info: '🤸 Estira y tuerce vigorosamente. 30-60 minutos.'
+            },
+            {
+                name: 'Acabado',
+                emoji: '✨',
+                time: 2,
+                water: 0,
+                resources: 1,
+                quality: 10,
+                desc: 'Tratamiento final con grasa',
+                color: '#8B7355',
+                info: '✨ Engrasado o pulido. Protección final.'
+            }
+        ];
+
+        // INICIALIZACIÓN
+        function init() {
+            renderPhaseList();
+            loadPhase(0);
+            updateStats();
+            log('🎯 Simulador iniciado. Presiona "Iniciar Proceso" para comenzar.');
+        }
+
+        function renderPhaseList() {
+            const list = document.getElementById('phaseList');
+            list.innerHTML = phases.map((p, i) => `
+                <li class="phase-item" id="phase${i}" onclick="loadPhase(${i})">
+                    <div style="font-weight: bold;">${p.emoji} ${p.name}</div>
+                    <div style="font-size: 0.85em; opacity: 0.8; margin-top: 5px;">
+                        ${p.time}d | ${p.water}L | +${p.quality}%
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        function loadPhase(index) {
+            if (state.processing) {
+                log('⚠️ Espera a que termine el proceso actual.', 'warning');
+                return;
+            }
+
+            state.currentPhase = index;
+            const phase = phases[index];
+
+            // Actualizar UI
+            document.getElementById('phaseTitle').textContent = `Fase ${index}: ${phase.name}`;
+            document.getElementById('phaseDescription').textContent = phase.desc;
+            document.getElementById('infoPanel').innerHTML = `<strong>${phase.emoji} ${phase.info}</strong>`;
+            
+            // Actualizar visualización de piel
+            const skin = document.getElementById('skinLayer');
+            skin.style.background = `linear-gradient(135deg, ${phase.color} 0%, ${darkenColor(phase.color)} 100%)`;
+
+            // Actualizar lista de fases
+            document.querySelectorAll('.phase-item').forEach((el, i) => {
+                el.classList.remove('active', 'completed');
+                if (i === index) el.classList.add('active');
+                if (state.completed.includes(i)) el.classList.add('completed');
+            });
+
+            // Resetear controles
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnComplete').disabled = true;
+            document.getElementById('phaseProgress').style.width = '0%';
+            document.getElementById('phaseProgress').textContent = '0%';
+            document.getElementById('timer').textContent = '00:00';
+
+            log(`📍 Cargada Fase ${index}: ${phase.name}`);
+        }
+
+        function startProcess() {
+            if (state.processing) return;
+
+            state.processing = true;
+            state.progress = 0;
+            state.elapsed = 0;
+
+            const phase = phases[state.currentPhase];
+            const duration = phase.time * 10; // 10 segundos por día simulado
+
+            document.getElementById('btnStart').disabled = true;
+            document.getElementById('btnSkip').disabled = true;
+            
+            log(`▶️ Iniciando ${phase.name}...`, 'success');
+            createParticles();
+
+            // Animación del proceso
+            state.timer = setInterval(() => {
+                state.elapsed += 0.1;
+                state.progress = (state.elapsed / duration) * 100;
+
+                // Actualizar barra de progreso
+                const bar = document.getElementById('phaseProgress');
+                bar.style.width = `${state.progress}%`;
+                bar.textContent = `${Math.round(state.progress)}%`;
+
+                // Actualizar temporizador
+                const mins = Math.floor(state.elapsed / 60);
+                const secs = Math.floor(state.elapsed % 60);
+                document.getElementById('timer').textContent = 
+                    `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+
+                // Completado
+                if (state.elapsed >= duration) {
+                    clearInterval(state.timer);
+                    document.getElementById('btnComplete').disabled = false;
+                    document.getElementById('btnSkip').disabled = false;
+                    log(`✅ Proceso completado. Puedes finalizar la fase.`, 'success');
+                    clearParticles();
+                }
+            }, 100);
+        }
+
+        function completePhase() {
+            const phase = phases[state.currentPhase];
+            
+            // Actualizar estado
+            state.time += phase.time;
+            state.water += phase.water;
+            state.resources += phase.resources;
+            state.quality = Math.min(100, state.quality + phase.quality);
+            state.completed.push(state.currentPhase);
+            state.processing = false;
+
+            updateStats();
+            log(`✅ Fase ${state.currentPhase} completada! Calidad: ${state.quality}%`, 'success');
+
+            // Avanzar
+            if (state.currentPhase < phases.length - 1) {
+                setTimeout(() => loadPhase(state.currentPhase + 1), 1500);
+            } else {
+                showResults();
+            }
+        }
+
+        function skipPhase() {
+            state.quality = Math.max(0, state.quality - 5);
+            state.completed.push(state.currentPhase);
+            state.processing = false;
+            clearInterval(state.timer);
+            clearParticles();
+
+            updateStats();
+            log(`⏭️ Fase saltada. Penalización: -5% calidad.`, 'error');
+
+            if (state.currentPhase < phases.length - 1) {
+                setTimeout(() => loadPhase(state.currentPhase + 1), 1000);
+            } else {
+                showResults();
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('statTime').textContent = `${state.time.toFixed(1)}d`;
+            document.getElementById('statWater').textContent = `${state.water}L`;
+            document.getElementById('statResources').textContent = `${state.resources}kg`;
+            document.getElementById('statQuality').textContent = `${state.quality}%`;
+
+            // Progreso global
+            const progress = (state.completed.length / phases.length) * 100;
+            const bar = document.getElementById('globalProgress');
+            bar.style.width = `${progress}%`;
+            bar.textContent = `${Math.round(progress)}%`;
+
+            // Medidor de calidad
+            updateQualityBar();
+        }
+
+        function updateQualityBar() {
+            const bar = document.getElementById('qualityBar');
+            bar.style.width = `${state.quality}%`;
+
+            let color, text;
+            if (state.quality < 40) {
+                color = 'linear-gradient(90deg, #e74c3c 0%, #c0392b 100%)';
+                text = 'POBRE';
+            } else if (state.quality < 60) {
+                color = 'linear-gradient(90deg, #f39c12 0%, #d68910 100%)';
+                text = 'ACEPTABLE';
+            } else if (state.quality < 80) {
+                color = 'linear-gradient(90deg, #3498db 0%, #2980b9 100%)';
+                text = 'BUENO';
+            } else {
+                color = 'linear-gradient(90deg, #2ecc71 0%, #27ae60 100%)';
+                text = 'EXCELENTE';
+            }
+
+            bar.style.background = color;
+            bar.textContent = `${text} - ${state.quality}%`;
+        }
+
+        function createParticles() {
+            const container = document.getElementById('particles');
+            container.innerHTML = '';
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 2}s`;
+                container.appendChild(particle);
+            }
+        }
+
+        function clearParticles() {
+            document.getElementById('particles').innerHTML = '';
+        }
+
+        function log(message, type = '') {
+            const console = document.getElementById('logConsole');
+            const line = document.createElement('div');
+            line.className = `log-line log-${type}`;
+            const time = new Date().toLocaleTimeString();
+            line.textContent = `[${time}] ${message}`;
+            console.appendChild(line);
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function showResults() {
+            clearInterval(state.timer);
+            
+            let emoji, title, advice;
+            if (state.quality >= 80) {
+                emoji = '🏆';
+                title = '¡EXCELENTE!';
+                advice = 'Has dominado el proceso. Cuero de calidad profesional.';
+            } else if (state.quality >= 60) {
+                emoji = '⭐';
+                title = 'BUENO';
+                advice = 'Buen resultado. Mejora: más tiempo en curtido y breaking.';
+            } else if (state.quality >= 40) {
+                emoji = '👍';
+                title = 'ACEPTABLE';
+                advice = 'Funcional pero mejorable. Revisa descarnado y tiempos.';
+            } else {
+                emoji = '😕';
+                title = 'POBRE';
+                advice = 'No saltes fases. Aumenta tiempos de procesamiento.';
+            }
+
+            const workspace = document.querySelector('.workspace');
+            workspace.innerHTML = `
+                <div style="text-align: center; padding: 40px;">
+                    <h1 style="font-size: 5em;">${emoji}</h1>
+                    <h2 style="color: #2c3e50; margin: 20px 0;">¡SIMULACIÓN COMPLETADA!</h2>
+                    <h3 style="color: #667eea; margin: 20px 0;">Calidad: ${title} (${state.quality}%)</h3>
+                    
+                    <div style="background: #f8f9fa; padding: 30px; border-radius: 15px; margin: 30px 0;">
+                        <h3 style="margin-bottom: 20px;">📊 Resumen Final</h3>
+                        <p style="font-size: 1.3em; margin: 10px 0;">⏱️ Tiempo: <strong>${state.time.toFixed(1)} días</strong></p>
+                        <p style="font-size: 1.3em; margin: 10px 0;">💧 Agua: <strong>${state.water} litros</strong></p>
+                        <p style="font-size: 1.3em; margin: 10px 0;">🌳 Recursos: <strong>${state.resources} kg</strong></p>
+                        <p style="font-size: 1.3em; margin: 10px 0;">✅ Fases: <strong>${state.completed.length} / ${phases.length}</strong></p>
+                    </div>
+
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; border-left: 5px solid #2196f3;">
+                        <strong>💡 Consejo:</strong> ${advice}
+                    </div>
+
+                    <button class="btn btn-reset" onclick="resetSimulation()" style="margin-top: 30px; font-size: 1.2em;">
+                        🔄 Reiniciar Simulación
+                    </button>
+                </div>
+            `;
+
+            log(`🎉 ¡Simulación completada! Calidad final: ${state.quality}%`, 'success');
+        }
+
+        function resetSimulation() {
+            clearInterval(state.timer);
+            state.currentPhase = 0;
+            state.time = 0;
+            state.water = 0;
+            state.resources = 0;
+            state.quality = 10;
+            state.completed = [];
+            state.processing = false;
+            state.progress = 0;
+            state.elapsed = 0;
+
+            document.getElementById('logConsole').innerHTML = '';
+            init();
+        }
+
+        function darkenColor(color) {
+            const factor = 0.7;
+            const hex = color.replace('#', '');
+            const r = Math.floor(parseInt(hex.substr(0, 2), 16) * factor);
+            const g = Math.floor(parseInt(hex.substr(2, 2), 16) * factor);
+            const b = Math.floor(parseInt(hex.substr(4, 2), 16) * factor);
+            return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+        }
+
+        // Iniciar al cargar
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

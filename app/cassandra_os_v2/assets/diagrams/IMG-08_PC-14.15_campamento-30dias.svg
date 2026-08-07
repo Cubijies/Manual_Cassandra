@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .zona-lbl{font-size:10px;font-weight:bold;fill:#2C3338}
+      .zona-sub{font-size:8px;fill:#5C6770}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CAMPAMENTO SEMIPERMANENTE — 30 DÍAS</text>
+  <text x="40" y="74" class="subtit">PC-14.15 · IMG-08 · 🔴 VITAL · Zonas separadas, rutina, mantenimiento</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ VISTA CENITAL (izquierda, grande) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#2C3338"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">VISTA CENITAL · ZONIFICACIÓN OPERATIVA</text>
+
+    <!-- viento dirección -->
+    <g transform="translate(720,50)">
+      <circle r="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="0" y="-25" text-anchor="middle" font-size="9" fill="#5C6770">N</text>
+      <line x1="0" y1="-14" x2="0" y2="14" stroke="#2C3338" stroke-width="1.5"/>
+      <polygon points="0,-14 -4,-5 4,-5" fill="#2C3338"/>
+      <text x="0" y="35" text-anchor="middle" font-size="8" fill="#5C6770">viento ↓</text>
+    </g>
+
+    <!-- terreno / sombra de árboles -->
+    <ellipse cx="100" cy="100" rx="35" ry="25" fill="#82E0AA" opacity="0.4"/>
+    <ellipse cx="660" cy="150" rx="40" ry="30" fill="#82E0AA" opacity="0.4"/>
+    <ellipse cx="120" cy="500" rx="50" ry="35" fill="#82E0AA" opacity="0.4"/>
+
+    <!-- río -->
+    <path d="M 0 380 Q 200 360 400 400 Q 600 430 780 410" fill="none" stroke="#5DADE2" stroke-width="12" opacity="0.7"/>
+    <path d="M 0 380 Q 200 360 400 400 Q 600 430 780 410" fill="none" stroke="#3498DB" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="30" y="376" font-size="10" fill="#3498DB" font-style="italic">río ▶</text>
+
+    <!-- PUNTO DE REUNIÓN (centro alto) -->
+    <g transform="translate(390,90)">
+      <circle r="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="2" stroke-dasharray="3,2"/>
+      <text x="0" y="4" text-anchor="middle" font-size="14" font-weight="bold" fill="#2C3338">O</text>
+      <text x="0" y="35" text-anchor="middle" class="zona-lbl">PUNTO DE REUNIÓN</text>
+    </g>
+
+    <!-- ZONA SUEÑO -->
+    <g transform="translate(280,170)">
+      <rect width="220" height="100" fill="#D6EAF8" stroke="#3498DB" stroke-width="1.5"/>
+      <text x="110" y="18" text-anchor="middle" class="zona-lbl">💤 SUEÑO</text>
+      <!-- tiendas -->
+      <polygon points="30,80 70,80 50,40" fill="#FBF7EA" stroke="#2C3338"/>
+      <polygon points="90,80 130,80 110,40" fill="#FBF7EA" stroke="#2C3338"/>
+      <polygon points="150,80 190,80 170,40" fill="#FBF7EA" stroke="#2C3338"/>
+      <line x1="50" y1="40" x2="50" y2="80" stroke="#5C6770"/>
+      <line x1="110" y1="40" x2="110" y2="80" stroke="#5C6770"/>
+      <line x1="170" y1="40" x2="170" y2="80" stroke="#5C6770"/>
+    </g>
+
+    <!-- ZONA COCINA -->
+    <g transform="translate(530,170)">
+      <rect width="160" height="100" fill="#FAD7A0" stroke="#E67E22" stroke-width="1.5"/>
+      <text x="80" y="18" text-anchor="middle" class="zona-lbl">🔥 COCINA</text>
+      <!-- fogón -->
+      <circle cx="50" cy="60" r="14" fill="#5C3317"/>
+      <polygon points="44,52 50,40 52,50 56,42 58,52" fill="#E74C3C"/>
+      <!-- olla -->
+      <rect x="40" y="58" width="20" height="12" fill="#5C6770" stroke="#2C3338"/>
+      <!-- leñero -->
+      <g transform="translate(110,55)">
+        <line x1="-12" y1="0" x2="12" y2="0" stroke="#5C3317" stroke-width="3"/>
+        <line x1="-12" y1="6" x2="12" y2="6" stroke="#5C3317" stroke-width="3"/>
+        <line x1="-12" y1="12" x2="12" y2="12" stroke="#5C3317" stroke-width="3"/>
+        <text x="0" y="25" text-anchor="middle" font-size="8" fill="#5C3317">leña</text>
+      </g>
+    </g>
+
+    <!-- AGUA TRATADA -->
+    <g transform="translate(100,200)">
+      <rect width="140" height="70" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+      <text x="70" y="18" text-anchor="middle" class="zona-lbl">💧 AGUA TRATADA</text>
+      <rect x="40" y="30" width="20" height="25" fill="#A9D8E8" stroke="#2C3338"/>
+      <rect x="70" y="30" width="20" height="25" fill="#A9D8E8" stroke="#2C3338"/>
+      <text x="65" y="65" text-anchor="middle" class="zona-sub">cubiertos, elevados</text>
+    </g>
+
+    <!-- AGUA CRUDA -->
+    <g transform="translate(100,290)">
+      <rect width="140" height="60" fill="#FCF3CF" stroke="#B9770E" stroke-width="1.5"/>
+      <text x="70" y="18" text-anchor="middle" class="zona-lbl">💧 AGUA CRUDA</text>
+      <rect x="50" y="25" width="40" height="25" fill="#5DADE2" stroke="#2C3338"/>
+      <text x="70" y="55" text-anchor="middle" class="zona-sub">sin tocar tratada</text>
+    </g>
+
+    <!-- HUERTO / PRODUCCIÓN -->
+    <g transform="translate(530,290)">
+      <rect width="160" height="60" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+      <text x="80" y="18" text-anchor="middle" class="zona-lbl">🌱 HUERTO</text>
+      <line x1="20" y1="35" x2="140" y2="35" stroke="#1E8449" stroke-width="2"/>
+      <line x1="20" y1="45" x2="140" y2="45" stroke="#1E8449" stroke-width="2"/>
+      <circle cx="35" cy="35" r="3" fill="#27AE60"/>
+      <circle cx="60" cy="35" r="3" fill="#27AE60"/>
+      <circle cx="85" cy="35" r="3" fill="#27AE60"/>
+      <circle cx="110" cy="35" r="3" fill="#27AE60"/>
+    </g>
+
+    <!-- TALLER -->
+    <g transform="translate(280,290)">
+      <rect width="220" height="60" fill="#FBF7EA" stroke="#5C6770" stroke-width="1.5"/>
+      <text x="110" y="18" text-anchor="middle" class="zona-lbl">🔨 TALLER · SECADERO</text>
+      <line x1="20" y1="35" x2="100" y2="35" stroke="#5C3317" stroke-width="1.5"/>
+      <line x1="120" y1="30" x2="200" y2="30" stroke="#5C3317" stroke-width="1.5"/>
+      <line x1="120" y1="42" x2="200" y2="42" stroke="#5C3317" stroke-width="1.5"/>
+      <text x="60" y="50" text-anchor="middle" class="zona-sub">taller</text>
+      <text x="160" y="55" text-anchor="middle" class="zona-sub">cuerdas/secado</text>
+    </g>
+
+    <!-- ENFERMOS (zona aparte, lateral) -->
+    <g transform="translate(550,460)">
+      <rect width="140" height="80" fill="#FADBD8" stroke="#B83227" stroke-width="1.5"/>
+      <text x="70" y="18" text-anchor="middle" class="zona-lbl">🩹 ENFERMOS</text>
+      <!-- catre -->
+      <rect x="30" y="35" width="80" height="20" fill="#FBF7EA" stroke="#2C3338"/>
+      <text x="70" y="70" text-anchor="middle" class="zona-sub">aislados, ventilados</text>
+    </g>
+
+    <!-- LETRINA (lejos, esquina baja, viento abajo) -->
+    <g transform="translate(40,500)">
+      <rect width="120" height="60" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="60" y="18" text-anchor="middle" class="zona-lbl" fill="#FBF7EA">🚽 LETRINA</text>
+      <rect x="50" y="30" width="20" height="20" fill="#2C3338" stroke="#FBF7EA"/>
+      <text x="60" y="55" text-anchor="middle" font-size="8" fill="#FBF7EA">profunda</text>
+    </g>
+    <text x="50" y="490" font-size="9" fill="#B83227" font-style="italic">↓ viento abajo, &gt; 30 m</text>
+
+    <!-- BASURA (esquina) -->
+    <g transform="translate(200,510)">
+      <rect width="100" height="50" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="50" y="16" text-anchor="middle" class="zona-lbl" fill="#FBF7EA">🗑 BASURA</text>
+      <text x="50" y="32" text-anchor="middle" font-size="8" fill="#FBF7EA">tapada</text>
+      <text x="50" y="44" text-anchor="middle" font-size="8" fill="#FBF7EA">quemada/enterrada</text>
+    </g>
+
+    <!-- RUTAS marcadas -->
+    <path d="M 390 130 Q 350 230 200 270" fill="none" stroke="#2C3338" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="M 390 130 Q 450 230 610 270" fill="none" stroke="#2C3338" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="M 390 270 L 390 460" fill="none" stroke="#2C3338" stroke-width="1" stroke-dasharray="4,3"/>
+    <path d="M 200 270 L 100 480" fill="none" stroke="#2C3338" stroke-width="1" stroke-dasharray="4,3"/>
+
+    <!-- ruta de escape -->
+    <g transform="translate(720,500)">
+      <text x="0" y="0" font-size="10" font-weight="bold" fill="#B83227">RUTA</text>
+      <text x="0" y="13" font-size="10" font-weight="bold" fill="#B83227">DE ESCAPE</text>
+      <line x1="0" y1="18" x2="-30" y2="50" stroke="#B83227" stroke-width="2.5"/>
+      <polygon points="-28,52 -38,46 -36,58" fill="#B83227"/>
+    </g>
+  </g>
+
+  <!-- ============ LÍNEA TEMPORAL (derecha) ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#34495E"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">LÍNEA TEMPORAL</text>
+
+    <!-- línea vertical -->
+    <line x1="50" y1="60" x2="50" y2="540" stroke="#2C3338" stroke-width="2"/>
+
+    <!-- DÍA 0 -->
+    <g transform="translate(50,90)">
+      <circle r="10" fill="#B83227" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">0</text>
+      <text x="20" y="-5" font-size="11" font-weight="bold" fill="#2C3338">DÍA 0</text>
+      <text x="20" y="10" font-size="9" fill="#5C6770">Llegada y reconocimiento</text>
+      <text x="20" y="24" font-size="9" fill="#5C6770">▸ definir punto reunión</text>
+      <text x="20" y="36" font-size="9" fill="#5C6770">▸ marcar viento/río</text>
+      <text x="20" y="48" font-size="9" fill="#5C6770">▸ refugio mínimo</text>
+    </g>
+
+    <!-- DÍA 3 -->
+    <g transform="translate(50,210)">
+      <circle r="10" fill="#E67E22" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">3</text>
+      <text x="20" y="-5" font-size="11" font-weight="bold" fill="#2C3338">DÍA 3</text>
+      <text x="20" y="10" font-size="9" fill="#5C6770">Consolidación</text>
+      <text x="20" y="24" font-size="9" fill="#5C6770">▸ letrina excavada</text>
+      <text x="20" y="36" font-size="9" fill="#5C6770">▸ cocina separada</text>
+      <text x="20" y="48" font-size="9" fill="#5C6770">▸ rutas marcadas</text>
+    </g>
+
+    <!-- DÍA 7 -->
+    <g transform="translate(50,330)">
+      <circle r="10" fill="#F1C40F" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="bold" fill="#2C3338">7</text>
+      <text x="20" y="-5" font-size="11" font-weight="bold" fill="#2C3338">DÍA 7</text>
+      <text x="20" y="10" font-size="9" fill="#5C6770">Rutina y mantenimiento</text>
+      <text x="20" y="24" font-size="9" fill="#5C6770">▸ turnos formales</text>
+      <text x="20" y="36" font-size="9" fill="#5C6770">▸ taller activo</text>
+      <text x="20" y="48" font-size="9" fill="#5C6770">▸ bitácora diaria</text>
+    </g>
+
+    <!-- DÍA 30 -->
+    <g transform="translate(50,460)">
+      <circle r="10" fill="#1E8449" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="0" y="4" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">30</text>
+      <text x="20" y="-5" font-size="11" font-weight="bold" fill="#2C3338">DÍA 30</text>
+      <text x="20" y="10" font-size="9" fill="#5C6770">Semipermanente</text>
+      <text x="20" y="24" font-size="9" fill="#5C6770">▸ huerto productivo</text>
+      <text x="20" y="36" font-size="9" fill="#5C6770">▸ secadero lleno</text>
+      <text x="20" y="48" font-size="9" fill="#5C6770">▸ evaluar movernos</text>
+    </g>
+
+    <!-- recuadro reglas -->
+    <g transform="translate(15,555)">
+      <rect width="190" height="30" fill="#E8F5EC" stroke="#1E8449"/>
+      <text x="95" y="13" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">ZONAS SEPARADAS · RUTINA</text>
+      <text x="95" y="24" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">NO CONTAMINAR AGUA</text>
+    </g>
+  </g>
+</svg>

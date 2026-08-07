@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <pattern id="terr" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#D9CFB4"/>
+      <circle cx="5" cy="5" r="1.5" fill="#A89070"/>
+      <circle cx="13" cy="12" r="1.2" fill="#A89070"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">CONTROL DE MOSQUITOS POR ELIMINACIÓN DE CRIADEROS</text>
+  <text x="40" y="74" class="subtit">PC-14.11 · IMG-05 · 🔴 VITAL · cortar el ciclo: criadero → larva → adulto en el campamento</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- Panel VERDE (control correcto) -->
+  <rect x="40" y="100" width="540" height="540" fill="url(#terr)" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="540" height="32" fill="#1E8449"/>
+  <text x="310" y="121" class="lbl" text-anchor="middle" font-size="13">✓ CAMPAMENTO CONTROLADO</text>
+
+  <!-- recipientes tapados -->
+  <g transform="translate(80,170)">
+    <rect x="0" y="20" width="44" height="40" fill="#5DADE2" stroke="#2874A6" stroke-width="1.5"/>
+    <rect x="-4" y="14" width="52" height="10" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <circle cx="22" cy="19" r="3" fill="#5C3317"/>
+    <text x="22" y="78" class="t" text-anchor="middle">agua tapada</text>
+    <circle cx="56" cy="0" r="9" fill="#1E8449"/>
+    <text x="56" y="4" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- charco drenado (zanja) -->
+  <g transform="translate(200,180)">
+    <path d="M0 30 L60 30 L70 50 L-10 50 Z" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <path d="M-10 50 L-20 65 L-40 70" fill="none" stroke="#2874A6" stroke-width="2" stroke-dasharray="3,2"/>
+    <polygon points="-40,68 -45,72 -38,75" fill="#2874A6"/>
+    <text x="30" y="80" class="t" text-anchor="middle">charco drenado</text>
+    <circle cx="60" cy="10" r="9" fill="#1E8449"/>
+    <text x="60" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- letrina cubierta -->
+  <g transform="translate(360,160)">
+    <rect x="0" y="20" width="60" height="60" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <polygon points="-4,20 30,0 64,20" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="22" y="50" width="16" height="22" fill="#5C3317"/>
+    <text x="30" y="98" class="t" text-anchor="middle">letrina cubierta</text>
+    <circle cx="70" cy="0" r="9" fill="#1E8449"/>
+    <text x="70" y="4" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- cama elevada con mosquitero -->
+  <g transform="translate(110,310)">
+    <line x1="0" y1="50" x2="0" y2="80" stroke="#5C3317" stroke-width="3"/>
+    <line x1="110" y1="50" x2="110" y2="80" stroke="#5C3317" stroke-width="3"/>
+    <rect x="-5" y="42" width="120" height="10" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="-5" y="32" width="120" height="10" fill="#FBF7EA" stroke="#5C3317" stroke-width="1"/>
+    <!-- mosquitero -->
+    <path d="M-15 0 L125 0 L125 42 L-15 42 Z" fill="#FBF7EA" stroke="#5C6770" stroke-width="1" opacity="0.5"/>
+    <g stroke="#5C6770" stroke-width="0.5">
+      <line x1="-15" y1="8" x2="125" y2="8"/>
+      <line x1="-15" y1="18" x2="125" y2="18"/>
+      <line x1="-15" y1="28" x2="125" y2="28"/>
+      <line x1="0" y1="0" x2="0" y2="42"/>
+      <line x1="40" y1="0" x2="40" y2="42"/>
+      <line x1="80" y1="0" x2="80" y2="42"/>
+    </g>
+    <text x="55" y="-8" class="t" text-anchor="middle" font-weight="bold">mosquitero íntegro</text>
+    <text x="55" y="100" class="t" text-anchor="middle">cama elevada</text>
+    <circle cx="125" cy="-12" r="9" fill="#1E8449"/>
+    <text x="125" y="-8" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- ropa colgada secando -->
+  <g transform="translate(290,320)">
+    <line x1="0" y1="0" x2="160" y2="0" stroke="#5C3317" stroke-width="1.5"/>
+    <path d="M20 0 L15 30 L35 30 L30 0" fill="#A9D8E8" stroke="#2874A6" stroke-width="1"/>
+    <path d="M60 0 L55 35 L80 35 L75 0" fill="#E67E22" stroke="#B9770E" stroke-width="1"/>
+    <path d="M100 0 L95 28 L115 28 L110 0" fill="#A89070" stroke="#5C3317" stroke-width="1"/>
+    <path d="M135 0 L130 32 L150 32 L145 0" fill="#A8C99B" stroke="#5C7A48" stroke-width="1"/>
+    <text x="80" y="60" class="t" text-anchor="middle">ropa secando</text>
+    <circle cx="170" cy="-8" r="9" fill="#1E8449"/>
+    <text x="170" y="-4" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- basura alejada -->
+  <g transform="translate(440,360)">
+    <rect x="0" y="0" width="40" height="50" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+    <rect x="-4" y="-5" width="48" height="8" fill="#2C3338"/>
+    <text x="20" y="68" class="t" text-anchor="middle">basura tapada</text>
+    <text x="20" y="82" class="ts" text-anchor="middle">lejos del campo</text>
+    <circle cx="48" cy="-12" r="9" fill="#1E8449"/>
+    <text x="48" y="-8" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- humo controlado / fogón -->
+  <g transform="translate(120,500)">
+    <ellipse cx="20" cy="40" rx="22" ry="6" fill="#5C3317"/>
+    <polygon points="6,40 34,40 28,22 12,22" fill="#E67E22" stroke="#B83227" stroke-width="1"/>
+    <path d="M20 20 Q14 5 22 -10 Q28 -22 18 -38" fill="none" stroke="#5C6770" stroke-width="2" opacity="0.7"/>
+    <path d="M28 18 Q34 5 26 -8 Q22 -20 30 -32" fill="none" stroke="#5C6770" stroke-width="2" opacity="0.5"/>
+    <text x="20" y="60" class="t" text-anchor="middle">humo controlado</text>
+    <circle cx="48" cy="-40" r="9" fill="#1E8449"/>
+    <text x="48" y="-36" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- Panel ROJO (criaderos) -->
+  <rect x="590" y="100" width="270" height="540" fill="#FBEFEA" stroke="#B83227" stroke-width="2"/>
+  <rect x="590" y="100" width="270" height="32" fill="#B83227"/>
+  <text x="725" y="121" class="lbl" text-anchor="middle" font-size="13">✕ CRIADEROS ACTIVOS</text>
+
+  <!-- lata agua estancada con larvas -->
+  <g transform="translate(620,160)">
+    <path d="M0 30 L30 30 L34 70 L-4 70 Z" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="15" cy="33" rx="17" ry="4" fill="#5DADE2" stroke="#2874A6" stroke-width="1"/>
+    <!-- larvas -->
+    <path d="M6 38 Q8 42 6 46" stroke="#2C3338" stroke-width="1.5" fill="none"/>
+    <path d="M15 36 Q17 40 15 44" stroke="#2C3338" stroke-width="1.5" fill="none"/>
+    <path d="M22 38 Q24 42 22 46" stroke="#2C3338" stroke-width="1.5" fill="none"/>
+    <text x="15" y="90" class="t" text-anchor="middle" font-weight="bold">agua estancada</text>
+    <text x="15" y="103" class="ts" text-anchor="middle">+ larvas</text>
+    <circle cx="50" cy="20" r="10" fill="#B83227"/>
+    <text x="50" y="25" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">✕</text>
+  </g>
+
+  <!-- comida descubierta -->
+  <g transform="translate(750,170)">
+    <ellipse cx="20" cy="40" rx="28" ry="8" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="14" cy="36" rx="6" ry="3" fill="#B9770E"/>
+    <ellipse cx="26" cy="38" rx="5" ry="3" fill="#1E8449"/>
+    <!-- moscas -->
+    <text x="10" y="20" font-size="10">✱</text>
+    <text x="25" y="14" font-size="10">✱</text>
+    <text x="40" y="22" font-size="10">✱</text>
+    <text x="20" y="68" class="t" text-anchor="middle" font-weight="bold">comida abierta</text>
+    <circle cx="60" cy="10" r="10" fill="#B83227"/>
+    <text x="60" y="15" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">✕</text>
+  </g>
+
+  <!-- persona durmiendo al suelo -->
+  <g transform="translate(620,310)">
+    <ellipse cx="100" cy="50" rx="105" ry="14" fill="#A89070" stroke="#5C3317" stroke-width="1"/>
+    <ellipse cx="50" cy="42" rx="40" ry="10" fill="#FBF7EA" stroke="#5C6770" stroke-width="1"/>
+    <circle cx="22" cy="38" r="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- mosquitos -->
+    <g font-size="10" fill="#2C3338">
+      <text x="30" y="18">✱</text>
+      <text x="55" y="14">✱</text>
+      <text x="80" y="20">✱</text>
+      <text x="100" y="12">✱</text>
+    </g>
+    <text x="100" y="80" class="t" text-anchor="middle" font-weight="bold">durmiendo en suelo</text>
+    <text x="100" y="94" class="ts" text-anchor="middle">sin mosquitero</text>
+    <circle cx="195" cy="15" r="10" fill="#B83227"/>
+    <text x="195" y="20" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">✕</text>
+  </g>
+
+  <!-- charco abierto -->
+  <g transform="translate(620,460)">
+    <ellipse cx="100" cy="40" rx="90" ry="14" fill="#5DADE2" stroke="#2874A6" stroke-width="1.5"/>
+    <g font-size="11" fill="#2C3338">
+      <text x="60" y="42">∼</text><text x="90" y="40">∼</text><text x="120" y="44">∼</text>
+    </g>
+    <g font-size="10" fill="#2C3338">
+      <text x="60" y="18">✱</text><text x="90" y="14">✱</text><text x="115" y="20">✱</text><text x="140" y="16">✱</text>
+    </g>
+    <text x="100" y="68" class="t" text-anchor="middle" font-weight="bold">charco sin drenar</text>
+    <circle cx="195" cy="20" r="10" fill="#B83227"/>
+    <text x="195" y="25" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">✕</text>
+  </g>
+
+  <text x="725" y="615" class="t" text-anchor="middle" font-style="italic">matar adultos no basta</text>
+  <text x="725" y="630" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">eliminar el criadero</text>
+
+  <!-- panel derecho reglas -->
+  <rect x="870" y="100" width="190" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="870" y="100" width="190" height="30" fill="#2C3338"/>
+  <text x="965" y="120" class="lbl" text-anchor="middle" font-size="12">REGLAS DE CICLO</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="885" y="155" class="h">CRIADERO → CONTRA</text>
+    <text x="885" y="180">Agua estancada</text>
+    <text x="885" y="195" fill="#1E8449" font-weight="bold">→ tapar o drenar</text>
+    <text x="885" y="220">Lata / llanta vieja</text>
+    <text x="885" y="235" fill="#1E8449" font-weight="bold">→ retirar o invertir</text>
+    <text x="885" y="260">Letrina abierta</text>
+    <text x="885" y="275" fill="#1E8449" font-weight="bold">→ cubrir</text>
+    <text x="885" y="300">Ropa mojada</text>
+    <text x="885" y="315" fill="#1E8449" font-weight="bold">→ tender al sol</text>
+    <text x="885" y="340">Comida abierta</text>
+    <text x="885" y="355" fill="#1E8449" font-weight="bold">→ tapar / elevar</text>
+  </g>
+
+  <rect x="880" y="380" width="170" height="245" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="965" y="402" class="h" text-anchor="middle" fill="#B83227">PROTECCIÓN INDIVIDUAL</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="895" y="425">▸ Cama elevada (no suelo)</text>
+    <text x="895" y="442">▸ Mosquitero íntegro</text>
+    <text x="895" y="459">▸ Ropa larga al atardecer</text>
+    <text x="895" y="476">▸ Humo controlado cerca</text>
+    <text x="895" y="493">▸ Sin agua dentro del refugio</text>
+  </g>
+  <text x="965" y="525" class="h" text-anchor="middle" fill="#B83227">REVISIÓN DIARIA</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="895" y="550">▸ Caminar el perímetro</text>
+    <text x="895" y="567">▸ Voltear recipientes</text>
+    <text x="895" y="584">▸ Verificar drenajes</text>
+    <text x="895" y="601">▸ Sustituir mosquitero roto</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">TAPAR · DRENAR · ELEVAR · CUBRIR · REVISAR · SIN CRIADERO NO HAY MOSQUITO</text>
+</svg>

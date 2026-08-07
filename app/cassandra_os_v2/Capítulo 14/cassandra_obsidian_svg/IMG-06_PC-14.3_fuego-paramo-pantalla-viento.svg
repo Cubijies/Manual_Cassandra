@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="paramo3" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#C8D4D8"/>
+      <stop offset="1" stop-color="#8FA3A8"/>
+    </linearGradient>
+    <pattern id="paj3" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#D8C788"/>
+      <line x1="3" y1="14" x2="3" y2="6" stroke="#A8852E" stroke-width="0.5"/>
+      <line x1="9" y1="14" x2="9" y2="4" stroke="#A8852E" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">FUEGO DE PÁRAMO CON PANTALLA DE VIENTO</text>
+  <text x="40" y="74" class="subtit">PC-14.3 · IMG-06 · 🔴 VITAL · vista cenital + lateral · entrada de aire en sotavento · piedras SECAS</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- escena principal -->
+  <rect x="40" y="100" width="780" height="540" fill="url(#paramo3)" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- pajonal exterior -->
+  <g>
+    <rect x="40" y="100" width="780" height="540" fill="url(#paj3)" opacity="0.55"/>
+  </g>
+
+  <!-- CÍRCULO DE SEGURIDAD despejado -->
+  <circle cx="420" cy="370" r="180" fill="#A89070" stroke="#5C3317" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="420" y="200" class="t" text-anchor="middle" font-weight="bold" fill="#5C3317">CÍRCULO DE SEGURIDAD ≥ 3 m</text>
+  <text x="420" y="215" class="ts" text-anchor="middle" fill="#5C3317">pajonal retirado, suelo mineral</text>
+
+  <!-- viento entrando desde la izquierda (BARLOVENTO) -->
+  <g stroke="#5DADE2" stroke-width="2.5" fill="none">
+    <path d="M60 280 Q150 275 240 280"/>
+    <polygon points="240,280 232,276 232,284" fill="#5DADE2"/>
+    <path d="M60 330 Q150 325 240 330"/>
+    <polygon points="240,330 232,326 232,334" fill="#5DADE2"/>
+    <path d="M60 380 Q150 375 240 380"/>
+    <polygon points="240,380 232,376 232,384" fill="#5DADE2"/>
+    <path d="M60 430 Q150 425 240 430"/>
+    <polygon points="240,430 232,426 232,434" fill="#5DADE2"/>
+  </g>
+  <rect x="55" y="245" width="80" height="20" fill="#fff" opacity="0.9" stroke="#2874A6" stroke-width="1"/>
+  <text x="95" y="259" font-size="11" text-anchor="middle" fill="#2874A6" font-weight="bold">VIENTO</text>
+
+  <!-- PANTALLA SEMICIRCULAR de piedras secas -->
+  <!-- arco semicircular en el lado barlovento -->
+  <g>
+    <path d="M 280 280 Q 220 370 280 460" fill="none" stroke="#5C6770" stroke-width="22"/>
+    <path d="M 280 280 Q 220 370 280 460" fill="none" stroke="#7E8A95" stroke-width="22" opacity="0.5"/>
+    <!-- piedras individuales (cantos) -->
+    <g fill="#5C6770" stroke="#2C3338" stroke-width="1.2">
+      <ellipse cx="280" cy="280" rx="14" ry="10"/>
+      <ellipse cx="255" cy="305" rx="14" ry="10" transform="rotate(-15 255 305)"/>
+      <ellipse cx="232" cy="335" rx="15" ry="10" transform="rotate(-30 232 335)"/>
+      <ellipse cx="222" cy="370" rx="16" ry="10" transform="rotate(-45 222 370)"/>
+      <ellipse cx="232" cy="405" rx="15" ry="10" transform="rotate(-60 232 405)"/>
+      <ellipse cx="255" cy="435" rx="14" ry="10" transform="rotate(-75 255 435)"/>
+      <ellipse cx="280" cy="460" rx="14" ry="10"/>
+    </g>
+    <!-- barro como cementante -->
+    <path d="M 280 290 Q 230 370 280 450" fill="none" stroke="#7E5109" stroke-width="3" opacity="0.6"/>
+    <text x="195" y="375" font-size="10" fill="#2C3338" font-weight="bold" text-anchor="middle">PANTALLA</text>
+    <text x="195" y="390" class="ts" text-anchor="middle">piedras + barro</text>
+  </g>
+
+  <!-- FLECHAS VIENTO DESVIADAS -->
+  <g stroke="#5DADE2" stroke-width="2" fill="none">
+    <path d="M250 285 Q230 250 200 230"/>
+    <polygon points="200,230 207,232 203,238" fill="#5DADE2"/>
+    <path d="M250 455 Q230 490 200 510"/>
+    <polygon points="200,510 207,508 203,502" fill="#5DADE2"/>
+    <path d="M270 335 Q240 320 215 300"/>
+    <polygon points="215,300 222,302 218,308" fill="#5DADE2"/>
+  </g>
+  <text x="155" y="225" class="ts" fill="#2874A6" font-weight="bold">viento desviado ↑</text>
+  <text x="155" y="525" class="ts" fill="#2874A6" font-weight="bold">viento desviado ↓</text>
+
+  <!-- ENTRADA DE AIRE en SOTAVENTO (parte baja) -->
+  <rect x="280" y="450" width="40" height="14" fill="none" stroke="#1E8449" stroke-width="2.5"/>
+  <line x1="290" y1="475" x2="320" y2="490" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="335" y="500" class="ts" font-weight="bold" fill="#1E8449">entrada de aire</text>
+  <text x="335" y="513" class="ts" fill="#1E8449">(sotavento, baja)</text>
+
+  <!-- FOGÓN central -->
+  <g transform="translate(420,370)">
+    <!-- piedras del fogón en círculo -->
+    <g fill="#5C6770" stroke="#2C3338" stroke-width="1">
+      <ellipse cx="0" cy="-28" rx="8" ry="6"/>
+      <ellipse cx="20" cy="-20" rx="8" ry="6"/>
+      <ellipse cx="28" cy="0" rx="8" ry="6"/>
+      <ellipse cx="20" cy="20" rx="8" ry="6"/>
+      <ellipse cx="0" cy="28" rx="8" ry="6"/>
+      <ellipse cx="-20" cy="20" rx="8" ry="6"/>
+      <ellipse cx="-28" cy="0" rx="8" ry="6"/>
+      <ellipse cx="-20" cy="-20" rx="8" ry="6"/>
+    </g>
+    <!-- cenizas -->
+    <ellipse cx="0" cy="6" rx="18" ry="14" fill="#3A2A1A"/>
+    <!-- llama -->
+    <polygon points="-10,6 10,6 7,-14 -7,-14" fill="#E67E22" stroke="#B83227" stroke-width="1"/>
+    <polygon points="-5,-2 5,-2 3,-22 -3,-22" fill="#F4D03F"/>
+    <polygon points="-2,-12 2,-12 1,-30 -1,-30" fill="#fff"/>
+    <!-- humo vertical (no hay tanto viento dentro) -->
+    <path d="M0 -30 Q-4 -45 4 -60 Q10 -75 0 -90" fill="none" stroke="#5C6770" stroke-width="3" opacity="0.7"/>
+  </g>
+
+  <!-- chispas controladas (escasas, hacia arriba) -->
+  <g fill="#E67E22" stroke="#B83227" stroke-width="0.6">
+    <circle cx="425" cy="320" r="1.5"/>
+    <circle cx="415" cy="295" r="1.2"/>
+    <circle cx="430" cy="280" r="1.5"/>
+  </g>
+
+  <!-- persona alimentando con ramitas -->
+  <g transform="translate(540,400)">
+    <circle r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <polygon points="-18,11 18,11 12,55 -12,55" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+    <line x1="-18" y1="20" x2="-30" y2="40" stroke="#2C3338" stroke-width="2"/>
+    <line x1="18" y1="20" x2="-10" y2="0" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-12" y1="55" x2="-9" y2="80" stroke="#2C3338" stroke-width="2"/>
+    <line x1="12" y1="55" x2="9" y2="80" stroke="#2C3338" stroke-width="2"/>
+    <!-- ramitas en mano -->
+    <line x1="-12" y1="0" x2="-50" y2="-10" stroke="#5C3317" stroke-width="1.5"/>
+    <line x1="-12" y1="2" x2="-48" y2="-4" stroke="#5C3317" stroke-width="1.5"/>
+    <line x1="-12" y1="4" x2="-46" y2="2" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="0" y="100" class="ts" text-anchor="middle">alimentar de a poco</text>
+  </g>
+
+  <!-- LEYENDA pantalla geométrica abajo izq -->
+  <g transform="translate(60,540)">
+    <rect x="0" y="0" width="200" height="90" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <text x="100" y="18" class="h" text-anchor="middle">GEOMETRÍA DE PANTALLA</text>
+    <!-- esquema -->
+    <g transform="translate(20,30)">
+      <path d="M 60 0 Q 0 25 60 50" fill="none" stroke="#5C6770" stroke-width="4"/>
+      <circle cx="60" cy="25" r="4" fill="#E67E22"/>
+      <line x1="60" y1="50" x2="80" y2="50" stroke="#1E8449" stroke-width="2"/>
+      <polygon points="80,50 73,47 73,53" fill="#1E8449"/>
+      <path d="M-15 25 L20 25" stroke="#5DADE2" stroke-width="1.5" fill="none"/>
+      <polygon points="20,25 14,22 14,28" fill="#5DADE2"/>
+      <text x="100" y="15" font-size="9" fill="#5C6770" font-weight="bold">viento →</text>
+      <text x="100" y="30" font-size="9" fill="#E67E22" font-weight="bold">fuego</text>
+      <text x="100" y="45" font-size="9" fill="#1E8449" font-weight="bold">salida aire ↓</text>
+    </g>
+    <text x="100" y="83" class="ts" text-anchor="middle">altura ≥ doble del fuego</text>
+  </g>
+
+  <!-- panel derecho -->
+  <rect x="840" y="100" width="220" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="840" y="100" width="220" height="30" fill="#2C3338"/>
+  <text x="950" y="120" class="lbl" text-anchor="middle" font-size="12">REGLAS DEL FUEGO EN PÁRAMO</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="855" y="155" class="h">PANTALLA SEMICIRCULAR</text>
+    <text x="855" y="172" class="ts">▸ Lado del viento</text>
+    <text x="855" y="186" class="ts">▸ Piedras secas + barro</text>
+    <text x="855" y="200" class="ts">▸ Altura ≥ 2× la llama</text>
+    <text x="855" y="214" class="ts">▸ Doble función: protege</text>
+    <text x="855" y="228" class="ts">  y refleja calor</text>
+
+    <text x="855" y="258" class="h">ENTRADA DE AIRE</text>
+    <text x="855" y="275" class="ts">▸ En SOTAVENTO</text>
+    <text x="855" y="289" class="ts">▸ Baja, cerca del suelo</text>
+    <text x="855" y="303" class="ts">▸ Pequeña, suficiente para O₂</text>
+
+    <text x="855" y="333" class="h">CÍRCULO DE SEGURIDAD</text>
+    <text x="855" y="350" class="ts">▸ Radio ≥ 3 m despejado</text>
+    <text x="855" y="364" class="ts">▸ Suelo mineral expuesto</text>
+    <text x="855" y="378" class="ts">▸ Sin pajonal a sotavento</text>
+  </g>
+
+  <rect x="855" y="400" width="190" height="230" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="950" y="422" class="h" text-anchor="middle" fill="#B83227">NUNCA</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="865" y="445">✕ Piedras húmedas o de río</text>
+    <text x="865" y="460" class="ts">  → estallan a 30 segundos</text>
+    <text x="865" y="478">✕ Pantalla cerrada por arriba</text>
+    <text x="865" y="493" class="ts">  → asfixia el fuego</text>
+    <text x="865" y="511">✕ Fogón sobre pajonal vivo</text>
+    <text x="865" y="526" class="ts">  → incendio inevitable</text>
+    <text x="865" y="544">✕ Alimentar con leña grande</text>
+    <text x="865" y="559" class="ts">  → chispas + humo denso</text>
+    <text x="865" y="577">✕ Dejar sin vigilancia</text>
+    <text x="865" y="592" class="ts">  → viento cambia en 30 s</text>
+    <text x="865" y="610">✕ Sin agua/tierra al alcance</text>
+    <text x="865" y="625" class="ts">  → no se apaga rápido</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">PANTALLA DE VIENTO · ENTRADA DE AIRE EN SOTAVENTO · PERÍMETRO DESPEJADO · NO USAR PIEDRAS HÚMEDAS · CHISPAS CONTROLADAS</text>
+</svg>

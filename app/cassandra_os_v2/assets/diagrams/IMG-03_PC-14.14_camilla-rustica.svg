@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .paso-lbl{font-size:11px;font-weight:bold;fill:#FBF7EA}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CAMILLA RÚSTICA · TRANSPORTE DE HERIDO O NIÑO</text>
+  <text x="40" y="74" class="subtit">PC-14.14 · IMG-03 · 🔴 VITAL · Probar carga · Rostro visible · Alineación · Pausas</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ 5 PASOS DE CONSTRUCCIÓN ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#B83227"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CONSTRUCCIÓN Y TRANSPORTE · 5 PASOS</text>
+
+    <!-- PASO 1: Seleccionar varas -->
+    <g transform="translate(150,90)">
+      <rect x="-100" y="-15" width="200" height="160" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+      <rect x="-100" y="-15" width="200" height="22" fill="#5C3317"/>
+      <text x="0" y="0" text-anchor="middle" class="paso-lbl">1 · SELECCIONAR VARAS</text>
+      <!-- 2 varas paralelas -->
+      <line x1="-70" y1="40" x2="70" y2="40" stroke="#5C3317" stroke-width="8" stroke-linecap="round"/>
+      <line x1="-70" y1="80" x2="70" y2="80" stroke="#5C3317" stroke-width="8" stroke-linecap="round"/>
+      <!-- prueba de flexión -->
+      <text x="80" y="65" font-size="9" font-weight="bold" fill="#1E8449">verificar:</text>
+      <text x="-95" y="125" font-size="9" fill="#2C3338">▸ Madera VIVA, no muerta</text>
+      <text x="-95" y="138" font-size="9" fill="#2C3338">▸ Largo ≥ altura + 50 cm</text>
+    </g>
+
+    <!-- PASO 2: Enrollar tela -->
+    <g transform="translate(390,90)">
+      <rect x="-100" y="-15" width="200" height="160" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+      <rect x="-100" y="-15" width="200" height="22" fill="#5C3317"/>
+      <text x="0" y="0" text-anchor="middle" class="paso-lbl">2 · ENROLLAR TELA</text>
+      <!-- 2 varas con tela enrollada -->
+      <line x1="-70" y1="50" x2="70" y2="50" stroke="#5C3317" stroke-width="6"/>
+      <line x1="-70" y1="90" x2="70" y2="90" stroke="#5C3317" stroke-width="6"/>
+      <!-- tela enrollada en varas (extremos) -->
+      <rect x="-72" y="40" width="20" height="60" fill="#A93226" stroke="#7F2A22" stroke-width="1.5" rx="4"/>
+      <rect x="52" y="40" width="20" height="60" fill="#A93226" stroke="#7F2A22" stroke-width="1.5" rx="4"/>
+      <!-- tela extendida en medio -->
+      <rect x="-52" y="55" width="104" height="30" fill="#A93226" stroke="#7F2A22" stroke-width="1"/>
+      <!-- líneas tela -->
+      <line x1="-50" y1="62" x2="50" y2="62" stroke="#7F2A22" stroke-width="0.3"/>
+      <line x1="-50" y1="68" x2="50" y2="68" stroke="#7F2A22" stroke-width="0.3"/>
+      <line x1="-50" y1="74" x2="50" y2="74" stroke="#7F2A22" stroke-width="0.3"/>
+      <text x="-95" y="125" font-size="9" fill="#2C3338">▸ Tela GRUESA y resistente</text>
+      <text x="-95" y="138" font-size="9" fill="#2C3338">▸ Enrollar ≥ 3 vueltas en vara</text>
+    </g>
+
+    <!-- PASO 3: Amarrar extremos -->
+    <g transform="translate(630,90)">
+      <rect x="-100" y="-15" width="200" height="160" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+      <rect x="-100" y="-15" width="200" height="22" fill="#5C3317"/>
+      <text x="0" y="0" text-anchor="middle" class="paso-lbl">3 · AMARRAR EXTREMOS</text>
+      <line x1="-70" y1="50" x2="70" y2="50" stroke="#5C3317" stroke-width="6"/>
+      <line x1="-70" y1="90" x2="70" y2="90" stroke="#5C3317" stroke-width="6"/>
+      <rect x="-60" y="55" width="120" height="30" fill="#A93226" stroke="#7F2A22" stroke-width="1"/>
+      <!-- nudos -->
+      <g transform="translate(-65,50)">
+        <circle r="6" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+        <line x1="-4" y1="-2" x2="4" y2="2" stroke="#FBF7EA" stroke-width="1"/>
+        <line x1="-4" y1="2" x2="4" y2="-2" stroke="#FBF7EA" stroke-width="1"/>
+      </g>
+      <g transform="translate(65,50)">
+        <circle r="6" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+        <line x1="-4" y1="-2" x2="4" y2="2" stroke="#FBF7EA" stroke-width="1"/>
+        <line x1="-4" y1="2" x2="4" y2="-2" stroke="#FBF7EA" stroke-width="1"/>
+      </g>
+      <g transform="translate(-65,90)">
+        <circle r="6" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(65,90)">
+        <circle r="6" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+      </g>
+      <text x="-95" y="125" font-size="9" fill="#2C3338">▸ 4 nudos firmes (esquinas)</text>
+      <text x="-95" y="138" font-size="9" fill="#2C3338">▸ Doble vuelta · NO escurridizo</text>
+    </g>
+
+    <!-- PASO 4: Probar carga -->
+    <g transform="translate(150,290)">
+      <rect x="-100" y="-15" width="200" height="160" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+      <rect x="-100" y="-15" width="200" height="22" fill="#B83227"/>
+      <text x="0" y="0" text-anchor="middle" class="paso-lbl">4 · ★ PROBAR CARGA</text>
+      <!-- camilla con piedra/mochila -->
+      <line x1="-70" y1="50" x2="70" y2="50" stroke="#5C3317" stroke-width="6"/>
+      <line x1="-70" y1="90" x2="70" y2="90" stroke="#5C3317" stroke-width="6"/>
+      <rect x="-60" y="55" width="120" height="30" fill="#A93226" stroke="#7F2A22" stroke-width="1"/>
+      <!-- piedra/mochila de prueba -->
+      <ellipse cx="0" cy="60" rx="35" ry="12" fill="#5D6D7E" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="0" y="65" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">prueba 40 kg</text>
+      <!-- 2 personas levantando -->
+      <g transform="translate(-90,80)">
+        <circle r="5" fill="#F5DEB3" stroke="#2C3338"/>
+        <path d="M -6 4 L -7 18 L 7 18 L 6 4 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <g transform="translate(90,80)">
+        <circle r="5" fill="#F5DEB3" stroke="#2C3338"/>
+        <path d="M -6 4 L -7 18 L 7 18 L 6 4 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <text x="-95" y="125" font-size="9" fill="#B83227" font-weight="bold">▸ ANTES de poner persona</text>
+      <text x="-95" y="138" font-size="9" fill="#B83227" font-weight="bold">▸ Sacudir y caminar 10 m</text>
+    </g>
+
+    <!-- PASO 5: Transportar 4 personas -->
+    <g transform="translate(490,290)">
+      <rect x="-160" y="-15" width="280" height="160" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <rect x="-160" y="-15" width="280" height="22" fill="#1E8449"/>
+      <text x="-20" y="0" text-anchor="middle" class="paso-lbl">5 · TRANSPORTAR · 4 PERSONAS</text>
+      
+      <!-- camilla con HERIDO encima -->
+      <line x1="-130" y1="80" x2="130" y2="80" stroke="#5C3317" stroke-width="6"/>
+      <line x1="-130" y1="100" x2="130" y2="100" stroke="#5C3317" stroke-width="6"/>
+      <rect x="-120" y="82" width="240" height="20" fill="#A93226"/>
+      <!-- herido encima alineado -->
+      <ellipse cx="0" cy="88" rx="100" ry="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- cabeza visible -->
+      <circle cx="-95" cy="88" r="12" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- vendaje cabeza -->
+      <rect x="-105" y="80" width="20" height="4" fill="#FBF7EA" stroke="#B83227"/>
+      <!-- 4 portadores -->
+      <g transform="translate(-130,115)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 25 L 9 25 L 7 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(-60,118)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 25 L 9 25 L 7 5 Z" fill="#27AE60" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(60,118)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 25 L 9 25 L 7 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(130,115)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 25 L 9 25 L 7 5 Z" fill="#27AE60" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <text x="-95" y="78" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">cabeza visible</text>
+      <text x="-20" y="148" text-anchor="middle" font-size="9" fill="#2C3338">▸ Cabeza adelante en pendiente arriba · pies adelante en bajada</text>
+    </g>
+
+    <!-- ====== PANEL LATERAL: NIÑO CARGADO EN TELA ====== -->
+    <g transform="translate(160,510)">
+      <rect x="-100" y="-15" width="200" height="100" fill="#FBF7EA" stroke="#A569BD" stroke-width="2"/>
+      <rect x="-100" y="-15" width="200" height="22" fill="#A569BD"/>
+      <text x="0" y="0" text-anchor="middle" class="paso-lbl">ALTERNATIVA · NIÑO EN TELA</text>
+      <!-- adulto cargando niño en tela -->
+      <g transform="translate(0,45)">
+        <!-- adulto -->
+        <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -12 -13 L -14 30 L 14 30 L 12 -13 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- tela cruzada (niño dentro) -->
+        <path d="M -25 -5 Q 0 5 25 -5 L 22 18 Q 0 28 -22 18 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- niño dentro (cara visible) -->
+        <circle cx="0" cy="5" r="7" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+        <text x="0" y="-50" text-anchor="middle" font-size="10" font-weight="bold" fill="#A569BD">ROSTRO VISIBLE · vía aérea libre</text>
+      </g>
+    </g>
+
+    <!-- ====== LISTADO RIESGOS ====== -->
+    <g transform="translate(490,510)">
+      <rect x="-150" y="-15" width="280" height="100" fill="#F5C6C0" stroke="#B83227" stroke-width="2"/>
+      <rect x="-150" y="-15" width="280" height="22" fill="#B83227"/>
+      <text x="-10" y="0" text-anchor="middle" class="paso-lbl">★ NUNCA</text>
+      <g transform="translate(-140,18)" font-size="10">
+        <text x="0" y="0" fill="#B83227" font-weight="bold">✕ Cargar SIN probar antes</text>
+        <text x="0" y="14" fill="#B83227" font-weight="bold">✕ Cara/vía aérea cubierta</text>
+        <text x="0" y="28" fill="#B83227" font-weight="bold">✕ Doblar columna (alineación)</text>
+        <text x="0" y="42" fill="#B83227" font-weight="bold">✕ Sin pausas (cada 10 min)</text>
+        <text x="0" y="56" fill="#B83227" font-weight="bold">✕ Apurarse en pendiente</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ REGLAS MÉDICAS ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#B83227"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">REGLAS DE TRANSPORTE</text>
+
+    <g transform="translate(15,55)">
+      <g>
+        <circle cx="12" cy="12" r="12" fill="#B83227"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">PROBAR CARGA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">con peso similar antes</text>
+      </g>
+      <g transform="translate(0,45)">
+        <circle cx="12" cy="12" r="12" fill="#A569BD"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">ROSTRO VISIBLE</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">vía aérea libre, vigilar</text>
+      </g>
+      <g transform="translate(0,90)">
+        <circle cx="12" cy="12" r="12" fill="#5C3317"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">VARAS FUERTES</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">madera viva · sin grietas</text>
+      </g>
+      <g transform="translate(0,135)">
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">ALINEACIÓN</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">cuello recto · columna plana</text>
+      </g>
+      <g transform="translate(0,180)">
+        <circle cx="12" cy="12" r="12" fill="#B9770E"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">PAUSAS FRECUENTES</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">cada 10 min · rotar portadores</text>
+      </g>
+      <g transform="translate(0,225)">
+        <circle cx="12" cy="12" r="12" fill="#2874A6"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">RITMO LENTO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">paso firme · sin tropiezos</text>
+      </g>
+
+      <!-- alineación cuerpo -->
+      <g transform="translate(0,285)">
+        <rect x="-5" y="-12" width="210" height="110" fill="#FDF2E9" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">ALINEACIÓN CORRECTA</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B9770E" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#2C3338" font-weight="bold">▸ Cuello recto, no doblado</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-weight="bold">▸ Espalda plana</text>
+        <text x="0" y="64" font-size="10" fill="#2C3338" font-weight="bold">▸ Piernas estiradas</text>
+        <text x="0" y="84" font-size="10" fill="#B83227" font-weight="bold">★ Sospecha de columna:</text>
+        <text x="0" y="96" font-size="10" fill="#B83227" font-weight="bold">  NO mover sin tabla rígida</text>
+      </g>
+
+      <!-- doctrina -->
+      <g transform="translate(0,410)">
+        <rect x="-5" y="-12" width="210" height="135" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">★ DOCTRINA</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">Una camilla improvisada</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-style="italic">mal hecha NO transporta:</text>
+        <text x="0" y="62" font-size="10" fill="#2C3338" font-style="italic">DUPLICA las lesiones.</text>
+        <text x="0" y="84" font-size="10" fill="#B83227" font-weight="bold">A veces es mejor dejar</text>
+        <text x="0" y="98" font-size="10" fill="#B83227" font-weight="bold">al herido con cuidador</text>
+        <text x="0" y="112" font-size="10" fill="#B83227" font-weight="bold">y buscar ayuda.</text>
+        <text x="0" y="127" font-size="9" fill="#5C6770" font-style="italic">El movimiento mata si está mal</text>
+      </g>
+    </g>
+  </g>
+</svg>

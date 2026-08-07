@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">SEÑALES DE ANIMAL ENFERMO · SANO vs ENFERMO</text>
+  <text x="40" y="74" class="subtit">NTA-14.16.4 · IMG-04 · 🔴 VITAL · Aislar al detectar · No tocar heridas · No consumir si dudas</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- Panel verde: ANIMAL SANO -->
+  <g transform="translate(40,110)">
+    <rect width="500" height="580" fill="#F5F1DC" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#1E8449"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ ANIMAL SANO</text>
+
+    <g transform="translate(0,28)">
+      <rect width="500" height="552" fill="#E8DCB0"/>
+
+      <!-- GALLINA SANA -->
+      <g transform="translate(125,150)">
+        <ellipse cx="0" cy="20" rx="40" ry="8" fill="#5C3317" opacity="0.4"/>
+        <!-- cuerpo -->
+        <ellipse cx="0" cy="0" rx="30" ry="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+        <!-- cabeza -->
+        <circle cx="22" cy="-15" r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+        <!-- cresta -->
+        <path d="M 18 -25 q 3 -8 6 0 q 3 -8 6 0" fill="#B83227" stroke="#7F2A22" stroke-width="1"/>
+        <!-- pico -->
+        <polygon points="33,-15 38,-13 33,-11" fill="#B9770E"/>
+        <!-- ojo brillante -->
+        <circle cx="25" cy="-17" r="2" fill="#2C3338"/>
+        <circle cx="25.5" cy="-17.5" r="0.5" fill="#FBF7EA"/>
+        <!-- patas firmes -->
+        <line x1="-8" y1="20" x2="-10" y2="32" stroke="#B9770E" stroke-width="2.5"/>
+        <line x1="8" y1="20" x2="10" y2="32" stroke="#B9770E" stroke-width="2.5"/>
+        <text x="0" y="55" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">GALLINA SANA</text>
+      </g>
+
+      <!-- PERRO SANO -->
+      <g transform="translate(370,150)">
+        <ellipse cx="0" cy="25" rx="45" ry="8" fill="#5C3317" opacity="0.4"/>
+        <!-- cuerpo perro -->
+        <ellipse cx="0" cy="0" rx="40" ry="18" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+        <!-- cabeza -->
+        <circle cx="35" cy="-12" r="13" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+        <!-- orejas erectas -->
+        <polygon points="30,-22 32,-30 35,-22" fill="#7E5109"/>
+        <polygon points="40,-22 42,-30 45,-22" fill="#7E5109"/>
+        <!-- ojos alertas -->
+        <circle cx="32" cy="-13" r="1.5" fill="#2C3338"/>
+        <circle cx="40" cy="-13" r="1.5" fill="#2C3338"/>
+        <!-- hocico -->
+        <circle cx="45" cy="-7" r="3" fill="#3D2817"/>
+        <!-- lengua afuera (relajada) -->
+        <ellipse cx="48" cy="-5" rx="3" ry="2" fill="#E74C3C"/>
+        <!-- patas firmes -->
+        <line x1="-25" y1="18" x2="-25" y2="35" stroke="#5C3317" stroke-width="4"/>
+        <line x1="-15" y1="18" x2="-15" y2="35" stroke="#5C3317" stroke-width="4"/>
+        <line x1="15" y1="18" x2="15" y2="35" stroke="#5C3317" stroke-width="4"/>
+        <line x1="25" y1="18" x2="25" y2="35" stroke="#5C3317" stroke-width="4"/>
+        <!-- cola alzada -->
+        <path d="M -40 -5 q -15 -15 -25 -8" fill="none" stroke="#5C3317" stroke-width="4"/>
+        <text x="0" y="55" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">PERRO SANO</text>
+      </g>
+
+      <!-- BURRO -->
+      <g transform="translate(250,310)">
+        <ellipse cx="0" cy="40" rx="60" ry="8" fill="#5C3317" opacity="0.4"/>
+        <!-- cuerpo burro -->
+        <ellipse cx="0" cy="0" rx="55" ry="20" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+        <ellipse cx="-50" cy="-15" rx="12" ry="15" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+        <!-- orejas largas erectas -->
+        <ellipse cx="-55" cy="-30" rx="3" ry="9" fill="#5C3317"/>
+        <ellipse cx="-45" cy="-30" rx="3" ry="9" fill="#5C3317"/>
+        <!-- ojo claro -->
+        <circle cx="-52" cy="-16" r="2" fill="#2C3338"/>
+        <!-- patas firmes -->
+        <line x1="-30" y1="18" x2="-30" y2="40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-15" y1="18" x2="-15" y2="40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="15" y1="18" x2="15" y2="40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="30" y1="18" x2="30" y2="40" stroke="#5C3317" stroke-width="5"/>
+        <text x="0" y="65" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">BURRO SANO</text>
+      </g>
+
+      <!-- Lista señales sanas -->
+      <g transform="translate(20,420)">
+        <rect width="460" height="125" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="230" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">✓ SEÑALES DE BUENA SALUD</text>
+        <text x="10" y="38" font-size="9" fill="#1E8449" font-weight="bold">▸ Ojos brillantes, claros</text>
+        <text x="10" y="52" font-size="9" fill="#1E8449" font-weight="bold">▸ Pelaje/plumas limpios</text>
+        <text x="10" y="66" font-size="9" fill="#1E8449" font-weight="bold">▸ Postura erguida, firme</text>
+        <text x="10" y="80" font-size="9" fill="#1E8449" font-weight="bold">▸ Apetito normal</text>
+        <text x="10" y="94" font-size="9" fill="#1E8449" font-weight="bold">▸ Heces formadas</text>
+        <text x="240" y="38" font-size="9" fill="#1E8449" font-weight="bold">▸ Respuesta a estímulos</text>
+        <text x="240" y="52" font-size="9" fill="#1E8449" font-weight="bold">▸ Movimiento coordinado</text>
+        <text x="240" y="66" font-size="9" fill="#1E8449" font-weight="bold">▸ Sin secreciones</text>
+        <text x="240" y="80" font-size="9" fill="#1E8449" font-weight="bold">▸ Conducta habitual</text>
+        <text x="240" y="94" font-size="9" fill="#1E8449" font-weight="bold">▸ Temperatura normal al tacto</text>
+        <text x="230" y="115" text-anchor="middle" font-size="9" fill="#5C6770" font-style="italic">→ puede convivir, trabajar, producir</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Panel rojo: ANIMAL ENFERMO -->
+  <g transform="translate(560,110)">
+    <rect width="500" height="580" fill="#F5F1DC" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#B83227"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ ANIMAL ENFERMO · AISLAR YA</text>
+
+    <g transform="translate(0,28)">
+      <rect width="500" height="552" fill="#E8DCB0"/>
+
+      <!-- GALLINA enferma -->
+      <g transform="translate(125,150)">
+        <ellipse cx="0" cy="22" rx="42" ry="8" fill="#5C3317" opacity="0.4"/>
+        <!-- cuerpo (caído, plumas erizadas) -->
+        <ellipse cx="0" cy="5" rx="32" ry="20" fill="#D5C8A0" stroke="#B83227" stroke-width="2"/>
+        <!-- plumas erizadas -->
+        <line x1="-25" y1="-5" x2="-28" y2="-12" stroke="#D5C8A0" stroke-width="2"/>
+        <line x1="-10" y1="-15" x2="-12" y2="-22" stroke="#D5C8A0" stroke-width="2"/>
+        <line x1="10" y1="-15" x2="12" y2="-22" stroke="#D5C8A0" stroke-width="2"/>
+        <line x1="25" y1="-5" x2="28" y2="-12" stroke="#D5C8A0" stroke-width="2"/>
+        <!-- cabeza caída -->
+        <circle cx="22" cy="-8" r="11" fill="#D5C8A0" stroke="#B83227" stroke-width="2"/>
+        <!-- cresta pálida caída -->
+        <path d="M 18 -18 q 3 -3 6 0 q 3 -3 6 0" fill="#A89070" stroke="#5C3317" stroke-width="1"/>
+        <polygon points="33,-8 38,-6 33,-4" fill="#7E5109"/>
+        <!-- ojo cerrado -->
+        <line x1="22" y1="-10" x2="28" y2="-10" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- SECRECIÓN ocular -->
+        <ellipse cx="26" cy="-7" rx="2" ry="3" fill="#A89070"/>
+        <!-- patas tambaleando -->
+        <line x1="-8" y1="22" x2="-15" y2="35" stroke="#B9770E" stroke-width="2.5"/>
+        <line x1="8" y1="22" x2="12" y2="34" stroke="#B9770E" stroke-width="2.5"/>
+        <text x="0" y="55" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">GALLINA ENFERMA</text>
+      </g>
+
+      <!-- PERRO con SALIVACIÓN y agresividad -->
+      <g transform="translate(370,150)">
+        <ellipse cx="0" cy="28" rx="45" ry="8" fill="#5C3317" opacity="0.4"/>
+        <ellipse cx="0" cy="0" rx="40" ry="18" fill="#7E5109" stroke="#B83227" stroke-width="2"/>
+        <circle cx="35" cy="-12" r="13" fill="#7E5109" stroke="#B83227" stroke-width="2"/>
+        <!-- orejas hacia atrás (agresividad) -->
+        <polygon points="22,-18 18,-25 28,-20" fill="#5C3317"/>
+        <polygon points="38,-18 36,-25 44,-22" fill="#5C3317"/>
+        <!-- ojos rojos -->
+        <circle cx="32" cy="-13" r="2.5" fill="#B83227"/>
+        <circle cx="40" cy="-13" r="2.5" fill="#B83227"/>
+        <!-- dientes mostrados -->
+        <path d="M 42 -5 L 50 -3 L 48 1 L 44 -2 L 50 0" stroke="#FBF7EA" stroke-width="1.5" fill="none"/>
+        <circle cx="45" cy="-7" r="3" fill="#3D2817"/>
+        <!-- SALIVACIÓN EXCESIVA -->
+        <ellipse cx="48" cy="2" rx="3" ry="5" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.8"/>
+        <ellipse cx="50" cy="8" rx="2" ry="3" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.8"/>
+        <line x1="-25" y1="18" x2="-25" y2="35" stroke="#7E5109" stroke-width="4"/>
+        <line x1="-15" y1="18" x2="-15" y2="35" stroke="#7E5109" stroke-width="4"/>
+        <line x1="15" y1="18" x2="15" y2="35" stroke="#7E5109" stroke-width="4"/>
+        <line x1="25" y1="18" x2="25" y2="35" stroke="#7E5109" stroke-width="4"/>
+        <!-- cola entre piernas -->
+        <path d="M -40 0 q -10 12 -5 18" fill="none" stroke="#7E5109" stroke-width="3"/>
+        <text x="0" y="55" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">PERRO ENFERMO</text>
+      </g>
+
+      <!-- BURRO tambaleando con herida infectada -->
+      <g transform="translate(250,310)">
+        <ellipse cx="0" cy="42" rx="62" ry="8" fill="#5C3317" opacity="0.4"/>
+        <ellipse cx="0" cy="0" rx="55" ry="20" fill="#7E5109" stroke="#B83227" stroke-width="2"/>
+        <ellipse cx="-50" cy="-12" rx="12" ry="15" fill="#7E5109" stroke="#B83227" stroke-width="2"/>
+        <!-- orejas caídas -->
+        <ellipse cx="-58" cy="-22" rx="3" ry="9" fill="#5C3317" transform="rotate(-30 -58 -22)"/>
+        <ellipse cx="-43" cy="-22" rx="3" ry="9" fill="#5C3317" transform="rotate(30 -43 -22)"/>
+        <!-- ojo cerrado/apagado -->
+        <line x1="-55" y1="-13" x2="-50" y2="-13" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- HERIDA INFECTADA en lomo -->
+        <circle cx="-10" cy="-10" r="5" fill="#B83227"/>
+        <circle cx="-10" cy="-10" r="3" fill="#7F2A22"/>
+        <text x="-25" y="-15" font-size="9" font-weight="bold" fill="#B83227">herida infectada →</text>
+        <!-- patas tambaleantes -->
+        <line x1="-30" y1="18" x2="-35" y2="40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-15" y1="18" x2="-20" y2="40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="15" y1="18" x2="20" y2="40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="30" y1="18" x2="32" y2="40" stroke="#5C3317" stroke-width="5"/>
+        <text x="0" y="65" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">BURRO TAMBALEANDO</text>
+      </g>
+
+      <!-- Lista señales enfermo -->
+      <g transform="translate(20,420)">
+        <rect width="460" height="125" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="230" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ SEÑALES DE ENFERMEDAD</text>
+        <text x="10" y="38" font-size="9" fill="#B83227" font-weight="bold">✕ Tambaleo, falta de coordinación</text>
+        <text x="10" y="52" font-size="9" fill="#B83227" font-weight="bold">✕ Secreciones (ojos, nariz)</text>
+        <text x="10" y="66" font-size="9" fill="#B83227" font-weight="bold">✕ Diarrea o heces sangrantes</text>
+        <text x="10" y="80" font-size="9" fill="#B83227" font-weight="bold">✕ Salivación excesiva</text>
+        <text x="10" y="94" font-size="9" fill="#B83227" font-weight="bold">✕ Apatía o agresividad anormal</text>
+        <text x="240" y="38" font-size="9" fill="#B83227" font-weight="bold">✕ Herida infectada (rojo, pus)</text>
+        <text x="240" y="52" font-size="9" fill="#B83227" font-weight="bold">✕ Plumas/pelo erizado</text>
+        <text x="240" y="66" font-size="9" fill="#B83227" font-weight="bold">✕ Pérdida de apetito</text>
+        <text x="240" y="80" font-size="9" fill="#B83227" font-weight="bold">✕ Temblores · respiración rápida</text>
+        <text x="240" y="94" font-size="9" fill="#B83227" font-weight="bold">✕ Aislamiento espontáneo</text>
+        <text x="230" y="115" text-anchor="middle" font-size="10" fill="#B83227" font-weight="bold">→ AISLAR YA · NO TOCAR · NO CONSUMIR</text>
+      </g>
+    </g>
+  </g>
+</svg>

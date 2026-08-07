@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥒 Simulador: Encurtidos en Vinagre PC-6.4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 1em;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tab:hover {
+            background: rgba(46, 204, 113, 0.1);
+            color: #27ae60;
+        }
+
+        .tab.active {
+            color: #27ae60;
+            background: white;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #27ae60;
+        }
+
+        .tab.completed {
+            color: #2ecc71;
+        }
+
+        .tab.completed::before {
+            content: '✓ ';
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .step.active {
+            display: block !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #27ae60;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkbox-group:hover {
+            background: #e8f5e9;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 10px 10px 0;
+        }
+
+        .btn-primary {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            color: #0c5460;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27ae60, #2ecc71);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #27ae60;
+            margin: 10px 0;
+        }
+
+        .stat-card .label {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .jar-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .jar {
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(180deg, transparent 0%, transparent 20%, #e8f5e9 20%, #c8e6c9 100%);
+            border: 3px solid #27ae60;
+            border-radius: 5px 5px 10px 10px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .jar:hover {
+            transform: scale(1.1);
+        }
+
+        .jar::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 8px;
+            background: #34495e;
+            border-radius: 3px;
+        }
+
+        .jar.sealed {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(39, 174, 96, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(39, 174, 96, 0); }
+        }
+
+        .jar.failed {
+            background: linear-gradient(180deg, transparent 0%, transparent 20%, #ffebee 20%, #ffcdd2 100%);
+            border-color: #e74c3c;
+        }
+
+        .timer {
+            font-size: 3em;
+            text-align: center;
+            color: #27ae60;
+            font-weight: bold;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .checklist {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            transition: background 0.3s;
+        }
+
+        .checklist-item:hover {
+            background: #f8f9fa;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        .checklist-item.checked {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        .simulation-zone {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: #17a2b8;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9em;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .final-report {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .score {
+            font-size: 4em;
+            text-align: center;
+            margin: 30px 0;
+            font-weight: bold;
+        }
+
+        .score.excellent { color: #27ae60; }
+        .score.good { color: #f39c12; }
+        .score.poor { color: #e74c3c; }
+
+        .recommendations {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .recommendation-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+            background: #ebf5fb;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .tabs { overflow-x: auto; }
+            .tab { padding: 12px 15px; font-size: 0.9em; }
+            .content { padding: 15px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .timer { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥒 Simulador Interactivo: Encurtidos en Vinagre</h1>
+            <p>Protocolo PC-6.4 | Aprende sin desperdiciar recursos</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar">0%</div>
+        </div>
+
+        <div class="tabs" id="tabs">
+            <button class="tab active" data-step="0">📋 Inicio</button>
+            <button class="tab" data-step="1">🧮 Calculadora</button>
+            <button class="tab" data-step="2">🥒 Preparación</button>
+            <button class="tab" data-step="3">🧂 Salmuera</button>
+            <button class="tab" data-step="4">🏺 Envasado</button>
+            <button class="tab" data-step="5">🔥 Procesado</button>
+            <button class="tab" data-step="6">✅ Verificación</button>
+            <button class="tab" data-step="7">📊 Reporte Final</button>
+        </div>
+
+        <div class="content">
+            <!-- PASO 0: INICIO -->
+            <div class="step active" data-step="0">
+                <div class="card">
+                    <h3>🎮 Bienvenido al Simulador</h3>
+                    <p style="margin-bottom: 20px;">Este simulador te permitirá practicar todo el proceso de encurtido en vinagre de forma interactiva. Aprenderás:</p>
+                    
+                    <div class="alert alert-info">
+                        <span style="font-size: 1.5em;">💡</span>
+                        <div>
+                            <strong>Sin riesgo, sin desperdicio</strong>
+                            <p>Comete errores aquí, no en tu cocina real. Cada decisión tendrá consecuencias que verás de inmediato.</p>
+                        </div>
+                    </div>
+
+                    <ul style="margin: 20px 0; line-height: 2;">
+                        <li>✅ Calcular cantidades exactas de ingredientes</li>
+                        <li>✅ Tomar decisiones críticas de seguridad</li>
+                        <li>✅ Entender cómo cada variable afecta el resultado</li>
+                        <li>✅ Practicar el timing del proceso</li>
+                        <li>✅ Identificar errores comunes antes de cometerlos</li>
+                    </ul>
+
+                    <div class="alert alert-warning">
+                        <span style="font-size: 1.5em;">⚠️</span>
+                        <div>
+                            <strong>Importante</strong>
+                            <p>Este simulador es educativo. Siempre consulta el protocolo completo PC-6.4 antes de realizar el proceso real.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="nextStep()">Comenzar Simulación 🚀</button>
+            </div>
+
+            <!-- PASO 1: CALCULADORA -->
+            <div class="step" data-step="1">
+                <div class="card">
+                    <h3>🧮 Calculadora de Ingredientes</h3>
+                    <p>Determina exactamente qué necesitas según tu cosecha</p>
+                </div>
+
+                <div class="input-group">
+                    <label>Tipo de vegetal:</label>
+                    <select id="vegetableType">
+                        <option value="cucumber">🥒 Pepinos</option>
+                        <option value="beans">🫘 Judías verdes</option>
+                        <option value="carrots">🥕 Zanahorias</option>
+                        <option value="onions">🧅 Cebollas</option>
+                        <option value="cauliflower">🥦 Coliflor</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Cantidad de vegetales (kg):</label>
+                    <input type="number" id="vegetableKg" min="0.5" max="20" step="0.5" value="4" oninput="calculateIngredients()">
+                </div>
+
+                <div class="input-group">
+                    <label>Tamaño de frascos:</label>
+                    <select id="jarSize" onchange="calculateIngredients()">
+                        <option value="0.25">250ml (½ pinta)</option>
+                        <option value="0.5">500ml (1 pinta)</option>
+                        <option value="1" selected>1L (1 cuarto)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Altitud (metros sobre nivel del mar):</label>
+                    <input type="number" id="altitude" min="0" max="4000" step="100" value="0" oninput="calculateIngredients()">
+                </div>
+
+                <div id="calculationResults"></div>
+
+                <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+                <button class="btn btn-primary" onclick="nextStep()">Siguiente →</button>
+            </div>
+
+            <!-- PASO 2: PREPARACIÓN -->
+            <div class="step" data-step="2">
+                <div class="card">
+                    <h3>🥒 Preparación de Vegetales</h3>
+                    <p>Verifica que hayas completado todos los pasos de preparación</p>
+                </div>
+
+                <div class="checklist" id="prepChecklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check1">
+                        <label for="check1">Vegetales cosechados hoy o máximo hace 24h</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check2">
+                        <label for="check2">Lavado profundo bajo agua corriente</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check3">
+                        <label for="check3">Extremos cortados (especialmente pepinos)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check4">
+                        <label for="check4">Piezas de tamaño uniforme</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check5">
+                        <label for="check5">Frascos lavados e inspeccionados (sin grietas)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check6">
+                        <label for="check6">Frascos esterilizados en agua hirviendo</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check7">
+                        <label for="check7">Tapas planas NUEVAS preparadas en agua caliente</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="check8">
+                        <label for="check8">Especias medidas y organizadas</label>
+                    </div>
+                </div>
+
+                <div id="prepAlert"></div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>🧂 ¿Aplicarás salmuera previa?</h3>
+                    <p>Recomendado para pepinos y cebollas (textura más crujiente)</p>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="useBrine">
+                        <label for="useBrine">Sí, aplicar salmuera previa (4-6 horas)</label>
+                    </div>
+                    <div id="brineInfo"></div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+                <button class="btn btn-primary" onclick="validatePrepAndContinue()">Siguiente →</button>
+            </div>
+
+            <!-- PASO 3: SALMUERA -->
+            <div class="step" data-step="3">
+                <div class="card">
+                    <h3>🧂 Preparación de Salmuera Ácida</h3>
+                    <p>Este es el paso MÁS CRÍTICO para la seguridad</p>
+                </div>
+
+                <div class="alert alert-danger">
+                    <span style="font-size: 1.5em;">⚠️</span>
+                    <div>
+                        <strong>ADVERTENCIA DE SEGURIDAD</strong>
+                        <p>El ratio de vinagre NUNCA debe ser menor al 50%. Esto es una cuestión de vida o muerte (botulismo).</p>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Acidez del vinagre disponible:</label>
+                    <select id="vinegarAcidity">
+                        <option value="4">4% ⚠️ INSEGURO</option>
+                        <option value="5" selected>5% ✅ MÍNIMO SEGURO</option>
+                        <option value="6">6% ✅ SEGURO</option>
+                        <option value="7">7% ✅ MUY SEGURO</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Ratio Vinagre:Agua (ajusta con el slider):</label>
+                    <input type="range" id="ratioSlider" min="30" max="100" value="50" oninput="updateRatio()">
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                        <span id="vinegarPercent">50%</span>
+                        <span>:</span>
+                        <span id="waterPercent">50%</span>
+                    </div>
+                </div>
+
+                <div id="ratioAlert"></div>
+
+                <div class="simulation-zone">
+                    <h3 style="margin-bottom: 20px;">Simulación de pH resultante</h3>
+                    <div class="stat-card" style="width: 300px;">
+                        <div class="label">pH Estimado</div>
+                        <div class="value" id="phValue">3.5</div>
+                        <div id="phStatus"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+                <button class="btn btn-primary" onclick="validateBrineAndContinue()">Siguiente →</button>
+            </div>
+
+            <!-- PASO 4: ENVASADO -->
+            <div class="step" data-step="4">
+                <div class="card">
+                    <h3>🏺 Envasado en Caliente</h3>
+                    <p>Simula el llenado de tus frascos</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="label">Frascos a procesar</div>
+                        <div class="value" id="totalJars">6</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Frascos listos</div>
+                        <div class="value" id="readyJars">0</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Simula llenado de un frasco:</h3>
+                    
+                    <div class="input-group">
+                        <label>1. ¿Limpiaste el borde meticulosamente?</label>
+                        <select id="rimCleaned">
+                            <option value="no">No</option>
+                            <option value="yes">Sí, con vinagre</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>2. Espacio de cabeza (cm):</label>
+                        <input type="number" id="headspace" min="0" max="5" step="0.1" value="1.5">
+                        <small>Recomendado: 1.0-1.5 cm</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label>3. ¿Eliminaste burbujas de aire?</label>
+                        <select id="bubblesRemoved">
+                            <option value="no">No</option>
+                            <option value="yes">Sí</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label>4. Apriete del aro de rosca:</label>
+                        <select id="lidTightness">
+                            <option value="loose">Flojo (puedo girar con un dedo)</option>
+                            <option value="fingertip">Fingertip tight ✅ (resistencia moderada)</option>
+                            <option value="tight">Muy apretado (necesito fuerza)</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary" onclick="fillJar()">Llenar Frasco 🏺</button>
+                </div>
+
+                <div id="jarFeedback"></div>
+
+                <div class="jar-container" id="jarDisplay"></div>
+
+                <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+                <button class="btn btn-primary" id="processBtn" disabled onclick="nextStep()">Procesar en Baño →</button>
+            </div>
+
+            <!-- PASO 5: PROCESADO -->
+            <div class="step" data-step="5">
+                <div class="card">
+                    <h3>🔥 Procesado en Baño de Agua Hirviendo</h3>
+                    <p>Mantén la concentración durante todo el tiempo</p>
+                </div>
+
+                <div class="alert alert-info">
+                    <span style="font-size: 1.5em;">⏱️</span>
+                    <div>
+                        <strong>Tiempo de procesado calculado:</strong>
+                        <p id="processingTimeInfo">Basado en tu altitud y tamaño de frascos</p>
+                    </div>
+                </div>
+
+                <div class="simulation-zone">
+                    <h3>Simulación de Procesado</h3>
+                    <div class="timer" id="timer">00:00</div>
+                    
+                    <div style="margin: 20px 0;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 600;">⚡ Velocidad de simulación:</label>
+                        <select id="speedControl" style="padding: 10px; font-size: 1em; border-radius: 8px; border: 2px solid #27ae60;">
+                            <option value="1">⏱️ Tiempo real (1x)</option>
+                            <option value="10">⚡ Rápido (10x)</option>
+                            <option value="60" selected>🚀 Muy rápido (60x) - Recomendado</option>
+                            <option value="300">⚡⚡ Ultra rápido (300x)</option>
+                            <option value="0">⏭️ Instantáneo (saltar)</option>
+                        </select>
+                        <small style="display: block; margin-top: 5px; color: #6c757d;">
+                            💡 En tiempo real, 20 min = 20 min. En modo 60x, 20 min = 20 segundos
+                        </small>
+                    </div>
+                    
+                    <div id="boilStatus"></div>
+                    <button class="btn btn-primary" id="startProcessBtn" onclick="startProcessing()">Iniciar Procesado ▶️</button>
+                    <button class="btn btn-secondary" id="skipProcessBtn" style="display: none;" onclick="skipProcessing()">⏭️ Saltar al Final</button>
+                </div>
+
+                <div id="processingChecks" style="display: none;">
+                    <div class="card">
+                        <h3>Verificaciones cada 5 minutos:</h3>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="boilCheck">
+                            <label for="boilCheck">¿El agua sigue hirviendo vigorosamente?</label>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="levelCheck">
+                            <label for="levelCheck">¿El nivel de agua cubre los frascos?</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="prevStep()">← Anterior</button>
+                <button class="btn btn-primary" id="verifyBtn" disabled onclick="nextStep()">Verificar Sellos →</button>
+            </div>
+
+            <!-- PASO 6: VERIFICACIÓN -->
+            <div class="step" data-step="6">
+                <div class="card">
+                    <h3>✅ Verificación de Sellos (24h después)</h3>
+                    <p>Simula la inspección de cada frasco</p>
+                </div>
+
+                <div class="alert alert-warning">
+                    <span style="font-size: 1.5em;">⏰</span>
+                    <div>
+                        <strong>Han pasado 24 horas</strong>
+                        <p>Es momento de verificar si todos los frascos sellaron correctamente</p>
+                    </div>
+                </div>
+
+                <div class="jar-container" id="verificationDisplay"></div>
+
+                <div id="verificationResults"></div>
+
+                <button class="btn btn-primary" onclick="verifyAllJars()">Verificar Todos los Sellos 🔍</button>
+                <button class="btn btn-secondary" onclick="prevStep()" style="margin-top: 20px;">← Anterior</button>
+                <button class="btn btn-primary" id="finalBtn" disabled onclick="nextStep()">Ver Reporte Final →</button>
+            </div>
+
+            <!-- PASO 7: REPORTE FINAL -->
+            <div class="step" data-step="7">
+                <div class="final-report">
+                    <h2 style="text-align: center; margin-bottom: 30px;">📊 Reporte Final de Simulación</h2>
+
+                    <div class="score" id="finalScore">0/100</div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="label">Frascos exitosos</div>
+                            <div class="value" id="successfulJars">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">Frascos fallidos</div>
+                            <div class="value" id="failedJars">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">Tasa de éxito</div>
+                            <div class="value" id="successRate">0%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">Nivel de Seguridad</div>
+                            <div class="value" id="safetyLevel">-</div>
+                        </div>
+                    </div>
+
+                    <div id="detailedFeedback"></div>
+
+                    <div class="recommendations" id="recommendations"></div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn btn-primary" onclick="location.reload()">🔄 Reiniciar Simulación</button>
+                        <button class="btn btn-secondary" onclick="downloadReport()">📥 Descargar Reporte</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado global de la simulación
+        let simulationState = {
+            currentStep: 0,
+            vegetableKg: 4,
+            vegetableType: 'cucumber',
+            jarSize: 1,
+            altitude: 0,
+            vinegarLiters: 0,
+            waterLiters: 0,
+            salt: 0,
+            jarsNeeded: 0,
+            processingTime: 0,
+            vinegarAcidity: 5,
+            vinegarPercent: 50,
+            waterPercent: 50,
+            pH: 3.5,
+            usedBrine: false,
+            jarsReady: 0,
+            jarResults: [],
+            processingStarted: false,
+            processingComplete: false,
+            successfulSeals: 0,
+            failedSeals: 0,
+            score: 0,
+            errors: []
+        };
+
+        // Inicialización
+        window.onload = function() {
+            setupTabs();
+            calculateIngredients();
+            updateProgress();
+            updateRatio();
+            updateJarDisplay();
+            document.getElementById('totalJars').textContent = simulationState.jarsNeeded;
+            document.getElementById('processingTimeInfo').textContent = 
+                `${simulationState.processingTime} minutos en baño de agua hirviendo`;
+        };
+
+        function setupTabs() {
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const step = parseInt(tab.dataset.step);
+                    if (step <= simulationState.currentStep) {
+                        goToStep(step);
+                    }
+                });
+            });
+        }
+
+        function nextStep() {
+            if (simulationState.currentStep < 7) {
+                simulationState.currentStep++;
+                goToStep(simulationState.currentStep);
+            }
+        }
+
+        function prevStep() {
+            if (simulationState.currentStep > 0) {
+                simulationState.currentStep--;
+                goToStep(simulationState.currentStep);
+            }
+        }
+
+        function goToStep(step) {
+            // Actualizar pasos
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            const stepElement = document.querySelectorAll('.step')[step];
+            if (stepElement) {
+                stepElement.classList.add('active');
+            }
+
+            // Actualizar tabs
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.remove('active');
+                const tabStep = parseInt(t.dataset.step);
+                if (tabStep === step) {
+                    t.classList.add('active');
+                }
+                if (tabStep < step) {
+                    t.classList.add('completed');
+                } else {
+                    t.classList.remove('completed');
+                }
+            });
+
+            simulationState.currentStep = step;
+            updateProgress();
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgress() {
+            const progress = (simulationState.currentStep / 7) * 100;
+            const bar = document.getElementById('progressBar');
+            bar.style.width = progress + '%';
+            bar.textContent = Math.round(progress) + '%';
+        }
+
+        // PASO 1: CALCULADORA
+        function calculateIngredients() {
+            const kg = parseFloat(document.getElementById('vegetableKg').value);
+            const jarSize = parseFloat(document.getElementById('jarSize').value);
+            const altitude = parseInt(document.getElementById('altitude').value);
+            const vegType = document.getElementById('vegetableType').value;
+
+            simulationState.vegetableKg = kg;
+            simulationState.jarSize = jarSize;
+            simulationState.altitude = altitude;
+            simulationState.vegetableType = vegType;
+
+            // Cálculos
+            const brineLiters = kg * 0.5; // 500ml salmuera por kg
+            simulationState.vinegarLiters = brineLiters * 0.5;
+            simulationState.waterLiters = brineLiters * 0.5;
+            simulationState.salt = Math.round(brineLiters * 60); // 60g sal por litro
+            simulationState.jarsNeeded = Math.ceil(kg / (jarSize * 0.8));
+
+            // Tiempo de procesado
+            let baseTime = jarSize === 0.25 ? 10 : jarSize === 0.5 ? 15 : 20;
+            let altitudeAdjustment = 0;
+            if (altitude > 300 && altitude <= 900) altitudeAdjustment = 5;
+            else if (altitude > 900 && altitude <= 1800) altitudeAdjustment = 10;
+            else if (altitude > 1800 && altitude <= 2400) altitudeAdjustment = 15;
+            else if (altitude > 2400) altitudeAdjustment = 20;
+            
+            simulationState.processingTime = baseTime + altitudeAdjustment;
+
+            // Mostrar resultados
+            const resultsDiv = document.getElementById('calculationResults');
+            resultsDiv.innerHTML = `
+                <div class="card">
+                    <h3>📊 Resultados del Cálculo</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="label">🍾 Vinagre necesario</div>
+                            <div class="value">${simulationState.vinegarLiters.toFixed(1)}L</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">💧 Agua necesaria</div>
+                            <div class="value">${simulationState.waterLiters.toFixed(1)}L</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">🧂 Sal necesaria</div>
+                            <div class="value">${simulationState.salt}g</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">🏺 Frascos necesarios</div>
+                            <div class="value">${simulationState.jarsNeeded}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">⏱️ Tiempo de procesado</div>
+                            <div class="value">${simulationState.processingTime} min</div>
+                        </div>
+                    </div>
+                    ${altitude > 2400 ? `
+                        <div class="alert alert-warning" style="margin-top: 20px;">
+                            <span style="font-size: 1.5em;">⚠️</span>
+                            <div>
+                                <strong>Altitud elevada detectada</strong>
+                                <p>A ${altitude}m, el agua hierve a menor temperatura. Tiempo ajustado: +${altitudeAdjustment} minutos</p>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // PASO 2: PREPARACIÓN
+        function validatePrepAndContinue() {
+            const checkboxes = document.querySelectorAll('#prepChecklist input[type="checkbox"]');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            
+            const alertDiv = document.getElementById('prepAlert');
+            
+            if (!allChecked) {
+                alertDiv.innerHTML = `
+                    <div class="alert alert-danger">
+                        <span style="font-size: 1.5em;">❌</span>
+                        <div>
+                            <strong>Verificación incompleta</strong>
+                            <p>Debes completar TODOS los pasos de preparación antes de continuar. En el proceso real, saltarse pasos compromete la seguridad.</p>
+                        </div>
+                    </div>
+                `;
+                simulationState.errors.push('Preparación incompleta');
+                return;
+            }
+
+            simulationState.usedBrine = document.getElementById('useBrine').checked;
+            
+            alertDiv.innerHTML = `
+                <div class="alert alert-success">
+                    <span style="font-size: 1.5em;">✅</span>
+                    <div>
+                        <strong>¡Excelente preparación!</strong>
+                        <p>Has completado todos los pasos críticos. ${simulationState.usedBrine ? 'La salmuera previa mejorará significativamente la textura.' : ''}</p>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => nextStep(), 1500);
+        }
+
+        // PASO 3: SALMUERA
+        function updateRatio() {
+            const vinegarPercent = parseInt(document.getElementById('ratioSlider').value);
+            const waterPercent = 100 - vinegarPercent;
+            const acidity = parseInt(document.getElementById('vinegarAcidity').value);
+
+            simulationState.vinegarPercent = vinegarPercent;
+            simulationState.waterPercent = waterPercent;
+            simulationState.vinegarAcidity = acidity;
+
+            document.getElementById('vinegarPercent').textContent = vinegarPercent + '% Vinagre';
+            document.getElementById('waterPercent').textContent = waterPercent + '% Agua';
+
+            // Calcular pH aproximado
+            let pH = 7 - (vinegarPercent * acidity / 100);
+            simulationState.pH = pH.toFixed(1);
+
+            const phValueEl = document.getElementById('phValue');
+            const phStatusEl = document.getElementById('phStatus');
+            const ratioAlertEl = document.getElementById('ratioAlert');
+
+            phValueEl.textContent = simulationState.pH;
+
+            if (acidity < 5) {
+                ratioAlertEl.innerHTML = `
+                    <div class="alert alert-danger">
+                        <span style="font-size: 1.5em;">☠️</span>
+                        <div>
+                            <strong>PELIGRO CRÍTICO</strong>
+                            <p>Vinagre con menos de 5% de acidez NO ES SEGURO para encurtidos. Esto puede causar botulismo MORTAL.</p>
+                        </div>
+                    </div>
+                `;
+                phValueEl.style.color = '#e74c3c';
+                phStatusEl.innerHTML = '<strong style="color: #e74c3c;">⚠️ INSEGURO</strong>';
+                simulationState.errors.push('Vinagre con acidez insuficiente');
+            } else if (vinegarPercent < 50) {
+                ratioAlertEl.innerHTML = `
+                    <div class="alert alert-danger">
+                        <span style="font-size: 1.5em;">☠️</span>
+                        <div>
+                            <strong>RATIO PELIGROSO</strong>
+                            <p>Con menos de 50% de vinagre, el pH final será >4.6, permitiendo crecimiento de C. botulinum. NUNCA uses menos del 50%.</p>
+                        </div>
+                    </div>
+                `;
+                phValueEl.style.color = '#e74c3c';
+                phStatusEl.innerHTML = '<strong style="color: #e74c3c;">⚠️ pH INSEGURO</strong>';
+                simulationState.errors.push('Ratio de vinagre inseguro (<50%)');
+            } else if (simulationState.pH <= 4.6) {
+                ratioAlertEl.innerHTML = `
+                    <div class="alert alert-success">
+                        <span style="font-size: 1.5em;">✅</span>
+                        <div>
+                            <strong>SALMUERA SEGURA</strong>
+                            <p>pH ${simulationState.pH} está por debajo del umbral crítico de 4.6. El producto será seguro contra botulismo.</p>
+                        </div>
+                    </div>
+                `;
+                phValueEl.style.color = '#27ae60';
+                phStatusEl.innerHTML = '<strong style="color: #27ae60;">✅ SEGURO</strong>';
+            } else {
+                ratioAlertEl.innerHTML = `
+                    <div class="alert alert-warning">
+                        <span style="font-size: 1.5em;">⚠️</span>
+                        <div>
+                            <strong>ZONA LÍMITE</strong>
+                            <p>pH ${simulationState.pH} está cerca del límite. Se recomienda aumentar el porcentaje de vinagre.</p>
+                        </div>
+                    </div>
+                `;
+                phValueEl.style.color = '#f39c12';
+                phStatusEl.innerHTML = '<strong style="color: #f39c12;">⚠️ ZONA LÍMITE</strong>';
+            }
+        }
+
+        function validateBrineAndContinue() {
+            if (simulationState.vinegarAcidity < 5 || simulationState.vinegarPercent < 50) {
+                alert('⚠️ NO PUEDES CONTINUAR con parámetros inseguros. Esto es una simulación educativa: en la vida real, esto podría ser mortal.');
+                return;
+            }
+            nextStep();
+        }
+
+        // PASO 4: ENVASADO
+        function fillJar() {
+            const rimCleaned = document.getElementById('rimCleaned').value;
+            const headspace = parseFloat(document.getElementById('headspace').value);
+            const bubblesRemoved = document.getElementById('bubblesRemoved').value;
+            const lidTightness = document.getElementById('lidTightness').value;
+
+            let jarSuccess = true;
+            let issues = [];
+
+            if (rimCleaned === 'no') {
+                issues.push('Borde no limpiado - Alto riesgo de sello fallido');
+                jarSuccess = false;
+            }
+
+            if (headspace < 0.8 || headspace > 2.0) {
+                issues.push(`Espacio de cabeza incorrecto (${headspace}cm) - Debe ser 1.0-1.5cm`);
+                jarSuccess = Math.random() > 0.3; // 70% de probabilidad de fallo
+            }
+
+            if (bubblesRemoved === 'no') {
+                issues.push('Burbujas no eliminadas - Puede causar oxidación');
+                jarSuccess = jarSuccess && Math.random() > 0.2;
+            }
+
+            if (lidTightness === 'loose') {
+                issues.push('Aro muy flojo - Sello fallará');
+                jarSuccess = false;
+            } else if (lidTightness === 'tight') {
+                issues.push('Aro muy apretado - Aire no puede escapar');
+                jarSuccess = Math.random() > 0.5;
+            }
+
+            simulationState.jarResults.push({
+                success: jarSuccess,
+                issues: issues
+            });
+
+            simulationState.jarsReady++;
+
+            const feedbackDiv = document.getElementById('jarFeedback');
+            if (jarSuccess && issues.length === 0) {
+                feedbackDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <span style="font-size: 1.5em;">✅</span>
+                        <div>
+                            <strong>¡Frasco perfecto!</strong>
+                            <p>Este frasco tiene alta probabilidad de sellar correctamente.</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                feedbackDiv.innerHTML = `
+                    <div class="alert alert-${jarSuccess ? 'warning' : 'danger'}">
+                        <span style="font-size: 1.5em;">${jarSuccess ? '⚠️' : '❌'}</span>
+                        <div>
+                            <strong>${jarSuccess ? 'Frasco con problemas' : 'Frasco fallará'}</strong>
+                            <ul style="margin: 10px 0 0 20px;">
+                                ${issues.map(issue => `<li>${issue}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            updateJarDisplay();
+            document.getElementById('readyJars').textContent = simulationState.jarsReady;
+
+            if (simulationState.jarsReady >= simulationState.jarsNeeded) {
+                document.getElementById('processBtn').disabled = false;
+            }
+        }
+
+        function updateJarDisplay() {
+            const display = document.getElementById('jarDisplay');
+            display.innerHTML = '';
+
+            for (let i = 0; i < simulationState.jarsReady; i++) {
+                const jar = document.createElement('div');
+                jar.className = 'jar';
+                jar.title = `Frasco ${i + 1}`;
+                display.appendChild(jar);
+            }
+
+            for (let i = simulationState.jarsReady; i < simulationState.jarsNeeded; i++) {
+                const jar = document.createElement('div');
+                jar.className = 'jar';
+                jar.style.opacity = '0.3';
+                jar.title = `Frasco ${i + 1} - Pendiente`;
+                display.appendChild(jar);
+            }
+        }
+
+        // PASO 5: PROCESADO
+        let processingTimer = null;
+        let secondsElapsed = 0;
+        let simulationSpeed = 60; // Por defecto 60x más rápido
+
+        function startProcessing() {
+            document.getElementById('startProcessBtn').disabled = true;
+            document.getElementById('skipProcessBtn').style.display = 'inline-block';
+            document.getElementById('processingChecks').style.display = 'block';
+            
+            simulationSpeed = parseInt(document.getElementById('speedControl').value);
+            
+            const totalSeconds = simulationState.processingTime * 60;
+            const boilStatusDiv = document.getElementById('boilStatus');
+            
+            if (simulationSpeed === 0) {
+                skipProcessing();
+                return;
+            }
+            
+            const speedText = simulationSpeed === 1 ? 'tiempo real' : 
+                             simulationSpeed === 10 ? '10x más rápido' :
+                             simulationSpeed === 60 ? '60x más rápido' :
+                             '300x más rápido';
+            
+            boilStatusDiv.innerHTML = `
+                <div class="alert alert-info">
+                    <span style="font-size: 1.5em;">🔥</span>
+                    <div>
+                        <strong>Procesando...</strong>
+                        <p>Simulación en ${speedText}</p>
+                        <p style="margin-top: 5px; font-size: 0.9em;">Mantén el hervor vigoroso durante todo el tiempo</p>
+                    </div>
+                </div>
+            `;
+
+            secondsElapsed = 0;
+            const intervalSpeed = simulationSpeed === 1 ? 1000 : Math.max(10, 1000 / simulationSpeed);
+            
+            processingTimer = setInterval(() => {
+                secondsElapsed += (simulationSpeed === 1 ? 1 : simulationSpeed);
+                
+                if (secondsElapsed > totalSeconds) {
+                    secondsElapsed = totalSeconds;
+                }
+                
+                const minutes = Math.floor(secondsElapsed / 60);
+                const seconds = secondsElapsed % 60;
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+                // Verificaciones periódicas (cada 5 minutos simulados)
+                if (secondsElapsed % 300 === 0 && secondsElapsed > 0 && secondsElapsed < totalSeconds) {
+                    const boilCheck = document.getElementById('boilCheck');
+                    const levelCheck = document.getElementById('levelCheck');
+
+                    if (boilCheck && levelCheck) {
+                        if (!boilCheck.checked || !levelCheck.checked) {
+                            simulationState.errors.push('Verificaciones no completadas durante procesado');
+                        }
+
+                        // Reset checks
+                        boilCheck.checked = false;
+                        levelCheck.checked = false;
+                        
+                        // Recordatorio visual
+                        boilStatusDiv.innerHTML = `
+                            <div class="alert alert-warning">
+                                <span style="font-size: 1.5em;">⚠️</span>
+                                <div>
+                                    <strong>¡Verificación requerida!</strong>
+                                    <p>Han pasado 5 minutos. Marca las verificaciones abajo.</p>
+                                </div>
+                            </div>
+                        `;
+                        
+                        setTimeout(() => {
+                            boilStatusDiv.innerHTML = `
+                                <div class="alert alert-info">
+                                    <span style="font-size: 1.5em;">🔥</span>
+                                    <div>
+                                        <strong>Procesando...</strong>
+                                        <p>Simulación en ${speedText}</p>
+                                    </div>
+                                </div>
+                            `;
+                        }, 2000);
+                    }
+                }
+
+                if (secondsElapsed >= totalSeconds) {
+                    clearInterval(processingTimer);
+                    completeProcessing(boilStatusDiv);
+                }
+            }, intervalSpeed);
+        }
+
+        function skipProcessing() {
+            if (processingTimer) {
+                clearInterval(processingTimer);
+            }
+            
+            const totalSeconds = simulationState.processingTime * 60;
+            secondsElapsed = totalSeconds;
+            
+            const minutes = Math.floor(secondsElapsed / 60);
+            const seconds = secondsElapsed % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const boilStatusDiv = document.getElementById('boilStatus');
+            completeProcessing(boilStatusDiv);
+        }
+
+        function completeProcessing(boilStatusDiv) {
+            document.getElementById('skipProcessBtn').style.display = 'none';
+            boilStatusDiv.innerHTML = `
+                <div class="alert alert-success">
+                    <span style="font-size: 1.5em;">✅</span>
+                    <div>
+                        <strong>¡Procesado completo!</strong>
+                        <p>Apaga el fuego y deja reposar 5 minutos antes de sacar los frascos</p>
+                        <p style="margin-top: 10px; font-size: 0.9em;">⏱️ Los 5 minutos de reposo ya han sido simulados automáticamente</p>
+                    </div>
+                </div>
+            `;
+            simulationState.processingComplete = true;
+            document.getElementById('verifyBtn').disabled = false;
+        }
+
+        // PASO 6: VERIFICACIÓN
+        function verifyAllJars() {
+            const display = document.getElementById('verificationDisplay');
+            const resultsDiv = document.getElementById('verificationResults');
+            
+            display.innerHTML = '';
+            simulationState.successfulSeals = 0;
+            simulationState.failedSeals = 0;
+
+            for (let i = 0; i < simulationState.jarsNeeded; i++) {
+                const jarResult = simulationState.jarResults[i];
+                const sealed = jarResult ? jarResult.success : true;
+
+                const jar = document.createElement('div');
+                jar.className = 'jar ' + (sealed ? 'sealed' : 'failed');
+                jar.title = sealed ? `Frasco ${i + 1} - Sellado ✅` : `Frasco ${i + 1} - Falló ❌`;
+                display.appendChild(jar);
+
+                if (sealed) {
+                    simulationState.successfulSeals++;
+                } else {
+                    simulationState.failedSeals++;
+                }
+            }
+
+            const successRate = ((simulationState.successfulSeals / simulationState.jarsNeeded) * 100).toFixed(1);
+
+            resultsDiv.innerHTML = `
+                <div class="card" style="margin-top: 20px;">
+                    <h3>Resultados de Verificación:</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="label">✅ Sellados exitosamente</div>
+                            <div class="value" style="color: #27ae60;">${simulationState.successfulSeals}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">❌ Sellos fallidos</div>
+                            <div class="value" style="color: #e74c3c;">${simulationState.failedSeals}</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="label">📊 Tasa de éxito</div>
+                            <div class="value">${successRate}%</div>
+                        </div>
+                    </div>
+                    ${simulationState.failedSeals > 0 ? `
+                        <div class="alert alert-warning" style="margin-top: 20px;">
+                            <span style="font-size: 1.5em;">⚠️</span>
+                            <div>
+                                <strong>Acción requerida</strong>
+                                <p>Los ${simulationState.failedSeals} frascos que no sellaron deben:</p>
+                                <ul style="margin: 10px 0 0 20px;">
+                                    <li>Refrigerarse y consumirse en 2-4 semanas, O</li>
+                                    <li>Reprocesarse con tapas nuevas dentro de 24h</li>
+                                </ul>
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="alert alert-success" style="margin-top: 20px;">
+                            <span style="font-size: 1.5em;">🎉</span>
+                            <div>
+                                <strong>¡Éxito total!</strong>
+                                <p>Todos los frascos sellaron correctamente. ¡Excelente trabajo!</p>
+                            </div>
+                        </div>
+                    `}
+                </div>
+            `;
+
+            document.getElementById('finalBtn').disabled = false;
+            calculateFinalScore();
+        }
+
+        // PASO 7: REPORTE FINAL
+        function calculateFinalScore() {
+            let score = 100;
+            const feedback = [];
+
+            // Penalizaciones por errores
+            if (simulationState.vinegarAcidity < 5) {
+                score -= 50;
+                feedback.push({ type: 'danger', text: 'Vinagre con acidez insuficiente - PELIGRO CRÍTICO' });
+            }
+
+            if (simulationState.vinegarPercent < 50) {
+                score -= 50;
+                feedback.push({ type: 'danger', text: 'Ratio de vinagre inseguro (<50%) - PELIGRO CRÍTICO' });
+            }
+
+            if (!simulationState.usedBrine && simulationState.vegetableType === 'cucumber') {
+                score -= 10;
+                feedback.push({ type: 'warning', text: 'No usaste salmuera previa para pepinos - Textura subóptima' });
+            }
+
+            const successRate = (simulationState.successfulSeals / simulationState.jarsNeeded) * 100;
+            if (successRate < 100) {
+                score -= (100 - successRate) * 0.3;
+                feedback.push({ type: 'warning', text: `Tasa de sello: ${successRate.toFixed(1)}% - Algunos frascos fallaron` });
+            }
+
+            if (simulationState.errors.length > 0) {
+                score -= simulationState.errors.length * 5;
+                simulationState.errors.forEach(error => {
+                    feedback.push({ type: 'warning', text: error });
+                });
+            }
+
+            score = Math.max(0, Math.round(score));
+            simulationState.score = score;
+
+            // Mostrar resultados
+            const scoreEl = document.getElementById('finalScore');
+            scoreEl.textContent = score + '/100';
+            
+            if (score >= 90) {
+                scoreEl.className = 'score excellent';
+            } else if (score >= 70) {
+                scoreEl.className = 'score good';
+            } else {
+                scoreEl.className = 'score poor';
+            }
+
+            document.getElementById('successfulJars').textContent = simulationState.successfulSeals;
+            document.getElementById('failedJars').textContent = simulationState.failedSeals;
+            document.getElementById('successRate').textContent = successRate.toFixed(1) + '%';
+            
+            const safetyLevel = score >= 90 ? '✅ EXCELENTE' : score >= 70 ? '🟡 ACEPTABLE' : '🔴 PELIGROSO';
+            document.getElementById('safetyLevel').textContent = safetyLevel;
+
+            // Feedback detallado
+            const feedbackDiv = document.getElementById('detailedFeedback');
+            if (feedback.length > 0) {
+                feedbackDiv.innerHTML = `
+                    <div class="card">
+                        <h3>⚠️ Puntos a mejorar:</h3>
+                        ${feedback.map(item => `
+                            <div class="alert alert-${item.type}" style="margin: 10px 0;">
+                                ${item.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                feedbackDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <span style="font-size: 1.5em;">🌟</span>
+                        <div>
+                            <strong>¡Proceso impecable!</strong>
+                            <p>No se detectaron errores. Seguiste el protocolo perfectamente.</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Recomendaciones
+            generateRecommendations();
+        }
+
+        function generateRecommendations() {
+            const recDiv = document.getElementById('recommendations');
+            const recs = [];
+
+            if (simulationState.score < 90) {
+                recs.push('📖 Revisa el protocolo PC-6.4 completo antes de hacer tu primer lote real');
+            }
+
+            if (simulationState.vinegarPercent < 60) {
+                recs.push('🍾 Considera usar un ratio 60:40 (vinagre:agua) para mayor seguridad');
+            }
+
+            if (!simulationState.usedBrine && simulationState.vegetableType === 'cucumber') {
+                recs.push('🧂 La salmuera previa en pepinos marca una gran diferencia en textura - Pruébala en tu próximo lote');
+            }
+
+            if (simulationState.failedSeals > 0) {
+                recs.push('🔍 Practica la limpieza de bordes y el apriete "fingertip tight" - Son las causas #1 y #2 de sellos fallidos');
+            }
+
+            if (simulationState.altitude > 1500) {
+                recs.push('🏔️ A tu altitud, considera aumentar 5 minutos adicionales al tiempo recomendado por seguridad extra');
+            }
+
+            recs.push('👥 En el proceso real, trabaja con al menos 2 personas - El envasado en caliente es mucho más eficiente en equipo');
+            recs.push('📸 Documenta tu primer lote real con fotos - Te ayudará a mejorar en futuros lotes');
+            recs.push('🏺 Acumula tapas planas AHORA - Son de un solo uso y pueden escasear');
+
+            recDiv.innerHTML = `
+                <h3 style="margin-bottom: 20px;">💡 Recomendaciones Personalizadas:</h3>
+                ${recs.map(rec => `
+                    <div class="recommendation-item">
+                        ${rec}
+                    </div>
+                `).join('')}
+                <div style="margin-top: 30px; padding: 20px; background: #e8f5e9; border-radius: 10px; border-left: 4px solid #27ae60;">
+                    <h4 style="color: #27ae60; margin-bottom: 10px;">🎯 Siguiente Paso:</h4>
+                    <p style="margin: 0; line-height: 1.8;">
+                        Ahora que has practicado en el simulador, es momento de aplicar este conocimiento.
+                        Revisa el <strong>Protocolo PC-6.4 completo</strong>, prepara tus materiales, y realiza tu primer lote real
+                        con 3-6 frascos. La práctica controlada es la mejor maestra.
+                    </p>
+                </div>
+            `;
+        }
+
+        function downloadReport() {
+            const report = `
+═══════════════════════════════════════════════════
+    REPORTE DE SIMULACIÓN - ENCURTIDOS EN VINAGRE
+    Protocolo PC-6.4
+═══════════════════════════════════════════════════
+
+FECHA: ${new Date().toLocaleDateString()}
+
+PARÁMETROS DE SIMULACIÓN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Vegetal:              ${simulationState.vegetableType}
+Cantidad:             ${simulationState.vegetableKg} kg
+Tamaño de frascos:    ${simulationState.jarSize}L
+Altitud:              ${simulationState.altitude}m
+Frascos procesados:   ${simulationState.jarsNeeded}
+
+SALMUERA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Vinagre (${simulationState.vinegarAcidity}%):  ${simulationState.vinegarLiters.toFixed(1)}L (${simulationState.vinegarPercent}%)
+Agua:                 ${simulationState.waterLiters.toFixed(1)}L (${simulationState.waterPercent}%)
+Sal:                  ${simulationState.salt}g
+pH estimado:          ${simulationState.pH}
+Salmuera previa:      ${simulationState.usedBrine ? 'Sí' : 'No'}
+
+PROCESADO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Tiempo de procesado:  ${simulationState.processingTime} minutos
+Ajuste por altitud:   +${Math.max(0, simulationState.processingTime - (simulationState.jarSize === 0.25 ? 10 : simulationState.jarSize === 0.5 ? 15 : 20))} minutos
+
+RESULTADOS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Frascos exitosos:     ${simulationState.successfulSeals}
+Frascos fallidos:     ${simulationState.failedSeals}
+Tasa de éxito:        ${((simulationState.successfulSeals / simulationState.jarsNeeded) * 100).toFixed(1)}%
+
+PUNTUACIÓN FINAL:     ${simulationState.score}/100
+
+EVALUACIÓN:
+${simulationState.score >= 90 ? '✅ EXCELENTE - Listo para proceso real' :
+  simulationState.score >= 70 ? '🟡 BUENO - Revisa errores antes de proceso real' :
+  '🔴 NECESITA MEJORAR - Practica más en simulador'}
+
+ERRORES DETECTADOS:
+${simulationState.errors.length > 0 ? 
+  simulationState.errors.map((e, i) => `${i + 1}. ${e}`).join('\n') : 
+  'Ninguno - ¡Excelente trabajo!'}
+
+═══════════════════════════════════════════════════
+Este reporte fue generado por el Simulador PC-6.4
+Para consultar el protocolo completo, visita tu
+biblioteca de protocolos de resiliencia.
+═══════════════════════════════════════════════════
+            `.trim();
+
+            const blob = new Blob([report], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Reporte-Simulacion-PC64-${new Date().toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Inicialización
+        window.onload = function() {
+            setupTabs();
+            calculateIngredients();
+            updateProgress();
+            updateRatio();
+            updateJarDisplay();
+            document.getElementById('totalJars').textContent = simulationState.jarsNeeded;
+            document.getElementById('processingTimeInfo').textContent = 
+                `${simulationState.processingTime} minutos en baño de agua hirviendo`;
+        };
+    </script>
+</body>
+</html>

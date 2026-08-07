@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lado-lbl{font-size:16px;font-weight:bold;letter-spacing:1px;fill:#FBF7EA}
+      .ok-lbl{font-size:10px;font-weight:bold;fill:#1E8449}
+      .no-lbl{font-size:10px;font-weight:bold;fill:#B83227}
+    </style>
+    <linearGradient id="llama" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4D03F"/>
+      <stop offset="0.5" stop-color="#E67E22"/>
+      <stop offset="1" stop-color="#C0392B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">TRIÁNGULO DEL FUEGO · APLICADO A CAMPO</text>
+  <text x="40" y="74" class="subtit">PC-14.3 · IMG-01 · 🔴 VITAL · Falla por ausencia de calor, oxígeno o combustible seco</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ TRIÁNGULO CENTRAL ============ -->
+  <g transform="translate(40,110)">
+    <rect width="720" height="580" fill="#1A1A1A" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="720" height="28" fill="#0F0500"/>
+    <text x="360" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#F4D03F">★ TRIÁNGULO DEL FUEGO ★</text>
+
+    <!-- Triángulo equilátero grande -->
+    <g transform="translate(360,330)">
+      <!-- triángulo principal -->
+      <polygon points="0,-200 -180,110 180,110" fill="none" stroke="#E67E22" stroke-width="6"/>
+      
+      <!-- Lado izquierdo: CALOR (rojo-rojo) -->
+      <g>
+        <line x1="0" y1="-200" x2="-180" y2="110" stroke="#E74C3C" stroke-width="10"/>
+        <text x="-130" y="-30" text-anchor="middle" class="lado-lbl" transform="rotate(-60 -130 -30)" fill="#E74C3C">CALOR</text>
+      </g>
+      
+      <!-- Lado derecho: OXÍGENO (azul) -->
+      <g>
+        <line x1="0" y1="-200" x2="180" y2="110" stroke="#5DADE2" stroke-width="10"/>
+        <text x="130" y="-30" text-anchor="middle" class="lado-lbl" transform="rotate(60 130 -30)" fill="#5DADE2">OXÍGENO</text>
+      </g>
+      
+      <!-- Lado base: COMBUSTIBLE SECO (marrón) -->
+      <g>
+        <line x1="-180" y1="110" x2="180" y2="110" stroke="#D4943C" stroke-width="10"/>
+        <text x="0" y="135" text-anchor="middle" class="lado-lbl" fill="#D4943C">COMBUSTIBLE SECO</text>
+      </g>
+
+      <!-- ===== LLAMA CENTRAL ===== -->
+      <g transform="translate(0,30)">
+        <!-- halo de calor -->
+        <circle r="90" fill="#E67E22" opacity="0.15"/>
+        <circle r="65" fill="#F39C12" opacity="0.2"/>
+        <!-- llamas -->
+        <path d="M -30 50 Q -30 -20 -15 -40 Q -10 -15 5 -45 Q 12 -10 25 -35 Q 30 0 30 50 Z" fill="url(#llama)"/>
+        <path d="M -22 45 Q -18 -10 -8 -25 Q -3 -8 8 -30 Q 12 -5 22 -25 Q 25 5 22 45 Z" fill="#F39C12"/>
+        <path d="M -12 38 Q -8 0 -2 -10 Q 0 5 8 -15 Q 12 0 12 38 Z" fill="#F4D03F"/>
+        <!-- brasa central -->
+        <ellipse cx="0" cy="48" rx="35" ry="6" fill="#7F2A22"/>
+        <!-- leños -->
+        <line x1="-30" y1="55" x2="-50" y2="62" stroke="#5C3317" stroke-width="6"/>
+        <line x1="30" y1="55" x2="50" y2="62" stroke="#5C3317" stroke-width="6"/>
+        <line x1="0" y1="60" x2="-15" y2="68" stroke="#3D2817" stroke-width="6"/>
+        <line x1="0" y1="60" x2="15" y2="68" stroke="#3D2817" stroke-width="6"/>
+      </g>
+
+      <!-- VÉRTICES con iconos -->
+      <!-- Vértice superior (donde calor + oxígeno se encuentran) -->
+      <g transform="translate(0,-200)">
+        <circle r="22" fill="#2C3338" stroke="#F4D03F" stroke-width="2.5"/>
+        <text x="0" y="6" text-anchor="middle" font-size="20">✦</text>
+      </g>
+      <!-- Vértice izquierdo -->
+      <g transform="translate(-180,110)">
+        <circle r="22" fill="#2C3338" stroke="#F4D03F" stroke-width="2.5"/>
+        <text x="0" y="6" text-anchor="middle" font-size="14">🪨</text>
+      </g>
+      <!-- Vértice derecho -->
+      <g transform="translate(180,110)">
+        <circle r="22" fill="#2C3338" stroke="#F4D03F" stroke-width="2.5"/>
+        <text x="0" y="6" text-anchor="middle" font-size="14">🍃</text>
+      </g>
+    </g>
+
+    <!-- ===== EJEMPLOS POSITIVOS alrededor ===== -->
+    <!-- Yesca seca (esq superior izq) -->
+    <g transform="translate(80,100)">
+      <rect width="160" height="78" fill="#3D2817" stroke="#1E8449" stroke-width="2"/>
+      <rect width="160" height="20" fill="#1E8449"/>
+      <text x="80" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">✓ YESCA SECA</text>
+      <g transform="translate(80,45)">
+        <!-- corteza con fibras -->
+        <path d="M -20 -5 q 25 -3 40 0 q -3 12 -10 14 q -25 0 -32 -2 Z" fill="#5C3317" stroke="#2C3338"/>
+        <line x1="-10" y1="0" x2="-5" y2="6" stroke="#D4943C"/>
+        <line x1="0" y1="-2" x2="5" y2="6" stroke="#D4943C"/>
+        <line x1="10" y1="0" x2="15" y2="6" stroke="#D4943C"/>
+      </g>
+      <text x="80" y="73" text-anchor="middle" font-size="9" fill="#D5F0DE">prende a la primera chispa</text>
+    </g>
+
+    <!-- Soplo suave (esq superior derecha) -->
+    <g transform="translate(480,100)">
+      <rect width="160" height="78" fill="#3D2817" stroke="#1E8449" stroke-width="2"/>
+      <rect width="160" height="20" fill="#1E8449"/>
+      <text x="80" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">✓ SOPLO SUAVE</text>
+      <g transform="translate(80,45)">
+        <!-- boca soplando -->
+        <ellipse cx="-15" cy="0" rx="6" ry="3" fill="#F5DEB3" stroke="#2C3338"/>
+        <!-- ondas -->
+        <path d="M -8 -2 q 10 -3 20 0" fill="none" stroke="#5DADE2" stroke-width="1.5" opacity="0.7"/>
+        <path d="M -8 0 q 12 -3 22 0" fill="none" stroke="#5DADE2" stroke-width="1.5" opacity="0.5"/>
+        <path d="M -8 2 q 14 -3 25 0" fill="none" stroke="#5DADE2" stroke-width="1.5" opacity="0.3"/>
+        <!-- llama pequeña respondiendo -->
+        <polygon points="22,5 19,-3 25,1 28,-5 30,5" fill="#E74C3C"/>
+      </g>
+      <text x="80" y="73" text-anchor="middle" font-size="9" fill="#D5F0DE">aviva la brasa</text>
+    </g>
+
+    <!-- Brasa (esq inferior izq) -->
+    <g transform="translate(80,495)">
+      <rect width="160" height="78" fill="#3D2817" stroke="#1E8449" stroke-width="2"/>
+      <rect width="160" height="20" fill="#1E8449"/>
+      <text x="80" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">✓ BRASA VIVA</text>
+      <g transform="translate(80,45)">
+        <ellipse cx="0" cy="3" rx="22" ry="6" fill="#7F2A22"/>
+        <circle cx="-12" cy="0" r="4" fill="#E74C3C"/>
+        <circle cx="0" cy="-2" r="5" fill="#F39C12"/>
+        <circle cx="12" cy="0" r="4" fill="#E74C3C"/>
+        <!-- halo -->
+        <circle r="25" fill="#E67E22" opacity="0.2"/>
+      </g>
+      <text x="80" y="73" text-anchor="middle" font-size="9" fill="#D5F0DE">conserva calor</text>
+    </g>
+
+    <!-- Ramitas finas (esq inferior der) -->
+    <g transform="translate(480,495)">
+      <rect width="160" height="78" fill="#3D2817" stroke="#1E8449" stroke-width="2"/>
+      <rect width="160" height="20" fill="#1E8449"/>
+      <text x="80" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">✓ RAMITAS FINAS</text>
+      <g transform="translate(80,45)">
+        <line x1="-25" y1="5" x2="-5" y2="-10" stroke="#5C3317" stroke-width="2"/>
+        <line x1="-15" y1="8" x2="5" y2="-8" stroke="#5C3317" stroke-width="2"/>
+        <line x1="-5" y1="10" x2="15" y2="-5" stroke="#5C3317" stroke-width="2"/>
+        <line x1="5" y1="8" x2="25" y2="-7" stroke="#5C3317" stroke-width="2"/>
+      </g>
+      <text x="80" y="73" text-anchor="middle" font-size="9" fill="#D5F0DE">crecen la llama</text>
+    </g>
+  </g>
+
+  <!-- ============ FALLAS COMUNES (derecha) ============ -->
+  <g transform="translate(780,110)">
+    <rect width="280" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="280" height="28" fill="#B83227"/>
+    <text x="140" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">FALLAS — DIAGNÓSTICO</text>
+
+    <g transform="translate(20,50)">
+      <!-- FALLA 1: yesca mojada -->
+      <g>
+        <rect width="240" height="100" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <rect width="40" height="100" fill="#B83227"/>
+        <text x="20" y="55" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="55" y="20" font-size="11" font-weight="bold" fill="#2C3338">YESCA MOJADA</text>
+        <text x="55" y="34" font-size="9" fill="#5C6770">No prende, solo humea</text>
+        <line x1="55" y1="42" x2="225" y2="42" stroke="#B83227" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <text x="55" y="58" font-size="9" font-weight="bold" fill="#B83227">DIAGNÓSTICO:</text>
+        <text x="55" y="70" font-size="9" fill="#2C3338">falta CALOR (no enciende)</text>
+        <text x="55" y="84" font-size="9" font-weight="bold" fill="#1E8449">SOLUCIÓN:</text>
+        <text x="55" y="96" font-size="9" fill="#2C3338">secar 30 min + chispa fuerte</text>
+      </g>
+
+      <!-- FALLA 2: sofocación -->
+      <g transform="translate(0,115)">
+        <rect width="240" height="100" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <rect width="40" height="100" fill="#B83227"/>
+        <text x="20" y="55" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="55" y="20" font-size="11" font-weight="bold" fill="#2C3338">SOFOCACIÓN</text>
+        <text x="55" y="34" font-size="9" fill="#5C6770">Demasiada leña encima</text>
+        <line x1="55" y1="42" x2="225" y2="42" stroke="#B83227" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <text x="55" y="58" font-size="9" font-weight="bold" fill="#B83227">DIAGNÓSTICO:</text>
+        <text x="55" y="70" font-size="9" fill="#2C3338">falta OXÍGENO</text>
+        <text x="55" y="84" font-size="9" font-weight="bold" fill="#1E8449">SOLUCIÓN:</text>
+        <text x="55" y="96" font-size="9" fill="#2C3338">tipi/abrir · soplar suave</text>
+      </g>
+
+      <!-- FALLA 3: viento excesivo -->
+      <g transform="translate(0,230)">
+        <rect width="240" height="100" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <rect width="40" height="100" fill="#B83227"/>
+        <text x="20" y="55" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="55" y="20" font-size="11" font-weight="bold" fill="#2C3338">VIENTO EXCESIVO</text>
+        <text x="55" y="34" font-size="9" fill="#5C6770">Llama no agarra</text>
+        <line x1="55" y1="42" x2="225" y2="42" stroke="#B83227" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <text x="55" y="58" font-size="9" font-weight="bold" fill="#B83227">DIAGNÓSTICO:</text>
+        <text x="55" y="70" font-size="9" fill="#2C3338">OXÍGENO mal dirigido</text>
+        <text x="55" y="84" font-size="9" font-weight="bold" fill="#1E8449">SOLUCIÓN:</text>
+        <text x="55" y="96" font-size="9" fill="#2C3338">barrera · pozo · espalda</text>
+      </g>
+
+      <!-- FALLA 4: combustible verde -->
+      <g transform="translate(0,345)">
+        <rect width="240" height="100" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <rect width="40" height="100" fill="#B83227"/>
+        <text x="20" y="55" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="55" y="20" font-size="11" font-weight="bold" fill="#2C3338">MADERA VERDE</text>
+        <text x="55" y="34" font-size="9" fill="#5C6770">Solo humo blanco</text>
+        <line x1="55" y1="42" x2="225" y2="42" stroke="#B83227" stroke-width="0.5" stroke-dasharray="2,2"/>
+        <text x="55" y="58" font-size="9" font-weight="bold" fill="#B83227">DIAGNÓSTICO:</text>
+        <text x="55" y="70" font-size="9" fill="#2C3338">COMBUSTIBLE no seco</text>
+        <text x="55" y="84" font-size="9" font-weight="bold" fill="#1E8449">SOLUCIÓN:</text>
+        <text x="55" y="96" font-size="9" fill="#2C3338">ramas muertas en pie</text>
+      </g>
+
+      <!-- regla -->
+      <g transform="translate(0,460)">
+        <rect width="240" height="65" fill="#2C3338"/>
+        <text x="120" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4D03F">★ DIAGNOSTICA SIN PÁNICO</text>
+        <text x="120" y="38" text-anchor="middle" font-size="9" fill="#FBF7EA">Falta 1 = falla todo</text>
+        <text x="120" y="52" text-anchor="middle" font-size="9" fill="#FBF7EA">Identifica el lado ausente</text>
+      </g>
+    </g>
+  </g>
+</svg>

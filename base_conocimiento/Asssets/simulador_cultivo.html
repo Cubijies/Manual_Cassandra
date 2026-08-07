@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador PC-4.2 - Mantenimiento de Cultivos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.1em;
+        }
+
+        .alert-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            border-left: 6px solid #f5576c;
+        }
+
+        .alert-box h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-box p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .game-area {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .scenario-box {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .scenario-box h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .choice-btn {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 1.05em;
+        }
+
+        .choice-btn:hover {
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+        }
+
+        .choice-btn strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .result-box {
+            background: #f0fff4;
+            border-left: 4px solid #48bb78;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .result-box.negative {
+            background: #fff5f5;
+            border-color: #f56565;
+        }
+
+        .result-box h4 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #48bb78 0%, #38a169 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .week-counter {
+            text-align: center;
+            font-size: 1.5em;
+            color: #667eea;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .end-game {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .end-game h2 {
+            color: #2d3748;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .final-score {
+            font-size: 4em;
+            color: #667eea;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .badge-gold {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: #744210;
+        }
+
+        .badge-silver {
+            background: linear-gradient(135deg, #e0e0e0 0%, #b8b8b8 100%);
+            color: #333;
+        }
+
+        .badge-bronze {
+            background: linear-gradient(135deg, #cd7f32 0%, #a0522d 100%);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Simulador de Mantenimiento de Cultivos</h1>
+            <p>Protocolo PC-4.2 - Modo Interactivo</p>
+        </div>
+
+        <div class="alert-box">
+            <h2>⚠️ Simulador de Entrenamiento</h2>
+            <p><strong>Este es un simulador educativo</strong> del Protocolo PC-4.2 para practicar la toma de decisiones en el mantenimiento de cultivos.</p>
+            <p>📖 <strong>¿Quieres el protocolo completo en texto?</strong> Consulta el documento <code>PC-4.2-Mantenimiento-Completo.md</code> en Obsidian o tu gestor de notas.</p>
+            <p>🎯 <strong>Objetivo:</strong> Sobrevivir 12 semanas de cultivo tomando las decisiones correctas en aclareo, poda, acolchado y control de plagas. Cada decisión afecta tu rendimiento final.</p>
+        </div>
+
+        <div class="game-area">
+            <div id="gameStart" style="text-align: center;">
+                <h2 style="color: #2d3748; margin-bottom: 20px;">Bienvenido a tu Huerto de Supervivencia</h2>
+                <p style="color: #718096; margin-bottom: 30px; font-size: 1.1em;">
+                    Has establecido un huerto de 50m² con 20 plantas de tomate, zanahorias, lechugas y otros cultivos.<br>
+                    Tu objetivo: mantenerlos vivos y productivos durante 12 semanas hasta la cosecha.<br><br>
+                    <strong>Cada semana enfrentarás decisiones críticas.</strong> Elige sabiamente.
+                </p>
+                <button class="btn-primary" onclick="startGame()">🚀 Comenzar Temporada de Cultivo</button>
+            </div>
+
+            <div id="gamePlay" style="display: none;">
+                <div class="week-counter">
+                    Semana <span id="weekNumber">1</span> de 12
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>🌿 Salud Plantas</h3>
+                        <div class="stat-value"><span id="plantHealth">100</span>%</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>💧 Nivel Acolchado</h3>
+                        <div class="stat-value"><span id="mulchLevel">10</span>cm</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>🌱 Malezas</h3>
+                        <div class="stat-value"><span id="weedCount">5</span></div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>⏰ Tiempo Usado</h3>
+                        <div class="stat-value"><span id="timeUsed">0</span>h</div>
+                    </div>
+                </div>
+
+                <div class="scenario-box" id="scenarioBox">
+                    <h3 id="scenarioTitle">Cargando escenario...</h3>
+                    <p id="scenarioText"></p>
+                </div>
+
+                <div class="choices" id="choicesContainer">
+                    <!-- Choices will be dynamically inserted here -->
+                </div>
+
+                <div class="result-box" id="resultBox">
+                    <h4 id="resultTitle"></h4>
+                    <p id="resultText"></p>
+                </div>
+            </div>
+
+            <div id="endGame" class="end-game">
+                <h2>🏁 Temporada Completada</h2>
+                <div class="final-score" id="finalScore">0 kg</div>
+                <div class="progress-bar" style="max-width: 400px; margin: 20px auto;">
+                    <div class="progress-fill" id="finalProgress" style="width: 0%;">0%</div>
+                </div>
+                <div id="badgeContainer"></div>
+                <p id="finalMessage" style="color: #718096; font-size: 1.2em; margin: 20px 0;"></p>
+                <button class="btn-primary" onclick="location.reload()">🔄 Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gameState = {
+            week: 1,
+            plantHealth: 100,
+            mulchLevel: 10,
+            weedCount: 5,
+            timeUsed: 0,
+            totalYield: 0,
+            decisions: []
+        };
+
+        const scenarios = [
+            {
+                week: 1,
+                title: "🌱 Semana 1: Las zanahorias han germinado densamente",
+                text: "Has sembrado zanahorias y ahora hay aproximadamente 40 plántulas por metro lineal. Se ven saludables pero están muy juntas. ¿Qué haces?",
+                choices: [
+                    {
+                        text: "Aclarar AHORA a 8cm de distancia",
+                        effect: { plantHealth: 10, timeUsed: 2, weedCount: -2 },
+                        result: "✅ Decisión excelente! Las zanahorias ahora tienen espacio para crecer. Rendimiento potencial +30%."
+                    },
+                    {
+                        text: "Esperar 2 semanas más para que crezcan",
+                        effect: { plantHealth: -15, timeUsed: 0 },
+                        result: "❌ Error. Las raíces ya se entrelazaron. Cuando aclares causarás daño. Rendimiento -25%."
+                    },
+                    {
+                        text: "Dejarlas como están, no aclarar",
+                        effect: { plantHealth: -25, weedCount: 5 },
+                        result: "❌ Desastre. Competencia severa. Las zanahorias serán delgadas y deformes. Rendimiento -50%."
+                    }
+                ]
+            },
+            {
+                week: 2,
+                title: "🍅 Semana 2: Aparecen los primeros chupones en tomates",
+                text: "Tus plantas de tomate tienen 30cm de altura y han aparecido pequeños brotes en las axilas (chupones de 3-5cm). Son 20 plantas en total.",
+                choices: [
+                    {
+                        text: "Podarlos AHORA con los dedos (30 min)",
+                        effect: { plantHealth: 15, timeUsed: 0.5 },
+                        result: "✅ Perfecto! Los eliminaste cuando eran tiernos. Energía dirigida a frutos. Rendimiento +40%."
+                    },
+                    {
+                        text: "Esperar a que sean más grandes para podarlos",
+                        effect: { plantHealth: -10, timeUsed: 0 },
+                        result: "⚠️ Mal timing. En 1 semana necesitarás tijeras y será más estresante para la planta."
+                    },
+                    {
+                        text: "No podar, dejar que crezcan naturalmente",
+                        effect: { plantHealth: -20 },
+                        result: "❌ Las plantas se volverán arbustos densos con follaje excesivo y pocos frutos. -50% rendimiento."
+                    }
+                ]
+            },
+            {
+                week: 3,
+                title: "🌿 Semana 3: El acolchado se está adelgazando",
+                text: "Mides la profundidad del acolchado y encuentras que está en 7cm en promedio. Hace 2 semanas estaba en 10cm. El clima ha estado caluroso.",
+                choices: [
+                    {
+                        text: "Recargar AHORA con 5cm adicionales (45 min)",
+                        effect: { mulchLevel: 5, weedCount: -3, timeUsed: 0.75 },
+                        result: "✅ Acción preventiva excelente. Mantendrás humedad del suelo y suprimirás malezas."
+                    },
+                    {
+                        text: "Esperar 2 semanas más, aún está aceptable",
+                        effect: { mulchLevel: -2, weedCount: 5 },
+                        result: "⚠️ Decisión arriesgada. Si baja a 5cm, las malezas explotarán y perderás humedad crítica."
+                    },
+                    {
+                        text: "No hacer nada, 7cm es suficiente",
+                        effect: { mulchLevel: -3, weedCount: 10, plantHealth: -10 },
+                        result: "❌ Error. En 2 semanas estará crítico. Malezas germinan y suelo se seca."
+                    }
+                ]
+            },
+            {
+                week: 5,
+                title: "⚠️ Semana 5: CRISIS - Acolchado en nivel crítico",
+                text: "El acolchado ha bajado a 4cm. Ves suelo expuesto en varios parches y malezas comenzando a germinar. Julio está muy caluroso.",
+                choices: [
+                    {
+                        text: "EMERGENCIA: Dedicar día completo a recolectar material y recargar (8 horas)",
+                        effect: { mulchLevel: 8, weedCount: -8, timeUsed: 8, plantHealth: 10 },
+                        result: "✅ Salvaste la situación! Trabajo duro pero necesario. Cultivo protegido para el verano."
+                    },
+                    {
+                        text: "Recargar solo zonas críticas (2 horas)",
+                        effect: { mulchLevel: 3, weedCount: -2, timeUsed: 2, plantHealth: -5 },
+                        result: "⚠️ Solución parcial. Algunas áreas siguen vulnerables. Problema persiste."
+                    },
+                    {
+                        text: "Ignorar, concentrarse en riego en su lugar",
+                        effect: { mulchLevel: -2, weedCount: 15, plantHealth: -20, timeUsed: 3 },
+                        result: "❌ Desastre. Gastarás 3x más tiempo regando y desyerbando. Sistema colapsando."
+                    }
+                ]
+            },
+            {
+                week: 7,
+                title: "🐛 Semana 7: Detectas orugas en los tomates",
+                text: "Durante la poda semanal, encuentras 4 orugas grandes del cuerno del tomate comiendo hojas superiores. También hay indicios de más.",
+                choices: [
+                    {
+                        text: "Inspección completa y remoción manual (1 hora)",
+                        effect: { plantHealth: 5, timeUsed: 1 },
+                        result: "✅ Encontraste 12 orugas total y las eliminaste. Problema controlado a tiempo."
+                    },
+                    {
+                        text: "Quitar solo las que viste (15 min)",
+                        effect: { plantHealth: -10, timeUsed: 0.25 },
+                        result: "⚠️ Las que no viste siguieron comiendo. En 2 semanas el daño será significativo."
+                    },
+                    {
+                        text: "Ignorar, son solo 4 orugas",
+                        effect: { plantHealth: -25 },
+                        result: "❌ Grave error. Las orugas se multiplicaron. Daño severo al follaje. -30% rendimiento."
+                    }
+                ]
+            },
+            {
+                week: 9,
+                title: "🍂 Semana 9: Hojas inferiores con manchas de mildiu",
+                text: "Detectas manchas marrones con halos amarillos en las hojas inferiores de 5 plantas de tomate. Es el inicio de mildiu.",
+                choices: [
+                    {
+                        text: "Eliminar TODAS las hojas afectadas HOY + mejorar ventilación (1 hora)",
+                        effect: { plantHealth: 10, timeUsed: 1 },
+                        result: "✅ Acción rápida salvó el cultivo. Mildiu detenido. Resto de plantas sanas."
+                    },
+                    {
+                        text: "Quitar solo hojas muy afectadas (30 min)",
+                        effect: { plantHealth: -5, timeUsed: 0.5 },
+                        result: "⚠️ Solución parcial. Mildiu se esparció a 3 plantas más. Controlable pero en riesgo."
+                    },
+                    {
+                        text: "Esperar a ver si se esparce",
+                        effect: { plantHealth: -30 },
+                        result: "❌ Catastrófico. Mildiu se esparció a 15 de 20 plantas. Pérdida masiva de cosecha."
+                    }
+                ]
+            },
+            {
+                week: 11,
+                title: "📅 Semana 11: Decisión final de mantenimiento",
+                text: "Faltan 2 semanas para cosecha. Las plantas están cargadas de frutos. El acolchado está en 6cm, hay algunas malezas pequeñas. ¿Última inversión de tiempo?",
+                choices: [
+                    {
+                        text: "Mantenimiento completo: deshierbe + recarga + poda final (3 horas)",
+                        effect: { mulchLevel: 4, weedCount: -10, timeUsed: 3, plantHealth: 5 },
+                        result: "✅ Inversión inteligente. Frutos maduraran en condiciones óptimas. +15% calidad."
+                    },
+                    {
+                        text: "Solo deshierbe ligero (1 hora)",
+                        effect: { weedCount: -5, timeUsed: 1 },
+                        result: "✓ Aceptable. Las plantas llegarán a cosecha, pero no en condiciones ideales."
+                    },
+                    {
+                        text: "No hacer nada, solo esperar cosecha",
+                        effect: { weedCount: 5, plantHealth: -5 },
+                        result: "⚠️ Las malezas competirán por recursos finales. Algunos frutos no madurarán completamente."
+                    }
+                ]
+            }
+        ];
+
+        let currentScenario = 0;
+
+        function startGame() {
+            document.getElementById('gameStart').style.display = 'none';
+            document.getElementById('gamePlay').style.display = 'block';
+            loadScenario();
+        }
+
+        function loadScenario() {
+            if (currentScenario >= scenarios.length) {
+                endGame();
+                return;
+            }
+
+            const scenario = scenarios[currentScenario];
+            gameState.week = scenario.week;
+
+            document.getElementById('weekNumber').textContent = scenario.week;
+            document.getElementById('scenarioTitle').textContent = scenario.title;
+            document.getElementById('scenarioText').textContent = scenario.text;
+
+            const choicesContainer = document.getElementById('choicesContainer');
+            choicesContainer.innerHTML = '';
+
+            scenario.choices.forEach((choice, index) => {
+                const button = document.createElement('button');
+                button.className = 'choice-btn';
+                button.innerHTML = `<strong>Opción ${index + 1}:</strong> ${choice.text}`;
+                button.onclick = () => makeChoice(choice);
+                choicesContainer.appendChild(button);
+            });
+
+            document.getElementById('resultBox').style.display = 'none';
+            updateStats();
+        }
+
+        function makeChoice(choice) {
+            // Apply effects
+            Object.keys(choice.effect).forEach(key => {
+                gameState[key] += choice.effect[key];
+            });
+
+            // Keep values in reasonable ranges
+            gameState.plantHealth = Math.max(0, Math.min(100, gameState.plantHealth));
+            gameState.mulchLevel = Math.max(0, Math.min(15, gameState.mulchLevel));
+            gameState.weedCount = Math.max(0, gameState.weedCount);
+
+            // Show result
+            const resultBox = document.getElementById('resultBox');
+            resultBox.style.display = 'block';
+            resultBox.className = 'result-box ' + (choice.result.includes('❌') ? 'negative' : '');
+            document.getElementById('resultTitle').textContent = 'Resultado de tu decisión:';
+            document.getElementById('resultText').textContent = choice.result;
+
+            updateStats();
+
+            // Hide choices
+            document.getElementById('choicesContainer').style.display = 'none';
+
+            // Show continue button
+            const continueBtn = document.createElement('button');
+            continueBtn.className = 'btn-primary';
+            continueBtn.textContent = currentScenario < scenarios.length - 1 ? '➡️ Siguiente Semana' : '🏁 Ver Resultado Final';
+            continueBtn.style.marginTop = '20px';
+            continueBtn.onclick = () => {
+                currentScenario++;
+                document.getElementById('choicesContainer').style.display = 'flex';
+                continueBtn.remove();
+                loadScenario();
+            };
+            document.getElementById('resultBox').appendChild(continueBtn);
+        }
+
+        function updateStats() {
+            document.getElementById('plantHealth').textContent = Math.round(gameState.plantHealth);
+            document.getElementById('mulchLevel').textContent = Math.round(gameState.mulchLevel);
+            document.getElementById('weedCount').textContent = gameState.weedCount;
+            document.getElementById('timeUsed').textContent = gameState.timeUsed.toFixed(1);
+        }
+
+        function endGame() {
+            // Calculate final yield
+            const baseYield = 45; // kg without maintenance
+            const healthMultiplier = gameState.plantHealth / 100;
+            const mulchBonus = gameState.mulchLevel >= 7 ? 1.2 : 1;
+            const weedPenalty = 1 - (gameState.weedCount * 0.02);
+            
+            gameState.totalYield = Math.round(baseYield * healthMultiplier * mulchBonus * weedPenalty);
+
+            document.getElementById('gamePlay').style.display = 'none';
+            document.getElementById('endGame').style.display = 'block';
+
+            document.getElementById('finalScore').textContent = gameState.totalYield + ' kg';
+            
+            const percentage = (gameState.totalYield / 78) * 100;
+            document.getElementById('finalProgress').style.width = Math.min(100, percentage) + '%';
+            document.getElementById('finalProgress').textContent = Math.round(percentage) + '%';
+
+            let badge = '';
+            let message = '';
+
+            if (gameState.totalYield >= 70) {
+                badge = '<div class="badge badge-gold">🏆 Maestro Horticultor</div>';
+                message = '¡Excelente trabajo! Tu manejo del cultivo fue excepcional. Has dominado el Protocolo PC-4.2.';
+            } else if (gameState.totalYield >= 55) {
+                badge = '<div class="badge badge-silver">🥈 Horticultor Competente</div>';
+                message = '¡Bien hecho! Tu cultivo fue productivo. Con más práctica alcanzarás la maestría.';
+            } else if (gameState.totalYield >= 40) {
+                badge = '<div class="badge badge-bronze">🥉 Aprendiz de Horticultura</div>';
+                message = 'Lograste una cosecha básica. Revisa las decisiones y practica de nuevo para mejorar.';
+            } else {
+                badge = '<div class="badge badge-bronze">🌱 Principiante</div>';
+                message = 'Tu cultivo tuvo dificultades. Estudia el protocolo completo y vuelve a intentarlo.';
+            }
+
+            document.getElementById('badgeContainer').innerHTML = badge;
+            document.getElementById('finalMessage').textContent = message;
+        }
+    </script>
+</body>
+</html>

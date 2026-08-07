@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">HIPOTERMIA vs HIPERTERMIA · DOS ESTADOS · DOS PROTOCOLOS</text>
+  <text x="40" y="74" class="subtit">PC-14.12 · IMG-02 · 🔴 VITAL · Ambos producen confusión · Distinguir señales opuestas</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL AZUL: HIPOTERMIA ============ -->
+  <g transform="translate(40,110)">
+    <rect width="500" height="580" fill="#D6EAF8" stroke="#2874A6" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#2874A6"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">❅ HIPOTERMIA · PÁRAMO ECUATORIANO</text>
+
+    <!-- escena páramo -->
+    <g transform="translate(0,28)">
+      <rect width="500" height="120" fill="#A8C4CF"/>
+      <!-- montañas con nieve -->
+      <polygon points="0,120 100,30 200,110 300,40 400,100 500,50 500,160 0,160" fill="#7F8C8D"/>
+      <polygon points="80,50 100,30 120,50 110,60 90,60" fill="#FBF7EA"/>
+      <polygon points="280,55 300,40 320,55 312,62 288,62" fill="#FBF7EA"/>
+      <!-- viento -->
+      <g stroke="#5DADE2" stroke-width="2" fill="none" opacity="0.6">
+        <path d="M 50 30 q 60 -3 100 0"/>
+        <path d="M 200 50 q 80 -3 100 0"/>
+        <path d="M 350 25 q 80 -3 100 0"/>
+      </g>
+      <!-- copos de nieve -->
+      <text x="100" y="80" font-size="12" fill="#FBF7EA">❅</text>
+      <text x="200" y="100" font-size="11" fill="#FBF7EA">❅</text>
+      <text x="350" y="85" font-size="13" fill="#FBF7EA">❅</text>
+      <text x="430" y="105" font-size="11" fill="#FBF7EA">❅</text>
+    </g>
+
+    <!-- ===== PERSONA con hipotermia ===== -->
+    <g transform="translate(180,330)">
+      <!-- sombra azul (frío) -->
+      <ellipse cx="0" cy="100" rx="40" ry="10" fill="#2874A6" opacity="0.3"/>
+      <!-- piernas mojadas -->
+      <path d="M -10 35 L -12 90 L 0 90 L 0 35 Z" fill="#2874A6" stroke="#2C3338" stroke-width="1.5" opacity="0.7"/>
+      <path d="M 10 35 L 12 90 L 0 90 L 0 35 Z" fill="#2874A6" stroke="#2C3338" stroke-width="1.5" opacity="0.7"/>
+      <ellipse cx="-7" cy="93" rx="10" ry="3" fill="#1A5276"/>
+      <ellipse cx="7" cy="93" rx="10" ry="3" fill="#1A5276"/>
+      <!-- gotas de agua -->
+      <ellipse cx="-12" cy="60" rx="1.5" ry="3" fill="#5DADE2"/>
+      <ellipse cx="-13" cy="75" rx="1.5" ry="3" fill="#5DADE2"/>
+      <ellipse cx="13" cy="65" rx="1.5" ry="3" fill="#5DADE2"/>
+      <!-- torso temblando -->
+      <path d="M -22 -10 L -25 35 L 25 35 L 22 -10 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- brazos cruzados -->
+      <path d="M -22 -5 Q -15 5 -5 8 L -10 18 Q -22 12 -25 0 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M 22 -5 Q 15 5 5 8 L 10 18 Q 22 12 25 0 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- manos azules -->
+      <circle cx="-8" cy="22" r="6" fill="#85C1E9" stroke="#2C3338" stroke-width="1"/>
+      <circle cx="8" cy="22" r="6" fill="#85C1E9" stroke="#2C3338" stroke-width="1"/>
+      <!-- cabeza pálida -->
+      <circle cx="0" cy="-25" r="14" fill="#D5E5EA" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- labios azules -->
+      <ellipse cx="0" cy="-18" rx="4" ry="1.5" fill="#5DADE2"/>
+      <!-- ojos entrecerrados -->
+      <line x1="-5" y1="-28" x2="-2" y2="-28" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="2" y1="-28" x2="5" y2="-28" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- temblor (líneas zigzag) -->
+      <path d="M -30 0 l 3 -3 l -3 -3 l 3 -3" stroke="#2874A6" stroke-width="1.5" fill="none"/>
+      <path d="M 30 5 l -3 -3 l 3 -3 l -3 -3" stroke="#2874A6" stroke-width="1.5" fill="none"/>
+      <!-- vapor del aliento -->
+      <ellipse cx="15" cy="-18" rx="6" ry="2" fill="#FBF7EA" opacity="0.7"/>
+      <ellipse cx="22" cy="-15" rx="4" ry="1.5" fill="#FBF7EA" opacity="0.5"/>
+    </g>
+
+    <!-- SÍNTOMAS (etiquetas alrededor) -->
+    <g font-size="10" fill="#1A5276" font-weight="bold">
+      <text x="20" y="200">❅ Tiembla involuntario</text>
+      <text x="20" y="220">❅ Piel pálida/azul</text>
+      <text x="20" y="240">❅ Manos torpes</text>
+      <text x="20" y="260">❅ Confusión, somnolencia</text>
+      <text x="20" y="280">❅ Habla lenta</text>
+      <text x="290" y="300">❅ Pulso lento</text>
+      <text x="290" y="320">❅ Temperatura &lt; 35°C</text>
+    </g>
+
+    <!-- ACCIONES (debajo) -->
+    <g transform="translate(20,440)">
+      <rect width="460" height="130" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <rect width="460" height="22" fill="#1E8449"/>
+      <text x="230" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✓ ACCIÓN INMEDIATA</text>
+      
+      <g transform="translate(15,35)">
+        <circle cx="10" cy="10" r="10" fill="#1E8449"/>
+        <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="25" y="14" font-size="10" fill="#2C3338" font-weight="bold">AISLAR DEL SUELO</text>
+        <text x="180" y="14" font-size="9" fill="#5C6770">ramas, manta, mochila</text>
+      </g>
+      <g transform="translate(15,55)">
+        <circle cx="10" cy="10" r="10" fill="#1E8449"/>
+        <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="25" y="14" font-size="10" fill="#2C3338" font-weight="bold">QUITAR ROPA MOJADA</text>
+        <text x="180" y="14" font-size="9" fill="#5C6770">poner seca, capas, gorro</text>
+      </g>
+      <g transform="translate(15,75)">
+        <circle cx="10" cy="10" r="10" fill="#1E8449"/>
+        <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="25" y="14" font-size="10" font-weight="bold" fill="#2C3338">CALOR GRADUAL</text>
+        <text x="180" y="14" font-size="9" fill="#5C6770">cuerpo a cuerpo, abrigo, NO fuego directo</text>
+      </g>
+      <g transform="translate(15,95)">
+        <circle cx="10" cy="10" r="10" fill="#B83227"/>
+        <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">!</text>
+        <text x="25" y="14" font-size="10" fill="#B83227" font-weight="bold">NUNCA: alcohol · frotar fuerte · sumergir caliente</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO: HIPERTERMIA ============ -->
+  <g transform="translate(560,110)">
+    <rect width="500" height="580" fill="#FAE5BB" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#B83227"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">☀ HIPERTERMIA · COSTA / AMAZONÍA</text>
+
+    <!-- escena cálida -->
+    <g transform="translate(0,28)">
+      <defs>
+        <linearGradient id="cieloCalor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E67E22"/>
+          <stop offset="1" stop-color="#F5DEB3"/>
+        </linearGradient>
+      </defs>
+      <rect width="500" height="120" fill="url(#cieloCalor)"/>
+      <!-- sol gigante -->
+      <circle cx="380" cy="70" r="35" fill="#F1C40F"/>
+      <g stroke="#F39C12" stroke-width="3">
+        <line x1="380" y1="20" x2="380" y2="5"/>
+        <line x1="380" y1="135" x2="380" y2="120"/>
+        <line x1="335" y1="70" x2="320" y2="70"/>
+        <line x1="425" y1="70" x2="440" y2="70"/>
+        <line x1="350" y1="35" x2="340" y2="25"/>
+        <line x1="410" y1="35" x2="420" y2="25"/>
+        <line x1="350" y1="105" x2="340" y2="115"/>
+        <line x1="410" y1="105" x2="420" y2="115"/>
+      </g>
+      <!-- líneas de calor vibrando del suelo -->
+      <g stroke="#E67E22" stroke-width="1.5" fill="none" opacity="0.6">
+        <path d="M 50 130 q 5 -10 10 0 q 5 10 10 0"/>
+        <path d="M 100 125 q 5 -10 10 0 q 5 10 10 0"/>
+        <path d="M 180 130 q 5 -10 10 0 q 5 10 10 0"/>
+        <path d="M 250 125 q 5 -10 10 0 q 5 10 10 0"/>
+      </g>
+    </g>
+
+    <!-- ===== PERSONA con hipertermia ===== -->
+    <g transform="translate(180,330)">
+      <ellipse cx="0" cy="100" rx="40" ry="10" fill="#B83227" opacity="0.3"/>
+      <!-- piernas (caídas) -->
+      <path d="M -10 35 L -15 90 L 0 90 L 0 35 Z" fill="#7E5109" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M 10 35 L 15 90 L 0 90 L 0 35 Z" fill="#7E5109" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-10" cy="93" rx="10" ry="3" fill="#5C3317"/>
+      <ellipse cx="10" cy="93" rx="10" ry="3" fill="#5C3317"/>
+      <!-- torso (sin camisa, acalorado) -->
+      <path d="M -22 -10 L -25 35 L 25 35 L 22 -10 Z" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- marca de sudor en torso -->
+      <path d="M -15 0 q 30 -5 30 15" fill="none" stroke="#5DADE2" stroke-width="1.5" opacity="0.5"/>
+      <!-- brazos colgando -->
+      <line x1="-22" y1="-5" x2="-32" y2="25" stroke="#F5DEB3" stroke-width="8" stroke-linecap="round"/>
+      <line x1="22" y1="-5" x2="32" y2="25" stroke="#F5DEB3" stroke-width="8" stroke-linecap="round"/>
+      <!-- cabeza roja sudando -->
+      <circle cx="0" cy="-25" r="14" fill="#E74C3C" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- gotas de sudor -->
+      <ellipse cx="-15" cy="-22" rx="2" ry="4" fill="#5DADE2"/>
+      <ellipse cx="-12" cy="-12" rx="2" ry="4" fill="#5DADE2"/>
+      <ellipse cx="15" cy="-22" rx="2" ry="4" fill="#5DADE2"/>
+      <ellipse cx="12" cy="-12" rx="2" ry="4" fill="#5DADE2"/>
+      <ellipse cx="0" cy="-7" rx="2" ry="4" fill="#5DADE2"/>
+      <!-- ojos confundidos -->
+      <circle cx="-5" cy="-28" r="2" fill="#2C3338"/>
+      <circle cx="5" cy="-28" r="2" fill="#2C3338"/>
+      <!-- boca abierta jadeando -->
+      <ellipse cx="0" cy="-18" rx="4" ry="3" fill="#2C3338"/>
+      <!-- líneas de calor sobre la cabeza -->
+      <g stroke="#B83227" stroke-width="2" fill="none">
+        <path d="M -10 -42 q 5 -8 0 -16"/>
+        <path d="M 0 -45 q 5 -8 -3 -16"/>
+        <path d="M 10 -42 q -5 -8 3 -16"/>
+      </g>
+    </g>
+
+    <!-- SÍNTOMAS -->
+    <g font-size="10" fill="#7F2A22" font-weight="bold">
+      <text x="20" y="200">☀ Piel roja y caliente</text>
+      <text x="20" y="220">☀ Sudor profuso (luego cesa)</text>
+      <text x="20" y="240">☀ Confusión, agresividad</text>
+      <text x="20" y="260">☀ Pulso rápido</text>
+      <text x="20" y="280">☀ Náusea, mareo, vómito</text>
+      <text x="290" y="300">☀ Calambres musculares</text>
+      <text x="290" y="320">☀ Temperatura &gt; 40°C</text>
+    </g>
+
+    <!-- ACCIONES -->
+    <g transform="translate(20,440)">
+      <rect width="460" height="130" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <rect width="460" height="22" fill="#1E8449"/>
+      <text x="230" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✓ ACCIÓN INMEDIATA</text>
+      
+      <g transform="translate(15,35)">
+        <circle cx="10" cy="10" r="10" fill="#1E8449"/>
+        <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="25" y="14" font-size="10" font-weight="bold" fill="#2C3338">SOMBRA INMEDIATA</text>
+        <text x="180" y="14" font-size="9" fill="#5C6770">tela colgada, árbol, refugio</text>
+      </g>
+      <g transform="translate(15,55)">
+        <circle cx="10" cy="10" r="10" fill="#1E8449"/>
+        <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="25" y="14" font-size="10" fill="#2C3338" font-weight="bold">QUITAR CARGA Y ROPA EXTRA</text>
+        <text x="200" y="14" font-size="9" fill="#5C6770">ventilar piel</text>
+      </g>
+      <g transform="translate(15,75)">
+        <circle cx="10" cy="10" r="10" fill="#1E8449"/>
+        <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="25" y="14" font-size="10" font-weight="bold" fill="#2C3338">TELA HÚMEDA + VENTILACIÓN</text>
+        <text x="220" y="14" font-size="9" fill="#5C6770">cuello, axilas, ingle</text>
+      </g>
+      <g transform="translate(15,95)">
+        <circle cx="10" cy="10" r="10" fill="#1E8449"/>
+        <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="25" y="14" font-size="10" fill="#2C3338" font-weight="bold">AGUA EN SORBOS · NO de un trago</text>
+        <text x="230" y="14" font-size="9" fill="#5C6770">+ sal/azúcar (SRO)</text>
+      </g>
+      <g transform="translate(15,115)">
+        <text x="10" y="14" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">!</text>
+        <text x="25" y="14" font-size="10" fill="#B83227" font-weight="bold">NUNCA: agua helada · alcohol · esfuerzo extra</text>
+      </g>
+    </g>
+  </g>
+</svg>

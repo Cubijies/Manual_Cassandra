@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <title>Simulador: Protocolo de Preservación de Semillas</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-gradient-start: #667eea;
+            --bg-gradient-end: #764ba2;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --border-color: #ddd;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --card-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-gradient-start: #0f3460;
+            --bg-gradient-end: #16213e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --border-color: #444;
+            --shadow: rgba(0, 0, 0, 0.7);
+            --card-bg: #16213e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 999;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.5em;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 2px solid #ffd700;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal h1 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal .warning-icon {
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .modal p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .modal .critical {
+            background: rgba(255, 69, 58, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #ff4444;
+            margin: 20px 0;
+        }
+
+        .modal button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .modal button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        h1 {
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 1.2em;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: var(--bg-secondary);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            color: var(--text-primary);
+        }
+
+        .tab:hover {
+            background: var(--border-color);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .content {
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        .simulator-box {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .simulator-box h3 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        select, input[type="number"], input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1em;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .result {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid #667eea;
+        }
+
+        .result h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .result p {
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: var(--border-color);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50 0%, #45a049 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Toggle de Tema -->
+    <div class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+        <span id="themeIcon">🌙</span>
+    </div>
+
+    <!-- Modal de Advertencia Inicial -->
+    <div id="warningModal" class="modal-overlay">
+        <div class="modal">
+            <div class="warning-icon">⚠️🌱</div>
+            <h1>PROTOCOLO DE SUPERVIVENCIA</h1>
+            <p>Este simulador está diseñado para <strong>contextos de autosuficiencia extrema</strong> donde los sistemas de distribución comercial han colapsado.</p>
+            
+            <div class="critical">
+                <p><strong>⚡ CONTEXTO CRÍTICO:</strong></p>
+                <p>• Escenarios post-colapso sin tecnología moderna<br>
+                • Semillas más valiosas que el dinero<br>
+                • Autosuficiencia alimentaria comunitaria</p>
+            </div>
+
+            <p><strong>Este conocimiento puede:</strong></p>
+            <p>✓ Garantizar seguridad alimentaria por décadas<br>
+            ✓ Crear independencia de sistemas externos<br>
+            ✓ Preservar variedades genéticas locales</p>
+
+            <p style="margin-top: 20px; text-align: center; font-style: italic; color: #ffd700;">
+                "Una semilla guardada hoy es una cosecha asegurada mañana"
+            </p>
+
+            <button onclick="closeModal()">🚀 Comenzar Simulación</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>🌱 Simulador de Preservación de Semillas</h1>
+        <p class="subtitle">Herramienta interactiva para autosuficiencia alimentaria</p>
+
+        <div class="action-buttons">
+            <button class="action-btn" onclick="window.print()">🖨️ Imprimir</button>
+            <button class="action-btn" onclick="saveProgress()">💾 Guardar</button>
+            <button class="action-btn" onclick="loadProgress()">📂 Cargar</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('storage')">📦 Almacenamiento</button>
+            <button class="tab" onclick="showTab('viability')">🧪 Viabilidad</button>
+            <button class="tab" onclick="showTab('timeline')">📅 Timeline</button>
+            <button class="tab" onclick="showTab('charts')">📊 Gráficos</button>
+        </div>
+
+        <!-- Almacenamiento -->
+        <div id="storage" class="content active">
+            <div class="simulator-box">
+                <h3>Calculadora de Almacenamiento</h3>
+                
+                <div class="input-group">
+                    <label>Temperatura (°C):</label>
+                    <input type="number" id="temp" value="15" min="-5" max="40">
+                </div>
+
+                <div class="input-group">
+                    <label>Humedad (%):</label>
+                    <input type="number" id="humidity" value="40" min="0" max="100">
+                </div>
+
+                <div class="input-group">
+                    <label>Tipo de Cultivo:</label>
+                    <select id="cropType">
+                        <option value="legume">Legumbres</option>
+                        <option value="grain">Granos</option>
+                        <option value="solanaceae">Solanáceas</option>
+                        <option value="cucurbit">Cucurbitáceas</option>
+                        <option value="leafy">Lechugas</option>
+                    </select>
+                </div>
+
+                <button class="calculate-btn" onclick="calculateStorage()">🔍 Calcular</button>
+
+                <div id="storageResult"></div>
+            </div>
+        </div>
+
+        <!-- Viabilidad -->
+        <div id="viability" class="content">
+            <div class="simulator-box">
+                <h3>Test de Germinación</h3>
+                
+                <div class="input-group">
+                    <label>Semillas probadas:</label>
+                    <input type="number" id="seedsTested" value="10" min="5" max="50">
+                </div>
+
+                <div class="input-group">
+                    <label>Semillas germinadas:</label>
+                    <input type="number" id="seedsGerminated" value="8" min="0" max="50">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateViability()">📊 Analizar</button>
+
+                <div id="viabilityResult"></div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div id="timeline" class="content">
+            <div class="simulator-box">
+                <h3>Timeline de Procesamiento</h3>
+                
+                <div class="input-group">
+                    <label>Tipo:</label>
+                    <select id="processType">
+                        <option value="dry">SECO (Legumbres)</option>
+                        <option value="wet">HÚMEDO (Tomates)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Fecha de Cosecha:</label>
+                    <input type="date" id="harvestDate">
+                </div>
+
+                <button class="calculate-btn" onclick="calculateTimeline()">📅 Generar</button>
+
+                <div id="timelineResult"></div>
+            </div>
+        </div>
+
+        <!-- Gráficos -->
+        <div id="charts" class="content">
+            <div class="simulator-box">
+                <h3>📊 Análisis Visual</h3>
+                
+                <h4 style="color: #667eea; margin-top: 20px;">Longevidad por Temperatura</h4>
+                <div class="chart-container">
+                    <canvas id="tempChart"></canvas>
+                </div>
+
+                <h4 style="color: #667eea; margin-top: 30px;">Comparativa por Cultivo</h4>
+                <div class="chart-container">
+                    <canvas id="cropChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let tempChartInstance, cropChartInstance;
+
+        // Cerrar modal
+        function closeModal() {
+            document.getElementById('warningModal').style.display = 'none';
+        }
+
+        // Toggle tema
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            document.getElementById('themeIcon').textContent = newTheme === 'dark' ? '☀️' : '🌙';
+            document.cookie = `theme=${newTheme}; max-age=31536000; path=/`;
+            updateCharts();
+        }
+
+        // Tabs
+        function showTab(tabName) {
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'charts') {
+                setTimeout(() => createCharts(), 100);
+            }
+        }
+
+        // Calculadora almacenamiento
+        function calculateStorage() {
+            const temp = parseFloat(document.getElementById('temp').value);
+            const humidity = parseFloat(document.getElementById('humidity').value);
+            const cropType = document.getElementById('cropType').value;
+
+            let years = 10;
+            let message = '';
+            let alertClass = 'alert-success';
+
+            if (temp <= 10) years = 15;
+            else if (temp <= 15) years = 10;
+            else if (temp <= 20) years = 5;
+            else { years = 2; alertClass = 'alert-danger'; }
+
+            if (humidity > 60) {
+                years = Math.floor(years * 0.5);
+                alertClass = 'alert-danger';
+                message = '⚠️ HUMEDAD CRÍTICA';
+            } else if (humidity > 50) {
+                years = Math.floor(years * 0.7);
+                alertClass = 'alert-warning';
+                message = '⚠️ Humedad alta';
+            } else {
+                message = '✅ Condiciones EXCELENTES';
+            }
+
+            const factors = { legume: 1.2, grain: 1.1, solanaceae: 0.8, cucurbit: 0.7, leafy: 1.0 };
+            years = Math.floor(years * factors[cropType]);
+
+            document.getElementById('storageResult').innerHTML = `
+                <div class="result">
+                    <h4>📊 Resultado</h4>
+                    <div class="alert ${alertClass}">
+                        <p><strong>Longevidad:</strong> ${years} años</p>
+                        <p><strong>Temperatura:</strong> ${temp}°C</p>
+                        <p><strong>Humedad:</strong> ${humidity}%</p>
+                    </div>
+                    <p>${message}</p>
+                </div>
+            `;
+            saveToCookies();
+        }
+
+        // Calculadora viabilidad
+        function calculateViability() {
+            const tested = parseInt(document.getElementById('seedsTested').value);
+            const germinated = parseInt(document.getElementById('seedsGerminated').value);
+            const percentage = Math.round((germinated / tested) * 100);
+            
+            let status = '';
+            let alertClass = '';
+
+            if (percentage >= 80) {
+                status = '✅ EXCELENTE';
+                alertClass = 'alert-success';
+            } else if (percentage >= 60) {
+                status = '⚠️ ACEPTABLE';
+                alertClass = 'alert-warning';
+            } else {
+                status = '❌ CRÍTICO';
+                alertClass = 'alert-danger';
+            }
+
+            document.getElementById('viabilityResult').innerHTML = `
+                <div class="result">
+                    <h4>🧪 Resultado</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${percentage}%">${percentage}%</div>
+                    </div>
+                    <div class="alert ${alertClass}">
+                        <p><strong>Estado:</strong> ${status}</p>
+                        <p><strong>Germinación:</strong> ${germinated}/${tested}</p>
+                    </div>
+                </div>
+            `;
+            saveToCookies();
+        }
+
+        // Timeline
+        function calculateTimeline() {
+            const type = document.getElementById('processType').value;
+            const date = new Date(document.getElementById('harvestDate').value);
+            
+            if (isNaN(date.getTime())) {
+                alert('Selecciona una fecha');
+                return;
+            }
+
+            const endDate = new Date(date);
+            endDate.setDate(endDate.getDate() + (type === 'dry' ? 24 : 14));
+
+            document.getElementById('timelineResult').innerHTML = `
+                <div class="result">
+                    <h4>📅 Timeline ${type === 'dry' ? 'SECO' : 'HÚMEDO'}</h4>
+                    <div class="alert alert-success">
+                        <p><strong>Inicio:</strong> ${date.toLocaleDateString('es-ES')}</p>
+                        <p><strong>Finalización:</strong> ${endDate.toLocaleDateString('es-ES')}</p>
+                        <p><strong>Total:</strong> ${Math.ceil((endDate - date) / (1000 * 60 * 60 * 24))} días</p>
+                    </div>
+                </div>
+            `;
+            saveToCookies();
+        }
+
+        // Gráficos
+        function createCharts() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const textColor = isDark ? '#e0e0e0' : '#2c3e50';
+            const gridColor = isDark ? '#444' : '#ddd';
+
+            if (tempChartInstance) tempChartInstance.destroy();
+            if (cropChartInstance) cropChartInstance.destroy();
+
+            const tempCtx = document.getElementById('tempChart').getContext('2d');
+            tempChartInstance = new Chart(tempCtx, {
+                type: 'line',
+                data: {
+                    labels: ['0°C', '5°C', '10°C', '15°C', '20°C', '25°C', '30°C'],
+                    datasets: [{
+                        label: 'Años de Viabilidad',
+                        data: [20, 18, 15, 10, 5, 3, 2],
+                        borderColor: '#667eea',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: textColor } }
+                    },
+                    scales: {
+                        y: { ticks: { color: textColor }, grid: { color: gridColor } },
+                        x: { ticks: { color: textColor }, grid: { color: gridColor } }
+                    }
+                }
+            });
+
+            const cropCtx = document.getElementById('cropChart').getContext('2d');
+            cropChartInstance = new Chart(cropCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Legumbres', 'Granos', 'Solanáceas', 'Cucurbitáceas', 'Lechugas'],
+                    datasets: [{
+                        label: 'Años de Viabilidad',
+                        data: [12, 11, 8, 7, 10],
+                        backgroundColor: [
+                            'rgba(76, 175, 80, 0.7)',
+                            'rgba(255, 193, 7, 0.7)',
+                            'rgba(244, 67, 54, 0.7)',
+                            'rgba(156, 39, 176, 0.7)',
+                            'rgba(33, 150, 243, 0.7)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: textColor } }
+                    },
+                    scales: {
+                        y: { ticks: { color: textColor }, grid: { color: gridColor } },
+                        x: { ticks: { color: textColor }, grid: { color: gridColor } }
+                    }
+                }
+            });
+        }
+
+        function updateCharts() {
+            if (document.getElementById('charts').classList.contains('active')) {
+                createCharts();
+            }
+        }
+
+        // Cookies
+        function saveToCookies() {
+            const data = {
+                temp: document.getElementById('temp').value,
+                humidity: document.getElementById('humidity').value,
+                cropType: document.getElementById('cropType').value
+            };
+            document.cookie = `seedData=${JSON.stringify(data)}; max-age=31536000; path=/`;
+        }
+
+        function loadFromCookies() {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                const [name, value] = cookie.trim().split('=');
+                if (name === 'seedData') {
+                    try {
+                        const data = JSON.parse(decodeURIComponent(value));
+                        document.getElementById('temp').value = data.temp || 15;
+                        document.getElementById('humidity').value = data.humidity || 40;
+                        document.getElementById('cropType').value = data.cropType || 'legume';
+                    } catch (e) {}
+                }
+                if (name === 'theme') {
+                    document.documentElement.setAttribute('data-theme', value);
+                    document.getElementById('themeIcon').textContent = value === 'dark' ? '☀️' : '🌙';
+                }
+            }
+        }
+
+        function saveProgress() {
+            saveToCookies();
+            alert('✅ Progreso guardado');
+        }
+
+        function loadProgress() {
+            loadFromCookies();
+            alert('📂 Progreso cargado');
+        }
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            loadFromCookies();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('harvestDate').value = today;
+        });
+    </script>
+</body>
+</html>

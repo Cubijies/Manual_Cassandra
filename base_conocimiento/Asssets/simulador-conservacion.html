@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Conservación de Alimentos - Post-Crisis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f7fafc;
+            border-bottom: 3px solid #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+            font-size: 1em;
+            font-weight: 600;
+            color: #4a5568;
+            min-width: 150px;
+        }
+
+        .tab:hover {
+            background: #edf2f7;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            margin-bottom: -3px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .simulator-section {
+            display: none;
+        }
+
+        .simulator-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.success {
+            background: #f0fff4;
+            border: 2px solid #68d391;
+        }
+
+        .result.warning {
+            background: #fffaf0;
+            border: 2px solid #ed8936;
+        }
+
+        .result.danger {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+        }
+
+        .result h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .result-item {
+            padding: 12px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .warning-box {
+            background: #fff5f5;
+            border-left: 5px solid #fc8181;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            border-left: 5px solid #4299e1;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .success-box {
+            background: #f0fff4;
+            border-left: 5px solid #48bb78;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card.selected {
+            border-color: #667eea;
+            background: #ebf4ff;
+        }
+
+        .card h4 {
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+
+        .card p {
+            color: #4a5568;
+            font-size: 0.9em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: -30px;
+            width: 2px;
+            background: #e2e8f0;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 7px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+
+        .recipe-output {
+            background: #2d3748;
+            color: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 20px 0;
+            white-space: pre-wrap;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌾 Simulador de Conservación de Alimentos</h1>
+            <p>Escenario Post-Crisis | Herramienta Interactiva de Decisión</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('tecnica')">🔧 Elegir Técnica</button>
+            <button class="tab" onclick="showTab('calculadora')">📊 Calculadora</button>
+            <button class="tab" onclick="showTab('seguridad')">⚠️ Verificador Seguridad</button>
+            <button class="tab" onclick="showTab('registro')">📝 Registro de Lote</button>
+            <button class="tab" onclick="showTab('cronometro')">⏱️ Cronómetro</button>
+        </div>
+
+        <div class="content">
+            <!-- TAB 1: ELEGIR TÉCNICA -->
+            <div id="tecnica" class="simulator-section active">
+                <h2>🎯 Selecciona tu Técnica de Conservación</h2>
+                
+                <div class="info-box">
+                    <strong>💡 Consejo:</strong> Elige según los recursos que tienes disponibles y el alimento que necesitas conservar.
+                </div>
+
+                <div class="grid">
+                    <div class="card" onclick="selectTechnique('encurtido')">
+                        <h4>🥒 Encurtido con Vinagre</h4>
+                        <p><strong>Dificultad:</strong> ⭐⭐ Fácil</p>
+                        <p><strong>Seguridad:</strong> 95%</p>
+                        <p><strong>Requiere:</strong> Vinagre, sal, calor</p>
+                        <p><strong>Duración:</strong> 18-24 meses</p>
+                        <p><strong>Mejor para:</strong> Pepinos, judías, zanahoria</p>
+                    </div>
+
+                    <div class="card" onclick="selectTechnique('fermentacion')">
+                        <h4>🫙 Fermentación Anaeróbica</h4>
+                        <p><strong>Dificultad:</strong> ⭐⭐ Medio</p>
+                        <p><strong>Seguridad:</strong> 98%</p>
+                        <p><strong>Requiere:</strong> Sal, peso, tiempo</p>
+                        <p><strong>Duración:</strong> 6-12 meses</p>
+                        <p><strong>Mejor para:</strong> Repollo, vegetales mixtos</p>
+                    </div>
+
+                    <div class="card" onclick="selectTechnique('secado')">
+                        <h4>☀️ Secado Solar</h4>
+                        <p><strong>Dificultad:</strong> ⭐⭐⭐ Medio</p>
+                        <p><strong>Seguridad:</strong> 99%</p>
+                        <p><strong>Requiere:</strong> Sol, aire, paciencia</p>
+                        <p><strong>Duración:</strong> 5-10+ años</p>
+                        <p><strong>Mejor para:</strong> Tomates, chiles, hierbas</p>
+                    </div>
+
+                    <div class="card" onclick="selectTechnique('enlatado')">
+                        <h4>🔥 Enlatado a Presión</h4>
+                        <p><strong>Dificultad:</strong> ⭐⭐⭐⭐⭐ Muy difícil</p>
+                        <p><strong>Seguridad:</strong> 99% (si hecho correcto)</p>
+                        <p><strong>Requiere:</strong> Olla presión, termómetro</p>
+                        <p><strong>Duración:</strong> 3-5 años</p>
+                        <p><strong>Mejor para:</strong> Carnes, judías verdes</p>
+                    </div>
+                </div>
+
+                <div id="technique-details" class="result">
+                    <!-- Detalles aparecen aquí -->
+                </div>
+            </div>
+
+            <!-- TAB 2: CALCULADORA -->
+            <div id="calculadora" class="simulator-section">
+                <h2>📊 Calculadora de Ingredientes</h2>
+
+                <div class="form-group">
+                    <label>Técnica de Conservación:</label>
+                    <select id="calc-technique" onchange="updateCalculator()">
+                        <option value="">-- Selecciona --</option>
+                        <option value="encurtido">Encurtido con Vinagre</option>
+                        <option value="fermentacion">Fermentación</option>
+                        <option value="secado">Secado (estimación peso)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad de Alimento (kg):</label>
+                    <input type="number" id="food-amount" min="0.1" step="0.1" placeholder="Ej: 2.5">
+                </div>
+
+                <div class="form-group">
+                    <label>Número de Frascos Disponibles:</label>
+                    <input type="number" id="jar-count" min="1" placeholder="Ej: 10">
+                </div>
+
+                <div class="form-group">
+                    <label>Capacidad por Frasco (ml):</label>
+                    <select id="jar-size">
+                        <option value="250">250 ml</option>
+                        <option value="500" selected>500 ml</option>
+                        <option value="750">750 ml</option>
+                        <option value="1000">1 litro</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="calculateIngredients()">Calcular Ingredientes</button>
+
+                <div id="calc-result" class="result"></div>
+            </div>
+
+            <!-- TAB 3: VERIFICADOR DE SEGURIDAD -->
+            <div id="seguridad" class="simulator-section">
+                <h2>⚠️ Verificador de Seguridad</h2>
+
+                <div class="warning-box">
+                    <strong>⚠️ IMPORTANTE:</strong> Este verificador te ayuda a identificar si tu conserva es segura. Ante cualquier duda, DESCARTA el alimento.
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Conserva:</label>
+                    <select id="safety-type">
+                        <option value="">-- Selecciona --</option>
+                        <option value="encurtido">Encurtido</option>
+                        <option value="fermentado">Fermentado</option>
+                        <option value="seco">Secado</option>
+                        <option value="enlatado">Enlatado a Presión</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Días desde preparación:</label>
+                    <input type="number" id="days-old" min="0" placeholder="Ej: 30">
+                </div>
+
+                <h3 style="margin: 20px 0;">Observaciones Visuales:</h3>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="check-mold"> ¿Observas hongos o moho visible?
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="check-smell"> ¿Olor a podrido (no ácido fuerte)?
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="check-seal"> ¿La tapa está levantada o gotea?
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="check-turbid"> ¿Líquido extremadamente turbio o viscoso?
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="check-bubbles"> ¿Burbujas anormales (en encurtidos sellados)?
+                    </label>
+                </div>
+
+                <button class="btn" onclick="checkSafety()">Verificar Seguridad</button>
+
+                <div id="safety-result" class="result"></div>
+            </div>
+
+            <!-- TAB 4: REGISTRO DE LOTE -->
+            <div id="registro" class="simulator-section">
+                <h2>📝 Registro de Lote</h2>
+
+                <div class="info-box">
+                    <strong>💡 Importante:</strong> Mantén un registro de cada lote. En crisis, la memoria falla pero el papel permanece.
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Alimento:</label>
+                    <input type="text" id="reg-food" placeholder="Ej: Judías verdes">
+                </div>
+
+                <div class="form-group">
+                    <label>Técnica Utilizada:</label>
+                    <select id="reg-technique">
+                        <option value="Encurtido">Encurtido con Vinagre</option>
+                        <option value="Fermentado">Fermentación Anaeróbica</option>
+                        <option value="Secado">Secado Solar</option>
+                        <option value="Enlatado">Enlatado a Presión</option>
+                        <option value="Ahumado">Ahumado</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Cantidad Total (kg):</label>
+                    <input type="number" id="reg-amount" step="0.1" placeholder="Ej: 3.5">
+                </div>
+
+                <div class="form-group">
+                    <label>Número de Frascos/Recipientes:</label>
+                    <input type="number" id="reg-jars" placeholder="Ej: 7">
+                </div>
+
+                <div class="form-group">
+                    <label>Fecha de Preparación:</label>
+                    <input type="date" id="reg-date">
+                </div>
+
+                <div class="form-group">
+                    <label>Ubicación de Almacenamiento:</label>
+                    <input type="text" id="reg-location" placeholder="Ej: Despensa norte, estante 2">
+                </div>
+
+                <div class="form-group">
+                    <label>Observaciones:</label>
+                    <textarea id="reg-notes" rows="4" placeholder="Ej: Primera vez con esta técnica. Sellado perfecto. Recordar revisar en 30 días."></textarea>
+                </div>
+
+                <button class="btn" onclick="generateRecord()">Generar Registro</button>
+
+                <div id="record-output" class="recipe-output" style="display: none;"></div>
+
+                <button id="copy-record-btn" class="btn" style="display: none; margin-top: 10px;" onclick="copyRecord()">�� Copiar Registro</button>
+            </div>
+
+            <!-- TAB 5: CRONÓMETRO -->
+            <div id="cronometro" class="simulator-section">
+                <h2>⏱️ Cronómetro de Proceso</h2>
+
+                <div class="info-box">
+                    <strong>💡 Uso:</strong> Mide tiempos críticos como hervido, fermentación, o procesamiento en olla a presión.
+                </div>
+
+                <div class="form-group">
+                    <label>Tipo de Proceso:</label>
+                    <select id="timer-process" onchange="updateTimerPreset()">
+                        <option value="">-- Personalizado --</option>
+                        <option value="5">Hervir encurtido ligero (5 min)</option>
+                        <option value="10">Hervir encurtido estándar (10 min)</option>
+                        <option value="25">Enlatado presión - Judías (25 min)</option>
+                        <option value="40">Enlatado presión - Altitud >1800m (40 min)</option>
+                        <option value="10080">Fermentación completa (7 días)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tiempo en Minutos:</label>
+                    <input type="number" id="timer-minutes" min="1" placeholder="Ej: 10">
+                </div>
+
+                <button class="btn" onclick="startTimer()">▶️ Iniciar Cronómetro</button>
+                <button class="btn" onclick="stopTimer()" style="background: #e53e3e; margin-top: 10px;">⏹️ Detener</button>
+
+                <div class="progress-bar" style="margin-top: 30px;">
+                    <div class="progress-fill" id="timer-progress" style="width: 0%;">0%</div>
+                </div>
+
+                <div id="timer-display" style="text-align: center; font-size: 3em; font-weight: bold; color: #2d3748; margin: 30px 0;">
+                    00:00:00
+                </div>
+
+                <div id="timer-alert" class="result" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let timerInterval = null;
+        let timerEndTime = null;
+
+        function showTab(tabName) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.simulator-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Quitar active de todos los tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Mostrar la sección seleccionada
+            document.getElementById(tabName).classList.add('active');
+            
+            // Activar el tab correspondiente
+            event.target.classList.add('active');
+        }
+
+        function selectTechnique(technique) {
+            // Remover selección anterior
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Seleccionar nueva tarjeta
+            event.currentTarget.classList.add('selected');
+            
+            const details = {
+                encurtido: {
+                    title: '🥒 Encurtido con Vinagre',
+                    class: 'success',
+                    content: `
+                        <h3>Protocolo de Encurtido</h3>
+                        <div class="result-item">
+                            <strong>📋 Ingredientes Base (por litro):</strong><br>
+                            • 1 litro de vinagre (5-7% acidez)<br>
+                            • 500 ml de agua<br>
+                            • 50g de sal<br>
+                            • Especias al gusto
+                        </div>
+                        <div class="result-item">
+                            <strong>⏱️ Tiempo Total:</strong> 2-3 horas<br>
+                            <strong>🔥 Hervir:</strong> 5-10 minutos<br>
+                            <strong>⏳ Reposo:</strong> 7 días antes de consumir
+                        </div>
+                        <div class="result-item">
+                            <strong>✅ Ventajas:</strong><br>
+                            • Técnica más sencilla<br>
+                            • Alta seguridad (pH < 4.6)<br>
+                            • No requiere electricidad<br>
+                            • Duración 18-24 meses
+                        </div>
+                        <div class="warning-box" style="margin-top: 15px;">
+                            <strong>⚠️ CRÍTICO:</strong> Nunca reducir la cantidad de vinagre. Esto garantiza pH < 4.6 y previene botulismo.
+                        </div>
+                    `
+                },
+                fermentacion: {
+                    title: '🫙 Fermentación Anaeróbica',
+                    class: 'success',
+                    content: `
+                        <h3>Protocolo de Fermentación</h3>
+                        <div class="result-item">
+                            <strong>📋 Ingredientes:</strong><br>
+                            • Vegetales frescos<br>
+                            • Sal (5-6% del peso del vegetal)<br>
+                            • Agua limpia<br>
+                            • Peso para mantener sumergido
+                        </div>
+                        <div class="result-item">
+                            <strong>⏱️ Proceso:</strong><br>
+                            • Día 1-3: Burbujas comienzan<br>
+                            • Día 3-5: Fermentación activa<br>
+                            • Día 5-7: Estabilización<br>
+                            • Temperatura ideal: 15-25°C
+                        </div>
+                        <div class="result-item">
+                            <strong>✅ Ventajas:</strong><br>
+                            • Produce probióticos<br>
+                            • No requiere energía<br>
+                            • pH baja naturalmente < 4.0<br>
+                            • Seguridad 98%
+                        </div>
+                        <div class="success-box" style="margin-top: 15px;">
+                            <strong>💡 Tip:</strong> Las burbujas son señal de fermentación activa. ¡Es bueno!
+                        </div>
+                    `
+                },
+                secado: {
+                    title: '☀️ Secado Solar',
+                    class: 'success',
+                    content: `
+                        <h3>Protocolo de Secado</h3>
+                        <div class="result-item">
+                            <strong>📋 Requisitos:</strong><br>
+                            • Sol directo 6+ horas/día<br>
+                            • Temperatura 25-40°C<br>
+                            • Humedad < 60%<br>
+                            • Mosquitero/tela fina<br>
+                            • Bandejas elevadas
+                        </div>
+                        <div class="result-item">
+                            <strong>⏱️ Duración:</strong><br>
+                            • Tomates: 3-5 días<br>
+                            • Chiles: 5-7 días<br>
+                            • Hierbas: 2-3 días<br>
+                            • Carne (charque): 10-14 días
+                        </div>
+                        <div class="result-item">
+                            <strong>✅ Ventajas:</strong><br>
+                            • Cero costo energético<br>
+                            • Duración 5-10+ años<br>
+                            • Peso reducido 80-90%<br>
+                            • Seguridad 99% si completo
+                        </div>
+                        <div class="info-box" style="margin-top: 15px;">
+                            <strong>🔍 Test:</strong> El alimento debe quebrarse en tus manos. Si está flexible, necesita más secado.
+                        </div>
+                    `
+                },
+                enlatado: {
+                    title: '🔥 Enlatado a Presión',
+                    class: 'warning',
+                    content: `
+                        <h3>Protocolo de Enlatado</h3>
+                        <div class="result-item">
+                            <strong>📋 Equipo Necesario:</strong><br>
+                            • Olla a presión (indispensable)<br>
+                            • Termómetro/manómetro<br>
+                            • Frascos de vidrio + tapas<br>
+                            • Cronómetro preciso
+                        </div>
+                        <div class="result-item">
+                            <strong>⏱️ Proceso:</strong><br>
+                            • Presión: 10-15 psi (según altitud)<br>
+                            • Temperatura: 116-121°C<br>
+                            • Tiempo: 25-40 min (según alimento/altitud)<br>
+                            • Enfriamiento: 30-45 min natural
+                        </div>
+                        <div class="warning-box" style="margin-top: 15px;">
+                            <strong>⚠️ PELIGRO:</strong> Baño de agua (100°C) NO destruye esporas de botulismo. Solo olla a presión es segura para carnes y vegetales de baja acidez.
+                        </div>
+                        <div class="warning-box">
+                            <strong>📍 Altitud importa:</strong><br>
+                            • Ambato (2577m): 15 psi, 40 min<br>
+                            • 0-300m: 10-11 psi, 25 min<br>
+                            • 1800m+: 15 psi, 40 min
+                        </div>
+                    `
+                }
+            };
+            
+            const detail = details[technique];
+            const resultDiv = document.getElementById('technique-details');
+            resultDiv.className = `result ${detail.class} show`;
+            resultDiv.innerHTML = detail.content;
+        }
+
+        function updateCalculator() {
+            // Placeholder para futuras mejoras
+        }
+
+        function calculateIngredients() {
+            const technique = document.getElementById('calc-technique').value;
+            const foodAmount = parseFloat(document.getElementById('food-amount').value);
+            const jarCount = parseInt(document.getElementById('jar-count').value);
+            const jarSize = parseInt(document.getElementById('jar-size').value);
+            
+            if (!technique || !foodAmount || !jarCount) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('calc-result');
+            let content = '';
+            
+            if (technique === 'encurtido') {
+                const totalCapacity = (jarCount * jarSize) / 1000; // en litros
+                const vinegarNeeded = totalCapacity * 0.67; // 1L vinagre + 0.5L agua por 1.5L total
+                const waterNeeded = totalCapacity * 0.33;
+                const saltNeeded = totalCapacity * 50; // 50g por litro de líquido
+                
+                content = `
+                    <h3>📊 Ingredientes para ${foodAmount} kg de Encurtido</h3>
+                    <div class="result-item">
+                        <strong>🥒 Capacidad Total:</strong> ${totalCapacity.toFixed(2)} litros (${jarCount} frascos de ${jarSize}ml)
+                    </div>
+                    <div class="result-item">
+                        <strong>🍶 Vinagre (5-7% acidez):</strong> ${vinegarNeeded.toFixed(2)} litros<br>
+                        <small>⚠️ No reducir esta cantidad - garantiza pH < 4.6</small>
+                    </div>
+                    <div class="result-item">
+                        <strong>💧 Agua:</strong> ${waterNeeded.toFixed(2)} litros
+                    </div>
+                    <div class="result-item">
+                        <strong>🧂 Sal:</strong> ${saltNeeded.toFixed(0)} gramos (${Math.ceil(saltNeeded/15)} cucharadas soperas)
+                    </div>
+                    <div class="result-item">
+                        <strong>🌿 Especias recomendadas:</strong><br>
+                        • ${Math.ceil(totalCapacity)} cucharada(s) de pimienta en grano<br>
+                        • ${Math.ceil(totalCapacity * 2)} rama(s) de tomillo/orégano<br>
+                        • ${Math.ceil(totalCapacity * 2.5)} hoja(s) de laurel<br>
+                        • ${Math.ceil(totalCapacity * 3.5)} diente(s) de ajo
+                    </div>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <strong>✅ Rendimiento esperado:</strong> ${jarCount} frascos llenos<br>
+                        <strong>⏱️ Tiempo de preparación:</strong> 2-3 horas<br>
+                        <strong>🗓️ Listo para consumir:</strong> En 7 días<br>
+                        <strong>📅 Duración:</strong> 18-24 meses
+                    </div>
+                `;
+                resultDiv.className = 'result success show';
+                
+            } else if (technique === 'fermentacion') {
+                const saltPercentage = 0.055; // 5.5% promedio
+                const saltNeeded = foodAmount * 1000 * saltPercentage;
+                const waterNeeded = foodAmount * 0.3; // Estimación de agua adicional
+                
+                content = `
+                    <h3>📊 Ingredientes para ${foodAmount} kg de Fermentación</h3>
+                    <div class="result-item">
+                        <strong>🥬 Vegetales:</strong> ${foodAmount} kg
+                    </div>
+                    <div class="result-item">
+                        <strong>🧂 Sal (5-6%):</strong> ${saltNeeded.toFixed(0)} gramos (${Math.ceil(saltNeeded/15)} cucharadas soperas)<br>
+                        <small>💡 Esta cantidad permite fermentación segura y previene invasores</small>
+                    </div>
+                    <div class="result-item">
+                        <strong>💧 Agua (si es necesaria):</strong> Aprox. ${waterNeeded.toFixed(1)} litros<br>
+                        <small>📝 Usar solo si el vegetal no produce suficiente jugo propio</small>
+                    </div>
+                    <div class="result-item">
+                        <strong>⚖️ Peso requerido:</strong> Piedra limpia o plato + peso que cubra toda superficie
+                    </div>
+                    <div class="info-box" style="margin-top: 15px;">
+                        <strong>🗓️ Cronograma:</strong><br>
+                        • Día 1-3: Sin burbujas (normal)<br>
+                        • Día 3-5: Burbujas activas 🫧<br>
+                        • Día 5-7: Listo para probar<br>
+                        • Día 7+: Guardar en frío si es posible
+                    </div>
+                    <div class="success-box">
+                        <strong>✅ Capacidad:</strong> ${jarCount} recipiente(s)<br>
+                        <strong>📅 Duración:</strong> 6-12 meses (temperatura ambiente) | 2-5 años (frío)
+                    </div>
+                `;
+                resultDiv.className = 'result success show';
+                
+            } else if (technique === 'secado') {
+                const finalWeight = foodAmount * 0.15; // 15% del peso original
+                const waterRemoved = foodAmount * 0.85;
+                const daysNeeded = foodAmount < 2 ? 3 : Math.ceil(foodAmount * 1.5);
+                
+                content = `
+                    <h3>📊 Estimación de Secado para ${foodAmount} kg</h3>
+                    <div class="result-item">
+                        <strong>☀️ Peso inicial:</strong> ${foodAmount} kg
+                    </div>
+                    <div class="result-item">
+                        <strong>📦 Peso final (estimado):</strong> ${finalWeight.toFixed(2)} kg (15% del original)<br>
+                        <small>💧 Agua removida: ${waterRemoved.toFixed(2)} kg</small>
+                    </div>
+                    <div class="result-item">
+                        <strong>⏱️ Tiempo estimado:</strong> ${daysNeeded} días<br>
+                        <small>📝 Depende de: Sol, temperatura, humedad, grosor de cortes</small>
+                    </div>
+                    <div class="result-item">
+                        <strong>🛠️ Equipo necesario:</strong><br>
+                        • Bandejas: ${Math.ceil(foodAmount / 1.5)} (asumiendo 1.5 kg por bandeja)<br>
+                        • Mosquitero/tela fina<br>
+                        • Espacio elevado (60-90 cm del suelo)
+                    </div>
+                    <div class="info-box" style="margin-top: 15px;">
+                        <strong>🔍 Test de Sequedad:</strong><br>
+                        1. Partir en dos: SIN zonas húmedas en el centro<br>
+                        2. Doblar: Se quiebra (no se dobla)<br>
+                        3. Peso: Muy ligero<br>
+                        4. Textura: Rígida, frágil
+                    </div>
+                    <div class="success-box">
+                        <strong>✅ Almacenamiento final:</strong> ${jarCount} frasco(s) de ${jarSize}ml<br>
+                        <strong>📅 Duración:</strong> 5-10+ años en recipiente hermético y seco
+                    </div>
+                `;
+                resultDiv.className = 'result success show';
+            }
+            
+            resultDiv.innerHTML = content;
+        }
+
+        function checkSafety() {
+            const safetyType = document.getElementById('safety-type').value;
+            const daysOld = parseInt(document.getElementById('days-old').value);
+            const hasMold = document.getElementById('check-mold').checked;
+            const hasSmell = document.getElementById('check-smell').checked;
+            const hasSeal = document.getElementById('check-seal').checked;
+            const hasTurbid = document.getElementById('check-turbid').checked;
+            const hasBubbles = document.getElementById('check-bubbles').checked;
+            
+            if (!safetyType || !daysOld) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('safety-result');
+            let isSafe = true;
+            let warnings = [];
+            let dangers = [];
+            
+            // Verificar señales de peligro
+            if (hasMold) {
+                dangers.push('🔴 HONGOS O MOHO VISIBLE - Desechar inmediatamente');
+                isSafe = false;
+            }
+            
+            if (hasSmell) {
+                dangers.push('🔴 OLOR A PODRIDO - Desechar inmediatamente');
+                isSafe = false;
+            }
+            
+            if (hasSeal && (safetyType === 'encurtido' || safetyType === 'enlatado')) {
+                dangers.push('🔴 TAPA LEVANTADA O GOTEO - Sello comprometido, desechar');
+                isSafe = false;
+            }
+            
+            if (hasTurbid) {
+                warnings.push('⚠️ TURBIDEZ EXTREMA - Señal de contaminación posible');
+                if (safetyType === 'encurtido' || safetyType === 'enlatado') {
+                    isSafe = false;
+                    dangers.push('🔴 TURBIDEZ en encurtido/enlatado = DESECHAR');
+                }
+            }
+            
+            if (hasBubbles && (safetyType === 'encurtido' || safetyType === 'enlatado')) {
+                dangers.push('🔴 BURBUJAS EN CONSERVA SELLADA - Fermentación activa = PELIGRO');
+                isSafe = false;
+            }
+            
+            // Verificar edad
+            const maxAges = {
+                'encurtido': 730, // 24 meses
+                'fermentado': 365, // 12 meses sin frío
+                'seco': 3650, // 10 años
+                'enlatado': 1825 // 5 años
+            };
+            
+            if (daysOld > maxAges[safetyType]) {
+                warnings.push(`⚠️ EDAD EXCESIVA: ${daysOld} días (máximo recomendado: ${maxAges[safetyType]} días)`);
+            }
+            
+            let content = '';
+            
+            if (!isSafe) {
+                content = `
+                    <h3 style="color: #c53030;">⛔ NO CONSUMIR - DESECHAR INMEDIATAMENTE</h3>
+                    <div class="warning-box">
+                        <strong>🚨 SEÑALES DE PELIGRO DETECTADAS:</strong><br><br>
+                        ${dangers.map(d => `${d}<br>`).join('')}
+                    </div>
+                    <div class="warning-box">
+                        <strong>⚠️ ACCIÓN REQUERIDA:</strong><br>
+                        1. NO probar, NO oler más cerca<br>
+                        2. Desechar en basura (no compost)<br>
+                        3. Lavar recipiente con agua caliente<br>
+                        4. Revisar otros lotes similares<br>
+                        5. Registrar qué falló para mejorar próximo lote
+                    </div>
+                    <div class="info-box">
+                        <strong>💡 Recuerda:</strong> Es mejor perder un frasco que arriesgar la salud. El botulismo puede ser mortal.
+                    </div>
+                `;
+                resultDiv.className = 'result danger show';
+                
+            } else {
+                content = `
+                    <h3 style="color: #2f855a;">✅ CONSERVA APARENTEMENTE SEGURA</h3>
+                    <div class="success-box">
+                        <strong>🎉 No se detectaron señales de peligro inmediato</strong><br><br>
+                        Tu conserva de <strong>${safetyType}</strong> (${daysOld} días de antigüedad) parece estar en buen estado.
+                    </div>
+                `;
+                
+                if (warnings.length > 0) {
+                    content += `
+                        <div class="warning-box">
+                            <strong>⚠️ OBSERVACIONES:</strong><br><br>
+                            ${warnings.map(w => `${w}<br>`).join('')}
+                        </div>
+                    `;
+                }
+                
+                content += `
+                    <div class="info-box">
+                        <strong>📋 PASOS ANTES DE CONSUMIR:</strong><br>
+                        1. Abrir en lugar ventilado<br>
+                        2. Oler: Debe ser característico (ácido fuerte para fermentados/encurtidos)<br>
+                        3. Observar: Color y textura consistente<br>
+                        4. Probar pequeña cantidad (si todo está bien)<br>
+                        5. Esperar 1-2 horas antes de servir a familia
+                    </div>
+                    <div class="warning-box">
+                        <strong>🔍 REGLA DE ORO:</strong> Ante cualquier duda adicional al abrir (olor extraño, aspecto raro), DESECHAR. La vida vale más que un frasco.
+                    </div>
+                `;
+                
+                resultDiv.className = 'result success show';
+            }
+            
+            resultDiv.innerHTML = content;
+        }
+
+        function generateRecord() {
+            const food = document.getElementById('reg-food').value;
+            const technique = document.getElementById('reg-technique').value;
+            const amount = document.getElementById('reg-amount').value;
+            const jars = document.getElementById('reg-jars').value;
+            const date = document.getElementById('reg-date').value;
+            const location = document.getElementById('reg-location').value;
+            const notes = document.getElementById('reg-notes').value;
+            
+            if (!food || !technique || !amount || !jars || !date) {
+                alert('Por favor completa los campos obligatorios');
+                return;
+            }
+            
+            const dateObj = new Date(date);
+            const expiryMonths = {
+                'Encurtido': 24,
+                'Fermentado': 12,
+                'Secado': 120, // 10 años
+                'Enlatado': 60, // 5 años
+                'Ahumado': 12
+            };
+            
+            const expiryDate = new Date(dateObj);
+            expiryDate.setMonth(expiryDate.getMonth() + expiryMonths[technique]);
+            
+            const loteNumber = Math.floor(Math.random() * 900) + 100;
+            
+            const record = `
+═══════════════════════════════════════════════════════
+CONSERVA REGISTRADA - LOTE #${loteNumber}
+═══════════════════════════════════════════════════════
+
+📦 INFORMACIÓN BÁSICA:
+├─ Tipo de alimento:      ${food}
+├─ Técnica utilizada:     ${technique}
+├─ Cantidad procesada:    ${amount} kg
+├─ Número recipientes:    ${jars}
+├─ Fecha preparación:     ${dateObj.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+└─ Vencimiento estimado:  ${expiryDate.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+
+📍 ALMACENAMIENTO:
+├─ Ubicación: ${location || 'No especificada'}
+└─ Estado inicial: SELLADO ✓
+
+📝 OBSERVACIONES:
+${notes || 'Sin observaciones adicionales'}
+
+⏱️ PRÓXIMAS REVISIONES:
+├─ Día 7:     Verificar sellado y olor
+├─ Día 30:    Revisión general
+├─ Día 90:    Control de calidad
+└─ Día 180:   Revisión semestral
+
+✅ VERIFICACIONES INICIALES:
+├─ Sello hermético:        [ ✓ ]
+├─ Aspecto visual:         [ ✓ ]
+├─ Registro completado:    [ ✓ ]
+└─ Etiquetado:             [   ] (pendiente)
+
+═══════════════════════════════════════════════════════
+RESPONSABLE: ____________________  FIRMA: ____________
+═══════════════════════════════════════════════════════
+
+💡 INSTRUCCIONES:
+1. Imprimir o transcribir este registro a papel
+2. Colocar copia en recipiente o cerca del área
+3. Marcar fechas de revisión en calendario
+4. Actualizar observaciones en cada verificación
+5. Conservar este registro hasta consumir el lote
+
+═══════════════════════════════════════════════════════
+            `;
+            
+            document.getElementById('record-output').textContent = record;
+            document.getElementById('record-output').style.display = 'block';
+            document.getElementById('copy-record-btn').style.display = 'block';
+        }
+
+        function copyRecord() {
+            const recordText = document.getElementById('record-output').textContent;
+            navigator.clipboard.writeText(recordText).then(() => {
+                const btn = document.getElementById('copy-record-btn');
+                const originalText = btn.textContent;
+                btn.textContent = '✅ ¡Copiado!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        function updateTimerPreset() {
+            const preset = document.getElementById('timer-process').value;
+            if (preset) {
+                document.getElementById('timer-minutes').value = preset;
+            }
+        }
+
+        function startTimer() {
+            const minutes = parseInt(document.getElementById('timer-minutes').value);
+            
+            if (!minutes || minutes < 1) {
+                alert('Por favor ingresa un tiempo válido');
+                return;
+            }
+            
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            timerEndTime = Date.now() + (minutes * 60 * 1000);
+            
+            document.getElementById('timer-alert').style.display = 'none';
+            
+            timerInterval = setInterval(updateTimerDisplay, 100);
+        }
+
+        function updateTimerDisplay() {
+            const now = Date.now();
+            const remaining = timerEndTime - now;
+            
+            if (remaining <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                
+                document.getElementById('timer-display').textContent = '00:00:00';
+                document.getElementById('timer-progress').style.width = '100%';
+                document.getElementById('timer-progress').textContent = '100%';
+                
+                const alertDiv = document.getElementById('timer-alert');
+                alertDiv.className = 'result success show';
+                alertDiv.innerHTML = `
+                    <h3>⏰ ¡TIEMPO COMPLETADO!</h3>
+                    <div class="success-box">
+                        <strong>✅ El proceso ha finalizado</strong><br><br>
+                        Procede al siguiente paso según tu protocolo de conservación.
+                    </div>
+                `;
+                
+                // Intentar reproducir sonido (algunos navegadores pueden bloquearlo)
+                try {
+                    const beep = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLaiTcIGWi77eefTRAMUKfj8LZjHAY4kdfyzHksBSR3x/DdkEAKFF606+uoVRQKRp/g8r5sIQUrgc7y2ok3CBlou+3nn00QDFCn4/C2YxwGOJHX8sx5LAUkd8fw3ZBAC');
+                    beep.play().catch(() => {});
+                } catch(e) {}
+                
+                return;
+            }
+            
+            const totalMinutes = parseInt(document.getElementById('timer-minutes').value) * 60 * 1000;
+            const progress = ((totalMinutes - remaining) / totalMinutes) * 100;
+            
+            const hours = Math.floor(remaining / (1000 * 60 * 60));
+            const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+            
+            const display = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            
+            document.getElementById('timer-display').textContent = display;
+            document.getElementById('timer-progress').style.width = progress + '%';
+            document.getElementById('timer-progress').textContent = Math.floor(progress) + '%';
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                timerEndTime = null;
+                
+                document.getElementById('timer-display').textContent = '00:00:00';
+                document.getElementById('timer-progress').style.width = '0%';
+                document.getElementById('timer-progress').textContent = '0%';
+                document.getElementById('timer-alert').style.display = 'none';
+            }
+        }
+
+        // Establecer fecha actual por defecto
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('reg-date').value = today;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "general",
+    "title": "General",
+    "summary": "Reglas válidas para cualquier región cuando no hay información local suficiente.",
+    "kills_first": [
+      "pánico",
+      "hemorragia",
+      "frío o calor extremo",
+      "agua contaminada",
+      "desorientación",
+      "amenaza humana"
+    ],
+    "first_priorities": [
+      "Detenerse y evaluar",
+      "Controlar heridas graves",
+      "Proteger del ambiente",
+      "Asegurar agua",
+      "Mantener grupo unido",
+      "Registrar decisiones críticas"
+    ],
+    "fatal_errors": [
+      "Correr sin dirección",
+      "Beber agua dudosa sin necesidad extrema",
+      "Separar el grupo sin plan",
+      "Ignorar frío, humedad o shock",
+      "No registrar decisiones importantes"
+    ]
+  },
+  {
+    "id": "costa",
+    "title": "Costa ecuatoriana",
+    "summary": "Ambiente cálido-húmedo con manglares, inundación, salinidad, mosquitos, diarreas y riesgo de tsunami.",
+    "kills_first": [
+      "inundación",
+      "agua salobre o contaminada",
+      "calor y deshidratación",
+      "diarrea infecciosa",
+      "mosquitos y vectores",
+      "mordeduras o heridas infectadas"
+    ],
+    "water": [
+      "Priorizar lluvia captada limpia",
+      "Evitar agua salobre de manglar",
+      "Filtrar turbidez antes de desinfectar",
+      "Hervir o clorar si hay combustible o insumos",
+      "Desconfiar de pozos inundados"
+    ],
+    "shelter": [
+      "Dormir elevado del suelo",
+      "Evitar cauces secos y zonas inundables",
+      "Ventilar para reducir calor",
+      "Usar mosquitero o humo si es posible",
+      "Proteger alimentos de humedad e insectos"
+    ],
+    "fire": [
+      "Buscar madera seca interior",
+      "Proteger yesca de lluvia y humedad",
+      "Elevar fuego del suelo si está anegado",
+      "Priorizar cocción y potabilización"
+    ],
+    "fatal_errors": [
+      "Beber agua salobre",
+      "Dormir al ras del suelo húmedo",
+      "Ignorar mareas, crecidas o alerta de tsunami",
+      "No proteger heridas pequeñas",
+      "Guardar alimentos húmedos sin ventilación"
+    ]
+  },
+  {
+    "id": "sierra",
+    "title": "Sierra y páramo",
+    "summary": "Altitud, frío, viento, radiación, ceniza volcánica, hipoxia y ebullición de agua a menor temperatura.",
+    "kills_first": [
+      "hipotermia",
+      "viento y humedad",
+      "mal de altura",
+      "deshidratación silenciosa",
+      "ceniza volcánica",
+      "desorientación por niebla o relieve"
+    ],
+    "water": [
+      "Buscar quebradas, lluvia o escorrentía limpia",
+      "Derretir hielo o nieve antes de beber si existe",
+      "Hervir más tiempo por altitud",
+      "Evitar gastar calorías excesivas buscando agua lejana",
+      "Proteger agua de ceniza volcánica"
+    ],
+    "shelter": [
+      "Romper viento primero",
+      "Aislar del suelo frío",
+      "Evitar sudar durante movimiento",
+      "Usar refugio bajo y compacto",
+      "Proteger cabeza, cuello, manos y pies"
+    ],
+    "fire": [
+      "Proteger llama del viento",
+      "Buscar combustible seco bajo rocas, techos o interior de ramas",
+      "Usar fuego pequeño y controlado",
+      "No gastar más energía de la que el fuego recupera"
+    ],
+    "fatal_errors": [
+      "Caminar hasta sudar en frío",
+      "Sentarse o dormir sobre suelo desnudo",
+      "Comer nieve o hielo sin derretir estando frío",
+      "Subestimar confusión como cansancio normal",
+      "Ignorar ceniza en agua y alimentos"
+    ]
+  },
+  {
+    "id": "amazonia",
+    "title": "Amazonía ecuatoriana",
+    "summary": "Humedad extrema, infección rápida, aislamiento, ríos, fauna venenosa, plantas tóxicas y desorientación severa.",
+    "kills_first": [
+      "desorientación",
+      "infección de heridas",
+      "agua biológicamente contaminada",
+      "humedad y pudrición de equipo",
+      "mordeduras y picaduras",
+      "agotamiento por calor"
+    ],
+    "water": [
+      "Priorizar lluvia captada",
+      "Preferir agua en movimiento a charcos",
+      "Filtrar y desinfectar siempre que sea posible",
+      "Usar bejucos solo si son conocidos como seguros",
+      "Evitar aguas lentas con olor, espuma o animales muertos"
+    ],
+    "shelter": [
+      "Dormir elevado del suelo",
+      "Evitar hormigueros, lodo profundo y ramas muertas",
+      "Ventilar para reducir humedad",
+      "Revisar calzado y ropa antes de ponérselos",
+      "Mantener pies secos o revisarlos frecuentemente"
+    ],
+    "fire": [
+      "Buscar madera seca en el interior de troncos muertos elevados",
+      "Proteger yesca bajo techo improvisado",
+      "Mantener brasas vivas si se logra fuego",
+      "Usar fuego también como humo contra insectos"
+    ],
+    "fatal_errors": [
+      "Caminar sin marcar ruta",
+      "Ignorar heridas pequeñas en pies o manos",
+      "Beber agua estancada sin tratar",
+      "Dormir bajo ramas muertas o al ras del suelo",
+      "Comer plantas u hongos desconocidos"
+    ]
+  }
+]

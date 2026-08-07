@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .zona-lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+      .nota{font-size:9px;fill:#5C6770;font-style:italic}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">DISTANCIA SANITARIA · CADÁVER · AGUA · CAMPAMENTO</text>
+  <text x="40" y="74" class="subtit">NPE-14.16.3 · IMG-01 · 🔴 VITAL · Ubicación relativa = riesgo de contaminación y trauma</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL VERDE — CORRECTO (izquierda) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="660" height="580" fill="#F5F1DC" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="660" height="28" fill="#1E8449"/>
+    <text x="330" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ ZONIFICACIÓN CORRECTA</text>
+
+    <!-- terreno con pendiente: arriba = limpio, abajo = cadáver -->
+    <rect y="28" width="660" height="552" fill="#E8DCB0"/>
+    <!-- indicador pendiente -->
+    <g transform="translate(580,60)">
+      <line x1="0" y1="0" x2="40" y2="40" stroke="#5C6770" stroke-width="2"/>
+      <polygon points="38,38 48,40 40,48" fill="#5C6770"/>
+      <text x="-10" y="-5" font-size="9" fill="#5C6770" font-weight="bold">PENDIENTE ↘</text>
+    </g>
+
+    <!-- RÍO/QUEBRADA (arriba de la pendiente, agua limpia) -->
+    <g>
+      <path d="M 0 130 Q 200 115 400 140 Q 530 155 660 145" fill="none" stroke="#5DADE2" stroke-width="22" opacity="0.6"/>
+      <path d="M 0 130 Q 200 115 400 140 Q 530 155 660 145" fill="none" stroke="#3498DB" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="30" y="125" font-size="11" font-weight="bold" fill="#2874A6">AGUA ARRIBA · LIMPIA ▶</text>
+      <!-- símbolo agua tratada -->
+      <g transform="translate(150,140)">
+        <rect x="-8" y="-8" width="16" height="16" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+        <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">✓</text>
+      </g>
+    </g>
+
+    <!-- CAMPAMENTO (centro, zona limpia) -->
+    <g transform="translate(170,290)">
+      <rect x="-90" y="-50" width="200" height="120" fill="#D5F0DE" opacity="0.5" stroke="#1E8449" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="10" y="-58" text-anchor="middle" class="zona-lbl" fill="#1E8449">CAMPAMENTO LIMPIO</text>
+      
+      <!-- zona sueño (refugios) -->
+      <g transform="translate(-60,5)">
+        <polygon points="-15,15 15,15 0,-5" fill="#8B6F47" stroke="#2C3338" stroke-width="1.2"/>
+        <polygon points="-15,15 15,15 12,22 -12,22" fill="#6B5638" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(-25,15)">
+        <polygon points="-15,15 15,15 0,-5" fill="#8B6F47" stroke="#2C3338" stroke-width="1.2"/>
+        <polygon points="-15,15 15,15 12,22 -12,22" fill="#6B5638" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <text x="-42" y="55" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">sueño</text>
+      
+      <!-- cocina -->
+      <g transform="translate(40,5)">
+        <circle r="10" fill="#FAD7A0" stroke="#E67E22" stroke-width="1.5"/>
+        <polygon points="-4,-4 0,-12 4,-4 0,2" fill="#E74C3C"/>
+        <rect x="-5" y="-2" width="10" height="6" fill="#5C6770" stroke="#2C3338" stroke-width="0.8"/>
+      </g>
+      <text x="40" y="35" text-anchor="middle" font-size="9" fill="#E67E22" font-weight="bold">cocina</text>
+      
+      <!-- niños protegidos -->
+      <g transform="translate(85,15)">
+        <circle cx="0" cy="0" r="5" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+        <path d="M -5 4 L -6 14 L 6 14 L 5 4 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1"/>
+        <circle cx="13" cy="2" r="4" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+        <path d="M 9 5 L 8 14 L 18 14 L 17 5 Z" fill="#E67E22" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <text x="93" y="35" text-anchor="middle" font-size="9" fill="#5C6770" font-style="italic">niños</text>
+    </g>
+
+    <!-- adultos designados (zona intermedia con barreras) -->
+    <g transform="translate(380,400)">
+      <rect x="-50" y="-30" width="110" height="70" fill="#FCF3CF" opacity="0.6" stroke="#B9770E" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="5" y="-37" text-anchor="middle" class="zona-lbl" fill="#B9770E">ADULTOS DESIGNADOS</text>
+      <!-- adulto con guantes (barrera) -->
+      <g transform="translate(-20,5)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- mascarilla -->
+        <rect x="-5" y="-2" width="10" height="4" fill="#FBF7EA" stroke="#2C3338" stroke-width="0.5"/>
+        <path d="M -8 5 L -10 22 L 10 22 L 8 5 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- guantes (manos blancas) -->
+        <circle cx="-9" cy="14" r="3" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+        <circle cx="9" cy="14" r="3" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <g transform="translate(20,8)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <rect x="-5" y="-2" width="10" height="4" fill="#FBF7EA" stroke="#2C3338" stroke-width="0.5"/>
+        <path d="M -8 5 L -10 22 L 10 22 L 8 5 Z" fill="#5D6D7E" stroke="#2C3338" stroke-width="1.2"/>
+        <circle cx="-9" cy="14" r="3" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+        <circle cx="9" cy="14" r="3" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+      </g>
+    </g>
+
+    <!-- estación de lavado de manos -->
+    <g transform="translate(260,400)">
+      <circle r="14" fill="#A9D8E8" stroke="#2C3338" stroke-width="1.5"/>
+      <rect x="-8" y="-3" width="16" height="10" fill="#5DADE2" stroke="#2C3338"/>
+      <line x1="0" y1="-3" x2="0" y2="-12" stroke="#2C3338" stroke-width="1"/>
+      <text x="0" y="30" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">lavado de manos</text>
+    </g>
+
+    <!-- CADÁVER CUBIERTO (esquina derecha abajo, LEJOS, cuesta abajo) -->
+    <g transform="translate(540,500)">
+      <rect x="-60" y="-50" width="110" height="90" fill="#F5C6C0" opacity="0.4" stroke="#B83227" stroke-width="2.5" stroke-dasharray="5,3"/>
+      <text x="-5" y="-58" text-anchor="middle" class="zona-lbl" fill="#B83227">CADÁVER</text>
+      <text x="-5" y="-46" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">cubierto · registrado</text>
+      <!-- cuerpo cubierto con tela -->
+      <g transform="translate(-10,10)">
+        <ellipse cx="0" cy="0" rx="45" ry="14" fill="#5C6770" opacity="0.4"/>
+        <path d="M -42 5 Q -40 -10 -20 -12 Q 0 -14 20 -12 Q 38 -10 42 5 Z" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+        <!-- pliegues de tela -->
+        <path d="M -30 -5 q 10 4 0 8" fill="none" stroke="#5C6770" stroke-width="0.6"/>
+        <path d="M -10 -8 q 8 4 0 10" fill="none" stroke="#5C6770" stroke-width="0.6"/>
+        <path d="M 10 -8 q 8 4 0 10" fill="none" stroke="#5C6770" stroke-width="0.6"/>
+        <path d="M 28 -5 q 10 4 0 8" fill="none" stroke="#5C6770" stroke-width="0.6"/>
+        <!-- piedras alrededor (delimitar zona) -->
+        <circle cx="-50" cy="0" r="4" fill="#7F8C8D"/>
+        <circle cx="50" cy="0" r="4" fill="#7F8C8D"/>
+        <circle cx="-30" cy="15" r="3" fill="#7F8C8D"/>
+        <circle cx="0" cy="18" r="3" fill="#7F8C8D"/>
+        <circle cx="30" cy="15" r="3" fill="#7F8C8D"/>
+      </g>
+      <text x="-10" y="35" text-anchor="middle" font-size="9" fill="#5C6770" font-style="italic">registrado en bitácora</text>
+    </g>
+
+    <!-- ===== FLECHAS DE DRENAJE ===== -->
+    <!-- desde cadáver, alejándose del agua -->
+    <g transform="translate(490,490)">
+      <path d="M 0 0 Q -30 -20 -60 -50" fill="none" stroke="#B83227" stroke-width="2.5" stroke-dasharray="5,3" opacity="0.6"/>
+      <polygon points="-58,-48 -68,-52 -62,-42" fill="#B83227" opacity="0.6"/>
+    </g>
+    <!-- secundaria -->
+    <g transform="translate(530,540)">
+      <path d="M 0 0 L 30 30" fill="none" stroke="#B83227" stroke-width="2.5" stroke-dasharray="5,3"/>
+      <polygon points="28,28 38,32 32,38" fill="#B83227"/>
+      <text x="-30" y="35" font-size="9" fill="#B83227" font-weight="bold">drenaje ↘ aleja del agua</text>
+    </g>
+
+    <!-- distancias indicadas -->
+    <g>
+      <line x1="170" y1="290" x2="540" y2="500" stroke="#2C3338" stroke-width="1" stroke-dasharray="3,3"/>
+      <rect x="320" y="380" width="80" height="20" fill="#FBF7EA" stroke="#2C3338"/>
+      <text x="360" y="395" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3338">&gt; 50 m</text>
+    </g>
+    <g>
+      <line x1="400" y1="140" x2="540" y2="490" stroke="#2C3338" stroke-width="1" stroke-dasharray="3,3"/>
+      <rect x="420" y="290" width="100" height="20" fill="#FBF7EA" stroke="#2C3338"/>
+      <text x="470" y="305" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3338">&gt; 50 m al agua</text>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO — INCORRECTO (derecha) ============ -->
+  <g transform="translate(720,110)">
+    <rect width="340" height="580" fill="#F5F1DC" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="340" height="28" fill="#B83227"/>
+    <text x="170" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ INCORRECTO · CONTAMINA AGUA</text>
+
+    <!-- terreno -->
+    <rect y="28" width="340" height="552" fill="#E8DCB0"/>
+
+    <!-- quebrada -->
+    <g>
+      <path d="M 0 180 Q 100 165 200 190 Q 280 210 340 200" fill="none" stroke="#5DADE2" stroke-width="22" opacity="0.6"/>
+      <text x="15" y="175" font-size="10" font-weight="bold" fill="#2874A6">quebrada</text>
+    </g>
+
+    <!-- cuerpo JUNTO al agua (mal) -->
+    <g transform="translate(180,180)">
+      <ellipse cx="0" cy="0" rx="50" ry="16" fill="#5C6770" opacity="0.4"/>
+      <path d="M -45 5 Q -42 -10 -22 -13 Q 0 -15 22 -13 Q 42 -10 45 5 Z" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+      <!-- ondas contaminación entrando al río -->
+      <path d="M -55 8 q -10 5 -20 0" fill="none" stroke="#B83227" stroke-width="1.5"/>
+      <path d="M -50 14 q -10 5 -20 0" fill="none" stroke="#B83227" stroke-width="1.5"/>
+      <text x="-70" y="0" font-size="20" fill="#B83227">☠</text>
+    </g>
+
+    <!-- símbolos peligro en el río -->
+    <text x="50" y="195" font-size="16" fill="#B83227">☠</text>
+    <text x="120" y="200" font-size="16" fill="#B83227">☠</text>
+    <text x="280" y="195" font-size="16" fill="#B83227">☠</text>
+
+    <!-- flechas indicando que TODO aguas abajo se contamina -->
+    <g transform="translate(160,225)">
+      <path d="M 0 0 Q 50 15 150 20" fill="none" stroke="#B83227" stroke-width="3" stroke-dasharray="6,4"/>
+      <polygon points="148,17 160,22 148,27" fill="#B83227"/>
+      <text x="50" y="40" font-size="10" font-weight="bold" fill="#B83227">contamina aguas abajo</text>
+    </g>
+
+    <!-- campamento aguas abajo, ahora envenenado -->
+    <g transform="translate(170,340)">
+      <rect x="-80" y="-30" width="160" height="80" fill="#F5C6C0" opacity="0.5" stroke="#B83227" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="0" y="-37" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">CAMPAMENTO EXPUESTO</text>
+      <!-- refugios -->
+      <g transform="translate(-50,5)">
+        <polygon points="-15,15 15,15 0,-5" fill="#8B6F47" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(0,5)">
+        <polygon points="-15,15 15,15 0,-5" fill="#8B6F47" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(50,5)">
+        <polygon points="-15,15 15,15 0,-5" fill="#8B6F47" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <!-- agua tratada que YA NO ES segura -->
+      <g transform="translate(0,30)">
+        <rect x="-10" y="-8" width="20" height="16" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+        <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕</text>
+      </g>
+    </g>
+
+    <!-- consecuencias listado abajo -->
+    <g transform="translate(20,450)">
+      <rect width="300" height="115" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+      <text x="150" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#B83227">CONSECUENCIAS</text>
+      <text x="10" y="40" font-size="10" fill="#B83227" font-weight="bold">✕ Contaminación bacteriana del agua</text>
+      <text x="10" y="56" font-size="10" fill="#B83227" font-weight="bold">✕ Atracción de plagas y carroñeros</text>
+      <text x="10" y="72" font-size="10" fill="#B83227" font-weight="bold">✕ Trauma psicológico a niños/familia</text>
+      <text x="10" y="88" font-size="10" fill="#B83227" font-weight="bold">✕ Olor afecta sueño y cocina</text>
+      <text x="10" y="104" font-size="10" fill="#B83227" font-weight="bold">✕ Brote epidémico en días</text>
+    </g>
+  </g>
+</svg>

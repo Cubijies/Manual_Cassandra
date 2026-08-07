@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Sustratos NTR-4.1.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c1b 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        .panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+        }
+        
+        .panel h2 {
+            color: #2d5016;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon {
+            font-size: 1.5em;
+        }
+        
+        .recipe-selector {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .recipe-btn {
+            background: white;
+            border: 2px solid #4a7c1b;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+        
+        .recipe-btn:hover {
+            background: #4a7c1b;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 124, 27, 0.3);
+        }
+        
+        .recipe-btn.active {
+            background: #4a7c1b;
+            color: white;
+        }
+        
+        .recipe-btn h3 {
+            margin-bottom: 5px;
+        }
+        
+        .recipe-btn p {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .component-input {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .component-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .component-name {
+            font-weight: 600;
+            color: #2d5016;
+        }
+        
+        .component-value {
+            background: #4a7c1b;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #d3d3d3;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4a7c1b;
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4a7c1b;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .total-display {
+            background: linear-gradient(135deg, #4a7c1b 0%, #2d5016 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .total-display h3 {
+            margin-bottom: 10px;
+        }
+        
+        .total-value {
+            font-size: 3em;
+            font-weight: bold;
+        }
+        
+        .results-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .results-panel h3 {
+            color: #2d5016;
+            margin-bottom: 15px;
+        }
+        
+        .property-bar {
+            margin-bottom: 20px;
+        }
+        
+        .property-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .bar-container {
+            background: #e0e0e0;
+            height: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .bar-fill {
+            height: 100%;
+            border-radius: 15px;
+            transition: all 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        
+        .bar-optimal {
+            background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+        }
+        
+        .bar-good {
+            background: linear-gradient(90deg, #ffc107 0%, #ffeb3b 100%);
+        }
+        
+        .bar-poor {
+            background: linear-gradient(90deg, #ff5722 0%, #ff9800 100%);
+        }
+        
+        .optimal-range {
+            position: absolute;
+            height: 100%;
+            background: rgba(76, 175, 80, 0.2);
+            border-left: 2px dashed #4caf50;
+            border-right: 2px dashed #4caf50;
+        }
+        
+        .recommendations {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .recommendations h4 {
+            color: #2d5016;
+            margin-bottom: 10px;
+        }
+        
+        .rec-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            align-items: flex-start;
+        }
+        
+        .warnings {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .warnings h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .warn-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            align-items: flex-start;
+        }
+        
+        .suitable-crops {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .crop-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .crop-tag {
+            background: #4a7c1b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .reset-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .reset-btn:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .info-box h4 {
+            color: #1565c0;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .total-value {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Simulador de Sustratos para Semilleros</h1>
+            <p>Protocolo NTR-4.1.1 - Sistema Interactivo de Diseño de Mezclas</p>
+        </div>
+        
+        <div class="main-content">
+            <!-- Panel Izquierdo: Configuración -->
+            <div class="panel">
+                <h2><span class="icon">⚙️</span> Configuración de Mezcla</h2>
+                
+                <div class="recipe-selector">
+                    <button class="recipe-btn active" onclick="loadRecipe('universal')">
+                        <h3>1. Universal Básica</h3>
+                        <p>Tomates, pimientos, coles, brócoli</p>
+                    </button>
+                    <button class="recipe-btn" onclick="loadRecipe('rica')">
+                        <h3>2. Mezcla Rica</h3>
+                        <p>Calabazas, pepinos, melones</p>
+                    </button>
+                    <button class="recipe-btn" onclick="loadRecipe('ligera')">
+                        <h3>3. Mezcla Ligera</h3>
+                        <p>Lechugas, zanahorias, cebollas</p>
+                    </button>
+                    <button class="recipe-btn" onclick="loadRecipe('supervivencia')">
+                        <h3>4. Supervivencia</h3>
+                        <p>Mínimos componentes</p>
+                    </button>
+                    <button class="recipe-btn" onclick="loadRecipe('leguminosas')">
+                        <h3>5. Leguminosas</h3>
+                        <p>Frijoles, arvejas, habas</p>
+                    </button>
+                </div>
+                
+                <h3 style="margin-bottom: 15px; color: #2d5016;">Ajuste de Componentes (Baldes de 10L)</h3>
+                
+                <div id="componentsContainer"></div>
+                
+                <div class="total-display">
+                    <h3>Total de Mezcla</h3>
+                    <div class="total-value" id="totalVolume">10</div>
+                    <p>Baldes (100 litros)</p>
+                </div>
+                
+                <button class="reset-btn" onclick="resetToRecipe()">🔄 Restaurar Receta</button>
+                
+                <div class="info-box">
+                    <h4>💡 Consejo</h4>
+                    <p>Ajuste los componentes según disponibilidad local. El simulador calcula automáticamente las propiedades resultantes.</p>
+                </div>
+            </div>
+            
+            <!-- Panel Derecho: Resultados -->
+            <div class="panel">
+                <h2><span class="icon">📊</span> Análisis de Propiedades</h2>
+                
+                <div class="results-panel">
+                    <h3>Propiedades Físicas</h3>
+                    
+                    <div class="property-bar">
+                        <div class="property-label">
+                            <span>Retención de Humedad</span>
+                            <span id="humidityValue">0%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="optimal-range" style="left: 40%; width: 20%;"></div>
+                            <div class="bar-fill" id="humidityBar"></div>
+                        </div>
+                        <small style="color: #666; margin-top: 5px; display: block;">Óptimo: 40-60%</small>
+                    </div>
+                    
+                    <div class="property-bar">
+                        <div class="property-label">
+                            <span>Aireación/Porosidad</span>
+                            <span id="aerationValue">0%</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="optimal-range" style="left: 25%; width: 35%;"></div>
+                            <div class="bar-fill" id="aerationBar"></div>
+                        </div>
+                        <small style="color: #666; margin-top: 5px; display: block;">Óptimo: 25-60%</small>
+                    </div>
+                    
+                    <div class="property-bar">
+                        <div class="property-label">
+                            <span>Nutrición (CIC relativo)</span>
+                            <span id="nutritionValue">0</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="optimal-range" style="left: 40%; width: 40%;"></div>
+                            <div class="bar-fill" id="nutritionBar"></div>
+                        </div>
+                        <small style="color: #666; margin-top: 5px; display: block;">Óptimo: 40-80 meq/100g</small>
+                    </div>
+                    
+                    <div class="property-bar">
+                        <div class="property-label">
+                            <span>pH Estimado</span>
+                            <span id="phValue">0</span>
+                        </div>
+                        <div class="bar-container">
+                            <div class="optimal-range" style="left: 50%; width: 30%;"></div>
+                            <div class="bar-fill" id="phBar"></div>
+                        </div>
+                        <small style="color: #666; margin-top: 5px; display: block;">Óptimo: 6.0-7.0</small>
+                    </div>
+                </div>
+                
+                <div id="recommendationsContainer"></div>
+                
+                <div class="suitable-crops">
+                    <h3>✓ Cultivos Recomendados</h3>
+                    <div class="crop-tags" id="cropTags"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const components = {
+            compost: { name: 'Compost Tamizado', humidity: 50, aeration: 35, nutrition: 75, ph: 7.0 },
+            humus: { name: 'Humus de Lombriz', humidity: 60, aeration: 30, nutrition: 200, ph: 7.0 },
+            arena: { name: 'Arena Gruesa', humidity: 7, aeration: 38, nutrition: 3, ph: 7.0 },
+            tierra: { name: 'Tierra de Jardín', humidity: 35, aeration: 30, nutrition: 30, ph: 6.5 },
+            cascarilla: { name: 'Cascarilla Carbonizada', humidity: 40, aeration: 82, nutrition: 40, ph: 7.5 },
+            coco: { name: 'Fibra de Coco', humidity: 90, aeration: 85, nutrition: 0, ph: 6.0 },
+            mantillo: { name: 'Mantillo de Bosque', humidity: 70, aeration: 35, nutrition: 30, ph: 6.0 },
+            biocarbon: { name: 'Biocarbón Activado', humidity: 30, aeration: 75, nutrition: 100, ph: 8.0 }
+        };
+        
+        const recipes = {
+            universal: {
+                compost: 4, arena: 2, tierra: 2, cascarilla: 1, humus: 1,
+                coco: 0, mantillo: 0, biocarbon: 0
+            },
+            rica: {
+                compost: 3, humus: 2, coco: 2, arena: 2, mantillo: 1,
+                tierra: 0, cascarilla: 0, biocarbon: 0
+            },
+            ligera: {
+                compost: 2, coco: 4, arena: 2, cascarilla: 1, humus: 1,
+                tierra: 0, mantillo: 0, biocarbon: 0
+            },
+            supervivencia: {
+                tierra: 5, compost: 3, arena: 2,
+                humus: 0, cascarilla: 0, coco: 0, mantillo: 0, biocarbon: 0
+            },
+            leguminosas: {
+                compost: 3, arena: 3, tierra: 2, biocarbon: 1, mantillo: 1,
+                humus: 0, cascarilla: 0, coco: 0
+            }
+        };
+        
+        const cropRecommendations = {
+            universal: ['Tomate', 'Pimiento', 'Berenjena', 'Col', 'Brócoli', 'Coliflor'],
+            rica: ['Calabaza', 'Pepino', 'Melón', 'Sandía', 'Zapallo'],
+            ligera: ['Lechuga', 'Espinaca', 'Zanahoria', 'Cebolla', 'Acelga', 'Rábano'],
+            supervivencia: ['Calabaza', 'Frijol', 'Rábano', 'Mostaza', 'Acelga'],
+            leguminosas: ['Frijol', 'Arveja', 'Haba', 'Lenteja', 'Garbanzo']
+        };
+        
+        let currentRecipe = 'universal';
+        let currentValues = {...recipes.universal};
+        
+        function initComponents() {
+            const container = document.getElementById('componentsContainer');
+            container.innerHTML = '';
+            
+            for (let key in components) {
+                const comp = components[key];
+                const value = currentValues[key] || 0;
+                
+                const div = document.createElement('div');
+                div.className = 'component-input';
+                div.innerHTML = `
+                    <div class="component-header">
+                        <span class="component-name">${comp.name}</span>
+                        <span class="component-value" id="value-${key}">${value}</span>
+                    </div>
+                    <input type="range" min="0" max="10" step="1" value="${value}" 
+                           id="slider-${key}" oninput="updateComponent('${key}', this.value)">
+                `;
+                container.appendChild(div);
+            }
+        }
+        
+        function updateComponent(key, value) {
+            currentValues[key] = parseInt(value);
+            document.getElementById(`value-${key}`).textContent = value;
+            calculateResults();
+        }
+        
+        function calculateResults() {
+            const total = Object.values(currentValues).reduce((a, b) => a + b, 0);
+            document.getElementById('totalVolume').textContent = total;
+            
+            let humidity = 0, aeration = 0, nutrition = 0, phSum = 0;
+            
+            for (let key in currentValues) {
+                const amount = currentValues[key];
+                const comp = components[key];
+                humidity += (comp.humidity * amount);
+                aeration += (comp.aeration * amount);
+                nutrition += (comp.nutrition * amount);
+                phSum += (comp.ph * amount);
+            }
+            
+            if (total > 0) {
+                humidity = humidity / total;
+                aeration = aeration / total;
+                nutrition = nutrition / total;
+                phSum = phSum / total;
+            }
+            
+            updateBar('humidity', humidity, 40, 60);
+            updateBar('aeration', aeration, 25, 60);
+            updateBar('nutrition', nutrition, 40, 80);
+            updateBar('ph', phSum, 6.0, 7.0);
+            
+            generateRecommendations(humidity, aeration, nutrition, phSum);
+            updateCropTags();
+        }
+        
+        function updateBar(type, value, min, max) {
+            const bar = document.getElementById(`${type}Bar`);
+            const valueEl = document.getElementById(`${type}Value`);
+            
+            let percentage, displayValue, cssClass;
+            
+            if (type === 'ph') {
+                percentage = ((value - 4) / 6) * 100;
+                displayValue = value.toFixed(1);
+                cssClass = (value >= min && value <= max) ? 'bar-optimal' : 
+                          (value >= min - 0.5 && value <= max + 0.5) ? 'bar-good' : 'bar-poor';
+            } else {
+                percentage = (value / 100) * 100;
+                displayValue = Math.round(value) + (type === 'nutrition' ? '' : '%');
+                cssClass = (value >= min && value <= max) ? 'bar-optimal' : 
+                          (value >= min - 10 && value <= max + 10) ? 'bar-good' : 'bar-poor';
+            }
+            
+            bar.style.width = Math.min(percentage, 100) + '%';
+            bar.className = 'bar-fill ' + cssClass;
+            bar.textContent = displayValue;
+            valueEl.textContent = displayValue;
+        }
+        
+        function generateRecommendations(humidity, aeration, nutrition, ph) {
+            const container = document.getElementById('recommendationsContainer');
+            let recommendations = [];
+            let warnings = [];
+            
+            if (humidity < 40) {
+                recommendations.push('Agregar más fibra de coco o humus para mejorar retención de agua');
+            } else if (humidity > 60) {
+                warnings.push('Exceso de retención de agua - aumentar arena o cascarilla');
+            }
+            
+            if (aeration < 25) {
+                recommendations.push('Mejorar aireación agregando arena, cascarilla o biocarbón');
+            } else if (aeration > 60) {
+                warnings.push('Demasiado poroso - puede secarse muy rápido');
+            }
+            
+            if (nutrition < 40) {
+                recommendations.push('Aumentar nutrición con compost o humus de lombriz');
+            } else if (nutrition > 80) {
+                warnings.push('Muy rico en nutrientes - riesgo de quemar plántulas tiernas');
+            }
+            
+            if (ph < 6.0) {
+                recommendations.push('pH bajo - agregar ceniza de madera o cascarilla carbonizada');
+            } else if (ph > 7.0) {
+                recommendations.push('pH alto - agregar turba o mantillo de bosque');
+            }
+            
+            let html = '';
+            
+            if (recommendations.length > 0) {
+                html += '<div class="recommendations"><h4>✓ Recomendaciones de Mejora</h4>';
+                recommendations.forEach(rec => {
+                    html += `<div class="rec-item"><span>•</span><span>${rec}</span></div>`;
+                });
+                html += '</div>';
+            }
+            
+            if (warnings.length > 0) {
+                html += '<div class="warnings"><h4>⚠ Advertencias</h4>';
+                warnings.forEach(warn => {
+                    html += `<div class="warn-item"><span>⚠</span><span>${warn}</span></div>`;
+                });
+                html += '</div>';
+            }
+            
+            if (recommendations.length === 0 && warnings.length === 0) {
+                html = '<div class="recommendations"><h4>✓ Mezcla Óptima</h4><p>Todas las propiedades están en rangos ideales. ¡Excelente trabajo!</p></div>';
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        function updateCropTags() {
+            const container = document.getElementById('cropTags');
+            const crops = cropRecommendations[currentRecipe] || [];
+            
+            container.innerHTML = crops.map(crop => 
+                `<span class="crop-tag">${crop}</span>`
+            ).join('');
+        }
+        
+        function loadRecipe(recipeName) {
+            currentRecipe = recipeName;
+            currentValues = {...recipes[recipeName]};
+            
+            document.querySelectorAll('.recipe-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.closest('.recipe-btn').classList.add('active');
+            
+            initComponents();
+            calculateResults();
+        }
+        
+        function resetToRecipe() {
+            loadRecipe(currentRecipe);
+        }
+        
+        // Inicializar
+        initComponents();
+        calculateResults();
+    </script>
+</body>
+</html>

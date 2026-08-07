@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Simulador de Bancal Lasagna - PC-3.1 | Protocolo Post-Colapso</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 700px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: slideDown 0.3s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #4a7c21;
+        }
+        
+        .modal-header h1 {
+            color: #2d5016;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .modal-body {
+            line-height: 1.8;
+        }
+        
+        .modal-body h3 {
+            color: #2d5016;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .modal-body ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid #4a7c21;
+        }
+        
+        .feature-card h4 {
+            color: #2d5016;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn-primary {
+            background: #4a7c21;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #2d5016;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #4a7c21;
+            border: 2px solid #4a7c21;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c21 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .header-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .header-btn:hover {
+            background: white;
+            color: #2d5016;
+        }
+        
+        .warning-banner {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #c92a2a;
+        }
+        
+        .warning-banner h3 {
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .control-group {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4a7c21;
+        }
+        
+        .control-group h3 {
+            margin-bottom: 15px;
+            color: #2d5016;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #4a7c21;
+        }
+        
+        .input-group small {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85em;
+        }
+        
+        .visualization {
+            position: sticky;
+            top: 20px;
+        }
+        
+        .bancal-visual {
+            background: #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 400px;
+        }
+        
+        .bancal-layers {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 3px;
+            margin-bottom: 20px;
+        }
+        
+        .layer {
+            padding: 15px;
+            border-radius: 5px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .layer:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .layer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .layer-detail {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .stats {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .stat-value {
+            color: #4a7c21;
+            font-weight: bold;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+        
+        .button {
+            background: #4a7c21;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        .button:hover {
+            background: #2d5016;
+        }
+        
+        .export-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .export-btn {
+            background: white;
+            color: #4a7c21;
+            border: 2px solid #4a7c21;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .export-btn:hover {
+            background: #4a7c21;
+            color: white;
+        }
+        
+        .comparison-mode {
+            background: #e7f5ff;
+            border: 2px solid #339af0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .comparison-mode h4 {
+            color: #1864ab;
+            margin-bottom: 10px;
+        }
+        
+        .saved-scenarios {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .scenario-item {
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .scenario-item button {
+            padding: 5px 15px;
+            border-radius: 3px;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+        
+        .scenario-item .load-btn {
+            background: #4a7c21;
+            color: white;
+        }
+        
+        .scenario-item .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .visualization {
+                position: static;
+            }
+            
+            .modal-content {
+                margin: 10% 5%;
+                padding: 20px;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="welcomeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1>🌱 Bienvenido al Simulador de Bancal Lasagna</h1>
+                <p style="color: #666; font-size: 1.1em;">Protocolo PC-3.1: Construcción de Bancales Sin Excavación</p>
+            </div>
+            <div class="modal-body">
+                <div class="warning-box">
+                    <strong>⚠️ IMPORTANTE: Lee Esto Primero</strong>
+                    <p>Este simulador es una <strong>herramienta educativa complementaria</strong>, NO un sustituto del protocolo completo.</p>
+                    <p style="margin-top: 10px;">Para construcción real en escenarios de crisis, debes consultar el <strong>Protocolo PC-3.1 completo</strong> que incluye:</p>
+                    <ul style="margin-top: 10px;">
+                        <li>Instrucciones paso a paso ultra-detalladas</li>
+                        <li>Adaptaciones para diferentes climas y materiales locales</li>
+                        <li>Protocolos de emergencia y solución de problemas</li>
+                        <li>Casos de estudio validados históricamente</li>
+                        <li>Técnicas de seguridad y salud post-colapso</li>
+                    </ul>
+                </div>
+                
+                <h3>🎯 ¿Qué Hace Este Simulador?</h3>
+                <p>Esta herramienta te ayuda a:</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📊 Calcular Materiales</h4>
+                        <p>Cantidad exacta de agua, compost, estiércol, paja, etc. según tus dimensiones</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>⏱️ Estimar Tiempo</h4>
+                        <p>Horas de trabajo según personas disponibles y nivel de recursos</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>👁️ Visualizar Capas</h4>
+                        <p>Representación gráfica de cada capa del bancal con detalles</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>🌍 Adaptar al Clima</h4>
+                        <p>Ajustes automáticos para trópico, árido, templado, o frío</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>⚠️ Recibir Alertas</h4>
+                        <p>Advertencias sobre dimensiones, agua, o problemas potenciales</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h4>💾 Guardar Escenarios</h4>
+                        <p>Compara diferentes configuraciones y exporta resultados</p>
+                    </div>
+                </div>
+                
+                <h3>📖 Cómo Usar Este Simulador</h3>
+                <ol style="line-height: 2; margin-left: 20px;">
+                    <li><strong>Ingresa las dimensiones</strong> de tu bancal planeado</li>
+                    <li><strong>Selecciona tu contexto:</strong> clima, nivel de recursos, personas</li>
+                    <li><strong>Elige los materiales</strong> que tienes disponibles localmente</li>
+                    <li><strong>Haz clic en "Calcular"</strong> para ver resultados</li>
+                    <li><strong>Revisa las alertas</strong> y ajusta según recomendaciones</li>
+                    <li><strong>Exporta o guarda</strong> tu configuración para referencia</li>
+                </ol>
+                
+                <h3>🚨 Limitaciones y Responsabilidades</h3>
+                <ul style="line-height: 2; margin-left: 20px;">
+                    <li>Los cálculos son <strong>estimaciones</strong> basadas en promedios</li>
+                    <li>Condiciones locales pueden variar significativamente</li>
+                    <li>Siempre prioriza observación directa y sentido común</li>
+                    <li>En caso de duda, consulta el protocolo completo o expertos locales</li>
+                    <li><strong>Tu seguridad es tu responsabilidad</strong> - verifica materiales, agua, y condiciones del sitio</li>
+                </ul>
+                
+                <div class="warning-box" style="margin-top: 20px;">
+                    <strong>💡 Consejo Final</strong>
+                    <p>Este simulador es más útil en la <strong>etapa de planificación</strong>. Durante la construcción real, confía en el protocolo escrito y en tus observaciones directas del bancal.</p>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-primary" onclick="closeWelcomeModal()">🚀 Comenzar Simulación</button>
+                </div>
+                
+                <p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9em;">
+                    <input type="checkbox" id="dontShowAgain" style="margin-right: 5px;">
+                    <label for="dontShowAgain">No mostrar este mensaje nuevamente</label>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Simulador de Bancal Lasagna</h1>
+            <p>Protocolo PC-3.1: Construcción de Bancales Sin Excavación</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Calcula materiales, tiempo y visualiza tu bancal paso a paso</p>
+            
+            <div class="header-buttons">
+                <button class="header-btn" onclick="showWelcomeModal()">ℹ️ Info</button>
+                <button class="header-btn" onclick="resetSimulator()">🔄 Reiniciar</button>
+                <button class="header-btn" onclick="toggleComparison()">📊 Comparar</button>
+                <button class="header-btn" onclick="showHelp()">❓ Ayuda</button>
+            </div>
+        </div>
+        
+        <div class="warning-banner">
+            <h3>⚠️ AVISO IMPORTANTE</h3>
+            <p><strong>Este simulador es una herramienta educativa complementaria.</strong></p>
+            <p>Para construcción real de bancales en escenarios post-colapso, consulta el protocolo completo PC-3.1.</p>
+        </div>
+        
+        <div class="content">
+            <div class="controls">
+                <div class="control-group">
+                    <h3>📐 Dimensiones del Bancal</h3>
+                    <div class="input-group">
+                        <label for="length">Largo (metros):</label>
+                        <input type="number" id="length" value="10" min="3" max="15" step="0.5" onchange="calculate()">
+                        <small style="color: #666;">Recomendado: 6-10m para balance ergonomía/eficiencia</small>
+                    </div>
+                    <div class="input-group">
+                        <label for="width">Ancho (metros):</label>
+                        <input type="number" id="width" value="1.2" min="0.8" max="1.5" step="0.1" onchange="calculate()">
+                        <small style="color: #666;">Máximo 1.5m para alcanzar centro sin pisar</small>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Área Total:</span>
+                        <span class="stat-value" id="area">12.0 m²</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>🌍 Contexto y Recursos</h3>
+                    <div class="input-group">
+                        <label for="climate">Clima:</label>
+                        <select id="climate" onchange="calculate()">
+                            <option value="temperate">Templado (Ecuador Andino)</option>
+                            <option value="tropical">Tropical (Costa/Amazonía)</option>
+                            <option value="arid">Árido (Desierto/Seco)</option>
+                            <option value="cold">Frío (Montaña Alta)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="resources">Nivel de Recursos:</label>
+                        <select id="resources" onchange="calculate()">
+                            <option value="low">Bajo (Post-Colapso Severo)</option>
+                            <option value="medium" selected>Medio (Crisis Moderada)</option>
+                            <option value="high">Alto (Preparación Preventiva)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="people">Personas Trabajando:</label>
+                        <input type="number" id="people" value="2" min="1" max="10" onchange="calculate()">
+                        <small style="color: #666;">Más personas = más rápido (rendimientos decrecientes)</small>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <h3>🧱 Materiales Disponibles</h3>
+                    <div class="input-group">
+                        <label for="barrier">Material de Barrera:</label>
+                        <select id="barrier" onchange="calculate()">
+                            <option value="cardboard" selected>Cartón Corrugado</option>
+                            <option value="newspaper">Periódico (multicapa)</option>
+                            <option value="burlap">Sacos de Yute</option>
+                            <option value="fabric">Telas Naturales</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="green">Material Verde Principal:</label>
+                        <select id="green" onchange="calculate()">
+                            <option value="chicken" selected>Estiércol de Gallina</option>
+                            <option value="horse">Estiércol de Caballo/Vaca</option>
+                            <option value="grass">Recortes de Césped</option>
+                            <option value="urine">Orina Humana Diluida</option>
+                            <option value="kitchen">Restos de Cocina</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="brown">Material Marrón Principal:</label>
+                        <select id="brown" onchange="calculate()">
+                            <option value="straw" selected>Paja de Cereales</option>
+                            <option value="leaves">Hojas Secas</option>
+                            <option value="hay">Heno Viejo</option>
+                            <option value="corn">Tallos de Maíz</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="button" onclick="calculate()">🧮 Calcular Materiales y Tiempo</button>
+                
+                <div class="export-buttons">
+                    <button class="export-btn" onclick="exportToText()">📝 Exportar Texto</button>
+                    <button class="export-btn" onclick="saveScenario()">💾 Guardar Escenario</button>
+                    <button class="export-btn" onclick="printResults()">🖨️ Imprimir</button>
+                    <button class="export-btn" onclick="copyToClipboard()">📋 Copiar</button>
+                </div>
+            </div>
+            
+            <div class="visualization">
+                <div class="bancal-visual">
+                    <h3 style="margin-bottom: 15px; color: #2d5016;">📊 Visualización del Bancal</h3>
+                    <div class="bancal-layers" id="layers"></div>
+                    
+                    <div class="stats" id="stats">
+                        <h4 style="margin-bottom: 15px; color: #2d5016;">📈 Recursos Necesarios</h4>
+                    </div>
+                    
+                    <div id="alerts"></div>
+                </div>
+                
+                <div id="comparisonMode" class="comparison-mode" style="display: none;">
+                    <h4>📊 Comparador de Escenarios</h4>
+                    <p>Guarda diferentes configuraciones y compáralas:</p>
+                    <div class="saved-scenarios" id="savedScenarios"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let savedScenarios = [];
+        let comparisonMode = false;
+        
+        const layerData = {
+            cardboard: { color: '#8b7355', name: 'Cartón', thickness: 0.5, waterPerM2: 7 },
+            newspaper: { color: '#a89078', name: 'Periódico', thickness: 0.8, waterPerM2: 5 },
+            burlap: { color: '#9c8567', name: 'Yute', thickness: 0.3, waterPerM2: 8 },
+            fabric: { color: '#7a6a54', name: 'Tela', thickness: 0.4, waterPerM2: 6 },
+            
+            chicken: { color: '#6b8e23', name: 'Est. Gallina', thickness: 7, waterPerM2: 3 },
+            horse: { color: '#7fa042', name: 'Est. Caballo', thickness: 7, waterPerM2: 3 },
+            grass: { color: '#90c050', name: 'Césped', thickness: 8, waterPerM2: 2 },
+            urine: { color: '#a0d468', name: 'Orina Dil.', thickness: 7, waterPerM2: 2 },
+            kitchen: { color: '#8db255', name: 'Res. Cocina', thickness: 7, waterPerM2: 3 },
+            
+            straw: { color: '#daa520', name: 'Paja', thickness: 17, waterPerM2: 16 },
+            leaves: { color: '#cd853f', name: 'Hojas', thickness: 17, waterPerM2: 18 },
+            hay: { color: '#d4a76a', name: 'Heno', thickness: 17, waterPerM2: 15 },
+            corn: { color: '#e5b857', name: 'Tallos Maíz', thickness: 17, waterPerM2: 17 }
+        };
+        
+        const timingData = {
+            low: { multiplier: 1.5, name: 'Recursos Bajos' },
+            medium: { multiplier: 1.0, name: 'Recursos Medios' },
+            high: { multiplier: 0.7, name: 'Recursos Buenos' }
+        };
+        
+        const climateData = {
+            temperate: { waterMultiplier: 1.0, name: 'Templado', decomposition: 'Media (6-12 meses)' },
+            tropical: { waterMultiplier: 0.8, name: 'Tropical', decomposition: 'Rápida (3-6 meses)' },
+            arid: { waterMultiplier: 1.3, name: 'Árido', decomposition: 'Lenta (12-24 meses)' },
+            cold: { waterMultiplier: 1.1, name: 'Frío', decomposition: 'Muy lenta (18-36 meses)' }
+        };
+        
+        window.onload = function() {
+            const dontShow = localStorage.getItem('dontShowWelcome');
+            if (!dontShow) {
+                showWelcomeModal();
+            }
+            loadSavedScenarios();
+            calculate();
+        };
+        
+        function showWelcomeModal() {
+            document.getElementById('welcomeModal').style.display = 'block';
+        }
+        
+        function closeWelcomeModal() {
+            const dontShow = document.getElementById('dontShowAgain').checked;
+            if (dontShow) {
+                localStorage.setItem('dontShowWelcome', 'true');
+            }
+            document.getElementById('welcomeModal').style.display = 'none';
+        }
+        
+        window.onclick = function(event) {
+            const modal = document.getElementById('welcomeModal');
+            if (event.target == modal) {
+                closeWelcomeModal();
+            }
+        }
+        
+        function calculate() {
+            const length = parseFloat(document.getElementById('length').value);
+            const width = parseFloat(document.getElementById('width').value);
+            const area = length * width;
+            const people = parseInt(document.getElementById('people').value);
+            const climate = document.getElementById('climate').value;
+            const resources = document.getElementById('resources').value;
+            const barrier = document.getElementById('barrier').value;
+            const green = document.getElementById('green').value;
+            const brown = document.getElementById('brown').value;
+            
+            document.getElementById('area').textContent = area.toFixed(1) + ' m²';
+            
+            const materials = calculateMaterials(area, barrier, green, brown, climate);
+            const time = calculateTime(area, people, resources);
+            
+            generateVisualization(barrier, green, brown, materials);
+            generateStats(materials, time, area, climate, resources);
+            generateAlerts(width, area, materials, climate);
+        }
+        
+        function calculateMaterials(area, barrier, green, brown, climate) {
+            const climateMultiplier = climateData[climate].waterMultiplier;
+            
+            const barrierData = layerData[barrier];
+            const barrierAmount = area * 1.2;
+            const barrierWater = area * barrierData.waterPerM2 * climateMultiplier;
+            
+            const green1Data = layerData[green];
+            const green1Volume = area * (green1Data.thickness / 100);
+            const green1Water = area * green1Data.waterPerM2 * climateMultiplier;
+            
+            const brown1Data = layerData[brown];
+            const brown1Volume = area * (brown1Data.thickness / 100);
+            const brown1Water = area * brown1Data.waterPerM2 * climateMultiplier;
+            
+            const green2Volume = area * (green1Data.thickness / 100);
+            const green2Water = area * green1Data.waterPerM2 * climateMultiplier;
+            
+            const brown2Volume = area * (brown1Data.thickness / 100);
+            const brown2Water = area * brown1Data.waterPerM2 * climateMultiplier;
+            
+            const compostVolume = area * 0.05;
+            const compostWater = area * 5 * climateMultiplier;
+            
+            const totalWater = barrierWater + green1Water + brown1Water + green2Water + brown2Water + compostWater;
+            
+            return {
+                barrier: { amount: barrierAmount, water: barrierWater, data: barrierData },
+                green1: { volume: green1Volume, water: green1Water, data: green1Data },
+                brown1: { volume: brown1Volume, water: brown1Water, data: brown1Data },
+                green2: { volume: green2Volume, water: green2Water, data: green1Data },
+                brown2: { volume: brown2Volume, water: brown2Water, data: brown1Data },
+                compost: { volume: compostVolume, water: compostWater },
+                totalWater: totalWater
+            };
+        }
+        
+        function calculateTime(area, people, resources) {
+            const baseTime = area * 1.5;
+            const resourceMultiplier = timingData[resources].multiplier;
+            const peopleEfficiency = people === 1 ? 1 : people * 0.75;
+            
+            const totalHours = (baseTime * resourceMultiplier) / peopleEfficiency;
+            const hoursPerPerson = totalHours / people;
+            
+            return {
+                total: totalHours,
+                perPerson: hoursPerPerson,
+                days: Math.ceil(totalHours / (people * 6))
+            };
+        }
+        
+        function generateVisualization(barrier, green, brown, materials) {
+            const layersDiv = document.getElementById('layers');
+            layersDiv.innerHTML = '';
+            
+            const layers = [
+                { name: 'Capa Final de Compost', color: '#654321', height: '40px', 
+                  detail: `${materials.compost.volume.toFixed(1)} m³ - Capa nutritiva superior` },
+                { name: `Capa Marrón 2: ${layerData[brown].name}`, color: layerData[brown].color, height: '60px',
+                  detail: `${materials.brown2.volume.toFixed(1)} m³ - ${(materials.brown2.water).toFixed(1)}L agua` },
+                { name: `Capa Verde 2: ${layerData[green].name}`, color: layerData[green].color, height: '50px',
+                  detail: `${materials.green2.volume.toFixed(1)} m³ - ${(materials.green2.water).toFixed(1)}L agua` },
+                { name: `Capa Marrón 1: ${layerData[brown].name}`, color: layerData[brown].color, height: '60px',
+                  detail: `${materials.brown1.volume.toFixed(1)} m³ - ${(materials.brown1.water).toFixed(1)}L agua` },
+                { name: `Capa Verde 1: ${layerData[green].name}`, color: layerData[green].color, height: '50px',
+                  detail: `${materials.green1.volume.toFixed(1)} m³ - ${(materials.green1.water).toFixed(1)}L agua` },
+                { name: `Barrera Base: ${layerData[barrier].name}`, color: layerData[barrier].color, height: '30px',
+                  detail: `${materials.barrier.amount.toFixed(1)} m² - Bloquea hierbas` }
+            ];
+            
+            layers.forEach(layer => {
+                const layerDiv = document.createElement('div');
+                layerDiv.className = 'layer';
+                layerDiv.style.background = layer.color;
+                layerDiv.style.height = layer.height;
+                layerDiv.innerHTML = `
+                    <div class="layer-info">
+                        <span>${layer.name}</span>
+                    </div>
+                    <div class="layer-detail">${layer.detail}</div>
+                `;
+                layersDiv.appendChild(layerDiv);
+            });
+        }
+        
+        function generateStats(materials, time, area, climate, resources) {
+            const statsDiv = document.getElementById('stats');
+            const climateInfo = climateData[climate];
+            
+            statsDiv.innerHTML = `
+                <h4 style="margin-bottom: 15px; color: #2d5016;">📈 Recursos Necesarios</h4>
+                <div class="stat-item">
+                    <span class="stat-label">💧 Agua Total:</span>
+                    <span class="stat-value">${materials.totalWater.toFixed(0)} Litros</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🧱 Material Barrera:</span>
+                    <span class="stat-value">${materials.barrier.amount.toFixed(1)} m²</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🌿 Material Verde Total:</span>
+                    <span class="stat-value">${(materials.green1.volume + materials.green2.volume).toFixed(1)} m³</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🌾 Material Marrón Total:</span>
+                    <span class="stat-value">${(materials.brown1.volume + materials.brown2.volume).toFixed(1)} m³</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🪴 Compost/Tierra:</span>
+                    <span class="stat-value">${materials.compost.volume.toFixed(1)} m³</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">⏱️ Tiempo Total:</span>
+                    <span class="stat-value">${time.total.toFixed(1)} horas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">👤 Horas/Persona:</span>
+                    <span class="stat-value">${time.perPerson.toFixed(1)} horas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">📅 Días Estimados:</span>
+                    <span class="stat-value">${time.days} días</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🌡️ Clima:</span>
+                    <span class="stat-value">${climateInfo.name}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🔄 Descomposición:</span>
+                    <span class="stat-value">${climateInfo.decomposition}</span>
+                </div>
+            `;
+        }
+        
+        function generateAlerts(width, area, materials, climate) {
+            const alertsDiv = document.getElementById('alerts');
+            alertsDiv.innerHTML = '';
+            
+            if (width > 1.3) {
+                alertsDiv.innerHTML += `
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Advertencia de Ancho:</strong> Ancho superior a 1.3m puede dificultar el trabajo sin pisar el bancal. Considera reducirlo.
+                    </div>
+                `;
+            }
+            
+            if (area > 20) {
+                alertsDiv.innerHTML += `
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Bancal Grande:</strong> Área superior a 20m² requiere mucha agua y materiales. Considera dividir en bancales más pequeños.
+                    </div>
+                `;
+            }
+            
+            if (materials.totalWater > 300) {
+                alertsDiv.innerHTML += `
+                    <div class="alert alert-danger">
+                        <strong>🚨 Alta Demanda de Agua:</strong> Este bancal requiere ${materials.totalWater.toFixed(0)}L de agua. Asegúrate de tener acceso suficiente.
+                    </div>
+                `;
+            }
+            
+            if (climate === 'arid') {
+                alertsDiv.innerHTML += `
+                    <div class="alert alert-warning">
+                        <strong>🏜️ Clima Árido:</strong> Considera agregar más mantillo superficial y riego por goteo para conservar humedad.
+                    </div>
+                `;
+            }
+            
+            if (alertsDiv.innerHTML === '') {
+                alertsDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        <strong>✅ Configuración Óptima:</strong> Tu bancal tiene dimensiones y recursos adecuados. ¡Adelante!
+                    </div>
+                `;
+            }
+        }
+        
+        function resetSimulator() {
+            if (confirm('¿Estás seguro de que quieres reiniciar el simulador?')) {
+                document.getElementById('length').value = 10;
+                document.getElementById('width').value = 1.2;
+                document.getElementById('climate').value = 'temperate';
+                document.getElementById('resources').value = 'medium';
+                document.getElementById('people').value = 2;
+                document.getElementById('barrier').value = 'cardboard';
+                document.getElementById('green').value = 'chicken';
+                document.getElementById('brown').value = 'straw';
+                calculate();
+            }
+        }
+        
+        function toggleComparison() {
+            comparisonMode = !comparisonMode;
+            const compDiv = document.getElementById('comparisonMode');
+            compDiv.style.display = comparisonMode ? 'block' : 'none';
+            displaySavedScenarios();
+        }
+        
+        function showHelp() {
+            alert(`🌱 AYUDA RÁPIDA DEL SIMULADOR
+
+📐 DIMENSIONES:
+- Largo: 6-10m es óptimo
+- Ancho: Máximo 1.5m para acceso
+- Área: Evita bancales >20m²
+
+🌍 CONTEXTO:
+- Clima ajusta agua necesaria
+- Recursos afectan tiempo trabajo
+- Más personas ≠ proporcionalmente más rápido
+
+🧱 MATERIALES:
+- Barrera: Bloquea hierbas
+- Verde: Nitrógeno (estiércol, césped)
+- Marrón: Carbono (paja, hojas)
+
+💾 FUNCIONES:
+- Guardar: Almacena configuración
+- Comparar: Analiza escenarios
+- Exportar: Descarga resultados
+
+❓ Para más info: Ver protocolo completo PC-3.1`);
+        }
+        
+        function saveScenario() {
+            const name = prompt('Nombre para este escenario:');
+            if (!name) return;
+            
+            const scenario = {
+                name: name,
+                date: new Date().toLocaleString(),
+                length: document.getElementById('length').value,
+                width: document.getElementById('width').value,
+                climate: document.getElementById('climate').value,
+                resources: document.getElementById('resources').value,
+                people: document.getElementById('people').value,
+                barrier: document.getElementById('barrier').value,
+                green: document.getElementById('green').value,
+                brown: document.getElementById('brown').value
+            };
+            
+            savedScenarios.push(scenario);
+            localStorage.setItem('savedScenarios', JSON.stringify(savedScenarios));
+            alert(`✅ Escenario "${name}" guardado exitosamente.`);
+            displaySavedScenarios();
+        }
+        
+        function loadSavedScenarios() {
+            const saved = localStorage.getItem('savedScenarios');
+            if (saved) {
+                savedScenarios = JSON.parse(saved);
+            }
+        }
+        
+        function displaySavedScenarios() {
+            const container = document.getElementById('savedScenarios');
+            container.innerHTML = '';
+            
+            if (savedScenarios.length === 0) {
+                container.innerHTML = '<p style="color: #666;">No hay escenarios guardados aún.</p>';
+                return;
+            }
+            
+            savedScenarios.forEach((scenario, index) => {
+                const item = document.createElement('div');
+                item.className = 'scenario-item';
+                item.innerHTML = `
+                    <div>
+                        <strong>${scenario.name}</strong><br>
+                        <small>${scenario.date} - ${scenario.length}x${scenario.width}m</small>
+                    </div>
+                    <div>
+                        <button class="load-btn" onclick="loadScenario(${index})">Cargar</button>
+                        <button class="delete-btn" onclick="deleteScenario(${index})">Eliminar</button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+        
+        function loadScenario(index) {
+            const scenario = savedScenarios[index];
+            document.getElementById('length').value = scenario.length;
+            document.getElementById('width').value = scenario.width;
+            document.getElementById('climate').value = scenario.climate;
+            document.getElementById('resources').value = scenario.resources;
+            document.getElementById('people').value = scenario.people;
+            document.getElementById('barrier').value = scenario.barrier;
+            document.getElementById('green').value = scenario.green;
+            document.getElementById('brown').value = scenario.brown;
+            calculate();
+            alert(`✅ Escenario "${scenario.name}" cargado.`);
+        }
+        
+        function deleteScenario(index) {
+            if (confirm(`¿Eliminar escenario "${savedScenarios[index].name}"?`)) {
+                savedScenarios.splice(index, 1);
+                localStorage.setItem('savedScenarios', JSON.stringify(savedScenarios));
+                displaySavedScenarios();
+            }
+        }
+        
+        function exportToText() {
+            const length = document.getElementById('length').value;
+            const width = document.getElementById('width').value;
+            const area = (length * width).toFixed(1);
+            const climate = climateData[document.getElementById('climate').value].name;
+            const barrier = layerData[document.getElementById('barrier').value].name;
+            const green = layerData[document.getElementById('green').value].name;
+            const brown = layerData[document.getElementById('brown').value].name;
+            
+            const materials = calculateMaterials(
+                parseFloat(area),
+                document.getElementById('barrier').value,
+                document.getElementById('green').value,
+                document.getElementById('brown').value,
+                document.getElementById('climate').value
+            );
+            
+            const time = calculateTime(
+                parseFloat(area),
+                parseInt(document.getElementById('people').value),
+                document.getElementById('resources').value
+            );
+            
+            const text = `
+═══════════════════════════════════════════════════════
+  🌱 PLAN DE BANCAL LASAGNA - PROTOCOLO PC-3.1
+═══════════════════════════════════════════════════════
+
+📅 FECHA: ${new Date().toLocaleString()}
+🌍 CLIMA: ${climate}
+
+📐 DIMENSIONES:
+   • Largo: ${length} metros
+   • Ancho: ${width} metros
+   • Área Total: ${area} m²
+
+🧱 MATERIALES NECESARIOS:
+   • Barrera Base (${barrier}): ${materials.barrier.amount.toFixed(1)} m²
+   • Material Verde (${green}): ${(materials.green1.volume + materials.green2.volume).toFixed(1)} m³
+   • Material Marrón (${brown}): ${(materials.brown1.volume + materials.brown2.volume).toFixed(1)} m³
+   • Compost/Tierra Final: ${materials.compost.volume.toFixed(1)} m³
+   • 💧 Agua Total: ${materials.totalWater.toFixed(0)} Litros
+
+⏱️ TIEMPO ESTIMADO:
+   • Tiempo Total: ${time.total.toFixed(1)} horas
+   • Horas por Persona: ${time.perPerson.toFixed(1)} horas
+   • Días Estimados: ${time.days} días
+
+📋 ESTRUCTURA (de abajo hacia arriba):
+   1. Barrera Base - ${materials.barrier.amount.toFixed(1)} m²
+   2. Capa Verde 1 (${green}) - ${materials.green1.volume.toFixed(1)} m³
+   3. Capa Marrón 1 (${brown}) - ${materials.brown1.volume.toFixed(1)} m³
+   4. Capa Verde 2 (${green}) - ${materials.green2.volume.toFixed(1)} m³
+   5. Capa Marrón 2 (${brown}) - ${materials.brown2.volume.toFixed(1)} m³
+   6. Capa Final Compost - ${materials.compost.volume.toFixed(1)} m³
+
+⚠️ NOTAS IMPORTANTES:
+   • Remojar cada capa al construir
+   • No pisar el bancal una vez iniciado
+   • Esperar descomposición antes de plantar
+   • Consultar protocolo completo PC-3.1
+
+═══════════════════════════════════════════════════════
+  Generado por Simulador de Bancal Lasagna v1.0
+═══════════════════════════════════════════════════════
+            `.trim();
+            
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `bancal-lasagna-${Date.now()}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function printResults() {
+            window.print();
+        }
+        
+        function copyToClipboard() {
+            const statsDiv = document.getElementById('stats');
+            const text = statsDiv.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Estadísticas copiadas al portapapeles');
+            }).catch(() => {
+                alert('❌ Error al copiar. Intenta con exportar texto.');
+            });
+        }
+    </script>
+</body>
+</html>	

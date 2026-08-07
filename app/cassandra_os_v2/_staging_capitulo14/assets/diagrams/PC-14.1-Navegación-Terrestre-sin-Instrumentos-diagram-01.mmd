@@ -1,0 +1,16 @@
+﻿> flowchart TD
+>     A[Necesidad de movimiento] --> B{¿Hay amenaza inmediata en el sitio?}
+>     B -->|Sí| C[Mover corto hacia zona segura visible]
+>     B -->|No| D[Definir objetivo: agua, refugio, retorno, reconocimiento]
+>     C --> D
+>     D --> E[Elegir rumbo base]
+>     E --> F[Marcar punto inicial]
+>     F --> G[Medir distancia por pasos o tiempo]
+>     G --> H{¿Referencia visual se mantiene?}
+>     H -->|Sí| I[Avanzar por tramos cortos]
+>     H -->|No| J[Detener, marcar, recalcular]
+>     I --> K{¿Hora límite o fatiga crítica?}
+>     J --> K
+>     K -->|No| G
+>     K -->|Sí| L[Retornar por marcas o establecer refugio]
+>

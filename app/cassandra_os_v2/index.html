@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es-EC">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101513" />
+    <title>Cassandra OS v2</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Cassandra OS v2</p>
+        <h1>Manual civil offline</h1>
+      </div>
+      <div class="topbar-actions">
+        <span id="statusPill" class="pill">iniciando</span>
+        <button id="installButton" class="ghost-button" type="button" hidden>Instalar</button>
+        <button id="printButton" class="icon-button" type="button" title="Imprimir vista actual" aria-label="Imprimir">Pr</button>
+      </div>
+    </header>
+
+    <div class="app-layout">
+      <aside class="sidebar">
+        <nav class="nav-list" aria-label="Secciones">
+          <button class="nav-item active" type="button" data-view="crisis">Crisis</button>
+          <button class="nav-item" type="button" data-view="modules">Módulos</button>
+          <button class="nav-item" type="button" data-view="routes">Rutas</button>
+          <button class="nav-item" type="button" data-view="kir">KIR</button>
+          <button class="nav-item" type="button" data-view="library">Biblioteca</button>
+          <button class="nav-item" type="button" data-view="training">Entrenamiento</button>
+          <button class="nav-item" type="button" data-view="roles">Roles</button>
+          <button class="nav-item" type="button" data-view="inventory">Inventario</button>
+          <button class="nav-item" type="button" data-view="ledger">Bitácora</button>
+          <button class="nav-item" type="button" data-view="recommendations">Recomendaciones</button>
+          <button class="nav-item" type="button" data-view="diagrams">Diagramas</button>
+          <button class="nav-item" type="button" data-view="assistant">Asistente</button>
+          <button class="nav-item" type="button" data-view="printpacks">Imprimir</button>
+          <button class="nav-item" type="button" data-view="biomes">Biomas</button>
+        </nav>
+      </aside>
+
+      <main class="main-shell">
+        <section id="crisisView" class="view active">
+          <div class="hero-band">
+            <div>
+              <p class="eyebrow">Modo Crisis</p>
+              <h2>Primero vida, luego agua, refugio, fuego y orientación.</h2>
+              <p id="datasetSummary" class="muted">Cargando biblioteca local...</p>
+            </div>
+            <button id="assessmentButton" class="primary-action" type="button">Evaluar situación</button>
+          </div>
+          <div id="situationGrid" class="situation-grid"></div>
+          <section class="panel">
+            <div class="section-heading">
+              <h2>Prioridades por región</h2>
+              <p>Selecciona un bioma para recordar qué mata primero.</p>
+            </div>
+            <div id="biomeQuickGrid" class="compact-grid"></div>
+          </section>
+        </section>
+
+        <section id="modulesView" class="view">
+          <div class="section-heading">
+            <h2>Módulos Cassandra</h2>
+            <p>Mapa operativo de áreas, notas y rutas conectadas.</p>
+          </div>
+          <div id="moduleGrid" class="card-grid"></div>
+        </section>
+
+        <section id="routesView" class="view">
+          <div class="section-heading">
+            <h2>Rutas operativas</h2>
+            <p>Checklists de decisión rápida con reporte imprimible.</p>
+          </div>
+          <div id="routesList" class="list"></div>
+        </section>
+
+        <section id="kirView" class="view">
+          <div class="section-heading">
+            <h2>KIR - Primeras 72 horas</h2>
+            <p>Lectura rápida y contenido completo de emergencia.</p>
+          </div>
+          <div id="kirGrid" class="card-grid"></div>
+        </section>
+
+        <section id="libraryView" class="view">
+          <div class="section-heading">
+            <h2>Biblioteca Cassandra</h2>
+            <p>Búsqueda local sobre notas migradas a la app.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search-box">
+              <span>Buscar</span>
+              <input id="searchInput" type="search" placeholder="agua, refugio, PC-14.2, amazonia..." autocomplete="off" />
+            </label>
+            <select id="typeFilter" aria-label="Tipo de nota">
+              <option value="all">Todos</option>
+            </select>
+            <select id="modeFilter" aria-label="Modo">
+              <option value="all">Todos los modos</option>
+            </select>
+          </div>
+          <div id="libraryList" class="list"></div>
+        </section>
+
+        <section id="trainingView" class="view">
+          <div class="section-heading">
+            <h2>Entrenamiento</h2>
+            <p>Prácticas cortas para convertir lectura en reflejo.</p>
+          </div>
+          <div id="trainingList" class="list"></div>
+        </section>
+
+        <section id="rolesView" class="view">
+          <div class="section-heading">
+            <h2>Roles de crisis</h2>
+            <p>Asignación rápida de responsabilidades del grupo.</p>
+          </div>
+          <div id="rolesGrid" class="card-grid"></div>
+        </section>
+
+        <section id="inventoryView" class="view">
+          <div class="section-heading">
+            <h2>Inventario crítico</h2>
+            <p>Plantillas mínimas guardadas en este navegador.</p>
+          </div>
+          <div id="inventoryList" class="inventory-list"></div>
+        </section>
+
+        <section id="ledgerView" class="view">
+          <div class="section-heading">
+            <h2>Bitácora y libro mayor</h2>
+            <p>Registro local de decisiones, movimientos de recursos e incidentes.</p>
+          </div>
+          <form id="ledgerForm" class="ledger-form">
+            <input id="ledgerDate" type="date" required />
+            <select id="ledgerType" required></select>
+            <select id="ledgerItem" required></select>
+            <input id="ledgerQty" type="number" min="0" step="1" placeholder="Cantidad" />
+            <input id="ledgerLocation" type="text" placeholder="Ubicación" />
+            <input id="ledgerResponsible" type="text" placeholder="Responsable" />
+            <textarea id="ledgerNotes" placeholder="Observaciones, decisión o incidente"></textarea>
+            <button class="primary-action" type="submit">Registrar</button>
+          </form>
+          <div id="ledgerList" class="list"></div>
+        </section>
+
+        <section id="recommendationsView" class="view">
+          <div class="section-heading">
+            <h2>Recomendaciones</h2>
+            <p>Acciones de refuerzo conectadas con rutas, inventario, entrenamiento y mapa local.</p>
+          </div>
+          <div id="recommendationList" class="list"></div>
+        </section>
+
+        <section id="diagramsView" class="view">
+          <div class="section-heading">
+            <h2>Diagramas de campo</h2>
+            <p>Assets SVG disponibles para consulta visual offline.</p>
+          </div>
+          <div class="toolbar">
+            <label class="search-box">
+              <span>Buscar diagrama</span>
+              <input id="diagramSearch" type="search" placeholder="agua, fuego, refugio, PC-14.6..." autocomplete="off" />
+            </label>
+          </div>
+          <div id="diagramGrid" class="diagram-grid"></div>
+        </section>
+
+        <section id="assistantView" class="view">
+          <div class="section-heading">
+            <h2>Asistente Cassandra local</h2>
+            <p>Consulta sin API: busca fuentes, rutas y recomendaciones dentro de la app.</p>
+          </div>
+          <form id="assistantForm" class="assistant-box">
+            <textarea id="assistantQuestion" placeholder="Describe la situación: tengo agua turbia, estoy en páramo, hay una persona temblando..."></textarea>
+            <button class="primary-action" type="submit">Consultar</button>
+          </form>
+          <div id="assistantAnswer" class="assistant-answer"></div>
+        </section>
+
+        <section id="printpacksView" class="view">
+          <div class="section-heading">
+            <h2>Paquetes imprimibles</h2>
+            <p>KIR, fieldbook y tarjetas regionales.</p>
+          </div>
+          <div id="printpackList" class="card-grid"></div>
+          <div id="printPreview" class="print-preview"></div>
+        </section>
+
+        <section id="biomesView" class="view">
+          <div class="section-heading">
+            <h2>Biomas Ecuador</h2>
+            <p>Adaptación rápida para costa, sierra/páramo y Amazonía.</p>
+          </div>
+          <div id="biomeList" class="card-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="readerDialog" class="reader-dialog">
+      <article>
+        <header class="dialog-header">
+          <div>
+            <p id="readerKicker" class="eyebrow"></p>
+            <h2 id="readerTitle"></h2>
+          </div>
+          <button id="closeReader" class="icon-button" type="button" aria-label="Cerrar">X</button>
+        </header>
+        <div id="readerMeta" class="meta-line"></div>
+        <div id="readerContent" class="note-content"></div>
+      </article>
+    </dialog>
+
+    <dialog id="routeDialog" class="route-dialog">
+      <article>
+        <header class="dialog-header">
+          <div>
+            <p id="routeSeverity" class="eyebrow"></p>
+            <h2 id="routeTitle"></h2>
+          </div>
+          <button id="closeRoute" class="icon-button" type="button" aria-label="Cerrar">X</button>
+        </header>
+        <div id="routeBody"></div>
+      </article>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

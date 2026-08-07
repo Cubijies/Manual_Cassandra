@@ -1,0 +1,15 @@
+﻿> flowchart TD
+>     A[Falla detectada] --> B{¿Amenaza inmediata a vida?}
+>     B -->|Sí| C[Evacuar o reubicar]
+>     B -->|No| D{¿Falla viene del sitio?}
+>     D -->|Sí| E[Reubicar al amanecer o antes si empeora]
+>     D -->|No| F{¿Falla viene de estructura?}
+>     F -->|Techo| G[Aumentar pendiente/solape/refuerzo]
+>     F -->|Cama| H[Elevar/aislar/secar]
+>     F -->|Ventilación| I[Abrir salida/entrada de aire]
+>     F -->|Drenaje| J[Desviar agua sin socavar]
+>     G --> K[Revisar otra vez con lluvia/viento]
+>     H --> K
+>     I --> K
+>     J --> K
+>

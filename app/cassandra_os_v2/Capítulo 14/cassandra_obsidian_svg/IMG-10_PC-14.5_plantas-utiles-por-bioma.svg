@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:14px;font-weight:bold;fill:#fff}
+      .nombre{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+    <linearGradient id="cost10" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#F4D03F"/>
+      <stop offset="1" stop-color="#E8D49A"/>
+    </linearGradient>
+    <linearGradient id="sier10" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#A8C99B"/>
+      <stop offset="1" stop-color="#7CA86A"/>
+    </linearGradient>
+    <linearGradient id="amaz10" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#5C7A48"/>
+      <stop offset="1" stop-color="#1E8449"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">PLANTAS ÚTILES POR BIOMA ECUATORIANO</text>
+  <text x="40" y="74" class="subtit">PC-14.5 · IMG-10 · 🔴 VITAL · tríptico Costa · Sierra · Amazonía · 12 especies orientativas</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- BANDA ROJA NORMATIVA -->
+  <rect x="40" y="100" width="1020" height="44" fill="#B83227"/>
+  <text x="550" y="120" class="ttile" text-anchor="middle">⚠ CATÁLOGO ORIENTATIVO · CONFIRMAR ESPECIE, PARTE Y PREPARACIÓN ANTES DE CONSUMIR</text>
+  <text x="550" y="138" font-size="10" fill="#FBF7EA" text-anchor="middle">esta lámina NO autoriza comer · entrena reconocimiento + identificación local con persona de la zona</text>
+
+  <!-- 3 COLUMNAS -->
+  <!-- COSTA -->
+  <rect x="40" y="160" width="335" height="490" fill="url(#cost10)" stroke="#7E5109" stroke-width="2.5"/>
+  <rect x="40" y="160" width="335" height="36" fill="#E67E22"/>
+  <text x="207" y="184" class="ttile" text-anchor="middle">🌊 COSTA</text>
+
+  <!-- 4 plantas costa -->
+  <!-- coco -->
+  <g transform="translate(120,250)">
+    <line x1="0" y1="0" x2="0" y2="-30" stroke="#5C3317" stroke-width="3"/>
+    <!-- hojas palmera -->
+    <path d="M0 -28 Q-22 -38 -32 -30" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <path d="M0 -28 Q22 -38 32 -30" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <path d="M0 -28 Q-15 -45 -10 -54" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <path d="M0 -28 Q15 -45 10 -54" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <!-- coco fruto -->
+    <circle cx="0" cy="0" r="18" fill="#5C3317" stroke="#2C1A09" stroke-width="2"/>
+    <ellipse cx="-4" cy="-4" rx="8" ry="5" fill="#7E5109" opacity="0.5"/>
+    <text x="0" y="32" class="nombre" text-anchor="middle">COCO</text>
+    <text x="0" y="44" class="ts" text-anchor="middle">agua + pulpa</text>
+  </g>
+
+  <!-- plátano -->
+  <g transform="translate(280,250)">
+    <line x1="0" y1="20" x2="0" y2="-30" stroke="#5C7A48" stroke-width="4"/>
+    <!-- hoja grande plátano -->
+    <ellipse cx="-12" cy="-25" rx="12" ry="22" fill="#1E8449" stroke="#0E5C2E" stroke-width="1.5" transform="rotate(-20 -12 -25)"/>
+    <ellipse cx="12" cy="-25" rx="12" ry="22" fill="#1E8449" stroke="#0E5C2E" stroke-width="1.5" transform="rotate(20 12 -25)"/>
+    <!-- racimo -->
+    <path d="M-8 5 Q-3 0 -5 -8" fill="#F4D03F" stroke="#B9770E" stroke-width="1"/>
+    <path d="M-2 5 Q3 0 1 -8" fill="#F4D03F" stroke="#B9770E" stroke-width="1"/>
+    <path d="M4 5 Q9 0 7 -8" fill="#F4D03F" stroke="#B9770E" stroke-width="1"/>
+    <path d="M10 5 Q15 0 13 -8" fill="#F4D03F" stroke="#B9770E" stroke-width="1"/>
+    <text x="0" y="32" class="nombre" text-anchor="middle">PLÁTANO</text>
+    <text x="0" y="44" class="ts" text-anchor="middle">cocer verde · cocer maduro</text>
+  </g>
+
+  <!-- guayaba -->
+  <g transform="translate(120,400)">
+    <line x1="0" y1="0" x2="0" y2="-25" stroke="#5C3317" stroke-width="2.5"/>
+    <ellipse cx="-12" cy="-22" rx="9" ry="5" fill="#7CA86A" stroke="#1E8449" stroke-width="1"/>
+    <ellipse cx="12" cy="-22" rx="9" ry="5" fill="#A8C99B" stroke="#1E8449" stroke-width="1"/>
+    <!-- fruto guayaba -->
+    <circle cx="0" cy="0" r="14" fill="#F4D03F" stroke="#B9770E" stroke-width="1.5"/>
+    <!-- pétalos calíz -->
+    <circle cx="0" cy="-12" r="2" fill="#5C7A48"/>
+    <text x="0" y="22" class="nombre" text-anchor="middle">GUAYABA</text>
+    <text x="0" y="34" class="ts" text-anchor="middle">lavar · fruto maduro</text>
+  </g>
+
+  <!-- tuna (cactus) -->
+  <g transform="translate(280,400)">
+    <!-- paleta cactus -->
+    <ellipse cx="0" cy="-5" rx="14" ry="22" fill="#5C7A48" stroke="#2C3338" stroke-width="2"/>
+    <ellipse cx="-12" cy="-22" rx="8" ry="13" fill="#5C7A48" stroke="#2C3338" stroke-width="2"/>
+    <!-- espinas -->
+    <g stroke="#2C3338" stroke-width="0.5">
+      <line x1="-5" y1="-15" x2="-7" y2="-17"/>
+      <line x1="5" y1="-15" x2="7" y2="-17"/>
+      <line x1="-5" y1="0" x2="-7" y2="-2"/>
+      <line x1="5" y1="0" x2="7" y2="-2"/>
+      <line x1="0" y1="-25" x2="-2" y2="-27"/>
+      <line x1="2" y1="-25" x2="4" y2="-27"/>
+    </g>
+    <!-- fruto rojo -->
+    <ellipse cx="6" cy="-30" rx="4" ry="6" fill="#B83227" stroke="#7A1F17" stroke-width="1"/>
+    <text x="0" y="22" class="nombre" text-anchor="middle">TUNA / NOPAL</text>
+    <text x="0" y="34" class="ts" text-anchor="middle">quitar espinas · pulpa hidrata</text>
+  </g>
+
+  <!-- nota costa -->
+  <rect x="55" y="540" width="305" height="95" fill="#FBF7EA" stroke="#E67E22" stroke-width="1.5"/>
+  <text x="207" y="560" class="h" text-anchor="middle" fill="#E67E22">REGLA COSTA</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="65" y="580">▸ LAVAR con agua dulce (no salobre)</text>
+    <text x="65" y="595">▸ Atención a hongos por humedad+calor</text>
+    <text x="65" y="610">▸ Frutos caídos = posible fermentación</text>
+    <text x="65" y="625">▸ Manchote/manzanillo de playa: VENENO</text>
+  </g>
+
+  <!-- SIERRA -->
+  <rect x="385" y="160" width="335" height="490" fill="url(#sier10)" stroke="#5C7A48" stroke-width="2.5"/>
+  <rect x="385" y="160" width="335" height="36" fill="#5C6770"/>
+  <text x="552" y="184" class="ttile" text-anchor="middle">⛰ SIERRA</text>
+
+  <!-- papa -->
+  <g transform="translate(465,260)">
+    <!-- hojas verdes arriba -->
+    <line x1="0" y1="-30" x2="0" y2="-5" stroke="#5C7A48" stroke-width="2"/>
+    <ellipse cx="-10" cy="-28" rx="8" ry="4" fill="#1E8449" transform="rotate(-30 -10 -28)"/>
+    <ellipse cx="10" cy="-28" rx="8" ry="4" fill="#1E8449" transform="rotate(30 10 -28)"/>
+    <!-- línea suelo -->
+    <line x1="-30" y1="-5" x2="30" y2="-5" stroke="#5C3317" stroke-width="1" stroke-dasharray="3,2"/>
+    <!-- papa marrón -->
+    <ellipse cx="-8" cy="15" rx="14" ry="10" fill="#A89070" stroke="#7E5109" stroke-width="1.5"/>
+    <ellipse cx="8" cy="20" rx="11" ry="8" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- ojo de papa -->
+    <circle cx="-8" cy="13" r="1.5" fill="#2C3338"/>
+    <text x="0" y="40" class="nombre" text-anchor="middle">PAPA (no verde)</text>
+    <text x="0" y="52" class="ts" text-anchor="middle">cocer · descartar si verde</text>
+  </g>
+
+  <!-- quinua -->
+  <g transform="translate(640,260)">
+    <line x1="0" y1="20" x2="0" y2="-30" stroke="#5C7A48" stroke-width="2"/>
+    <!-- hojas -->
+    <ellipse cx="-10" cy="-5" rx="8" ry="4" fill="#5C7A48" transform="rotate(-30 -10 -5)"/>
+    <ellipse cx="10" cy="-5" rx="8" ry="4" fill="#5C7A48" transform="rotate(30 10 -5)"/>
+    <!-- panoja con semillas -->
+    <g fill="#B9770E" stroke="#7E5109" stroke-width="0.5">
+      <circle cx="-4" cy="-30" r="2"/>
+      <circle cx="0" cy="-32" r="2"/>
+      <circle cx="4" cy="-30" r="2"/>
+      <circle cx="-2" cy="-26" r="2"/>
+      <circle cx="3" cy="-25" r="2"/>
+      <circle cx="-3" cy="-22" r="2"/>
+      <circle cx="3" cy="-20" r="2"/>
+      <circle cx="0" cy="-18" r="2"/>
+    </g>
+    <text x="0" y="38" class="nombre" text-anchor="middle">QUINUA</text>
+    <text x="0" y="50" class="ts" text-anchor="middle">enjuagar (saponina) · cocer</text>
+  </g>
+
+  <!-- mortiño -->
+  <g transform="translate(465,400)">
+    <line x1="0" y1="0" x2="0" y2="-25" stroke="#5C7A48" stroke-width="2"/>
+    <ellipse cx="-8" cy="-15" rx="6" ry="3" fill="#5C7A48"/>
+    <ellipse cx="8" cy="-15" rx="6" ry="3" fill="#5C7A48"/>
+    <!-- bayas azul-moradas -->
+    <circle cx="-4" cy="-5" r="4" fill="#5C3F8C" stroke="#3A2A60" stroke-width="0.8"/>
+    <circle cx="6" cy="-3" r="4" fill="#5C3F8C" stroke="#3A2A60" stroke-width="0.8"/>
+    <circle cx="-2" cy="3" r="4" fill="#9B59B6" stroke="#6C3483" stroke-width="0.8"/>
+    <circle cx="8" cy="5" r="4" fill="#5C3F8C" stroke="#3A2A60" stroke-width="0.8"/>
+    <text x="0" y="22" class="nombre" text-anchor="middle">MORTIÑO / MORA</text>
+    <text x="0" y="34" class="ts" text-anchor="middle">solo maduras · confirmar especie</text>
+  </g>
+
+  <!-- berro -->
+  <g transform="translate(640,400)">
+    <!-- agua corriendo -->
+    <ellipse cx="0" cy="15" rx="32" ry="6" fill="#A9D8E8" stroke="#2874A6" stroke-width="0.8"/>
+    <!-- hojas de berro -->
+    <ellipse cx="-12" cy="0" rx="7" ry="4" fill="#1E8449" transform="rotate(-15 -12 0)"/>
+    <ellipse cx="-4" cy="-5" rx="7" ry="4" fill="#5C7A48" transform="rotate(20 -4 -5)"/>
+    <ellipse cx="6" cy="-2" rx="7" ry="4" fill="#1E8449" transform="rotate(-15 6 -2)"/>
+    <ellipse cx="14" cy="2" rx="7" ry="4" fill="#5C7A48" transform="rotate(25 14 2)"/>
+    <line x1="-10" y1="3" x2="-10" y2="14" stroke="#5C7A48" stroke-width="1"/>
+    <line x1="0" y1="0" x2="0" y2="14" stroke="#5C7A48" stroke-width="1"/>
+    <line x1="10" y1="3" x2="10" y2="14" stroke="#5C7A48" stroke-width="1"/>
+    <text x="0" y="40" class="nombre" text-anchor="middle">BERRO</text>
+    <text x="0" y="52" class="ts" text-anchor="middle">⚠ agua limpia o COCER</text>
+  </g>
+
+  <!-- nota sierra -->
+  <rect x="400" y="540" width="305" height="95" fill="#FBF7EA" stroke="#5C6770" stroke-width="1.5"/>
+  <text x="552" y="560" class="h" text-anchor="middle" fill="#5C6770">REGLA SIERRA</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="410" y="580">▸ Papa con piel VERDE = solanina, descartar</text>
+    <text x="410" y="595">▸ Berro de agua contaminada = fasciola hepática</text>
+    <text x="410" y="610">▸ Cebadilla y trébol silvestres pueden ser amargos</text>
+    <text x="410" y="625">▸ Cocción ANULA muchos antinutrientes</text>
+  </g>
+
+  <!-- AMAZONÍA -->
+  <rect x="730" y="160" width="330" height="490" fill="url(#amaz10)" stroke="#0E5C2E" stroke-width="2.5"/>
+  <rect x="730" y="160" width="330" height="36" fill="#1E8449"/>
+  <text x="895" y="184" class="ttile" text-anchor="middle">🌳 AMAZONÍA</text>
+
+  <!-- yuca -->
+  <g transform="translate(810,260)">
+    <line x1="0" y1="20" x2="0" y2="-30" stroke="#5C7A48" stroke-width="3"/>
+    <!-- hojas palmadas -->
+    <g stroke="#1E8449" stroke-width="1.5" fill="#7CA86A">
+      <ellipse cx="-15" cy="-25" rx="4" ry="9" transform="rotate(-30 -15 -25)"/>
+      <ellipse cx="-5" cy="-30" rx="4" ry="10" transform="rotate(-10 -5 -30)"/>
+      <ellipse cx="5" cy="-30" rx="4" ry="10" transform="rotate(10 5 -30)"/>
+      <ellipse cx="15" cy="-25" rx="4" ry="9" transform="rotate(30 15 -25)"/>
+    </g>
+    <!-- raíz tubérculo -->
+    <line x1="-15" y1="20" x2="-25" y2="40" stroke="#5C3317" stroke-width="1" stroke-dasharray="3,2"/>
+    <ellipse cx="-5" cy="35" rx="8" ry="18" fill="#A89070" stroke="#7E5109" stroke-width="1.5" transform="rotate(20 -5 35)"/>
+    <ellipse cx="10" cy="40" rx="6" ry="15" fill="#A89070" stroke="#7E5109" stroke-width="1.5" transform="rotate(-15 10 40)"/>
+    <!-- símbolo procesamiento ⚙ -->
+    <circle cx="22" cy="-15" r="9" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+    <text x="22" y="-11" font-size="11" text-anchor="middle" font-weight="bold" fill="#B83227">⚙</text>
+    <text x="0" y="68" class="nombre" text-anchor="middle">YUCA</text>
+    <text x="0" y="80" class="ts" text-anchor="middle">⚠ pelar · rallar · exprimir · cocer</text>
+  </g>
+
+  <!-- morete -->
+  <g transform="translate(980,260)">
+    <line x1="0" y1="0" x2="0" y2="-30" stroke="#5C3317" stroke-width="3"/>
+    <!-- hojas palmera -->
+    <path d="M0 -28 Q-25 -35 -32 -25" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <path d="M0 -28 Q25 -35 32 -25" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <path d="M0 -28 Q-12 -45 -8 -52" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <path d="M0 -28 Q12 -45 8 -52" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <!-- racimo de frutos -->
+    <g fill="#B83227" stroke="#7A1F17" stroke-width="0.6">
+      <circle cx="-5" cy="0" r="3"/>
+      <circle cx="0" cy="-2" r="3"/>
+      <circle cx="5" cy="0" r="3"/>
+      <circle cx="-3" cy="4" r="3"/>
+      <circle cx="3" cy="4" r="3"/>
+      <circle cx="0" cy="7" r="3"/>
+    </g>
+    <text x="0" y="22" class="nombre" text-anchor="middle">MORETE</text>
+    <text x="0" y="34" class="ts" text-anchor="middle">fruto maduro · pulpa</text>
+  </g>
+
+  <!-- guaba -->
+  <g transform="translate(810,420)">
+    <line x1="0" y1="-5" x2="0" y2="-30" stroke="#5C3317" stroke-width="2"/>
+    <ellipse cx="-15" cy="-25" rx="8" ry="4" fill="#1E8449" transform="rotate(-20 -15 -25)"/>
+    <ellipse cx="15" cy="-25" rx="8" ry="4" fill="#5C7A48" transform="rotate(20 15 -25)"/>
+    <!-- vaina larga -->
+    <path d="M-25 0 Q-15 -3 0 0 Q15 3 25 0 Q25 8 0 8 Q-25 8 -25 0 Z" fill="#5C7A48" stroke="#0E5C2E" stroke-width="1.5"/>
+    <text x="0" y="22" class="nombre" text-anchor="middle">GUABA</text>
+    <text x="0" y="34" class="ts" text-anchor="middle">pulpa blanca dentro</text>
+  </g>
+
+  <!-- chonta -->
+  <g transform="translate(980,420)">
+    <line x1="0" y1="0" x2="0" y2="-30" stroke="#5C3317" stroke-width="3"/>
+    <!-- espinas tronco -->
+    <line x1="0" y1="-12" x2="-4" y2="-12" stroke="#2C1A09" stroke-width="0.8"/>
+    <line x1="0" y1="-20" x2="4" y2="-20" stroke="#2C1A09" stroke-width="0.8"/>
+    <path d="M0 -28 Q-22 -38 -28 -28" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <path d="M0 -28 Q22 -38 28 -28" stroke="#1E8449" stroke-width="2" fill="none"/>
+    <!-- racimo naranja -->
+    <g fill="#E67E22" stroke="#B9770E" stroke-width="0.6">
+      <circle cx="-4" cy="0" r="3"/>
+      <circle cx="2" cy="-2" r="3"/>
+      <circle cx="6" cy="2" r="3"/>
+      <circle cx="-2" cy="5" r="3"/>
+      <circle cx="4" cy="6" r="3"/>
+    </g>
+    <text x="0" y="22" class="nombre" text-anchor="middle">CHONTA</text>
+    <text x="0" y="34" class="ts" text-anchor="middle">cocer fruto · pulpa</text>
+  </g>
+
+  <!-- nota amazonía -->
+  <rect x="745" y="540" width="305" height="95" fill="#FBF7EA" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="895" y="560" class="h" text-anchor="middle" fill="#1E8449">REGLA AMAZONÍA</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="755" y="580">▸ YUCA AMARGA = cianuro · proceso obligatorio</text>
+    <text x="755" y="595">▸ Variedad dulce de yuca: solo cocer bien</text>
+    <text x="755" y="610">▸ Frutos de palma: muchos comestibles, otros no</text>
+    <text x="755" y="625">▸ Hongos: NUNCA sin guía local experto</text>
+  </g>
+
+  <!-- banda inferior -->
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">CONFIRMAR ESPECIE · CONFIRMAR PARTE COMESTIBLE · CONFIRMAR PREPARACIÓN · ANTE DUDA, NO COMER</text>
+</svg>

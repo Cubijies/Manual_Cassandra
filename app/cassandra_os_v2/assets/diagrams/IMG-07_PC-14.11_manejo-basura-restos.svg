@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:14px;font-weight:bold;fill:#fff}
+    </style>
+    <pattern id="suelo7" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#D9CFB4"/>
+      <circle cx="5" cy="5" r="1" fill="#A89070"/>
+      <circle cx="14" cy="14" r="1.2" fill="#A89070"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">MANEJO SEGURO DE BASURA Y RESTOS DE COMIDA</text>
+  <text x="40" y="74" class="subtit">PC-14.11 · IMG-07 · 🔴 VITAL · separar antes de noche · alejar del refugio y del agua tratada</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- panel ✓ (cenital) -->
+  <rect x="40" y="100" width="540" height="540" fill="url(#suelo7)" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="540" height="32" fill="#1E8449"/>
+  <text x="310" y="121" class="ttile" text-anchor="middle">✓ CIERRE HIGIÉNICO ANTES DEL ATARDECER</text>
+
+  <!-- REFUGIO -->
+  <g transform="translate(100,170)">
+    <polygon points="0,30 40,0 80,30" fill="#7E5109" stroke="#5C3317" stroke-width="2"/>
+    <rect x="8" y="30" width="64" height="50" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <text x="40" y="98" class="t" text-anchor="middle" font-weight="bold">REFUGIO</text>
+  </g>
+
+  <!-- COCINA (con comida elevada y tapada) -->
+  <g transform="translate(230,200)">
+    <!-- mesa cocina -->
+    <rect x="0" y="20" width="100" height="10" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <line x1="10" y1="30" x2="10" y2="60" stroke="#5C3317" stroke-width="3"/>
+    <line x1="90" y1="30" x2="90" y2="60" stroke="#5C3317" stroke-width="3"/>
+    <!-- comida tapada -->
+    <rect x="15" y="0" width="30" height="20" fill="#5DADE2" stroke="#2874A6" stroke-width="1.5"/>
+    <rect x="11" y="-8" width="38" height="10" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="55" y="-2" width="35" height="22" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="50" y="-10" width="45" height="10" fill="#5C3317" stroke="#2C1A09" stroke-width="1.5"/>
+    <text x="50" y="76" class="t" text-anchor="middle" font-weight="bold">COCINA</text>
+    <text x="50" y="89" class="ts" text-anchor="middle">comida tapada + elevada</text>
+    <circle cx="105" cy="-15" r="9" fill="#1E8449"/>
+    <text x="105" y="-11" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- ÁREA DE LAVADO (lejos del agua tratada) -->
+  <g transform="translate(380,180)">
+    <ellipse cx="0" cy="20" rx="40" ry="10" fill="#A9D8E8" stroke="#2874A6" stroke-width="1.5"/>
+    <ellipse cx="-12" cy="18" rx="8" ry="3" fill="#5DADE2"/>
+    <text x="0" y="50" class="t" text-anchor="middle" font-weight="bold">LAVADO</text>
+    <text x="0" y="62" class="ts" text-anchor="middle">utensilios raspados</text>
+    <text x="0" y="74" class="ts" text-anchor="middle">primero</text>
+  </g>
+
+  <!-- AGUA TRATADA (separada del lavado) -->
+  <g transform="translate(490,210)">
+    <path d="M0 0 L0 40 Q0 50 8 50 L32 50 Q40 50 40 40 L40 0 Z" fill="#5DADE2" stroke="#2874A6" stroke-width="1.5"/>
+    <rect x="-4" y="-8" width="48" height="10" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="20" y="22" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">H₂O</text>
+    <text x="20" y="70" class="ts" text-anchor="middle" font-weight="bold">tratada</text>
+    <text x="20" y="82" class="ts" text-anchor="middle">tapada</text>
+  </g>
+
+  <!-- distancia lavado ↔ agua -->
+  <line x1="420" y1="220" x2="490" y2="220" stroke="#B9770E" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="455" y="215" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">≥ 3 m</text>
+
+  <!-- ZONA DE BASURA (4 recipientes separados, lejos) -->
+  <g transform="translate(80,420)">
+    <text x="190" y="-10" class="h" text-anchor="middle" fill="#5C3317">ZONA DE RESIDUOS · ≥ 10 m del refugio</text>
+
+    <!-- ORGÁNICA -->
+    <g transform="translate(0,0)">
+      <path d="M0 0 L60 0 L55 60 L5 60 Z" fill="#7E5109" stroke="#5C3317" stroke-width="2"/>
+      <ellipse cx="30" cy="3" rx="28" ry="4" fill="#5C3317"/>
+      <rect x="-2" y="-12" width="64" height="10" fill="#5C3317" stroke="#2C1A09" stroke-width="1.5"/>
+      <ellipse cx="20" cy="-3" rx="6" ry="2" fill="#A8C99B"/>
+      <ellipse cx="40" cy="-3" rx="5" ry="2" fill="#7E5109"/>
+      <text x="30" y="80" class="ts" text-anchor="middle" font-weight="bold">ORGÁNICA</text>
+      <text x="30" y="93" class="ts" text-anchor="middle">enterrar</text>
+    </g>
+
+    <!-- SANITARIA -->
+    <g transform="translate(95,0)">
+      <path d="M0 0 L60 0 L55 60 L5 60 Z" fill="#B83227" stroke="#7A1F17" stroke-width="2"/>
+      <ellipse cx="30" cy="3" rx="28" ry="4" fill="#7A1F17"/>
+      <rect x="-2" y="-12" width="64" height="10" fill="#7A1F17" stroke="#400" stroke-width="1.5"/>
+      <text x="30" y="80" class="ts" text-anchor="middle" font-weight="bold">SANITARIA</text>
+      <text x="30" y="93" class="ts" text-anchor="middle">quemar / enterrar profundo</text>
+    </g>
+
+    <!-- REUTILIZABLE -->
+    <g transform="translate(190,0)">
+      <path d="M0 0 L60 0 L55 60 L5 60 Z" fill="#1E8449" stroke="#0E5C2E" stroke-width="2"/>
+      <ellipse cx="30" cy="3" rx="28" ry="4" fill="#0E5C2E"/>
+      <rect x="-2" y="-12" width="64" height="10" fill="#0E5C2E" stroke="#063" stroke-width="1.5"/>
+      <text x="30" y="80" class="ts" text-anchor="middle" font-weight="bold">REUTILIZABLE</text>
+      <text x="30" y="93" class="ts" text-anchor="middle">limpiar y guardar</text>
+    </g>
+
+    <!-- PELIGROSA -->
+    <g transform="translate(285,0)">
+      <path d="M0 0 L60 0 L55 60 L5 60 Z" fill="#2C3338" stroke="#000" stroke-width="2"/>
+      <ellipse cx="30" cy="3" rx="28" ry="4" fill="#000"/>
+      <rect x="-2" y="-12" width="64" height="10" fill="#000" stroke="#000" stroke-width="1.5"/>
+      <text x="30" y="32" font-size="22" fill="#F4D03F" text-anchor="middle" font-weight="bold">☠</text>
+      <text x="30" y="80" class="ts" text-anchor="middle" font-weight="bold">PELIGROSA</text>
+      <text x="30" y="93" class="ts" text-anchor="middle">aislada + marcada</text>
+    </g>
+  </g>
+
+  <!-- letrina -->
+  <g transform="translate(470,440)">
+    <rect x="0" y="20" width="60" height="60" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <polygon points="-4,20 30,0 64,20" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="22" y="50" width="16" height="22" fill="#5C3317"/>
+    <text x="30" y="98" class="t" text-anchor="middle" font-weight="bold">LETRINA</text>
+    <text x="30" y="110" class="ts" text-anchor="middle">≥ 15 m del agua</text>
+  </g>
+
+  <!-- distancia refugio↔basura -->
+  <line x1="180" y1="280" x2="180" y2="410" stroke="#5C7A48" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="195" y="350" class="ts" font-weight="bold" fill="#5C7A48">≥ 10 m</text>
+
+  <!-- panel ✕ -->
+  <rect x="600" y="100" width="240" height="540" fill="#FBEFEA" stroke="#B83227" stroke-width="2"/>
+  <rect x="600" y="100" width="240" height="32" fill="#B83227"/>
+  <text x="720" y="121" class="ttile" text-anchor="middle">✕ RESIDUOS EN EL REFUGIO</text>
+
+  <!-- refugio con basura adentro -->
+  <g transform="translate(630,170)">
+    <polygon points="-10,40 90,40 50,-10" fill="#7E5109" stroke="#5C3317" stroke-width="2"/>
+    <rect x="-10" y="40" width="180" height="180" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <line x1="-10" y1="40" x2="170" y2="40" stroke="#5C3317" stroke-width="2"/>
+    <!-- residuos dentro -->
+    <ellipse cx="20" cy="160" rx="20" ry="8" fill="#7E5109" stroke="#5C3317" stroke-width="1"/>
+    <ellipse cx="80" cy="180" rx="22" ry="8" fill="#5C3317" stroke="#2C1A09" stroke-width="1"/>
+    <!-- cáscaras / espinas -->
+    <line x1="40" y1="155" x2="48" y2="148" stroke="#5C3317" stroke-width="1"/>
+    <line x1="44" y1="153" x2="52" y2="146" stroke="#5C3317" stroke-width="1"/>
+    <ellipse cx="120" cy="160" rx="14" ry="5" fill="#A89070" stroke="#5C3317" stroke-width="1"/>
+    <!-- moscas -->
+    <text x="30" y="130" font-size="11" fill="#2C3338">✱</text>
+    <text x="60" y="120" font-size="11" fill="#2C3338">✱</text>
+    <text x="100" y="130" font-size="11" fill="#2C3338">✱</text>
+    <text x="130" y="125" font-size="11" fill="#2C3338">✱</text>
+    <!-- roedor -->
+    <g transform="translate(140,200)">
+      <ellipse cx="0" cy="0" rx="12" ry="6" fill="#5C3317"/>
+      <ellipse cx="-10" cy="-2" rx="5" ry="4" fill="#5C3317"/>
+      <circle cx="-13" cy="-3" r="1" fill="#fff"/>
+      <line x1="10" y1="0" x2="22" y2="6" stroke="#5C3317" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- X grande -->
+  <line x1="610" y1="160" x2="830" y2="395" stroke="#B83227" stroke-width="5" opacity="0.5"/>
+  <line x1="830" y1="160" x2="610" y2="395" stroke="#B83227" stroke-width="5" opacity="0.5"/>
+
+  <rect x="615" y="420" width="210" height="210" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="720" y="442" class="h" text-anchor="middle" fill="#B83227">QUÉ ATRAES</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="625" y="465">✕ Moscas (cólera, salmonella)</text>
+    <text x="625" y="482">✕ Roedores (leptospirosis)</text>
+    <text x="625" y="499">✕ Hormigas legionarias</text>
+    <text x="625" y="516">✕ Cucarachas + bacterias</text>
+    <text x="625" y="533">✕ Aves carroñeras</text>
+    <text x="625" y="550">✕ Olores que delatan tu</text>
+    <text x="625" y="564">  posición ante depredadores</text>
+    <text x="625" y="585" font-weight="bold" fill="#B83227">RESULTADO:</text>
+    <text x="625" y="602">▸ Diarrea en 24-48h</text>
+    <text x="625" y="619">▸ Picaduras infectadas</text>
+  </g>
+
+  <!-- panel derecho -->
+  <rect x="860" y="100" width="200" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="860" y="100" width="200" height="30" fill="#2C3338"/>
+  <text x="960" y="120" class="lbl" text-anchor="middle" font-size="12">4 CATEGORÍAS</text>
+
+  <g transform="translate(875,150)">
+    <rect x="0" y="0" width="20" height="20" fill="#7E5109"/>
+    <text x="30" y="14" class="h">ORGÁNICA</text>
+    <text x="30" y="30" class="ts">cáscaras, restos comida</text>
+    <text x="30" y="44" class="ts">→ enterrar &gt; 30 cm</text>
+  </g>
+  <g transform="translate(875,210)">
+    <rect x="0" y="0" width="20" height="20" fill="#B83227"/>
+    <text x="30" y="14" class="h">SANITARIA</text>
+    <text x="30" y="30" class="ts">papel higiénico, gasas,</text>
+    <text x="30" y="44" class="ts">compresas → quemar</text>
+  </g>
+  <g transform="translate(875,270)">
+    <rect x="0" y="0" width="20" height="20" fill="#1E8449"/>
+    <text x="30" y="14" class="h">REUTILIZABLE</text>
+    <text x="30" y="30" class="ts">latas, frascos, telas</text>
+    <text x="30" y="44" class="ts">→ limpiar y guardar</text>
+  </g>
+  <g transform="translate(875,330)">
+    <rect x="0" y="0" width="20" height="20" fill="#2C3338"/>
+    <text x="30" y="14" class="h">PELIGROSA</text>
+    <text x="30" y="30" class="ts">pilas, químicos, vidrio,</text>
+    <text x="30" y="44" class="ts">agujas → aislada, lejos</text>
+  </g>
+
+  <rect x="875" y="400" width="170" height="230" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="960" y="422" class="h" text-anchor="middle" fill="#1E8449">ORDEN DE CIERRE</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="885" y="448">1. Raspar utensilios</text>
+    <text x="885" y="464">2. Restos → orgánica</text>
+    <text x="885" y="480">3. Lavar (lejos del agua</text>
+    <text x="885" y="492">   tratada)</text>
+    <text x="885" y="508">4. Elevar y tapar comida</text>
+    <text x="885" y="524">5. Cerrar todas las tapas</text>
+    <text x="885" y="540">6. Caminar el perímetro</text>
+    <text x="885" y="556">7. Verificar fuego</text>
+    <text x="885" y="572">8. Apagar luz exterior</text>
+    <text x="885" y="595" font-weight="bold" fill="#1E8449">ANTES DEL ATARDECER</text>
+    <text x="885" y="615" class="ts">(no en oscuridad: olvidos)</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">CERRAR ANTES DEL ATARDECER · BASURA LEJOS · COMIDA ELEVADA · NO MEZCLAR RESIDUOS · ALEJADO DEL AGUA</text>
+</svg>

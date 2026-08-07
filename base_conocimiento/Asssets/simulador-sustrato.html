@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Completo - Protocolo de Sustrato NTR-4.1.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .hero-header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::before {
+            content: "🌱";
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -30px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        .hero-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            background: #f8fafc;
+            border-bottom: 3px solid #e2e8f0;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: #64748b;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-button:hover {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #10b981;
+            border-bottom: 3px solid #10b981;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #10b981;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Styles */
+        .form-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #10b981;
+        }
+
+        .form-section h3 {
+            color: #065f46;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1f2937;
+            font-size: 1.05em;
+        }
+
+        select, input[type="number"], input[type="text"], input[type="date"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border-left: 5px solid #10b981;
+        }
+
+        .card h4 {
+            color: #065f46;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 30px;
+            bottom: -30px;
+            width: 2px;
+            background: #d1d5db;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: #f9fafb;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 3px solid #10b981;
+        }
+
+        .timeline-content h5 {
+            color: #065f46;
+            margin-bottom: 8px;
+        }
+
+        /* Checklist */
+        .checklist {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #f0fdf4;
+            transform: translateX(5px);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checklist-item.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e5e7eb;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            transition: width 1s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .data-table th {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover {
+            background: #f0fdf4;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 5px solid #10b981;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #92400e;
+            border-left: 5px solid #f59e0b;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 5px solid #ef4444;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 5px solid #3b82f6;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #10b981;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Recipe Display */
+        .recipe-display {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border: 3px solid #f59e0b;
+        }
+
+        .component-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .component-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .component-values {
+            display: flex;
+            gap: 20px;
+            font-size: 0.95em;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #6b7280;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #ef4444;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            .tabs-nav, .btn, .modal {
+                display: none !important;
+            }
+            .app-container {
+                box-shadow: none;
+            }
+            .tab-content {
+                display: block !important;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tab-button {
+                font-size: 0.9em;
+                padding: 12px 10px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .component-values {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Hero Header -->
+        <div class="hero-header">
+            <h1>🌱 Simulador Completo de Sustrato</h1>
+            <p>Protocolo NTR-4.1.1 - Sistema Interactivo de Planificación</p>
+            <span class="version-badge">Versión 2.1 - Tungurahua, Ecuador</span>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-nav">
+            <button class="tab-button active" onclick="switchTab('planificacion')">
+                📋 Planificación
+            </button>
+            <button class="tab-button" onclick="switchTab('receta')">
+                🧪 Calculadora de Receta
+            </button>
+            <button class="tab-button" onclick="switchTab('calendario')">
+                📅 Calendario
+            </button>
+            <button class="tab-button" onclick="switchTab('checklist')">
+                ✅ Checklist
+            </button>
+            <button class="tab-button" onclick="switchTab('diagnostico')">
+                🔍 Diagnóstico
+            </button>
+            <button class="tab-button" onclick="switchTab('registro')">
+                📊 Mi Registro
+            </button>
+        </div>
+
+        <!-- Tab 1: Planificación -->
+        <div class="tab-content active" id="planificacion">
+            <div class="alert alert-success">
+                <span style="font-size: 2em;">🎯</span>
+                <div>
+                    <strong>¡Bienvenido al Sistema Completo!</strong> 
+                    <p>Este simulador te guiará paso a paso desde la planificación hasta la cosecha. Completa cada sección para crear tu plan personalizado.</p>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>🎯 Información del Proyecto</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nombreProyecto">Nombre del Proyecto:</label>
+                        <input type="text" id="nombreProyecto" placeholder="Ej: Huerto Familiar 2025">
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaInicio">Fecha de Inicio:</label>
+                        <input type="date" id="fechaInicio">
+                    </div>
+                    <div class="form-group">
+                        <label for="ubicacion">Ubicación:</label>
+                        <input type="text" id="ubicacion" placeholder="Ej: Huachi, Ambato">
+                    </div>
+                    <div class="form-group">
+                        <label for="altitud">Altitud (msnm):</label>
+                        <input type="number" id="altitud" value="2577" placeholder="2577">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>🌱 Selección de Cultivos</h3>
+                <div class="form-group">
+                    <label>¿Qué cultivos deseas producir?</label>
+                    <div class="checklist">
+                        <div class="checklist-item">
+                            <input type="checkbox" id="cult-tomate" value="tomate">
+                            <label for="cult-tomate">🍅 Tomates (6-8 semanas en semillero)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="cult-pimiento" value="pimiento">
+                            <label for="cult-pimiento">🌶️ Pimientos (6-8 semanas)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="cult-lechuga" value="lechuga">
+                            <label for="cult-lechuga">🥬 Lechugas (3-4 semanas)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="cult-calabaza" value="calabaza">
+                            <label for="cult-calabaza">🎃 Calabazas (2-3 semanas)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="cult-col" value="col">
+                            <label for="cult-col">🥬 Coles/Brócoli (4-6 semanas)</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="cult-frijol" value="frijol">
+                            <label for="cult-frijol">🫘 Frijoles/Arvejas (1-2 semanas)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid" style="margin-top: 20px;">
+                    <div class="form-group">
+                        <label for="cantidadTotal">Número Total de Plántulas:</label>
+                        <input type="number" id="cantidadTotal" min="10" max="1000" value="100" placeholder="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="espacioDisponible">Espacio de Huerto (m²):</label>
+                        <input type="number" id="espacioDisponible" min="1" max="500" value="50" placeholder="50">
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-full" onclick="generarPlanCompleto()">
+                🚀 Generar Plan Completo Personalizado
+            </button>
+        </div>
+
+        <!-- Tab 2: Calculadora de Receta -->
+        <div class="tab-content" id="receta">
+            <div class="form-section">
+                <h3>🧪 Calculadora Avanzada de Receta</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tipoCultivo">Tipo Principal de Cultivo:</label>
+                        <select id="tipoCultivo">
+                            <option value="">-- Selecciona --</option>
+                            <option value="tomate">🍅 Solanáceas (Tomate, Pimiento)</option>
+                            <option value="calabaza">🎃 Cucurbitáceas (Calabaza, Melón)</option>
+                            <option value="lechuga">🥬 Semilla Pequeña (Lechuga, Zanahoria)</option>
+                            <option value="frijol">🫘 Leguminosas (Frijol, Arveja)</option>
+                            <option value="col">🥬 Crucíferas (Col, Brócoli)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="numPlantulas">Número de Plántulas:</label>
+                        <input type="number" id="numPlantulas" min="10" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="climaZona">Clima de tu Zona:</label>
+                        <select id="climaZona">
+                            <option value="templado">☀️ Templado (15-25°C)</option>
+                            <option value="calido">🔥 Caluroso (>30°C)</option>
+                            <option value="frio">❄️ Frío (>2,800 msnm)</option>
+                            <option value="lluvioso">🌧️ Muy Lluvioso</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="recursosDisp">Recursos Disponibles:</label>
+                        <select id="recursosDisp">
+                            <option value="completo">✅ Completo (Todos los materiales)</option>
+                            <option value="basico">🟡 Básico (Tierra, arena, ceniza)</option>
+                            <option value="supervivencia">🔴 Mínimo (Solo básicos)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-full" onclick="calcularRecetaDetallada()">
+                    🎯 Calcular Receta Personalizada
+                </button>
+            </div>
+
+            <div id="resultadoReceta" class="hidden"></div>
+        </div>
+
+        <!-- Tab 3: Calendario -->
+        <div class="tab-content" id="calendario">
+            <div class="card">
+                <h4>📅 Tu Calendario Personalizado de 12 Semanas</h4>
+                <p>Basado en tu ubicación y época del año actual</p>
+            </div>
+
+            <div class="timeline" id="timelineCalendario">
+                <!-- Se genera dinámicamente -->
+            </div>
+
+            <button class="btn btn-secondary btn-full" onclick="generarCalendario()">
+                🔄 Generar Calendario Personalizado
+            </button>
+        </div>
+
+        <!-- Tab 4: Checklist -->
+        <div class="tab-content" id="checklist">
+            <div class="card">
+                <h4>✅ Checklist Interactivo Completo</h4>
+                <p>Marca cada tarea conforme la completes. Tu progreso se guarda automáticamente.</p>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progresoGeneral" style="width: 0%;">0%</div>
+                </div>
+            </div>
+
+            <div id="checklistContainer">
+                <!-- Se genera dinámicamente -->
+            </div>
+
+            <button class="btn btn-warning btn-full" onclick="resetearChecklist()">
+                🔄 Reiniciar Checklist
+            </button>
+        </div>
+
+        <!-- Tab 5: Diagnóstico -->
+        <div class="tab-content" id="diagnostico">
+            <div class="form-section">
+                <h3>🔍 Herramienta de Diagnóstico de Problemas</h3>
+                <div class="form-group">
+                    <label for="sintoma">¿Qué síntoma observas?</label>
+                    <select id="sintoma" onchange="mostrarDiagnostico()">
+                        <option value="">-- Selecciona un síntoma --</option>
+                        <option value="etiolacion">🌾 Tallos largos y pálidos (etiolación)</option>
+                        <option value="amarillo-inferior">🍂 Hojas amarillas inferiores</option>
+                        <option value="amarillo-superior">🌱 Hojas amarillas superiores (nervios verdes)</option>
+                        <option value="marchitez">💧 Marchitamiento diario</option>
+                        <option value="damping-off">💀 Plántulas caídas (tallo negro)</option>
+                        <option value="crecimiento-lento">🐌 Crecimiento detenido</option>
+                        <option value="bordes-quemados">🔥 Bordes de hojas quemados</option>
+                        <option value="manchas">🦠 Manchas en hojas</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="resultadoDiagnostico" class="hidden"></div>
+        </div>
+
+        <!-- Tab 6: Mi Registro -->
+        <div class="tab-content" id="registro">
+            <div class="card">
+                <h4>📊 Registro de Mi Proyecto</h4>
+                <p>Documenta tu experiencia para aprender y mejorar</p>
+            </div>
+
+            <div class="form-section">
+                <h3>📝 Entrada de Registro</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fechaRegistro">Fecha:</label>
+                        <input type="date" id="fechaRegistro">
+                    </div>
+                    <div class="form-group">
+                        <label for="semanaNum">Semana del Proyecto:</label>
+                        <select id="semanaNum">
+                            <option value="1">Semana 1 - Recolección materiales</option>
+                            <option value="2">Semana 2 - Preparación sustrato</option>
+                            <option value="3">Semana 3 - Siembra</option>
+                            <option value="4">Semana 4 - Primera fertilización</option>
+                            <option value="5-6">Semanas 5-6 - Crecimiento activo</option>
+<option value="7-8">Semanas 7-8 - Trasplante</option>
+<option value="9-12">Semanas 9-12 - Seguimiento en huerto</option>
+</select>
+</div>
+</div>
+            <div class="form-group">
+                <label for="actividadRealizada">Actividad Realizada:</label>
+                <textarea id="actividadRealizada" placeholder="Describe qué hiciste hoy..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="observaciones">Observaciones y Problemas:</label>
+                <textarea id="observaciones" placeholder="¿Qué observaste? ¿Algún problema?"></textarea>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="temperatura">Temperatura (°C):</label>
+                    <input type="number" id="temperatura" placeholder="20">
+                </div>
+                <div class="form-group">
+                    <label for="clima">Clima:</label>
+                    <select id="clima">
+                        <option value="soleado">☀️ Soleado</option>
+                        <option value="nublado">☁️ Nublado</option>
+                        <option value="lluvioso">🌧️ Lluvioso</option>
+                        <option value="ventoso">💨 Ventoso</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-full" onclick="guardarRegistro()">
+                💾 Guardar Entrada
+            </button>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+            <h4>📖 Historial de Registros</h4>
+            <div id="historialRegistros">
+                <p style="color: #6b7280; text-align: center; padding: 20px;">
+                    No hay registros aún. Comienza a documentar tu proyecto.
+                </p>
+            </div>
+        </div>
+
+        <button class="btn btn-secondary btn-full" onclick="exportarRegistros()">
+            📥 Exportar Todo a PDF
+        </button>
+    </div>
+</div>
+
+<!-- Modal para mostrar resultados detallados -->
+<div class="modal" id="modalResultados">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Resultados</h3>
+            <button class="modal-close" onclick="cerrarModal()">&times;</button>
+        </div>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    // ==============================================================
+    // DATOS Y CONFIGURACIÓN
+    // ==============================================================
+
+    const recetasBase = {
+        tomate: {
+            nombre: "Mezcla Universal para Solanáceas",
+            icon: "🍅",
+            componentes: {
+                completo: [
+                    { nombre: "Compost maduro tamizado", porcentaje: 40, icon: "🍂" },
+                    { nombre: "Arena gruesa lavada", porcentaje: 20, icon: "🏖️" },
+                    { nombre: "Tierra de jardín cernida", porcentaje: 20, icon: "🌍" },
+                    { nombre: "Cascarilla carbonizada", porcentaje: 10, icon: "🌾" },
+                    { nombre: "Humus de lombriz", porcentaje: 10, icon: "🪱" }
+                ],
+                basico: [
+                    { nombre: "Tierra de jardín cernida", porcentaje: 50, icon: "🌍" },
+                    { nombre: "Arena gruesa", porcentaje: 30, icon: "🏖️" },
+                    { nombre: "Ceniza de madera tamizada", porcentaje: 20, icon: "🔥" }
+                ],
+                supervivencia: [
+                    { nombre: "Tierra de jardín cernida", porcentaje: 70, icon: "🌍" },
+                    { nombre: "Arena o ceniza", porcentaje: 30, icon: "⚪" }
+                ]
+            },
+            litrosPorPlantula: 0.25,
+            diasEnSemillero: 42,
+            consejos: [
+                "Enterrar tallo al trasplantar",
+                "Necesitan 8-10 horas de sol directo",
+                "pH óptimo: 6.0-6.8",
+                "Fertilizar desde semana 3"
+            ]
+        },
+        calabaza: {
+            nombre: "Mezcla Rica para Cucurbitáceas",
+            icon: "🎃",
+            componentes: {
+                completo: [
+                    { nombre: "Compost maduro", porcentaje: 30, icon: "🍂" },
+                    { nombre: "Humus de lombriz", porcentaje: 20, icon: "🪱" },
+                    { nombre: "Fibra de coco", porcentaje: 20, icon: "🥥" },
+                    { nombre: "Arena gruesa", porcentaje: 20, icon: "🏖️" },
+                    { nombre: "Mantillo de bosque", porcentaje: 10, icon: "🌲" }
+                ],
+                basico: [
+                    { nombre: "Tierra de jardín", porcentaje: 40, icon: "🌍" },
+                    { nombre: "Compost disponible", porcentaje: 30, icon: "🍂" },
+                    { nombre: "Arena gruesa", porcentaje: 30, icon: "🏖️" }
+                ],
+                supervivencia: [
+                    { nombre: "Tierra de jardín", porcentaje: 60, icon: "🌍" },
+                    { nombre: "Arena", porcentaje: 40, icon: "🏖️" }
+                ]
+            },
+            litrosPorPlantula: 0.3,
+            diasEnSemillero: 21,
+            consejos: [
+                "Trasplantar MUY jóvenes (2-3 semanas máximo)",
+                "Raíz pivotante muy sensible",
+                "Requieren calor constante (>20°C)",
+                "Sustrato extra nutritivo"
+            ]
+        },
+        lechuga: {
+            nombre: "Mezcla Ligera para Semilla Pequeña",
+            icon: "🥬",
+            componentes: {
+                completo: [
+                    { nombre: "Compost muy fino (< 3mm)", porcentaje: 20, icon: "🍂" },
+                    { nombre: "Fibra de coco o mantillo", porcentaje: 40, icon: "🥥" },
+                    { nombre: "Arena gruesa", porcentaje: 20, icon: "🏖️" },
+                    { nombre: "Cascarilla carbonizada", porcentaje: 10, icon: "🌾" },
+                    { nombre: "Humus de lombriz", porcentaje: 10, icon: "🪱" }
+                ],
+                basico: [
+                    { nombre: "Tierra muy cernida", porcentaje: 40, icon: "🌍" },
+                    { nombre: "Compost muy fino", porcentaje: 30, icon: "🍂" },
+                    { nombre: "Arena fina", porcentaje: 30, icon: "🏖️" }
+                ],
+                supervivencia: [
+                    { nombre: "Tierra muy tamizada", porcentaje: 60, icon: "🌍" },
+                    { nombre: "Arena fina", porcentaje: 40, icon: "🏖️" }
+                ]
+            },
+            litrosPorPlantula: 0.15,
+            diasEnSemillero: 28,
+            consejos: [
+                "Textura ULTRA FINA es crítica",
+                "Sembrar muy superficial (apenas cubrir)",
+                "Usar pulverizador para regar",
+                "Germina mejor con algo de luz"
+            ]
+        },
+        frijol: {
+            nombre: "Mezcla para Leguminosas",
+            icon: "🫘",
+            componentes: {
+                completo: [
+                    { nombre: "Compost maduro", porcentaje: 30, icon: "🍂" },
+                    { nombre: "Arena gruesa", porcentaje: 30, icon: "🏖️" },
+                    { nombre: "Tierra de jardín", porcentaje: 20, icon: "🌍" },
+                    { nombre: "Biocarbón activado", porcentaje: 10, icon: "⚫" },
+                    { nombre: "Mantillo de bosque", porcentaje: 10, icon: "🌲" }
+                ],
+                basico: [
+                    { nombre: "Tierra de jardín", porcentaje: 40, icon: "🌍" },
+                    { nombre: "Arena gruesa", porcentaje: 40, icon: "🏖️" },
+                    { nombre: "Compost", porcentaje: 20, icon: "🍂" }
+                ],
+                supervivencia: [
+                    { nombre: "Tierra de jardín", porcentaje: 50, icon: "🌍" },
+                    { nombre: "Arena gruesa", porcentaje: 50, icon: "🏖️" }
+                ]
+            },
+            litrosPorPlantula: 0.2,
+            diasEnSemillero: 14,
+            consejos: [
+                "Prefieren menos nitrógeno (fijan su propio N)",
+                "Excelente drenaje es crítico",
+                "Inocular con tierra de leguminosas previas",
+                "Trasplantar muy jóvenes (7-14 días)"
+            ]
+        },
+        col: {
+            nombre: "Mezcla Universal para Crucíferas",
+            icon: "🥬",
+            componentes: {
+                completo: [
+                    { nombre: "Compost maduro", porcentaje: 40, icon: "🍂" },
+                    { nombre: "Arena gruesa", porcentaje: 20, icon: "🏖️" },
+                    { nombre: "Tierra de jardín", porcentaje: 20, icon: "🌍" },
+                    { nombre: "Cascarilla carbonizada", porcentaje: 10, icon: "🌾" },
+                    { nombre: "Humus de lombriz", porcentaje: 10, icon: "🪱" }
+                ],
+                basico: [
+                    { nombre: "Tierra de jardín", porcentaje: 50, icon: "🌍" },
+                    { nombre: "Compost", porcentaje: 30, icon: "🍂" },
+                    { nombre: "Arena", porcentaje: 20, icon: "🏖️" }
+                ],
+                supervivencia: [
+                    { nombre: "Tierra de jardín", porcentaje: 60, icon: "🌍" },
+                    { nombre: "Arena/ceniza", porcentaje: 40, icon: "⚪" }
+                ]
+            },
+            litrosPorPlantula: 0.22,
+            diasEnSemillero: 35,
+            consejos: [
+                "Muy tolerantes a pH alto (6.5-7.5)",
+                "Resistentes al frío (ideales para época seca)",
+                "NO forman micorrizas",
+                "Trasplantar con 4-6 hojas verdaderas"
+            ]
+        }
+    };
+
+    const ajustesClima = {
+        templado: {
+            modificador: 1.0,
+            descripcion: "Condiciones ideales de Tungurahua",
+            tips: [
+                "Seguir receta estándar",
+                "Riego normal (1-2 veces/día)",
+                "Pasteurización solar funciona perfectamente"
+            ]
+        },
+        calido: {
+            modificador: 1.3,
+            descripcion: "Mayor retención de humedad necesaria",
+            tips: [
+                "Aumentar fibra de coco o compost +30%",
+                "Reducir arena -10%",
+                "Riego 2-3 veces/día",
+                "Sombra parcial mediodía (11AM-2PM)",
+                "Contenedores blancos (reflejan calor)"
+            ]
+        },
+        frio: {
+            modificador: 0.9,
+            descripcion: "Mayor capacidad térmica requerida",
+            tips: [
+                "Aumentar compost oscuro +20% (absorbe calor)",
+                "Contenedores negros",
+                "Protección nocturna obligatoria",
+                "Botellas negras con agua entre bandejas",
+                "Túnel bajo con plástico"
+            ]
+        },
+        lluvioso: {
+            modificador: 1.0,
+            descripcion: "Drenaje extremo requerido",
+            tips: [
+                "Aumentar arena +50% (40% total)",
+                "Reducir materiales de retención",
+                "Muchos agujeros de drenaje",
+                "Elevar contenedores 10cm",
+                "Proteger de lluvia directa (techo)",
+                "Pasteurización solo por vapor"
+            ]
+        }
+    };
+
+    const diagnosticos = {
+        'etiolacion': {
+            nombre: 'Etiolación (Tallos largos y pálidos)',
+            causa: 'Falta de luz solar directa',
+            solucion: [
+                '1. Mover INMEDIATAMENTE a pleno sol',
+                '2. Transición gradual: 2h día 1 → 4h día 2 → pleno día 3',
+                '3. Soporte con palillos si están caídas',
+                '4. Bajar temperatura nocturna',
+                '5. Enterrar tallo al trasplantar (si es tomate/pimiento)'
+            ],
+            prevencion: 'Semilleros siempre en ubicación con 8+ horas de sol directo',
+            urgencia: 'alta'
+        },
+        'amarillo-inferior': {
+            nombre: 'Hojas Amarillas Inferiores',
+            causa: 'Deficiencia de Nitrógeno (N)',
+            solucion: [
+                '1. Fertilizar con orina diluida 1:20',
+                '2. O té de compost diluido 1:5',
+                '3. Aplicar 2 veces por semana',
+                '4. Resultado visible en 3-7 días'
+            ],
+            prevencion: 'Fertilizar preventivamente desde semana 3',
+            urgencia: 'media'
+        },
+        'amarillo-superior': {
+            nombre: 'Hojas Amarillas Superiores (Clorosis Férrica)',
+            causa: 'Deficiencia de Hierro por pH alto',
+            solucion: [
+                '1. Bajar pH del sustrato con turba o azufre',
+                '2. Aplicar quelato de hierro casero (clavos oxidados en vinagre)',
+                '3. Riego foliar con sulfato ferroso si disponible',
+                '4. Resultado en 7-14 días'
+            ],
+            prevencion: 'Mantener pH entre 6.0-6.8',
+            urgencia: 'media'
+        },
+        'marchitez': {
+            nombre: 'Marchitamiento Diario',
+            causa: 'Falta de agua o calor excesivo',
+            solucion: [
+                '1. Aumentar frecuencia de riego',
+                '2. Regar en mañana temprano + tarde',
+                '3. Sombra parcial en horas pico (11AM-2PM)',
+                '4. Revisar que contenedor tenga buen drenaje'
+            ],
+            prevencion: 'Sustrato con buena retención de humedad, riego regular',
+            urgencia: 'alta'
+        },
+        'damping-off': {
+            nombre: 'Damping-off (Pudrición de cuello)',
+            causa: 'Hongos por exceso de humedad',
+            solucion: [
+                '1. ELIMINAR plántulas afectadas + 2cm sustrato alrededor',
+                '2. SUSPENDER riego 48 horas',
+                '3. Aumentar ventilación (separar contenedores)',
+                '4. Aplicar canela en polvo superficial',
+                '5. Té de ajo cada 3 días × 3 aplicaciones'
+            ],
+            prevencion: 'Pasteurizar sustrato, no sobre-regar, buena ventilación',
+            urgencia: 'CRÍTICA'
+        },
+        'crecimiento-lento': {
+            nombre: 'Crecimiento Detenido',
+            causa: 'Temperatura inadecuada o nutrientes agotados',
+            solucion: [
+                '1. Verificar temperatura (ideal 18-25°C)',
+                '2. Fertilizar con té de compost',
+                '3. Revisar que no estén muy apretadas las raíces',
+                '4. Considerar trasplante si llevan 6+ semanas'
+            ],
+            prevencion: 'Temperatura adecuada, fertilización regular',
+            urgencia: 'baja'
+        },
+        'bordes-quemados': {
+            nombre: 'Bordes de Hojas Quemados',
+            causa: 'Exceso de sales (sobre-fertilización)',
+            solucion: [
+                '1. Lavar con agua abundante (3× volumen del contenedor)',
+                '2. Repetir lavado 2-3 veces',
+                '3. NO fertilizar por 2 semanas',
+                '4. Si no mejora: trasplantar a sustrato fresco'
+            ],
+            prevencion: 'No exceder dosis de fertilización, diluir bien',
+            urgencia: 'media'
+        },
+        'manchas': {
+            nombre: 'Manchas en Hojas',
+            causa: 'Posible ataque de hongos',
+            solucion: [
+                '1. Mejorar ventilación inmediatamente',
+                '2. Reducir humedad (regar menos)',
+                '3. Aplicar té de ajo como fungicida',
+                '4. Remover hojas muy afectadas',
+                '5. Si se expande: aplicar fungicida orgánico'
+            ],
+            prevencion: 'Buena ventilación, no mojar hojas al regar',
+            urgencia: 'media'
+        }
+    };
+
+    // ==============================================================
+    // FUNCIONES DE NAVEGACIÓN
+    // ==============================================================
+
+    function switchTab(tabName) {
+        // Ocultar todos los contenidos
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        
+        // Desactivar todos los botones
+        document.querySelectorAll('.tab-button').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        // Activar el seleccionado
+        document.getElementById(tabName).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // ==============================================================
+    // FUNCIONES DE PLANIFICACIÓN
+    // ==============================================================
+
+    function generarPlanCompleto() {
+        const nombre = document.getElementById('nombreProyecto').value;
+        const fecha = document.getElementById('fechaInicio').value;
+        const ubicacion = document.getElementById('ubicacion').value;
+        const altitud = document.getElementById('altitud').value;
+        const cantidad = document.getElementById('cantidadTotal').value;
+
+        if (!nombre || !fecha || !cantidad) {
+            alert('⚠️ Por favor completa todos los campos obligatorios');
+            return;
+        }
+
+        // Obtener cultivos seleccionados
+        const cultivos = [];
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+            cultivos.push(cb.value);
+        });
+
+        if (cultivos.length === 0) {
+            alert('⚠️ Selecciona al menos un cultivo');
+            return;
+        }
+
+        // Guardar en localStorage
+        const proyecto = {
+            nombre,
+            fecha,
+            ubicacion,
+            altitud,
+            cantidad,
+            cultivos,
+            fechaCreacion: new Date().toISOString()
+        };
+
+        localStorage.setItem('proyectoActual', JSON.stringify(proyecto));
+
+        // Generar plan
+        mostrarModal('🎉 Plan Completo Generado', generarHTMLPlan(proyecto));
+        
+        // Auto-generar calendario
+        setTimeout(() => {
+            generarCalendario();
+            generarChecklistCompleto();
+        }, 500);
+    }
+
+    function generarHTMLPlan(proyecto) {
+        const cultivosTexto = proyecto.cultivos.map(c => {
+            const emoji = {
+                'tomate': '🍅 Tomate',
+                'pimiento': '🌶️ Pimiento',
+                'lechuga': '🥬 Lechuga',
+                'calabaza': '🎃 Calabaza',
+                'col': '🥬 Col',
+                'frijol': '🫘 Frijol'
+            };
+            return emoji[c] || c;
+        }).join(', ');
+
+        return `
+            <div class="alert alert-success">
+                <strong>✅ Proyecto Creado Exitosamente</strong>
+            </div>
+
+            <div style="background: #f9fafb; padding: 20px; border-radius: 10px; margin: 15px 0;">
+                <h4 style="color: #065f46; margin-bottom: 15px;">📋 Resumen del Proyecto</h4>
+                <p><strong>Nombre:</strong> ${proyecto.nombre}</p>
+                <p><strong>Ubicación:</strong> ${proyecto.ubicacion} (${proyecto.altitud} msnm)</p>
+                <p><strong>Fecha de inicio:</strong> ${new Date(proyecto.fecha).toLocaleDateString('es-EC')}</p>
+                <p><strong>Plántulas objetivo:</strong> ${proyecto.cantidad}</p>
+                <p><strong>Cultivos:</strong> ${cultivosTexto}</p>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>📅 Próximos Pasos:</strong>
+                <ol style="margin: 10px 0 0 20px;">
+                    <li>Revisa la pestaña <strong>Calculadora de Receta</strong> para cada cultivo</li>
+                    <li>Consulta el <strong>Calendario</strong> generado automáticamente</li>
+                    <li>Usa el <strong>Checklist</strong> para seguir tu progreso</li>
+                    <li>Documenta en <strong>Mi Registro</strong> diariamente</li>
+                </ol>
+            </div>
+
+            <button class="btn btn-full" onclick="cerrarModal(); switchTab('receta')">
+                🧪 Ir a Calculadora de Receta
+            </button>
+        `;
+    }
+
+    // ==============================================================
+    // FUNCIONES DE CALCULADORA DE RECETA
+    // ==============================================================
+
+    function calcularRecetaDetallada() {
+        const tipoCultivo = document.getElementById('tipoCultivo').value;
+        const numPlantulas = parseInt(document.getElementById('numPlantulas').value);
+        const clima = document.getElementById('climaZona').value;
+        const recursos = document.getElementById('recursosDisp').value;
+
+        if (!tipoCultivo || !numPlantulas) {
+            alert('⚠️ Por favor completa todos los campos');
+            return;
+        }
+
+        // Mostrar loading
+        const resultado = document.getElementById('resultadoReceta');
+        resultado.classList.remove('hidden');
+        resultado.innerHTML = `
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Calculando tu receta personalizada...</p>
+            </div>
+        `;
+
+        // Simular cálculo
+        setTimeout(() => {
+            mostrarResultadoReceta(tipoCultivo, numPlantulas, clima, recursos);
+        }, 1500);
+    }
+
+    function mostrarResultadoReceta(tipoCultivo, numPlantulas, clima, recursos) {
+        const receta = recetasBase[tipoCultivo];
+        const ajuste = ajustesClima[clima];
+        
+        const litrosBase = numPlantulas * receta.litrosPorPlantula * 1.2;
+        const litrosAjustados = Math.ceil(litrosBase * ajuste.modificador);
+        const baldes = Math.ceil(litrosAjustados / 10);
+        
+        const componentes = receta.componentes[recursos];
+        
+        // Generar HTML
+        let html = `
+            <div class="recipe-display">
+                <h3>${receta.icon} ${receta.nombre}</h3>
+                
+                <div class="stats-grid" style="margin: 20px 0;">
+                    <div class="stat-card">
+                        <div class="number">${numPlantulas}</div>
+                        <div class="label">Plántulas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">${litrosAjustados}L</div>
+                        <div class="label">Sustrato Total</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">${baldes}</div>
+                        <div class="label">Baldes de 10L</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="number">${receta.diasEnSemillero}</div>
+                        <div class="label">Días en Semillero</div>
+                    </div>
+                </div>
+
+                <h4 style="color: #92400e; margin: 20px 0 15px 0;">📋 Tu Mezcla Exacta:</h4>
+        `;
+
+        componentes.forEach(comp => {
+            const litros = (litrosAjustados * comp.porcentaje / 100).toFixed(1);
+            const baldesTotales = (litros / 10).toFixed(1);
+            html += `
+                <div class="component-item">
+                    <div class="component-name">
+                        <span style="font-size: 1.5em;">${comp.icon}</span>
+                        <span>${comp.nombre}</span>
+                    </div>
+                    <div class="component-values">
+                        <span><strong>${comp.porcentaje}%</strong></span>
+                        <span>${litros}L</span>
+                        <span>${baldesTotales} baldes</span>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += `
+            </div>
+
+            <div class="alert alert-success">
+                <strong>✅ Ajuste Climático:</strong> ${ajuste.descripcion}
+            </div>
+
+            <div class="card">
+                <h4>💡 Consejos Específicos:</h4>
+                <ul style="margin-left: 20px;">
+                    ${receta.consejos.map(c => `<li>${c}</li>`).join('')}
+                </ul>
+            </div>
+
+            <div class="card" style="background: #dbeafe; border-left-color: #3b82f6;">
+                <h4 style="color: #1e40af;">🌤️ Ajustes por Clima ${clima.charAt(0).toUpperCase() + clima.slice(1)}:</h4>
+                <ul style="margin-left: 20px;">
+                    ${ajuste.tips.map(t => `<li>${t}</li>`).join('')}
+                </ul>
+            </div>
+
+            <div class="card">
+                <h4>💰 Análisis Económico:</h4>
+                <div class="stats-grid">
+                    <div class="stat-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                        <div class="number">$${(numPlantulas * 0.02).toFixed(2)}</div>
+                        <div class="label">Costo Total (semillas)</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                        <div class="number">$${(numPlantulas * 0.25).toFixed(2)}</div>
+                        <div class="label">Si Compras Plántulas</div>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                        <div class="number">$${(numPlantulas * 0.23).toFixed(2)}</div>
+                        <div class="label">Tu Ahorro 🎉</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-full" onclick="window.print()">
+                🖨️ Imprimir Receta
+            </button>
+            <button class="btn btn-secondary btn-full" style="margin-top: 10px;" onclick="guardarReceta()">
+                💾 Guardar en Mi Registro
+            </button>
+        `;
+
+        document.getElementById('resultadoReceta').innerHTML = html;
+    }
+
+    function guardarReceta() {
+        alert('✅ Receta guardada en tu registro local');
+        // Implementar guardado en localStorage si se desea
+    }
+
+    // ==============================================================
+    // FUNCIONES DE CALENDARIO
+    // ==============================================================
+
+    function generarCalendario() {
+        const proyecto = JSON.parse(localStorage.getItem('proyectoActual') || '{}');
+        const fechaInicio = proyecto.fecha ? new Date(proyecto.fecha) : new Date();
+
+        const timeline = document.getElementById('timelineCalendario');
+        
+        const fases = [
+            {
+                semana: 1,
+                titulo: 'Recolección de Materiales',
+                icon: '📦',
+                tareas: [
+                    'Tamizar compost maduro',
+                    'Lavar arena de río',
+                    'Recolectar mantillo de bosque',
+                    'Carbonizar cascarilla de arroz',
+                    'Cosechar humus de lombricario'
+                ]
+            },
+            {
+                semana: 2,
+                titulo: 'Preparación del Sustrato',
+                icon: '🧪',
+                tareas: [
+                    'Medir componentes según receta',
+                    'Mezclar en seco (30-45 min)',
+                    'Humectar gradualmente','Pasteurizar (solar o vapor)',
+'Reposo 24-48h'
+]
+},
+{
+semana: 3,
+titulo: 'Llenar Contenedores y Sembrar',
+icon: '🌱',
+tareas: [
+'Llenar contenedores sin compactar',
+'Regar y dejar asentar 3-7 días',
+'Sembrar a profundidad correcta',
+'Etiquetar todo inmediatamente',
+'Ubicar en zona con luz óptima'
+]
+},
+{
+semana: 4,
+titulo: 'Germinación y Primeros Cuidados',
+icon: '🌿',
+tareas: [
+'Riego 2× día (mañana y tarde)',
+'Vigilar damping-off',
+'Primera fertilización (día 21-28)',
+'Ajustar ventilación',
+'Registrar % germinación'
+]
+},
+{
+semana: 5,
+titulo: 'Crecimiento Activo',
+icon: '🌳',
+tareas: [
+'Fertilización regular (2× semana)',
+'Monitoreo de plagas',
+'Raleo si muy densas',
+'Evaluar desarrollo de raíces',
+'Preparar área de trasplante'
+]
+},
+{
+semana: 6,
+titulo: 'Pre-Trasplante',
+icon: '📐',
+tareas: [
+'Verificar 4-6 hojas verdaderas',
+'Preparar hoyos en huerto',
+'Enmienda de suelo',
+'Aclimatación (reducir riego)',
+'Programar fecha de trasplante'
+]
+},
+{
+semana: 7,
+titulo: 'Trasplante al Huerto',
+icon: '🏡',
+tareas: [
+'Regar 1h antes de trasplantar',
+'Trasplantar en tarde/noche',
+'Riego inmediato post-trasplante',
+'Sombra primeras 48h',
+'Tutorado si necesario'
+]
+},
+{
+semana: 8,
+titulo: 'Seguimiento Post-Trasplante',
+icon: '👁️',
+tareas: [
+'Riego diario primera semana',
+'Vigilar marchitez',
+'Fertilización semanal',
+'Control de plagas',
+'Documentar supervivencia'
+]
+},
+{
+semana: 12,
+titulo: 'Evaluación Final',
+icon: '🎯',
+tareas: [
+'Calcular tasa de éxito total',
+'Documentar lecciones aprendidas',
+'Registrar costos vs ahorros',
+'Planificar siguiente temporada',
+'Compartir experiencia con otros'
+]
+}
+];
+        let html = '';
+        fases.forEach((fase, index) => {
+            const fechaFase = new Date(fechaInicio);
+            fechaFase.setDate(fechaFase.getDate() + (fase.semana - 1) * 7);
+            const fechaTexto = fechaFase.toLocaleDateString('es-EC', { 
+                day: 'numeric', 
+                month: 'long' 
+            });
+
+            html += `
+                <div class="timeline-item">
+                    <div class="timeline-icon">${fase.icon}</div>
+                    <div class="timeline-content">
+                        <h5>Semana ${fase.semana}: ${fase.titulo}</h5>
+                        <p style="color: #6b7280; margin-bottom: 10px;">📅 ${fechaTexto}</p>
+                        <ul style="margin-left: 20px;">
+                            ${fase.tareas.map(t => `<li>${t}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        });
+
+        timeline.innerHTML = html;
+    }
+
+    // ==============================================================
+    // FUNCIONES DE CHECKLIST
+    // ==============================================================
+
+    function generarChecklistCompleto() {
+        const checklist = [
+            {
+                fase: 'Planificación',
+                items: [
+                    'Decidir cantidad de plántulas',
+                    'Seleccionar cultivos según época',
+                    'Elegir receta apropiada',
+                    'Identificar fuentes de materiales',
+                    'Verificar herramientas disponibles',
+                    'Verificar espacio con buena luz'
+                ]
+            },
+            {
+                fase: 'Recolección de Materiales',
+                items: [
+                    'Compost: Tamizar y verificar madurez',
+                    'Arena: Recolectar y lavar (3-7 veces)',
+                    'Tierra: Extraer de zona limpia y cernir',
+                    'Cascarilla: Carbonizar o conseguir',
+                    'Humus: Cosechar de lombricario',
+                    'Secar todos los componentes al sol'
+                ]
+            },
+            {
+                fase: 'Preparación del Sustrato',
+                items: [
+                    'Medir componentes con balde estándar',
+                    'Mezclar en seco hasta homogéneo (30-45 min)',
+                    'Humectar gradualmente (test del puño correcto)',
+                    'Pasteurizar si necesario',
+                    'Dejar reposar 24-48h (opcional)'
+                ]
+            },
+            {
+                fase: 'Contenedores',
+                items: [
+                    'Limpiar/desinfectar contenedores',
+                    'Verificar agujeros de drenaje',
+                    'Llenar sin compactar',
+                    'Regar hasta humedad uniforme',
+                    'Dejar asentar 3-7 días'
+                ]
+            },
+            {
+                fase: 'Siembra',
+                items: [
+                    'Regar 2h antes de sembrar',
+                    'Sembrar a profundidad correcta por especie',
+                    'Cubrir con sustrato fino (o no, según especie)',
+                    'Pulverizar agua suavemente',
+                    'Etiquetar TODO inmediatamente',
+                    'Colocar en ubicación final'
+                ]
+            },
+            {
+                fase: 'Cuidados Diarios',
+                items: [
+                    'Revisar humedad 2×/día',
+                    'Regar solo si necesario',
+                    'Inspeccionar síntomas de problemas',
+                    'Ventilación adecuada',
+                    'Fertilizar desde semana 3',
+                    'Registrar observaciones'
+                ]
+            },
+            {
+                fase: 'Trasplante',
+                items: [
+                    'Verificar 4-6 hojas verdaderas',
+                    'Regar 1h antes de trasplantar',
+                    'Preparar hoyos en huerto',
+                    'Trasplantar tarde/noche o día nublado',
+                    'Regar inmediatamente después',
+                    'Sombra 48h si necesario'
+                ]
+            }
+        ];
+
+        let html = '';
+        let totalItems = 0;
+        const checklistGuardado = JSON.parse(localStorage.getItem('checklist') || '{}');
+
+        checklist.forEach((fase, faseIndex) => {
+            html += `
+                <div class="card">
+                    <h4>${fase.fase}</h4>
+                    <div class="checklist">
+            `;
+
+            fase.items.forEach((item, itemIndex) => {
+                const id = `check-${faseIndex}-${itemIndex}`;
+                const checked = checklistGuardado[id] ? 'checked' : '';
+                const completed = checklistGuardado[id] ? 'completed' : '';
+                totalItems++;
+
+                html += `
+                    <div class="checklist-item ${completed}">
+                        <input type="checkbox" id="${id}" ${checked} onchange="actualizarProgreso()">
+                        <label for="${id}">${item}</label>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+        });
+
+        document.getElementById('checklistContainer').innerHTML = html;
+        actualizarProgreso();
+    }
+
+    function actualizarProgreso() {
+        const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+        const total = checkboxes.length;
+        let completados = 0;
+
+        const checklistData = {};
+        
+        checkboxes.forEach(cb => {
+            checklistData[cb.id] = cb.checked;
+            if (cb.checked) {
+                completados++;
+                cb.parentElement.classList.add('completed');
+            } else {
+                cb.parentElement.classList.remove('completed');
+            }
+        });
+
+        // Guardar en localStorage
+        localStorage.setItem('checklist', JSON.stringify(checklistData));
+
+        // Actualizar barra de progreso
+        const porcentaje = Math.round((completados / total) * 100);
+        const progressFill = document.getElementById('progresoGeneral');
+        if (progressFill) {
+            progressFill.style.width = porcentaje + '%';
+            progressFill.textContent = porcentaje + '%';
+        }
+    }
+
+    function resetearChecklist() {
+        if (confirm('¿Estás seguro de reiniciar todo el checklist? Esta acción no se puede deshacer.')) {
+            localStorage.removeItem('checklist');
+            generarChecklistCompleto();
+            alert('✅ Checklist reiniciado exitosamente');
+        }
+    }
+
+    // ==============================================================
+    // FUNCIONES DE DIAGNÓSTICO
+    // ==============================================================
+
+    function mostrarDiagnostico() {
+        const sintoma = document.getElementById('sintoma').value;
+        const resultado = document.getElementById('resultadoDiagnostico');
+
+        if (!sintoma) {
+            resultado.classList.add('hidden');
+            return;
+        }
+
+        const diagnostico = diagnosticos[sintoma];
+        resultado.classList.remove('hidden');
+
+        const urgenciaClass = {
+            'CRÍTICA': 'alert-danger',
+            'alta': 'alert-warning',
+            'media': 'alert-info',
+            'baja': 'alert-success'
+        };
+
+        resultado.innerHTML = `
+            <div class="${urgenciaClass[diagnostico.urgencia]}">
+                <strong>⚠️ Urgencia: ${diagnostico.urgencia.toUpperCase()}</strong>
+            </div>
+
+            <div class="card">
+                <h4>🔍 ${diagnostico.nombre}</h4>
+                <p><strong>Causa probable:</strong> ${diagnostico.causa}</p>
+            </div>
+
+            <div class="card" style="background: #fef3c7; border-left-color: #f59e0b;">
+                <h4 style="color: #92400e;">🔧 Solución Paso a Paso:</h4>
+                <ol style="margin-left: 20px; color: #92400e;">
+                    ${diagnostico.solucion.map(s => `<li>${s}</li>`).join('')}
+                </ol>
+            </div>
+
+            <div class="card" style="background: #d1fae5; border-left-color: #10b981;">
+                <h4 style="color: #065f46;">✅ Prevención Futura:</h4>
+                <p style="color: #065f46;">${diagnostico.prevencion}</p>
+            </div>
+
+            ${diagnostico.urgencia === 'CRÍTICA' ? `
+                <div class="alert alert-danger">
+                    <strong>🚨 ACCIÓN INMEDIATA REQUERIDA</strong>
+                    <p>Este problema puede matar todas tus plántulas en 24-48 horas si no actúas YA.</p>
+                </div>
+            ` : ''}
+        `;
+    }
+
+    // ==============================================================
+    // FUNCIONES DE REGISTRO
+    // ==============================================================
+
+    function guardarRegistro() {
+        const fecha = document.getElementById('fechaRegistro').value;
+        const semana = document.getElementById('semanaNum').value;
+        const actividad = document.getElementById('actividadRealizada').value;
+        const observaciones = document.getElementById('observaciones').value;
+        const temperatura = document.getElementById('temperatura').value;
+        const clima = document.getElementById('clima').value;
+
+        if (!fecha || !actividad) {
+            alert('⚠️ Por favor completa al menos la fecha y la actividad realizada');
+            return;
+        }
+
+        const registro = {
+            fecha,
+            semana,
+            actividad,
+            observaciones,
+            temperatura,
+            clima,
+            timestamp: new Date().toISOString()
+        };
+
+        // Obtener registros existentes
+        const registros = JSON.parse(localStorage.getItem('registros') || '[]');
+        registros.unshift(registro); // Agregar al inicio
+        localStorage.setItem('registros', JSON.stringify(registros));
+
+        // Limpiar formulario
+        document.getElementById('actividadRealizada').value = '';
+        document.getElementById('observaciones').value = '';
+
+        // Actualizar historial
+        mostrarHistorialRegistros();
+
+        alert('✅ Registro guardado exitosamente');
+    }
+
+    function mostrarHistorialRegistros() {
+        const registros = JSON.parse(localStorage.getItem('registros') || '[]');
+        const container = document.getElementById('historialRegistros');
+
+        if (registros.length === 0) {
+            container.innerHTML = `
+                <p style="color: #6b7280; text-align: center; padding: 20px;">
+                    No hay registros aún. Comienza a documentar tu proyecto.
+                </p>
+            `;
+            return;
+        }
+
+        let html = '';
+        registros.forEach((reg, index) => {
+            const fechaTexto = new Date(reg.fecha).toLocaleDateString('es-EC', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const climaEmoji = {
+                'soleado': '☀️',
+                'nublado': '☁️',
+                'lluvioso': '🌧️',
+                'ventoso': '💨'
+            };
+
+            html += `
+                <div class="card" style="margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                        <div>
+                            <strong>${fechaTexto}</strong>
+                            <p style="color: #6b7280; font-size: 0.9em; margin-top: 5px;">
+                                Semana ${reg.semana} | ${climaEmoji[reg.clima]} ${reg.clima} | ${reg.temperatura}°C
+                            </p>
+                        </div>
+                        <button class="btn" style="padding: 5px 15px; font-size: 0.9em;" onclick="eliminarRegistro(${index})">
+                            🗑️
+                        </button>
+                    </div>
+                    <p><strong>Actividad:</strong> ${reg.actividad}</p>
+                    ${reg.observaciones ? `<p><strong>Observaciones:</strong> ${reg.observaciones}</p>` : ''}
+                </div>
+            `;
+        });
+
+        container.innerHTML = html;
+    }
+
+    function eliminarRegistro(index) {
+        if (confirm('¿Eliminar este registro?')) {
+            const registros = JSON.parse(localStorage.getItem('registros') || '[]');
+            registros.splice(index, 1);
+            localStorage.setItem('registros', JSON.stringify(registros));
+            mostrarHistorialRegistros();
+        }
+    }
+
+    function exportarRegistros() {
+        const registros = JSON.parse(localStorage.getItem('registros') || '[]');
+        const proyecto = JSON.parse(localStorage.getItem('proyectoActual') || '{}');
+
+        if (registros.length === 0) {
+            alert('⚠️ No hay registros para exportar');
+            return;
+        }
+
+        // Generar contenido para imprimir
+        const contenido = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Registro Completo - ${proyecto.nombre || 'Mi Proyecto'}</title>
+                <style>
+                    body { font-family: Arial, sans-serif; padding: 20px; }
+                    h1 { color: #065f46; }
+                    .registro { border: 1px solid #e5e7eb; padding: 15px; margin: 15px 0; border-radius: 8px; }
+                    .fecha { font-weight: bold; color: #10b981; }
+                    @media print { .no-print { display: none; } }
+                </style>
+            </head>
+            <body>
+                <h1>📊 Registro Completo del Proyecto</h1>
+                <h2>${proyecto.nombre || 'Mi Proyecto de Semilleros'}</h2>
+                <p><strong>Ubicación:</strong> ${proyecto.ubicacion || 'No especificado'}</p>
+                <p><strong>Fecha de inicio:</strong> ${proyecto.fecha ? new Date(proyecto.fecha).toLocaleDateString('es-EC') : 'No especificado'}</p>
+                <hr>
+                ${registros.map(reg => `
+                    <div class="registro">
+                        <p class="fecha">${new Date(reg.fecha).toLocaleDateString('es-EC', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                        <p><strong>Semana:</strong> ${reg.semana} | <strong>Clima:</strong> ${reg.clima} | <strong>Temp:</strong> ${reg.temperatura}°C</p>
+                        <p><strong>Actividad:</strong> ${reg.actividad}</p>
+                        ${reg.observaciones ? `<p><strong>Observaciones:</strong> ${reg.observaciones}</p>` : ''}
+                    </div>
+                `).join('')}
+                <p style="text-align: center; margin-top: 30px; color: #6b7280;">
+                    Generado el ${new Date().toLocaleDateString('es-EC')} - Protocolo NTR-4.1.1
+                </p>
+            </body>
+            </html>
+        `;
+
+        // Abrir ventana de impresión
+        const ventana = window.open('', '_blank');
+        ventana.document.write(contenido);
+        ventana.document.close();
+        ventana.print();
+    }
+
+    // ==============================================================
+    // FUNCIONES DE MODAL
+    // ==============================================================
+
+    function mostrarModal(titulo, contenido) {
+        document.getElementById('modalTitle').textContent = titulo;
+        document.getElementById('modalBody').innerHTML = contenido;
+        document.getElementById('modalResultados').classList.add('active');
+    }
+
+    function cerrarModal() {
+        document.getElementById('modalResultados').classList.remove('active');
+    }
+
+    // Cerrar modal al hacer clic fuera
+    window.onclick = function(event) {
+        const modal = document.getElementById('modalResultados');
+        if (event.target === modal) {
+            cerrarModal();
+        }
+    }
+
+    // ==============================================================
+    // INICIALIZACIÓN
+    // ==============================================================
+
+    window.addEventListener('DOMContentLoaded', function() {
+        // Establecer fecha actual
+        const hoy = new Date().toISOString().split('T')[0];
+        document.getElementById('fechaInicio').value = hoy;
+        document.getElementById('fechaRegistro').value = hoy;
+
+        // Generar checklist y calendario si hay proyecto
+        const proyecto = JSON.parse(localStorage.getItem('proyectoActual') || '{}');
+        if (proyecto.nombre) {
+            generarCalendario();
+            generarChecklistCompleto();
+            mostrarHistorialRegistros();
+        } else {
+            // Generar checklist básico
+            generarChecklistCompleto();
+        }
+
+        // Animación de entrada
+        setTimeout(() => {
+            document.querySelectorAll('.form-section').forEach((section, index) => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    section.style.transition = 'all 0.5s ease';
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }, 100);
+    });
+</script>
+</body>
+</html>

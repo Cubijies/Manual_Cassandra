@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC-6.8 Simulador de Fermentación Koji | Sistema Completo</title>
+    <style>
+        /* ============================================
+           ESTILOS GENERALES - DISEÑO RESILIENTE
+           ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f5f5f0;
+            --bg-secondary: #ffffff;
+            --bg-accent: #e8e5d8;
+            --text-primary: #2c2c2c;
+            --text-secondary: #666666;
+            --border-color: #d0d0c8;
+            --success: #4a7c59;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #2563eb;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--success), #5a8c6a);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px var(--shadow);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .tab-navigation {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            background: var(--bg-secondary);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .tab-btn:hover {
+            background: var(--success);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+
+        .tab-btn.active {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .tab-btn .emoji {
+            font-size: 1.3em;
+            margin-right: 8px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .module {
+            background: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .module h2 {
+            color: var(--success);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--success);
+            font-size: 1.5em;
+        }
+
+        .module h3 {
+            color: var(--text-primary);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--success);
+            box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3d6448;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #b45309;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+
+        .result-box {
+            background: var(--bg-accent);
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+
+        .result-box h3 {
+            margin-top: 0;
+            color: var(--success);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 1.1em;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid;
+        }
+
+        .alert-success {
+            background: #d1fae5;
+            border-color: var(--success);
+            color: #065f46;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border-color: var(--warning);
+            color: #92400e;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            border-color: var(--danger);
+            color: #991b1b;
+        }
+
+        .alert-info {
+            background: #dbeafe;
+            border-color: var(--info);
+            color: #1e40af;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--success);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--bg-accent);
+        }
+
+        .timer-display {
+            font-size: 3em;
+            font-weight: 700;
+            text-align: center;
+            color: var(--success);
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .milestone {
+            background: var(--bg-accent);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid var(--info);
+        }
+
+        .milestone.completed {
+            border-left-color: var(--success);
+            opacity: 0.7;
+        }
+
+        .milestone.current {
+            border-left-color: var(--warning);
+            background: #fef3c7;
+        }
+
+        .batch-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px var(--shadow);
+            border-left: 5px solid var(--info);
+        }
+
+        .batch-card.success {
+            border-left-color: var(--success);
+        }
+
+        .batch-card.failure {
+            border-left-color: var(--danger);
+        }
+
+        .batch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .batch-id {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .batch-date {
+            color: var(--text-secondary);
+            font-size: 0.9em;
+        }
+
+        .batch-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .detail-item {
+            background: var(--bg-accent);
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        .detail-label {
+            font-size: 0.85em;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--success), #5a8c6a);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px var(--shadow);
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .diagnosis-option {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .diagnosis-option:hover {
+            border-color: var(--success);
+            background: var(--bg-accent);
+            transform: translateX(5px);
+        }
+
+        .diagnosis-result {
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        .grafico-temp {
+            font-family: 'Courier New', monospace;
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 1.5em;
+            }
+
+            .tab-btn {
+                min-width: 100px;
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+
+            .timer-display {
+                font-size: 2em;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .batch-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .grafico-temp {
+                font-size: 0.7em;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .tab-navigation,
+            .btn,
+            header {
+                display: none;
+            }
+
+            .tab-content {
+                display: block !important;
+            }
+
+            .module {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .save-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px var(--shadow);
+            font-weight: 600;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: var(--bg-accent);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), #5a8c6a);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌾 PC-6.8: Simulador de Fermentación Koji</h1>
+        <p>Sistema Completo de Cálculo, Registro y Seguimiento | Funciona sin Internet</p>
+    </header>
+
+    <nav class="tab-navigation">
+        <button class="tab-btn active" onclick="openTab('calculadora')">
+            <span class="emoji">🧮</span>Calculadora
+        </button>
+        <button class="tab-btn" onclick="openTab('temperatura')">
+            <span class="emoji">🌡️</span>Temperatura
+        </button>
+        <button class="tab-btn" onclick="openTab('cronometro')">
+            <span class="emoji">⏱️</span>Cronómetro
+        </button>
+        <button class="tab-btn" onclick="openTab('registro')">
+            <span class="emoji">📝</span>Registro
+        </button>
+        <button class="tab-btn" onclick="openTab('diagnostico')">
+            <span class="emoji">🔍</span>Diagnóstico
+        </button>
+        <button class="tab-btn" onclick="openTab('estadisticas')">
+            <span class="emoji">📊</span>Estadísticas
+        </button>
+    </nav>
+
+    <!-- CALCULADORA -->
+    <div id="calculadora" class="tab-content active">
+        <div class="module">
+            <h2>🧮 Calculadora de Proporciones</h2>
+            <p>Calcula exactamente cuánto necesitas de cada ingrediente según el tipo de fermentación.</p>
+
+            <div class="form-group">
+                <label for="tipo-fermentacion">Tipo de Fermentación:</label>
+                <select id="tipo-fermentacion">
+                    <option value="koji-base">Koji Base (Arroz/Cebada)</option>
+                    <option value="miso">Miso (Pasta Fermentada)</option>
+                    <option value="shoyu">Salsa de Soja (Shoyu)</option>
+                    <option value="amazake">Amazake (Bebida Dulce)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="tipo-sustrato">Tipo de Sustrato:</label>
+                <select id="tipo-sustrato">
+                    <option value="arroz-blanco">Arroz Blanco</option>
+                    <option value="arroz-integral">Arroz Integral</option>
+                    <option value="cebada">Cebada Perlada</option>
+                    <option value="soja">Soja Amarilla</option>
+                    <option value="chocho">Chocho/Tarwi</option>
+                    <option value="garbanzo">Garbanzo</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="cantidad-seca">Cantidad de Sustrato SECO (kg):</label>
+                <input type="number" id="cantidad-seca" min="0.1" max="50" step="0.1" value="1">
+            </div>
+
+            <button class="btn btn-primary" onclick="calcularProporciones()">
+                🧮 Calcular Ingredientes
+            </button>
+
+            <div id="resultado-calc" class="result-box hidden">
+                <h3>📋 Resultados del Cálculo</h3>
+                <div id="resultado-contenido"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPERATURA -->
+    <div id="temperatura" class="tab-content">
+        <div class="module">
+            <h2>🌡️ Simulador de Temperatura de Incubación</h2>
+            <p>Calcula cómo mantener la temperatura ideal según tu incubadora y clima.</p>
+
+            <div class="form-group">
+                <label for="temp-ambiente">Temperatura Ambiente (°C):</label>
+                <input type="number" id="temp-ambiente" min="0" max="45" step="1" value="20">
+            </div>
+
+            <div class="form-group">
+                <label for="tipo-incubadora">Tipo de Incubadora:</label>
+                <select id="tipo-incubadora">
+                    <option value="caja-carton">Caja de Cartón con Botellas</option>
+                    <option value="poliestireno">Nevera de Poliestireno</option>
+                    <option value="horno">Horno con Luz</option>
+                    <option value="estiercol">Incubadora de Estiércol</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="num-botellas">Número de Botellas de Agua Caliente:</label>
+                <input type="number" id="num-botellas" min="1" max="10" step="1" value="4">
+            </div>
+
+            <div class="form-group">
+                <label for="hora-fermentacion">Hora de Fermentación (0-48h):</label>
+                <input type="number" id="hora-fermentacion" min="0" max="72" step="1" value="0">
+            </div>
+
+            <button class="btn btn-primary" onclick="simularTemperatura()">
+                🌡️ Simular Temperatura
+            </button>
+
+            <div id="resultado-temp" class="result-box hidden">
+                <h3>📊 Análisis de Temperatura</h3>
+                <div id="resultado-temp-contenido"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CRONOMETRO -->
+    <div id="cronometro" class="tab-content">
+        <div class="module">
+            <h2>⏱️ Cronómetro de Fermentación</h2>
+            <p>Rastrea el tiempo de tu lote y recibe alertas sobre las acciones necesarias.</p>
+
+            <div class="timer-display" id="timer-display">00:00:00</div>
+
+            <div class="timer-controls">
+                <button class="btn btn-primary" onclick="iniciarCronometro()">▶️ Iniciar</button>
+                <button class="btn btn-warning" onclick="pausarCronometro()">⏸️ Pausar</button>
+                <button class="btn btn-danger" onclick="reiniciarCronometro()">🔄 Reiniciar</button>
+            </div>
+
+            <div class="mt-20">
+                <h3>📍 Hitos de Fermentación</h3>
+                <div id="milestones"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="registro" class="tab-content">
+        <div class="module">
+            <h2>📝 Registro de Lotes de Koji</h2>
+            <p>Documenta cada lote para aprender y mejorar. Los datos se guardan en tu navegador.</p>
+
+            <form id="form-lote" onsubmit="guardarLote(event)">
+                <div class="form-group">
+                    <label for="lote-fecha">Fecha de Inicio:</label>
+                    <input type="date" id="lote-fecha" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-hora">Hora de Inicio:</label>
+                    <input type="time" id="lote-hora" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-sustrato">Sustrato:</label>
+                    <select id="lote-sustrato" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="arroz-blanco">Arroz Blanco</option>
+                        <option value="arroz-integral">Arroz Integral</option>
+                        <option value="cebada">Cebada</option>
+                        <option value="soja">Soja</option>
+                        <option value="chocho">Chocho</option>
+                        <option value="garbanzo">Garbanzo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-cantidad">Cantidad Seca (kg):</label>
+                    <input type="number" id="lote-cantidad" min="0.1" step="0.1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-esporas">Tipo de Esporas:</label>
+                    <select id="lote-esporas" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="comercial">Comerciales</option>
+                        <option value="casera">Perpetuación Casera</option>
+                        <option value="fresco">Koji Fresco</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-temp-inoculacion">Temperatura al Inocular (°C):</label>
+                    <input type="number" id="lote-temp-inoculacion" min="0" max="50" step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-tiempo-total">Tiempo Total de Incubación (horas):</label>
+                    <input type="number" id="lote-tiempo-total" min="0" max="100" step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-resultado">Resultado:</label>
+                    <select id="lote-resultado" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="exito-total">✅ Éxito Total</option>
+                        <option value="exito-parcial">⚠️ Éxito Parcial</option>
+                        <option value="fracaso">❌ Fracaso</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-color">Color Final:</label>
+                    <input type="text" id="lote-color" placeholder="Ej: Blanco níveo, ligeramente verde...">
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-olor">Olor Final:</label>
+                    <input type="text" id="lote-olor" placeholder="Ej: Dulce intenso, frutal...">
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-notas">Notas y Lecciones Aprendidas:</label>
+                    <textarea id="lote-notas" rows="4" placeholder="¿Qué salió bien? ¿Qué mejorarías?"></textarea>
+                </div>
+
+                <h3 class="mt-20">🔬 Datos para Comparación con Simulador (Opcional)</h3>
+                <p style="font-size: 0.9em; color: #666;">Estos datos permiten comparar lo simulado vs lo real y mejorar tus futuros lotes.</p>
+
+                <div class="form-group">
+                    <label for="lote-temp-ambiente">Temperatura Ambiente Promedio (°C):</label>
+                    <input type="number" id="lote-temp-ambiente" min="0" max="50" step="0.5">
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-tipo-incubadora">Tipo de Incubadora Usada:</label>
+                    <select id="lote-tipo-incubadora">
+                        <option value="">No especificado</option>
+                        <option value="caja-carton">Caja de Cartón con Botellas</option>
+                        <option value="poliestireno">Nevera de Poliestireno</option>
+                        <option value="horno">Horno con Luz</option>
+                        <option value="estiercol">Incubadora de Estiércol</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-num-botellas">Número de Botellas Usadas:</label>
+                    <input type="number" id="lote-num-botellas" min="0" max="20" step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-temp-promedio">Temperatura Promedio REAL del Koji (°C):</label>
+                    <input type="number" id="lote-temp-promedio" min="0" max="50" step="0.5" placeholder="Si mediste con termómetro">
+                </div>
+
+                <div class="form-group">
+                    <label for="lote-problemas-temp">¿Hubo problemas de temperatura?</label>
+                    <select id="lote-problemas-temp">
+                        <option value="ninguno">Ninguno</option>
+                        <option value="muy-frio">Muy frío (<25°C)</option>
+                        <option value="frio">Frío (25-28°C)</option>
+                        <option value="caliente">Caliente (35-38°C)</option>
+                        <option value="muy-caliente">Muy caliente (>38°C)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">💾 Guardar Lote</button>
+                <button type="button" class="btn btn-secondary" onclick="exportarLotes()">📥 Exportar Todos</button>
+                <button type="button" class="btn btn-danger" onclick="confirmarBorrarTodo()">🗑️ Borrar Todos</button>
+            </form>
+
+            <div class="mt-20">
+                <h3>📚 Historial de Lotes</h3>
+                <div id="lista-lotes"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAGNOSTICO -->
+    <div id="diagnostico" class="tab-content">
+        <div class="module">
+            <h2>🔍 Diagnóstico Interactivo de Problemas</h2>
+            <p>Identifica qué salió mal y cómo solucionarlo.</p>
+
+            <div class="form-group">
+                <label>¿Qué observas en tu koji?</label>
+                <div class="diagnosis-option" onclick="diagnosticar('color-negro')">
+                    <strong>⚫ Color negro (como hollín)</strong>
+                </div>
+                <div class="diagnosis-option" onclick="diagnosticar('color-verde')">
+                    <strong>🟢 Color verde brillante</strong>
+                </div>
+                <div class="diagnosis-option" onclick="diagnosticar('color-rosa')">
+                    <strong>🌸 Color rosa o naranja</strong>
+                </div>
+                <div class="diagnosis-option" onclick="diagnosticar('olor-agrio')">
+                    <strong>🍋 Olor agrio (vinagre)</strong>
+                </div>
+                <div class="diagnosis-option" onclick="diagnosticar('olor-amoniaco')">
+                    <strong>⚠️ Olor a amoníaco</strong>
+                </div>
+                <div class="diagnosis-option" onclick="diagnosticar('sin-crecimiento')">
+                    <strong>❌ Sin crecimiento después de 24 horas</strong>
+                </div>
+                <div class="diagnosis-option" onclick="diagnosticar('crecimiento-lento')">
+                    <strong>🐌 Crecimiento muy lento o desigual</strong>
+                </div>
+                <div class="diagnosis-option" onclick="diagnosticar('sobrecalentamiento')">
+                    <strong>🔥 Temperatura muy alta (>40°C)</strong>
+                </div>
+                <div class="diagnosis-option" onclick="diagnosticar('viscoso')">
+                    <strong>💧 Textura viscosa o húmeda</strong>
+                </div>
+                <div class="diagnosis-option" onclick="diagnosticar('verde-oscuro')">
+                    <strong>🌿 Verde oscuro (como césped)</strong>
+                </div>
+            </div>
+
+            <div id="resultado-diagnostico"></div>
+        </div>
+    </div>
+
+    <!-- ESTADISTICAS -->
+    <div id="estadisticas" class="tab-content">
+        <div class="module">
+            <h2>📊 Estadísticas y Análisis</h2>
+            <p>Visualiza tu progreso y tasa de éxito en la fermentación de koji.</p>
+
+            <div class="stats-grid" id="stats-grid"></div>
+
+            <div class="mt-20">
+                <h3>📈 Análisis Detallado</h3>
+                <div id="analisis-detallado"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="save-indicator" class="save-indicator">
+        ✅ Guardado correctamente
+    </div>
+
+    <script>
+        // ============================================
+        // VARIABLES GLOBALES
+        // ============================================
+        let cronometroInterval = null;
+        let tiempoInicio = 0;
+        let tiempoTranscurrido = 0;
+        let cronometroPausado = false;
+
+        // ============================================
+        // NAVEGACIÓN POR PESTAÑAS
+        // ============================================
+        function openTab(tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => tab.classList.remove('active'));
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tabName === 'estadisticas') {
+                actualizarEstadisticas();
+            }
+
+            if (tabName === 'registro') {
+                mostrarLotes();
+            }
+        }
+
+        // ============================================
+        // CALCULADORA DE PROPORCIONES
+        // ============================================
+        function calcularProporciones() {
+            const tipoFermentacion = document.getElementById('tipo-fermentacion').value;
+            const tipoSustrato = document.getElementById('tipo-sustrato').value;
+            const cantidadSeca = parseFloat(document.getElementById('cantidad-seca').value);
+
+            if (!cantidadSeca || cantidadSeca <= 0) {
+                alert('⚠️ Por favor ingresa una cantidad válida');
+                return;
+            }
+
+            const datosSubstrato = {
+                'arroz-blanco': { expansion: 2.0, tiempoCoccion: 40, agua: 3 },
+                'arroz-integral': { expansion: 2.2, tiempoCoccion: 55, agua: 3.5 },
+                'cebada': { expansion: 2.1, tiempoCoccion: 45, agua: 3.2 },
+                'soja': { expansion: 2.5, tiempoCoccion: 210, agua: 5 },
+                'chocho': { expansion: 2.3, tiempoCoccion: 300, agua: 6 },
+                'garbanzo': { expansion: 2.4, tiempoCoccion: 60, agua: 4 }
+            };
+
+            const sustrato = datosSubstrato[tipoSustrato];
+            const cantidadCocida = cantidadSeca * sustrato.expansion;
+
+            let resultado = `
+                <div class="result-item">
+                    <span class="result-label">Sustrato cocido (aprox):</span>
+                    <span class="result-value">${cantidadCocida.toFixed(2)} kg</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Agua para cocción:</span>
+                    <span class="result-value">${(cantidadSeca * sustrato.agua).toFixed(2)} litros</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Tiempo de cocción al vapor:</span>
+                    <span class="result-value">${sustrato.tiempoCoccion} minutos</span>
+                </div>
+            `;
+
+            if (tipoFermentacion === 'koji-base') {
+                const esporasComerciales = cantidadCocida * 0.005;
+                const esporasCaseras = cantidadCocida * 0.015;
+                const numBandejas = Math.ceil(cantidadCocida / 0.8);
+
+                resultado += `
+                    <div class="alert alert-info">
+                        <strong>🌾 CULTIVO DE KOJI BASE</strong>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Esporas comerciales (koji-kin):</span>
+                        <span class="result-value">${esporasComerciales.toFixed(1)} g (${Math.ceil(esporasComerciales / 5)} cucharadita/s)</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Esporas caseras (perpetuación):</span>
+                        <span class="result-value">${esporasCaseras.toFixed(1)} g (${Math.ceil(esporasCaseras / 5)} cucharada/s)</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Número de bandejas (40x30 cm):</span>
+                        <span class="result-value">${numBandejas} bandeja/s</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Tiempo total de incubación:</span>
+                        <span class="result-value">40-48 horas</span>
+                    </div>
+                `;
+            } else if (tipoFermentacion === 'miso') {
+                const kojiNecesario = cantidadCocida * 0.5;
+                const sal = cantidadCocida * 0.13;
+                const misoResultante = cantidadCocida + kojiNecesario + sal;
+
+                resultado += `
+                    <div class="alert alert-success">
+                        <strong>🍶 ELABORACIÓN DE MISO</strong>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Koji de arroz necesario:</span>
+                        <span class="result-value">${kojiNecesario.toFixed(2)} kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Sal marina:</span>
+                        <span class="result-value">${sal.toFixed(2)} kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Miso resultante (aprox):</span>
+                        <span class="result-value">${misoResultante.toFixed(2)} kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Tiempo de fermentación:</span>
+                        <span class="result-value">6-12 meses (mínimo)</span>
+                    </div>
+                `;
+            } else if (tipoFermentacion === 'shoyu') {
+                const kojiNecesario = cantidadCocida;
+                const salmuera = cantidadCocida * 1.2;
+                const sal = salmuera * 0.18;
+                const shoyuResultante = cantidadCocida * 0.6;
+
+                resultado += `
+                    <div class="alert alert-warning">
+                        <strong>🥢 ELABORACIÓN DE SALSA DE SOJA</strong>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Koji mixto (soja + trigo):</span>
+                        <span class="result-value">${kojiNecesario.toFixed(2)} kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Agua para salmuera:</span>
+                        <span class="result-value">${salmuera.toFixed(2)} litros</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Sal para salmuera:</span>
+                        <span class="result-value">${sal.toFixed(2)} kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Shoyu resultante (aprox):</span>
+                        <span class="result-value">${shoyuResultante.toFixed(2)} litros</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Tiempo de fermentación:</span>
+                        <span class="result-value">12-18 meses</span>
+                    </div>
+                `;
+            } else if (tipoFermentacion === 'amazake') {
+                const kojiNecesario = cantidadCocida * 0.3;
+                const aguaCaliente = cantidadCocida * 2;
+                const amazakeResultante = cantidadCocida + kojiNecesario + aguaCaliente;
+
+                resultado += `
+                    <div class="alert alert-info">
+                        <strong>🍵 ELABORACIÓN DE AMAZAKE</strong>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Koji de arroz fresco:</span>
+                        <span class="result-value">${kojiNecesario.toFixed(2)} kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Agua caliente (60°C):</span>
+                        <span class="result-value">${aguaCaliente.toFixed(2)} litros</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Amazake resultante:</span>
+                        <span class="result-value">${amazakeResultante.toFixed(2)} litros/kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Tiempo de fermentación:</span>
+                        <span class="result-value">8-12 horas a 55-60°C</span>
+                    </div>
+                `;
+            }
+
+            document.getElementById('resultado-contenido').innerHTML = resultado;
+            document.getElementById('resultado-calc').classList.remove('hidden');
+        }
+
+        // ============================================
+        // SIMULADOR DE TEMPERATURA CON GRÁFICO
+        // ============================================
+        function generarSimulacionVisual() {
+            const tempAmbiente = parseFloat(document.getElementById('temp-ambiente').value);
+            const tipoIncubadora = document.getElementById('tipo-incubadora').value;
+            const numBotellas = parseInt(document.getElementById('num-botellas').value);
+
+            const eficiencia = {
+                'caja-carton': 0.4,
+                'poliestireno': 0.7,
+                'horno': 0.8,
+                'estiercol': 0.9
+            };
+
+            const calorPorBotella = 8;
+            const factorEficiencia = eficiencia[tipoIncubadora] || 0.5;
+
+            let simulacion = [];
+            
+            for (let hora = 0; hora <= 48; hora++) {
+                let tempBase = tempAmbiente;
+                
+                const ciclo = Math.floor(hora / 6);
+                const horaEnCiclo = hora % 6;
+                
+                let calorBotellas = 0;
+                if (horaEnCiclo < 6) {
+                    calorBotellas = (numBotellas * calorPorBotella * factorEficiencia) * 
+                                   Math.exp(-horaEnCiclo * 0.25);
+                }
+                
+                let calorKoji = 0;
+                if (hora >= 12) {
+                    if (hora <= 36) {
+                        calorKoji = ((hora - 12) / 24) * 6;
+                    } else {
+                        calorKoji = 6 - ((hora - 36) / 12) * 2;
+                    }
+                }
+                
+                const tempFinal = tempBase + calorBotellas + calorKoji;
+                
+                simulacion.push({
+                    hora: hora,
+                    temperatura: tempFinal.toFixed(1),
+                    calorExterno: calorBotellas.toFixed(1),
+                    calorKoji: calorKoji.toFixed(1),
+                    rangoIdeal: (tempFinal >= 28 && tempFinal <= 35)
+                });
+            }
+
+            return simulacion;
+        }
+
+        function mostrarGraficoTemperatura() {
+            const simulacion = generarSimulacionVisual();
+            
+            let grafico = '<div class="grafico-temp"><pre>';
+            grafico += '═══════════════════════════════════════════════════════════════\n';
+            grafico += '        SIMULACIÓN COMPLETA DE TEMPERATURA - 48 HORAS\n';
+            grafico += '═══════════════════════════════════════════════════════════════\n\n';
+            grafico += 'Temp (°C)\n';
+            
+            for (let temp = 45; temp >= 20; temp -= 2) {
+                let linea = temp.toString().padStart(3, ' ') + '│';
+                
+                for (let i = 0; i < simulacion.length; i += 2) {
+                    const t = parseFloat(simulacion[i].temperatura);
+                    
+                    if (Math.abs(t - temp) < 1.5) {
+                        if (simulacion[i].rangoIdeal) {
+                            linea += '●';
+                        } else if (t > 35) {
+                            linea += '▲';
+                        } else {
+                            linea += '▼';
+                        }
+                    } else if (temp === 35 || temp === 28) {
+                        linea += '─';
+                    } else {
+                        linea += ' ';
+                    }
+                }
+                
+                if (temp === 40) grafico += linea + ' ⚠️ ZONA PELIGROSA\n';
+                else if (temp === 35) grafico += linea + ' ← Límite superior ideal\n';
+                else if (temp === 30) grafico += linea + ' ← RANGO ÓPTIMO\n';
+                else if (temp === 28) grafico += linea + ' ← Límite inferior ideal\n';
+                else grafico += linea + '\n';
+            }
+            
+            grafico += '   └';
+            for (let i = 0; i < 24; i++) {
+                grafico += '──';
+            }
+            grafico += '→ Horas\n';
+            grafico += '    0   6  12  18  24  30  36  42  48\n\n';
+            
+            grafico += 'LEYENDA:\n';
+            grafico += '  ● = Temperatura ideal (28-35°C) - ✅ Perfecto\n';
+            grafico += '  ▲ = Muy caliente (>35°C) - ⚠️ Reducir calor\n';
+            grafico += '  ▼ = Muy frío (<28°C) - ❄️ Agregar calor\n\n';
+            
+            grafico += 'EVENTOS CRÍTICOS:\n';
+            grafico += '  ⏰  0h : Inoculación → Mantener 30-32°C\n';
+            grafico += '  ⏰ 12h : Inicio calor metabólico del koji\n';
+            grafico += '  ⏰ 18h : PRIMERA MEZCLA (redistribuir calor)\n';
+            grafico += '  ⏰ 24h : Pico actividad (reducir calor externo)\n';
+            grafico += '  ⏰ 36h : SEGUNDA MEZCLA\n';
+            grafico += '  ⏰ 48h : Cosecha\n\n';
+            
+            const problemas = simulacion.filter(s => !s.rangoIdeal);
+            const promedioTemp = simulacion.reduce((sum, s) => sum + parseFloat(s.temperatura), 0) / simulacion.length;
+            
+            if (problemas.length > 12) {
+                grafico += '⚠️ ALERTA: ' + problemas.length + ' horas fuera del rango ideal.\n';
+                grafico += 'RECOMENDACIONES:\n';
+                
+                if (promedioTemp < 28) {
+                    grafico += '  • Aumenta botellas de agua caliente en +2\n';
+                    grafico += '  • Mejora aislamiento de incubadora\n';
+                    grafico += '  • Cambia agua cada 4 horas (no 6)\n';
+                } else if (promedioTemp > 35) {
+                    grafico += '  • Reduce botellas en -2\n';
+                    grafico += '  • Usa agua menos caliente (50-60°C)\n';
+                    grafico += '  • Ventila ligeramente\n';
+                }
+            } else {
+                grafico += '✅ CONFIGURACIÓN ÓPTIMA: ' + (48 - problemas.length) + '/48 horas ideales\n';
+            }
+            
+            grafico += '\n═══════════════════════════════════════════════════════════════\n';
+            grafico += '</pre></div>';
+            
+            grafico += '<div class="mt-20"><h4>📊 Datos Detallados por Hora</h4>';
+            grafico += '<div style="max-height: 300px; overflow-y: auto;"><table>';
+            grafico += '<tr><th>Hora</th><th>Temp. Total</th><th>Calor Externo</th><th>Calor Koji</th><th>Estado</th></tr>';
+            
+            simulacion.forEach(s => {
+                const clase = s.rangoIdeal ? '' : 'style="background: #fee2e2;"';
+                const estado = s.rangoIdeal ? '✅ Ideal' : 
+                              (parseFloat(s.temperatura) > 35 ? '🔥 Muy caliente' : '❄️ Muy frío');
+                
+                grafico += `<tr ${clase}>
+                    <td>${s.hora}h</td>
+                    <td><strong>${s.temperatura}°C</strong></td>
+                    <td>+${s.calorExterno}°C</td>
+                    <td>+${s.calorKoji}°C</td>
+                    <td>${estado}</td>
+                </tr>`;
+            });
+            
+            grafico += '</table></div></div>';
+            
+            return grafico;
+        }
+
+        function simularTemperatura() {
+            const tempAmbiente = parseFloat(document.getElementById('temp-ambiente').value);
+            const tipoIncubadora = document.getElementById('tipo-incubadora').value;
+            const numBotellas = parseInt(document.getElementById('num-botellas').value);
+            const horaFermentacion = parseInt(document.getElementById('hora-fermentacion').value);
+
+            const eficiencia = {
+                'caja-carton': 0.4,
+                'poliestireno': 0.7,
+                'horno': 0.8,
+                'estiercol': 0.9
+            };
+
+            const calorPorBotella = 8;
+            const calorKoji = horaFermentacion > 12 ? (horaFermentacion - 12) * 0.3 : 0;
+            const tempEstimada = tempAmbiente + (numBotellas * calorPorBotella * eficiencia[tipoIncubadora]) + calorKoji;
+
+            let resultado = `
+                <div class="result-item">
+                    <span class="result-label">Temperatura estimada AHORA (hora ${horaFermentacion}):</span>
+                    <span class="result-value">${tempEstimada.toFixed(1)}°C</span>
+                </div>
+            `;
+
+            if (tempEstimada < 25) {
+                resultado += `<div class="alert alert-danger">
+                    <strong>❄️ TEMPERATURA MUY BAJA</strong><br>
+                    El koji no germinará. Acciones:<ul>
+                    <li>Aumenta botellas a ${numBotellas + 2}</li>
+                    <li>Usa agua más caliente (70-80°C)</li>
+                    <li>Mejora aislamiento</li></ul></div>`;
+            } else if (tempEstimada >= 25 && tempEstimada <= 35) {
+                resultado += `<div class="alert alert-success">
+                    <strong>✅ TEMPERATURA IDEAL</strong><br>
+                    Perfecto para koji. Mantén configuración.</div>`;
+            } else if (tempEstimada > 35 && tempEstimada <= 40) {
+                resultado += `<div class="alert alert-warning">
+                    <strong>🔥 TEMPERATURA ALTA</strong><br>
+                    Riesgo sobrecalentamiento. Reduce botellas a ${Math.max(1, numBotellas - 2)}</div>`;
+            } else {
+                resultado += `<div class="alert alert-danger">
+                    <strong>☠️ TEMPERATURA PELIGROSA</strong><br>
+                    Retira TODAS las botellas inmediatamente. El koji morirá.</div>`;
+            }
+
+            resultado += '<div class="mt-20"><h3>📈 Simulación Completa de 48 Horas</h3>';
+            resultado += mostrarGraficoTemperatura();
+            resultado += '</div>';
+
+            const horasEntreCambios = tipoIncubadora === 'estiercol' ? 24 : 
+                                     tipoIncubadora === 'horno' ? 12 :
+                                     tipoIncubadora === 'poliestireno' ? 6 : 4;
+
+            resultado += `<div class="result-item">
+                <span class="result-label">Frecuencia de cambio de agua:</span>
+                <span class="result-value">Cada ${horasEntreCambios} horas</span>
+            </div>`;
+
+            const progreso = Math.min(100, (horaFermentacion / 48) * 100);
+            resultado += `<div class="mt-20"><strong>Progreso:</strong>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progreso}%">
+                        ${progreso.toFixed(0)}% (${horaFermentacion}h/48h)
+                    </div>
+                </div>
+            </div>`;
+
+            document.getElementById('resultado-temp-contenido').innerHTML = resultado;
+            document.getElementById('resultado-temp').classList.remove('hidden');
+        }
+
+        // ============================================
+        // CRONÓMETRO
+        // ============================================
+        const milestones = [
+            { hora: 0, titulo: 'Inicio - Inoculación', accion: 'Agregar esporas, extender en bandejas' },
+            { hora: 6, titulo: 'Primera Verificación', accion: 'Verifica temperatura (30-32°C)' },
+            { hora: 12, titulo: 'Aparición de Micelio', accion: 'Manchas blancas visibles' },
+            { hora: 18, titulo: '⚠️ PRIMERA MEZCLA', accion: 'MEZCLA durante 5 min' },
+            { hora: 24, titulo: 'Crecimiento Intenso', accion: '80-90% blanco' },
+            { hora: 36, titulo: '⚠️ SEGUNDA MEZCLA', accion: 'MEZCLA nuevamente' },
+            { hora: 48, titulo: '✅ COSECHA', accion: 'Koji maduro, retirar' }
+        ];
+
+        function iniciarCronometro() {
+            if (!cronometroInterval) {
+                tiempoInicio = Date.now() - tiempoTranscurrido;
+                cronometroInterval = setInterval(actualizarCronometro, 1000);
+                mostrarMilestones();
+            }
+        }
+
+        function pausarCronometro() {
+            if (cronometroInterval) {
+                clearInterval(cronometroInterval);
+                cronometroInterval = null;
+            }
+        }
+
+        function reiniciarCronometro() {
+            pausarCronometro();
+            tiempoTranscurrido = 0;
+            tiempoInicio = 0;
+            document.getElementById('timer-display').textContent = '00:00:00';
+            mostrarMilestones();
+        }
+
+        function actualizarCronometro() {
+            tiempoTranscurrido = Date.now() - tiempoInicio;
+            const horas = Math.floor(tiempoTranscurrido / 3600000);
+            const minutos = Math.floor((tiempoTranscurrido % 3600000) / 60000);
+            const segundos = Math.floor((tiempoTranscurrido % 60000) / 1000);
+
+            document.getElementById('timer-display').textContent = 
+                `${pad(horas)}:${pad(minutos)}:${pad(segundos)}`;
+
+            mostrarMilestones();
+        }
+
+        function pad(num) {
+            return num.toString().padStart(2, '0');
+        }
+
+        function mostrarMilestones() {
+            const horasTranscurridas = tiempoTranscurrido / 3600000;
+            let html = '';
+
+            milestones.forEach(milestone => {
+                let clase = '';
+                if (horasTranscurridas > milestone.hora + 1) {
+                    clase = 'completed';
+                } else if (horasTranscurridas >= milestone.hora - 1 && horasTranscurridas <= milestone.hora + 1) {
+                    clase = 'current';
+                }
+
+                html += `<div class="milestone ${clase}">
+                    <strong>⏰ Hora ${milestone.hora}: ${milestone.titulo}</strong><br>
+                    ${milestone.accion}
+                </div>`;
+            });
+
+            document.getElementById('milestones').innerHTML = html;
+        }
+
+        // ============================================
+        // REGISTRO DE LOTES CON COMPARATIVO
+        // ============================================
+        function guardarLote(event) {
+            event.preventDefault();
+
+            const lote = {
+                id: Date.now(),
+                fecha: document.getElementById('lote-fecha').value,
+                hora: document.getElementById('lote-hora').value,
+                sustrato: document.getElementById('lote-sustrato').value,
+                cantidad: document.getElementById('lote-cantidad').value,
+                esporas: document.getElementById('lote-esporas').value,
+                tempInoculacion: document.getElementById('lote-temp-inoculacion').value,
+                tiempoTotal: document.getElementById('lote-tiempo-total').value,
+                resultado: document.getElementById('lote-resultado').value,
+                color: document.getElementById('lote-color').value,
+                olor: document.getElementById('lote-olor').value,
+                notas: document.getElementById('lote-notas').value,
+                tempAmbienteReal: document.getElementById('lote-temp-ambiente').value,
+                tipoIncubadoraReal: document.getElementById('lote-tipo-incubadora').value,
+                numBotellasReal: document.getElementById('lote-num-botellas').value,
+                tempPromedioReal: document.getElementById('lote-temp-promedio').value,
+                problemasTemperatura: document.getElementById('lote-problemas-temp').value
+            };
+
+            let lotes = JSON.parse(localStorage.getItem('lotesKoji')) || [];
+            lotes.push(lote);
+            localStorage.setItem('lotesKoji', JSON.stringify(lotes));
+
+            const indicator = document.getElementById('save-indicator');
+            indicator.classList.add('show');
+            setTimeout(() => indicator.classList.remove('show'), 2000);
+
+            if (lote.tempAmbienteReal && lote.tipoIncubadoraReal && lote.tempPromedioReal) {
+                mostrarComparativo(lote);
+            }
+
+            document.getElementById('form-lote').reset();
+            mostrarLotes();
+        }
+
+        function mostrarComparativo(lote) {
+            const simulacion = generarSimulacionCompleta(
+                parseFloat(lote.tempAmbienteReal),
+                lote.tipoIncubadoraReal,
+                parseInt(lote.numBotellasReal) || 4
+            );
+
+            const tempPromedioSimulada = simulacion.reduce((sum, s) => sum + parseFloat(s.temperatura), 0) / simulacion.length;
+            const tempPromedioReal = parseFloat(lote.tempPromedioReal);
+            const diferencia = Math.abs(tempPromedioSimulada - tempPromedioReal);
+            const precision = diferencia <= 2 ? '✅ Excelente' :
+                            diferencia <= 5 ? '⚠️ Aceptable' : '❌ Pobre';
+
+            let comparativo = '<div class="module" style="border: 3px solid #2563eb;">';
+            comparativo += '<h2>🔬 Análisis: Simulación vs Realidad</h2>';
+            comparativo += '<table>';
+            comparativo += '<tr><th>Métrica</th><th>Simulado</th><th>Real</th><th>Diferencia</th></tr>';
+            comparativo += `<tr>
+                <td><strong>Temperatura Promedio</strong></td>
+                <td>${tempPromedioSimulada.toFixed(1)}°C</td>
+                <td>${tempPromedioReal.toFixed(1)}°C</td>
+                <td>${diferencia.toFixed(1)}°C ${precision}</td>
+            </tr>
+            <tr>
+                <td><strong>Tiempo Total</strong></td>
+                <td>48 horas</td>
+                <td>${lote.tiempoTotal} horas</td>
+                <td>${Math.abs(48 - lote.tiempoTotal)} horas</td>
+            </tr>
+            <tr>
+                <td><strong>Resultado</strong></td>
+                <td>${tempPromedioSimulada >= 28 && tempPromedioSimulada <= 35 ? 'Éxito esperado' : 'Problemas esperados'}</td>
+                <td>${lote.resultado}</td>
+                <td>${lote.resultado.includes('exito') ? '✅ Coincide' : '❌ No coincide'}</td>
+            </tr></table>`;
+
+            comparativo += '<div class="mt-20"><h3>📊 Análisis de Discrepancias</h3>';
+            
+            if (diferencia <= 2) {
+                comparativo += '<div class="alert alert-success"><strong>✅ SIMULADOR MUY PRECISO</strong><br>';
+                comparativo += 'Diferencia mínima (±2°C). El simulador predice bien tu configuración.</div>';
+            } else if (diferencia <= 5) {
+                comparativo += '<div class="alert alert-warning"><strong>⚠️ SIMULADOR MODERADAMENTE PRECISO</strong><br>';
+                comparativo += 'Diferencia notable (±5°C). Posibles causas:<ul>';
+                if (tempPromedioReal > tempPromedioSimulada) {
+                    comparativo += '<li>Tu incubadora retiene mejor el calor</li><li>Ambiente más cálido</li></ul></div>';
+                } else {
+                    comparativo += '<li>Incubadora pierde más calor (mejorar aislamiento)</li><li>Corrientes de aire</li></ul></div>';
+                }
+            } else {
+                comparativo += '<div class="alert alert-danger"><strong>❌ GRAN DISCREPANCIA</strong><br>';
+                comparativo += 'Diferencia >5°C. Verifica datos ingresados o factores externos únicos.</div>';
+            }
+
+            comparativo += '<div class="mt-20"><h3>🎯 Recomendaciones para Próximo Lote</h3><ul>';
+            if (tempPromedioReal > 35) {
+                comparativo += `<li>Reduce botellas en ${Math.ceil((tempPromedioReal - 33) / 3)}</li>`;
+            } else if (tempPromedioReal < 28) {
+                comparativo += `<li>Aumenta botellas en ${Math.ceil((30 - tempPromedioReal) / 3)}</li>`;
+            } else {
+                comparativo += '<li>✅ Mantén la misma configuración</li>';
+            }
+            comparativo += '</ul></div></div>';
+
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); max-width: 800px; max-height: 80vh; overflow-y: auto; z-index: 9999;';
+            modal.innerHTML = comparativo + '<button class="btn btn-primary mt-20" onclick="this.parentElement.remove(); document.getElementById(\'overlay-comparativo\').remove();">Cerrar</button>';
+
+            const overlay = document.createElement('div');
+            overlay.id = 'overlay-comparativo';
+            overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9998;';
+            overlay.onclick = () => { modal.remove(); overlay.remove(); };
+
+            document.body.appendChild(overlay);
+            document.body.appendChild(modal);
+        }
+
+        function generarSimulacionCompleta(tempAmbiente, tipoIncubadora, numBotellas) {
+            const eficiencia = {
+                'caja-carton': 0.4,
+                'poliestireno': 0.7,
+                'horno': 0.8,
+                'estiercol': 0.9
+            };
+
+            const calorPorBotella = 8;
+            const factorEficiencia = eficiencia[tipoIncubadora] || 0.5;
+            let simulacion = [];
+            
+            for (let hora = 0; hora <= 48; hora++) {
+                const horaEnCiclo = hora % 6;
+                let calorBotellas = horaEnCiclo < 6 ? 
+                    (numBotellas * calorPorBotella * factorEficiencia) * Math.exp(-horaEnCiclo * 0.25) : 0;
+                
+                let calorKoji = 0;
+                if (hora >= 12) {
+                    calorKoji = hora <= 36 ? ((hora - 12) / 24) * 6 : 6 - ((hora - 36) / 12) * 2;
+                }
+                
+                const tempFinal = tempAmbiente + calorBotellas + calorKoji;
+                simulacion.push({
+                    hora: hora,
+                    temperatura: tempFinal.toFixed(1),
+                    rangoIdeal: (tempFinal >= 28 && tempFinal <= 35)
+                });
+            }
+            return simulacion;
+        }
+
+        function mostrarLotes() {
+            const lotes = JSON.parse(localStorage.getItem('lotesKoji')) || [];
+            const container = document.getElementById('lista-lotes');
+
+            if (lotes.length === 0) {
+                container.innerHTML = '<p class="text-center">📭 No hay lotes registrados.</p>';
+                return;
+            }
+
+            lotes.sort((a, b) => b.id - a.id);
+            let html = '';
+            
+            lotes.forEach((lote, index) => {
+                const claseResultado = lote.resultado === 'exito-total' ? 'success' : 
+                                      lote.resultado === 'fracaso' ? 'failure' : '';
+
+                html += `<div class="batch-card ${claseResultado}">
+                    <div class="batch-header">
+                        <div class="batch-id">Lote #${lotes.length - index}</div>
+                        <div class="batch-date">${lote.fecha} ${lote.hora}</div>
+                    </div>
+                    <div class="batch-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Sustrato</div>
+                            <div class="detail-value">${lote.sustrato}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Cantidad</div>
+                            <div class="detail-value">${lote.cantidad} kg</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Resultado</div>
+                            <div class="detail-value">${lote.resultado}</div>
+                        </div>
+                    </div>
+                    ${lote.notas ? `<p><strong>Notas:</strong> ${lote.notas}</p>` : ''}
+                    <button class="btn btn-danger" onclick="borrarLote(${lote.id})">🗑️ Eliminar</button>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function borrarLote(id) {
+            if (confirm('¿Eliminar este lote?')) {
+                let lotes = JSON.parse(localStorage.getItem('lotesKoji')) || [];
+                lotes = lotes.filter(lote => lote.id !== id);
+                localStorage.setItem('lotesKoji', JSON.stringify(lotes));
+                mostrarLotes();
+            }
+        }
+
+        function confirmarBorrarTodo() {
+            if (confirm('⚠️ ¿Eliminar TODOS los lotes? No se puede deshacer.')) {
+                localStorage.removeItem('lotesKoji');
+                mostrarLotes();
+            }
+        }
+
+        function exportarLotes() {
+            const lotes = JSON.parse(localStorage.getItem('lotesKoji')) || [];
+            if (lotes.length === 0) {
+                alert('No hay lotes para exportar.');
+                return;
+            }
+
+            let texto = '═══════════════════════════════════════\n';
+            texto += 'REGISTRO DE LOTES DE KOJI - EXPORTACIÓN\n';
+            texto += '═══════════════════════════════════════\n\n';
+
+            lotes.forEach((lote, index) => {
+                texto += `LOTE #${index + 1}\n`;
+                texto += `Fecha: ${lote.fecha} ${lote.hora}\n`;
+                texto += `Sustrato: ${lote.sustrato} (${lote.cantidad} kg)\n`;
+                texto += `Resultado: ${lote.resultado}\n`;
+                texto += `Notas: ${lote.notas}\n`;
+                texto += '\n───────────────────────────────────────\n\n';
+            });
+
+            const blob = new Blob([texto], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `koji-lotes-${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+        }
+
+        // ============================================
+        // DIAGNÓSTICO
+        // ============================================
+        const diagnosticos = {
+            'color-negro': {
+                titulo: '⚫ Contaminación: Aspergillus Niger',
+                tipo: 'danger',
+                mensaje: '<strong>❌ NO RECUPERABLE</strong><br>Descarta TODO. Esteriliza equipo.'
+            },
+            'color-verde': {
+                titulo: '🟢 Contaminación: Penicillium',
+                tipo: 'danger',
+                mensaje: '<strong>❌ Descarta lote</strong><br>Causa: Humedad excesiva + temp. baja.'
+            },
+            'olor-agrio': {
+                titulo: '🍋 Fermentación Ácida',
+                tipo: 'danger',
+                mensaje: '<strong>❌ Grano muy húmedo</strong><br>Bacteria ganó. Descarta.'
+            },
+            'sin-crecimiento': {
+                titulo: '❌ Sin Crecimiento (24h)',
+                tipo: 'warning',
+                mensaje: '<strong>⚠️ Posible recuperación</strong><br>Sube temp. a 33°C, espera 24h más.'
+            },
+            'verde-oscuro': {
+                titulo: '🌿 Verde Oscuro (Esporulación)',
+                tipo: 'info',
+                mensaje: '<strong>✅ Usable</strong><br>Sobre-esporulación (>60h). Más amargo. Ideal para perpetuar esporas.'
+            }
+        };
+
+        function diagnosticar(codigo) {
+            const diag = diagnosticos[codigo];
+            if (!diag) return;
+            
+            const html = `<div class="diagnosis-result alert alert-${diag.tipo}">
+                <h3>${diag.titulo}</h3>
+                ${diag.mensaje}
+            </div>`;
+            document.getElementById('resultado-diagnostico').innerHTML = html;
+        }
+
+        // ============================================
+        // ESTADÍSTICAS
+        // ============================================
+        function actualizarEstadisticas() {
+            const lotes = JSON.parse(localStorage.getItem('lotesKoji')) || [];
+            if (lotes.length === 0) {
+                document.getElementById('stats-grid').innerHTML = '<p>📭 Sin datos.</p>';
+                return;
+            }
+
+            const totalLotes = lotes.length;
+            const exitosos = lotes.filter(l => l.resultado === 'exito-total').length;
+            const tasaExito = ((exitosos / totalLotes) * 100).toFixed(1);
+            const kgTotales = lotes.reduce((sum, l) => sum + parseFloat(l.cantidad || 0), 0).toFixed(2);
+
+            const statsHTML = `
+                <div class="stat-card">
+                    <div class="stat-label">Total Lotes</div>
+                    <div class="stat-value">${totalLotes}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Tasa de Éxito</div>
+                    <div class="stat-value">${tasaExito}%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Koji Producido</div>
+                    <div class="stat-value">${kgTotales} kg</div>
+                </div>
+            `;
+
+            document.getElementById('stats-grid').innerHTML = statsHTML;
+        }
+
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('lote-fecha').value = hoy;
+            mostrarLotes();
+            mostrarMilestones();
+            console.log('🌾 Simulador PC-6.8 cargado | v1.0.0 | Offline Ready');
+        });
+    </script>
+
+</body>
+</html>

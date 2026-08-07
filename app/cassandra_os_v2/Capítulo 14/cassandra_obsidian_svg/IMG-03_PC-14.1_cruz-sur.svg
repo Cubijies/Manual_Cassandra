@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#FBF7EA}
+    </style>
+    <radialGradient id="cieloNocheCS" cx="50%" cy="0%" r="100%">
+      <stop offset="0" stop-color="#1B2631"/>
+      <stop offset="1" stop-color="#0A0F18"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CRUZ DEL SUR Y SUR APROXIMADO</text>
+  <text x="40" y="74" class="subtit">PC-14.1 · IMG-03 · 🔴 VITAL · Eje largo × 4.5 hacia el horizonte = Sur</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ CIELO NOCTURNO ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="url(#cieloNocheCS)" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#0A0F18"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#F4D03F">CIELO NOCTURNO · HEMISFERIO SUR · ECUADOR</text>
+
+    <!-- estrellas de fondo (random) -->
+    <g fill="#FBF7EA">
+      <circle cx="50" cy="80" r="0.8"/>
+      <circle cx="120" cy="150" r="1"/>
+      <circle cx="200" cy="100" r="0.6"/>
+      <circle cx="280" cy="200" r="0.8"/>
+      <circle cx="360" cy="80" r="1"/>
+      <circle cx="450" cy="130" r="0.6"/>
+      <circle cx="540" cy="180" r="0.8"/>
+      <circle cx="640" cy="100" r="1"/>
+      <circle cx="720" cy="170" r="0.6"/>
+      <circle cx="80" cy="280" r="0.8"/>
+      <circle cx="700" cy="280" r="1"/>
+      <circle cx="160" cy="340" r="0.6"/>
+      <circle cx="620" cy="330" r="0.8"/>
+      <circle cx="430" cy="60" r="0.7"/>
+      <circle cx="500" cy="290" r="0.6"/>
+      <circle cx="60" cy="200" r="0.8"/>
+      <circle cx="240" cy="380" r="0.6"/>
+      <circle cx="580" cy="380" r="0.7"/>
+      <circle cx="320" cy="350" r="0.6"/>
+    </g>
+
+    <!-- ====== CRUZ DEL SUR (centro, brillante) ====== -->
+    <g transform="translate(390,180)">
+      <!-- 4 estrellas principales -->
+      <!-- Acrux (alfa - punta inferior, la más brillante) -->
+      <g transform="translate(0,80)">
+        <circle r="9" fill="#FBF7EA"/>
+        <circle r="6" fill="#F4D03F"/>
+        <g stroke="#F4D03F" stroke-width="1.5" opacity="0.6">
+          <line x1="-15" y1="0" x2="15" y2="0"/>
+          <line x1="0" y1="-15" x2="0" y2="15"/>
+          <line x1="-11" y1="-11" x2="11" y2="11"/>
+          <line x1="-11" y1="11" x2="11" y2="-11"/>
+        </g>
+        <text x="20" y="5" font-size="10" font-weight="bold" fill="#F4D03F">α Acrux</text>
+        <text x="20" y="18" font-size="8" fill="#FBF7EA">(la más brillante)</text>
+      </g>
+      <!-- Gacrux (gamma - punta superior) -->
+      <g transform="translate(0,-80)">
+        <circle r="8" fill="#FBF7EA"/>
+        <circle r="5" fill="#F39C12"/>
+        <g stroke="#F39C12" stroke-width="1" opacity="0.5">
+          <line x1="-12" y1="0" x2="12" y2="0"/>
+          <line x1="0" y1="-12" x2="0" y2="12"/>
+          <line x1="-9" y1="-9" x2="9" y2="9"/>
+          <line x1="-9" y1="9" x2="9" y2="-9"/>
+        </g>
+        <text x="-15" y="-15" text-anchor="end" font-size="10" font-weight="bold" fill="#F4D03F">γ Gacrux</text>
+      </g>
+      <!-- Mimosa (beta - lado izquierdo) -->
+      <g transform="translate(-55,0)">
+        <circle r="7" fill="#FBF7EA"/>
+        <circle r="4" fill="#3498DB"/>
+        <g stroke="#3498DB" stroke-width="1" opacity="0.5">
+          <line x1="-10" y1="0" x2="10" y2="0"/>
+          <line x1="0" y1="-10" x2="0" y2="10"/>
+        </g>
+        <text x="-15" y="0" text-anchor="end" font-size="10" font-weight="bold" fill="#F4D03F">β Mimosa</text>
+      </g>
+      <!-- Imai (delta - lado derecho) -->
+      <g transform="translate(50,5)">
+        <circle r="6" fill="#FBF7EA"/>
+        <circle r="3" fill="#FBF7EA"/>
+        <g stroke="#FBF7EA" stroke-width="1" opacity="0.5">
+          <line x1="-10" y1="0" x2="10" y2="0"/>
+          <line x1="0" y1="-10" x2="0" y2="10"/>
+        </g>
+        <text x="15" y="0" font-size="10" font-weight="bold" fill="#F4D03F">δ Imai</text>
+      </g>
+      <!-- Líneas de la cruz -->
+      <line x1="0" y1="-80" x2="0" y2="80" stroke="#F4D03F" stroke-width="2"/>
+      <line x1="-55" y1="0" x2="50" y2="5" stroke="#F4D03F" stroke-width="2"/>
+
+      <!-- etiqueta CRUZ DEL SUR -->
+      <text x="0" y="-100" text-anchor="middle" font-size="14" font-weight="bold" fill="#F4D03F">★ CRUZ DEL SUR ★</text>
+      <text x="0" y="-115" text-anchor="middle" font-size="9" fill="#FBF7EA" font-style="italic">"Crux"</text>
+    </g>
+
+    <!-- ====== EJE LARGO de la cruz (Gacrux → Acrux) marcado ====== -->
+    <g>
+      <text x="510" y="280" font-size="10" font-weight="bold" fill="#F4D03F">EJE LARGO</text>
+      <text x="510" y="293" font-size="9" font-style="italic" fill="#FBF7EA">(γ → α)</text>
+      <line x1="500" y1="285" x2="430" y2="270" stroke="#F4D03F" stroke-width="1"/>
+    </g>
+
+    <!-- ====== PROLONGACIÓN: 4.5 veces hacia el sur ====== -->
+    <g stroke="#82E0AA" stroke-width="2" stroke-dasharray="6,4" fill="none">
+      <line x1="390" y1="260" x2="390" y2="490"/>
+    </g>
+    
+    <!-- marcas de proporción "1 unidad cada vez" -->
+    <g transform="translate(390,260)">
+      <!-- unidad 1 -->
+      <line x1="-8" y1="50" x2="8" y2="50" stroke="#82E0AA" stroke-width="1.5"/>
+      <text x="15" y="53" font-size="9" fill="#82E0AA">1×</text>
+      <!-- unidad 2 -->
+      <line x1="-8" y1="100" x2="8" y2="100" stroke="#82E0AA" stroke-width="1.5"/>
+      <text x="15" y="103" font-size="9" fill="#82E0AA">2×</text>
+      <!-- unidad 3 -->
+      <line x1="-8" y1="150" x2="8" y2="150" stroke="#82E0AA" stroke-width="1.5"/>
+      <text x="15" y="153" font-size="9" fill="#82E0AA">3×</text>
+      <!-- unidad 4 -->
+      <line x1="-8" y1="200" x2="8" y2="200" stroke="#82E0AA" stroke-width="1.5"/>
+      <text x="15" y="203" font-size="9" fill="#82E0AA">4×</text>
+      <!-- 4.5 destino -->
+      <line x1="-15" y1="225" x2="15" y2="225" stroke="#82E0AA" stroke-width="2.5"/>
+      <text x="20" y="228" font-size="11" font-weight="bold" fill="#82E0AA">4.5× ← SUR CELESTE</text>
+    </g>
+
+    <!-- Punto Sur Celeste -->
+    <g transform="translate(390,485)">
+      <circle r="14" fill="none" stroke="#82E0AA" stroke-width="2.5" stroke-dasharray="3,2"/>
+      <text x="0" y="4" text-anchor="middle" font-size="11" font-weight="bold" fill="#82E0AA">S</text>
+    </g>
+
+    <!-- línea vertical bajando al horizonte -->
+    <line x1="390" y1="499" x2="390" y2="540" stroke="#82E0AA" stroke-width="3"/>
+
+    <!-- HORIZONTE -->
+    <g>
+      <line x1="0" y1="540" x2="780" y2="540" stroke="#FBF7EA" stroke-width="2"/>
+      <!-- terreno (silueta) -->
+      <path d="M 0 540 L 780 540 L 780 580 L 0 580 Z" fill="#1B2631"/>
+      <text x="30" y="555" font-size="10" font-weight="bold" fill="#FBF7EA">HORIZONTE</text>
+      
+      <!-- etiqueta SUR APROXIMADO -->
+      <g transform="translate(390,560)">
+        <rect x="-65" y="-12" width="130" height="22" fill="#82E0AA"/>
+        <text x="0" y="3" text-anchor="middle" font-size="11" font-weight="bold" fill="#0A0F18">SUR APROXIMADO</text>
+      </g>
+    </g>
+
+    <!-- ====== ESTRELLAS PUNTERO (alpha y beta Centauri) referencia secundaria ====== -->
+    <g transform="translate(220,260)">
+      <circle r="7" fill="#FBF7EA"/>
+      <circle r="4" fill="#F1C40F"/>
+      <text x="0" y="-15" text-anchor="middle" font-size="9" fill="#F4D03F">α Centauri</text>
+      <circle cx="-40" cy="-30" r="6" fill="#FBF7EA"/>
+      <circle cx="-40" cy="-30" r="3" fill="#FBF7EA"/>
+      <text x="-50" y="-40" text-anchor="end" font-size="9" fill="#F4D03F">β Centauri</text>
+      <!-- línea perpendicular auxiliar -->
+      <line x1="0" y1="0" x2="-40" y2="-30" stroke="#7F8C8D" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+      <text x="-100" y="-10" text-anchor="middle" font-size="9" font-style="italic" fill="#7F8C8D">estrellas puntero</text>
+      <text x="-100" y="2" text-anchor="middle" font-size="8" font-style="italic" fill="#7F8C8D">(verificación)</text>
+    </g>
+  </g>
+
+  <!-- ============ MÉTODO PASO A PASO ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#0A0F18"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#F4D03F">★ MÉTODO PASO A PASO</text>
+
+    <g transform="translate(15,55)">
+      <g>
+        <circle cx="12" cy="12" r="12" fill="#0A0F18"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4D03F">1</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">IDENTIFICAR LA CRUZ</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">4 estrellas en forma de cruz</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">la más brillante = base</text>
+      </g>
+      <g transform="translate(0,55)">
+        <circle cx="12" cy="12" r="12" fill="#0A0F18"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4D03F">2</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">VERIFICAR CON PUNTEROS</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">α y β Centauri al lado</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">apuntan a la Cruz</text>
+      </g>
+      <g transform="translate(0,110)">
+        <circle cx="12" cy="12" r="12" fill="#0A0F18"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4D03F">3</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">EJE LARGO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">de γ (arriba) a α (abajo)</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">imaginar línea recta</text>
+      </g>
+      <g transform="translate(0,165)">
+        <circle cx="12" cy="12" r="12" fill="#82E0AA"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#0A0F18">4</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">PROLONGAR × 4.5</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">desde α hacia el horizonte</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">~ 4.5 veces el eje largo</text>
+      </g>
+      <g transform="translate(0,220)">
+        <circle cx="12" cy="12" r="12" fill="#82E0AA"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#0A0F18">5</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">BAJAR AL HORIZONTE</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">vertical desde ese punto</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">→ ese punto es SUR</text>
+      </g>
+
+      <!-- error común -->
+      <g transform="translate(0,290)">
+        <rect x="-5" y="-12" width="210" height="120" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ NO CONFUNDIR</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-weight="bold">"Cruz falsa":</text>
+        <text x="0" y="48" font-size="9" fill="#5C6770">grupo de 4 estrellas más</text>
+        <text x="0" y="62" font-size="9" fill="#5C6770">grande y débil (al norte)</text>
+        <text x="0" y="82" font-size="10" fill="#B83227" font-weight="bold">VERIFICAR:</text>
+        <text x="0" y="96" font-size="9" fill="#5C6770">▸ α Cruz = MUY brillante</text>
+        <text x="0" y="110" font-size="9" fill="#5C6770">▸ Punteros Centauri cerca</text>
+      </g>
+
+      <!-- limitaciones -->
+      <g transform="translate(0,425)">
+        <rect x="-5" y="-12" width="210" height="100" fill="#FDF2E9" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">★ LIMITACIONES</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B9770E" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338">▸ Precisión: ±5°</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338">▸ No funciona con nubes</text>
+        <text x="0" y="62" font-size="10" fill="#2C3338">▸ Mejor en cielo despejado</text>
+        <text x="0" y="80" font-size="9" fill="#B9770E" font-weight="bold">★ Suficiente para rumbo</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Conservación - PC-6.0</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .warning-banner {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .warning-banner h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h2 {
+            color: #667eea;
+            font-size: 2.5em;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeeba;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-banner">
+        <h1>⚠️ PROTOCOLO PC-6.0: CONSERVACIÓN SIN TECNOLOGÍA</h1>
+        <p>🌾 Simulador de Supervivencia y Conservación de Alimentos</p>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h2>🔬 Simulador Interactivo de Conservación</h2>
+            <p>Practica, calcula y aprende antes de procesar tu primera cosecha</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="calculator">📊 Calculadora</button>
+            <button class="tab" data-tab="simulator">🎮 Simulador</button>
+            <button class="tab" data-tab="diagnostics">🔍 Diagnóstico</button>
+            <button class="tab" data-tab="labels">🏷️ Etiquetas</button>
+            <button class="tab" data-tab="registro">📊 Registro</button>
+        </div>
+
+        <!-- CALCULADORA -->
+        <div id="calculator" class="tab-content active">
+            <h3>📊 Calculadora de Recursos</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="form-group">
+                        <label>Tipo de Alimento:</label>
+                        <select id="foodType">
+                            <option value="">Selecciona...</option>
+                            <option value="manzana">🍎 Manzana</option>
+                            <option value="tomate">🍅 Tomate</option>
+                            <option value="zanahoria">🥕 Zanahoria</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad (kg):</label>
+                        <input type="number" id="quantity" value="10" min="1">
+                    </div>
+                    <button class="btn" onclick="calcular()">Calcular</button>
+                </div>
+                <div class="card">
+                    <h4>Resultados</h4>
+                    <div id="resultados">
+                        <p style="color: #999;">Selecciona un alimento y calcula</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULADOR -->
+        <div id="simulator" class="tab-content">
+            <h3>🎮 Simulador de Decisiones</h3>
+            <div class="card">
+                <h4 id="scenarioTitle">Escenario</h4>
+                <p id="scenarioDesc">Descripción del escenario</p>
+                <div id="choices" style="margin-top: 20px;"></div>
+                <div id="feedback" class="alert" style="display:none; margin-top: 20px;"></div>
+                <button class="btn" onclick="iniciarSimulador()">🎬 Iniciar</button>
+            </div>
+        </div>
+
+        <!-- DIAGNÓSTICO -->
+        <div id="diagnostics" class="tab-content">
+            <h3>🔍 Diagnóstico de Problemas</h3>
+            <div class="card">
+                <div class="form-group">
+                    <label>Selecciona el problema:</label>
+                    <select id="problemSelect" onchange="mostrarDiagnostico()">
+                        <option value="">Selecciona...</option>
+                        <option value="moho">🦠 Moho durante acondicionamiento</option>
+                        <option value="condensacion">💧 Condensación en frasco</option>
+                        <option value="pegajoso">🍯 Producto pegajoso</option>
+                    </select>
+                </div>
+                <div id="diagResult" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+
+        <!-- ETIQUETAS -->
+        <div id="labels" class="tab-content">
+            <h3>🏷️ Generador de Etiquetas</h3>
+            <div class="grid">
+                <div class="card">
+                    <div class="form-group">
+                        <label>Producto:</label>
+                        <input type="text" id="labelProduct">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha:</label>
+                        <input type="date" id="labelDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Peso (kg):</label>
+                        <input type="number" id="labelWeight" step="0.1">
+                    </div>
+                    <button class="btn" onclick="generarEtiqueta()">Generar</button>
+                </div>
+                <div class="card">
+                    <h4>Vista Previa</h4>
+                    <pre id="labelPreview" style="background: #f5f5f5; padding: 15px; border-radius: 8px; overflow-x: auto;"></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- REGISTRO -->
+        <div id="registro" class="tab-content">
+            <h3>📊 Registro de Lotes</h3>
+            <div class="card">
+                <button class="btn" onclick="nuevoLote()">➕ Nuevo Lote</button>
+                <div id="listaLotes" style="margin-top: 20px;">
+                    <p style="color: #999;">No hay lotes registrados</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // SISTEMA DE TABS
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Desactivar todos
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Activar seleccionado
+                this.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // CALCULADORA
+        const alimentos = {
+            manzana: { nombre: 'Manzana', rendimiento: 0.15, agua: 50, azucar: 5, tiempo: 4 },
+            tomate: { nombre: 'Tomate', rendimiento: 0.08, agua: 40, sal: 1.2, tiempo: 6 },
+            zanahoria: { nombre: 'Zanahoria', rendimiento: 0.13, agua: 45, sal: 1.5, tiempo: 4 }
+        };
+
+        function calcular() {
+            const tipo = document.getElementById('foodType').value;
+            const cantidad = parseFloat(document.getElementById('quantity').value);
+            
+            if (!tipo) {
+                alert('Selecciona un alimento');
+                return;
+            }
+            
+            const alimento = alimentos[tipo];
+            const pesoFinal = (cantidad * alimento.rendimiento).toFixed(2);
+            const agua = (cantidad * alimento.agua / 10).toFixed(1);
+            
+            let html = `
+                <h4>📋 ${alimento.nombre}</h4>
+                <p><strong>Peso inicial:</strong> ${cantidad} kg</p>
+                <p><strong>Peso final:</strong> ${pesoFinal} kg</p>
+                <p><strong>Reducción:</strong> ${((1 - alimento.rendimiento) * 100).toFixed(0)}%</p>
+                <p><strong>Agua necesaria:</strong> ${agua} L</p>
+            `;
+            
+            if (alimento.azucar) {
+                html += `<p><strong>Azúcar:</strong> ${(cantidad * alimento.azucar).toFixed(1)} kg</p>`;
+            }
+            if (alimento.sal) {
+                html += `<p><strong>Sal:</strong> ${(cantidad * alimento.sal).toFixed(2)} kg</p>`;
+            }
+            
+            html += `<p><strong>Tiempo secado:</strong> ${alimento.tiempo} días</p>`;
+            
+            document.getElementById('resultados').innerHTML = html;
+        }
+
+        // SIMULADOR
+        const escenarios = [
+            {
+                titulo: 'Preparación',
+                desc: 'Tienes 10 kg de manzanas. ¿Qué haces primero?',
+                opciones: [
+                    { texto: 'Lavar inmediatamente', correcto: true, puntos: 10 },
+                    { texto: 'Cortar sin lavar', correcto: false, puntos: 0 },
+                    { texto: 'Secar directamente', correcto: false, puntos: 0 }
+                ]
+            },
+            {
+                titulo: 'Escaldado',
+                desc: '¿Cuánto tiempo escaldar manzanas?',
+                opciones: [
+                    { texto: '30 segundos', correcto: false, puntos: 0 },
+                    { texto: '2 minutos', correcto: true, puntos: 10 },
+                    { texto: '10 minutos', correcto: false, puntos: 3 }
+                ]
+            }
+        ];
+
+        let estadoSim = { paso: 0, puntaje: 0 };
+
+        function iniciarSimulador() {
+            estadoSim = { paso: 0, puntaje: 0 };
+            mostrarEscenario();
+        }
+
+        function mostrarEscenario() {
+            if (estadoSim.paso >= escenarios.length) {
+                mostrarResultadoFinal();
+                return;
+            }
+            
+            const esc = escenarios[estadoSim.paso];
+            document.getElementById('scenarioTitle').textContent = esc.titulo;
+            document.getElementById('scenarioDesc').textContent = esc.desc;
+            document.getElementById('feedback').style.display = 'none';
+            
+            let html = '';
+            esc.opciones.forEach((op, i) => {
+                html += `<button class="btn" onclick="elegir(${i})">${op.texto}</button>`;
+            });
+            
+            document.getElementById('choices').innerHTML = html;
+        }
+
+        function elegir(index) {
+            const esc = escenarios[estadoSim.paso];
+            const opcion = esc.opciones[index];
+            
+            const feedback = document.getElementById('feedback');
+            feedback.style.display = 'block';
+            
+            if (opcion.correcto) {
+                feedback.className = 'alert alert-success';
+                feedback.textContent = '✅ Correcto! +' + opcion.puntos + ' puntos';
+                estadoSim.puntaje += opcion.puntos;
+            } else {
+                feedback.className = 'alert alert-danger';
+                feedback.textContent = '❌ Incorrecto. Puntos: ' + opcion.puntos;
+                estadoSim.puntaje += opcion.puntos;
+            }
+            
+            estadoSim.paso++;
+            setTimeout(mostrarEscenario, 2000);
+        }
+
+        function mostrarResultadoFinal() {
+            const max = escenarios.length * 10;
+            const porcentaje = (estadoSim.puntaje / max * 100).toFixed(0);
+            
+            let nivel = '';
+            if (porcentaje >= 80) nivel = '🌟 MAESTRO';
+            else if (porcentaje >= 50) nivel = '✅ PRACTICANTE';
+            else nivel = '⚠️ APRENDIZ';
+            
+            document.getElementById('choices').innerHTML = `
+                <div class="alert alert-success">
+                    <h3>${nivel}</h3>
+                    <p>Puntaje: ${estadoSim.puntaje}/${max} (${porcentaje}%)</p>
+                    <button class="btn" onclick="iniciarSimulador()">🔄 Reintentar</button>
+                </div>
+            `;
+        }
+
+        // DIAGNÓSTICO
+        const diagnosticos = {
+            moho: {
+                titulo: '🦠 Moho Durante Acondicionamiento',
+                causa: 'Secado muy insuficiente',
+                solucion: '🗑️ DESCARTA todo el lote. Para la próxima: sé más riguroso con tests de secado.'
+            },
+            condensacion: {
+                titulo: '💧 Condensación en Frasco',
+                causa: 'Producto aún tiene humedad',
+                solucion: 'Abre inmediatamente, reseca 2-4 horas, reinicia acondicionamiento.'
+            },
+            pegajoso: {
+                titulo: '🍯 Producto Pegajoso',
+                causa: 'Humedad superficial o exceso de azúcar',
+                solucion: 'Si pegajoso al tacto: más secado. Si pegajoso al comer: úsalo en cocina.'
+            }
+        };
+
+        function mostrarDiagnostico() {
+            const problema = document.getElementById('problemSelect').value;
+            const div = document.getElementById('diagResult');
+            
+            if (!problema) {
+                div.innerHTML = '';
+                return;
+            }
+            
+            const diag = diagnosticos[problema];
+            div.innerHTML = `
+                <div class="alert alert-danger">
+                    <h4>${diag.titulo}</h4>
+                    <p><strong>Causa:</strong> ${diag.causa}</p>
+                    <p><strong>Solución:</strong> ${diag.solucion}</p>
+                </div>
+            `;
+        }
+
+        // ETIQUETAS
+        function generarEtiqueta() {
+            const producto = document.getElementById('labelProduct').value;
+            const fecha = document.getElementById('labelDate').value;
+            const peso = document.getElementById('labelWeight').value;
+            
+            if (!producto || !fecha) {
+                alert('Completa todos los campos');
+                return;
+            }
+            
+            const etiqueta = `
+┌─────────────────────────────────┐
+│  CONSERVA CASERA - PC-6.0       │
+├─────────────────────────────────┤
+│                                 │
+│  PRODUCTO: ${producto.padEnd(20)}│
+│  PESO: ${peso} kg                    │
+│  FECHA: ${fecha}               │
+│                                 │
+│  CONSUMIR ANTES: ${agregarAnio(fecha)}  │
+│                                 │
+└─────────────────────────────────┘
+            `;
+            
+            document.getElementById('labelPreview').textContent = etiqueta;
+        }
+
+        function agregarAnio(fecha) {
+            const d = new Date(fecha);
+            d.setFullYear(d.getFullYear() + 1);
+            return d.toISOString().split('T')[0];
+        }
+
+        // REGISTRO
+        let lotes = JSON.parse(localStorage.getItem('lotes') || '[]');
+
+        function nuevoLote() {
+            const producto = prompt('Producto:');
+            const cantidad = prompt('Cantidad (kg):');
+            
+            if (producto && cantidad) {
+                lotes.push({
+                    id: Date.now(),
+                    producto,
+                    cantidad: parseFloat(cantidad),
+                    fecha: new Date().toISOString().split('T')[0]
+                });
+                
+                localStorage.setItem('lotes', JSON.stringify(lotes));
+                mostrarLotes();
+            }
+        }
+
+        function mostrarLotes() {
+            const div = document.getElementById('listaLotes');
+            
+            if (lotes.length === 0) {
+                div.innerHTML = '<p style="color: #999;">No hay lotes registrados</p>';
+                return;
+            }
+            
+            let html = '<table><tr><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Acción</th></tr>';
+            
+            lotes.forEach(lote => {
+                html += `
+                    <tr>
+                        <td>${lote.fecha}</td>
+                        <td>${lote.producto}</td>
+                        <td>${lote.cantidad} kg</td>
+                        <td><button onclick="eliminarLote(${lote.id})">🗑️</button></td>
+                    </tr>
+                `;
+            });
+            
+            html += '</table>';
+            div.innerHTML = html;
+        }
+
+        function eliminarLote(id) {
+            if (confirm('¿Eliminar lote?')) {
+                lotes = lotes.filter(l => l.id !== id);
+                localStorage.setItem('lotes', JSON.stringify(lotes));
+                mostrarLotes();
+            }
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('labelDate').value = new Date().toISOString().split('T')[0];
+            mostrarLotes();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <pattern id="gravag" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#A89070"/>
+      <circle cx="3" cy="3" r="2.5" fill="#7E5109"/>
+      <circle cx="10" cy="9" r="2.8" fill="#5C3317"/>
+      <circle cx="6" cy="11" r="1.8" fill="#8B6F47"/>
+    </pattern>
+    <pattern id="gravaf" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#B9985E"/>
+      <circle cx="2" cy="2" r="1.2" fill="#7E5109"/>
+      <circle cx="7" cy="6" r="1.4" fill="#5C3317"/>
+      <circle cx="4" cy="8" r="1" fill="#8B6F47"/>
+    </pattern>
+    <pattern id="arena" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#E8D49A"/>
+      <circle cx="1" cy="1" r="0.6" fill="#A8852E"/>
+      <circle cx="4" cy="3" r="0.5" fill="#A8852E"/>
+      <circle cx="2" cy="5" r="0.5" fill="#A8852E"/>
+    </pattern>
+    <pattern id="carbon" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#2C3338"/>
+      <circle cx="2" cy="2" r="1" fill="#1A1A1A"/>
+      <circle cx="6" cy="5" r="1.2" fill="#3A3A3A"/>
+    </pattern>
+    <pattern id="telaf" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#FBF7EA"/>
+      <line x1="0" y1="3" x2="12" y2="3" stroke="#A89070" stroke-width="0.5"/>
+      <line x1="0" y1="9" x2="12" y2="9" stroke="#A89070" stroke-width="0.5"/>
+      <line x1="3" y1="0" x2="3" y2="12" stroke="#A89070" stroke-width="0.5"/>
+      <line x1="9" y1="0" x2="9" y2="12" stroke="#A89070" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">FILTRO RÚSTICO DE GRAVA · ARENA · CARBÓN · TELA</text>
+  <text x="40" y="74" class="subtit">PC-14.2 · IMG-06 · 🔴 VITAL · corte vertical · orden de capas crítico · filtrar ≠ desinfectar</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- escena principal -->
+  <rect x="40" y="100" width="780" height="540" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- AGUA TURBIA ENTRANDO arriba -->
+  <g transform="translate(260,150)">
+    <!-- jarra vertiendo -->
+    <path d="M0 30 L40 30 L40 70 Q40 80 30 80 L10 80 Q0 80 0 70 Z" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="20" cy="30" rx="20" ry="5" fill="#5C3317"/>
+    <!-- chorro turbio -->
+    <path d="M45 55 Q60 70 70 100 L66 100 Q56 70 41 56 Z" fill="#A89070" stroke="#7E5109" stroke-width="0.6"/>
+    <text x="20" y="20" class="ts" text-anchor="middle" font-weight="bold" fill="#7E5109">AGUA TURBIA</text>
+  </g>
+
+  <!-- BOTELLA/CONTENEDOR DEL FILTRO (corte vertical) -->
+  <g transform="translate(280,250)">
+    <!-- contorno botella invertida -->
+    <path d="M0 0 L160 0 L160 280 Q160 320 130 340 L90 360 L70 360 L30 340 Q0 320 0 280 Z"
+          fill="none" stroke="#2C3338" stroke-width="2.5"/>
+    <!-- línea de corte -->
+    <line x1="0" y1="0" x2="160" y2="0" stroke="#2C3338" stroke-width="2.5"/>
+
+    <!-- CAPA 1: grava gruesa (arriba) -->
+    <rect x="2" y="2" width="156" height="50" fill="url(#gravag)" stroke="#5C3317" stroke-width="0.6"/>
+    <text x="170" y="20" class="t" font-weight="bold">① GRAVA GRUESA</text>
+    <text x="170" y="36" class="ts">retiene hojas y palos</text>
+    <text x="170" y="50" class="ts">~ 3 cm</text>
+
+    <!-- CAPA 2: grava fina -->
+    <rect x="2" y="52" width="156" height="50" fill="url(#gravaf)" stroke="#5C3317" stroke-width="0.6"/>
+    <text x="170" y="70" class="t" font-weight="bold">② GRAVA FINA</text>
+    <text x="170" y="86" class="ts">retiene partículas medias</text>
+    <text x="170" y="100" class="ts">~ 3 cm</text>
+
+    <!-- CAPA 3: arena limpia -->
+    <rect x="2" y="102" width="156" height="80" fill="url(#arena)" stroke="#A8852E" stroke-width="0.6"/>
+    <text x="170" y="125" class="t" font-weight="bold">③ ARENA LIMPIA</text>
+    <text x="170" y="141" class="ts">retiene partículas finas</text>
+    <text x="170" y="155" class="ts">y mucha turbidez</text>
+    <text x="170" y="169" class="ts">~ 8 cm (capa más gruesa)</text>
+
+    <!-- CAPA 4: carbón vegetal -->
+    <rect x="2" y="182" width="156" height="80" fill="url(#carbon)" stroke="#1A1A1A" stroke-width="0.6"/>
+    <text x="170" y="205" class="t" font-weight="bold" fill="#1A1A1A">④ CARBÓN VEGETAL</text>
+    <text x="170" y="221" class="ts">absorbe olor, sabor,</text>
+    <text x="170" y="235" class="ts">químicos y color</text>
+    <text x="170" y="249" class="ts">~ 8 cm · TRITURADO</text>
+
+    <!-- CAPA 5: tela limpia -->
+    <rect x="2" y="262" width="156" height="20" fill="url(#telaf)" stroke="#A89070" stroke-width="0.6"/>
+    <text x="170" y="278" class="t" font-weight="bold">⑤ TELA LIMPIA</text>
+
+    <!-- cuello: agua filtrada saliendo -->
+    <path d="M70 282 Q70 330 80 360 Q90 330 90 282" fill="#A9D8E8" opacity="0.6" stroke="none"/>
+
+    <!-- gota goteando -->
+    <ellipse cx="80" cy="370" rx="4" ry="6" fill="#A9D8E8" stroke="#2874A6" stroke-width="1"/>
+  </g>
+
+  <!-- recipiente limpio receptor -->
+  <g transform="translate(305,650)">
+    <path d="M0 0 L120 0 L110 -100 L10 -100 Z" fill="#A9D8E8" stroke="#2874A6" stroke-width="2"/>
+    <ellipse cx="60" cy="-95" rx="50" ry="5" fill="#5DADE2"/>
+    <text x="60" y="-50" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">AGUA CLARA</text>
+    <text x="60" y="-32" font-size="10" fill="#fff" text-anchor="middle">(no potable aún)</text>
+    <circle cx="120" cy="-105" r="11" fill="#1E8449"/>
+    <text x="120" y="-101" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- gradiente claridad visual: barra al lado izquierdo -->
+  <g transform="translate(70,250)">
+    <rect x="0" y="0" width="22" height="280" fill="url(#linealgrad)"/>
+    <defs>
+      <linearGradient id="linealgrad" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#7E5109"/>
+        <stop offset="1" stop-color="#A9D8E8"/>
+      </linearGradient>
+    </defs>
+    <text x="11" y="-8" class="ts" text-anchor="middle" font-weight="bold">CLARIDAD</text>
+    <text x="11" y="295" class="ts" text-anchor="middle" font-weight="bold">↓</text>
+    <!-- marcas -->
+    <text x="-5" y="20" class="ts" text-anchor="end" fill="#7E5109" font-weight="bold">TURBIA</text>
+    <text x="-5" y="280" class="ts" text-anchor="end" fill="#2874A6" font-weight="bold">CLARA</text>
+  </g>
+
+  <!-- RECIPIENTE DE DESCARTE: primer flujo negro -->
+  <g transform="translate(530,580)">
+    <path d="M0 0 L70 0 L65 50 L5 50 Z" fill="#3A2A1A" stroke="#1A1A1A" stroke-width="2"/>
+    <ellipse cx="35" cy="3" rx="30" ry="4" fill="#1A1A1A"/>
+    <text x="35" y="70" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">DESCARTAR</text>
+    <text x="35" y="84" class="ts" text-anchor="middle" fill="#B83227">primer flujo negro</text>
+    <circle cx="75" cy="-5" r="11" fill="#B83227"/>
+    <text x="75" y="-1" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">✕</text>
+  </g>
+  <!-- flecha desviada -->
+  <path d="M460 605 Q500 605 530 605" stroke="#7E5109" stroke-width="2.5" fill="none" stroke-dasharray="3,2"/>
+  <polygon points="530,605 524,602 524,608" fill="#7E5109"/>
+
+  <!-- panel derecho -->
+  <rect x="840" y="100" width="220" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="840" y="100" width="220" height="30" fill="#2C3338"/>
+  <text x="950" y="120" class="lbl" text-anchor="middle" font-size="12">REGLAS DEL FILTRO</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="855" y="155" class="h">ORDEN DE CAPAS</text>
+    <text x="855" y="172" class="ts">SIEMPRE de grueso a fino</text>
+    <text x="855" y="186" class="ts">↓ grava → arena → carbón</text>
+    <text x="855" y="200" class="ts">↓ + tela final</text>
+
+    <text x="855" y="230" class="h">CARBÓN</text>
+    <text x="855" y="247" class="ts">▸ Hacerlo en fuego sin O₂</text>
+    <text x="855" y="261" class="ts">  (calabaza/lata cerrada)</text>
+    <text x="855" y="275" class="ts">▸ Triturarlo, no en trozos</text>
+    <text x="855" y="289" class="ts">▸ NUNCA carbón de briquetas</text>
+
+    <text x="855" y="319" class="h">PRIMER FLUJO</text>
+    <text x="855" y="336" class="ts">▸ Los primeros 200 ml</text>
+    <text x="855" y="350" class="ts">  salen negros: DESCARTAR</text>
+    <text x="855" y="364" class="ts">▸ Limpia el carbón nuevo</text>
+
+    <text x="855" y="394" class="h">VELOCIDAD</text>
+    <text x="855" y="411" class="ts">▸ Goteo lento = mejor</text>
+    <text x="855" y="425" class="ts">▸ Chorro = filtro pasa</text>
+    <text x="855" y="439" class="ts">  sin retener nada</text>
+  </g>
+
+  <rect x="855" y="465" width="190" height="165" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="950" y="487" class="h" text-anchor="middle" fill="#B83227">FILTRAR ≠ DESINFECTAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="865" y="510">El filtro quita:</text>
+    <text x="865" y="525" class="ts">✓ Tierra, hojas, color</text>
+    <text x="865" y="539" class="ts">✓ Olor y sabor (carbón)</text>
+    <text x="865" y="553" class="ts">✓ Partículas grandes</text>
+
+    <text x="865" y="575">NO quita:</text>
+    <text x="865" y="590" class="ts" fill="#B83227">✕ Bacterias, virus, parásitos</text>
+
+    <text x="950" y="615" font-weight="bold" fill="#B83227" text-anchor="middle">SIEMPRE HERVIR DESPUÉS</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">DESCARTAR PRIMER FLUJO · ORDEN GRUESO→FINO · FILTRAR NO DESINFECTA · HERVIR DESPUÉS (1 MIN, 3 MIN EN ALTURA)</text>
+</svg>

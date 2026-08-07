@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:14px;font-weight:bold;fill:#fff}
+      .nucleo{font-size:10px;fill:#2C3338}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">KIT REGIONAL: COSTA · SIERRA · AMAZONÍA</text>
+  <text x="40" y="74" class="subtit">PC-14.7 · IMG-05 · 🔴 VITAL · mismo núcleo funcional, prioridades distintas por amenaza regional</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- banner núcleo común arriba -->
+  <rect x="40" y="100" width="1020" height="50" fill="#2C3338"/>
+  <text x="550" y="120" class="lbl" text-anchor="middle" font-size="12">NÚCLEO COMÚN (en las tres mochilas)</text>
+  <g font-size="11" fill="#fff">
+    <text x="80" y="140">💧 agua/filtro</text>
+    <text x="220" y="140">🔥 encendedor + yesca</text>
+    <text x="400" y="140">🔪 cuchillo</text>
+    <text x="510" y="140">🩹 botiquín</text>
+    <text x="620" y="140">📋 documentos</text>
+    <text x="760" y="140">🔦 linterna + pilas</text>
+    <text x="900" y="140">📻 silbato</text>
+  </g>
+
+  <!-- COSTA -->
+  <rect x="40" y="170" width="335" height="450" fill="#FBF7EA" stroke="#E67E22" stroke-width="2.5"/>
+  <rect x="40" y="170" width="335" height="36" fill="#E67E22"/>
+  <text x="207" y="194" class="ttile" text-anchor="middle">🌊 COSTA</text>
+
+  <!-- mochila ilustrada -->
+  <g transform="translate(75,225)">
+    <path d="M0 30 L0 130 Q0 150 20 150 L120 150 Q140 150 140 130 L140 30 Q140 10 120 10 L20 10 Q0 10 0 30 Z" fill="#E67E22" stroke="#7E5109" stroke-width="2"/>
+    <rect x="30" y="40" width="80" height="50" fill="#B9770E" stroke="#5C3317" stroke-width="1.5"/>
+    <line x1="0" y1="80" x2="140" y2="80" stroke="#5C3317" stroke-width="1"/>
+    <text x="70" y="68" class="lbl" text-anchor="middle">COSTA</text>
+  </g>
+
+  <!-- items específicos costa -->
+  <g transform="translate(55,400)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h" fill="#E67E22">AMENAZAS</text>
+    <text x="0" y="18">▸ Tsunami · inundación</text>
+    <text x="0" y="34">▸ Calor + humedad</text>
+    <text x="0" y="50">▸ Salinidad corrosiva</text>
+    <text x="0" y="66">▸ Mosquitos · dengue</text>
+  </g>
+
+  <g transform="translate(195,400)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h" fill="#E67E22">ESPECÍFICOS</text>
+    <text x="0" y="18">+ Agua extra (3L/día)</text>
+    <text x="0" y="34">+ Sombrero ala ancha</text>
+    <text x="0" y="50">+ Lona captación lluvia</text>
+    <text x="0" y="66">+ Bolsas estancas</text>
+    <text x="0" y="82">+ Mosquitero impregnado</text>
+    <text x="0" y="98">+ Protector solar</text>
+    <text x="0" y="114">+ Sales rehidratación</text>
+  </g>
+
+  <rect x="55" y="555" width="305" height="50" fill="#FCEFE5" stroke="#E67E22" stroke-width="1.5"/>
+  <text x="207" y="575" class="h" text-anchor="middle" fill="#E67E22">PRIORIDAD</text>
+  <text x="207" y="592" class="t" text-anchor="middle">hidratación · subir rápido · señal en agua</text>
+
+  <!-- SIERRA -->
+  <rect x="385" y="170" width="335" height="450" fill="#FBF7EA" stroke="#5C6770" stroke-width="2.5"/>
+  <rect x="385" y="170" width="335" height="36" fill="#5C6770"/>
+  <text x="552" y="194" class="ttile" text-anchor="middle">⛰ SIERRA</text>
+
+  <g transform="translate(420,225)">
+    <path d="M0 30 L0 130 Q0 150 20 150 L120 150 Q140 150 140 130 L140 30 Q140 10 120 10 L20 10 Q0 10 0 30 Z" fill="#7E8A95" stroke="#2C3338" stroke-width="2"/>
+    <rect x="30" y="40" width="80" height="50" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+    <text x="70" y="68" class="lbl" text-anchor="middle">SIERRA</text>
+  </g>
+
+  <g transform="translate(400,400)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h" fill="#5C6770">AMENAZAS</text>
+    <text x="0" y="18">▸ Frío + niebla</text>
+    <text x="0" y="34">▸ Volcán · ceniza</text>
+    <text x="0" y="50">▸ Hipotermia nocturna</text>
+    <text x="0" y="66">▸ Sismo + deslave</text>
+  </g>
+
+  <g transform="translate(540,400)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h" fill="#5C6770">ESPECÍFICOS</text>
+    <text x="0" y="18">+ Abrigo térmico</text>
+    <text x="0" y="34">+ Poncho impermeable</text>
+    <text x="0" y="50">+ Gorro + guantes</text>
+    <text x="0" y="66">+ Yesca seca extra</text>
+    <text x="0" y="82">+ Mascarilla N95 (ceniza)</text>
+    <text x="0" y="98">+ Gafas protectoras</text>
+    <text x="0" y="114">+ Silbato metálico</text>
+  </g>
+
+  <rect x="400" y="555" width="305" height="50" fill="#EAEEF2" stroke="#5C6770" stroke-width="1.5"/>
+  <text x="552" y="575" class="h" text-anchor="middle" fill="#5C6770">PRIORIDAD</text>
+  <text x="552" y="592" class="t" text-anchor="middle">abrigo · proteger vías aéreas · señal de niebla</text>
+
+  <!-- AMAZONÍA -->
+  <rect x="730" y="170" width="330" height="450" fill="#FBF7EA" stroke="#1E8449" stroke-width="2.5"/>
+  <rect x="730" y="170" width="330" height="36" fill="#1E8449"/>
+  <text x="895" y="194" class="ttile" text-anchor="middle">🌳 AMAZONÍA</text>
+
+  <g transform="translate(765,225)">
+    <path d="M0 30 L0 130 Q0 150 20 150 L120 150 Q140 150 140 130 L140 30 Q140 10 120 10 L20 10 Q0 10 0 30 Z" fill="#5C7A48" stroke="#2C3338" stroke-width="2"/>
+    <rect x="30" y="40" width="80" height="50" fill="#1E8449" stroke="#0E5C2E" stroke-width="1.5"/>
+    <text x="70" y="68" class="lbl" text-anchor="middle">AMAZONÍA</text>
+  </g>
+
+  <g transform="translate(745,400)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h" fill="#1E8449">AMENAZAS</text>
+    <text x="0" y="18">▸ Lluvia constante</text>
+    <text x="0" y="34">▸ Hongos + bacterias</text>
+    <text x="0" y="50">▸ Insectos · serpientes</text>
+    <text x="0" y="66">▸ Crecidas de río</text>
+  </g>
+
+  <g transform="translate(885,400)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h" fill="#1E8449">ESPECÍFICOS</text>
+    <text x="0" y="18">+ Impermeable doble capa</text>
+    <text x="0" y="34">+ Machete</text>
+    <text x="0" y="50">+ Mosquitero c/ tratamiento</text>
+    <text x="0" y="66">+ Olla metálica (hervir)</text>
+    <text x="0" y="82">+ Kit reparación lona</text>
+    <text x="0" y="98">+ Antimicótico + sales</text>
+    <text x="0" y="114">+ Botas altas + medias rep.</text>
+  </g>
+
+  <rect x="745" y="555" width="305" height="50" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="895" y="575" class="h" text-anchor="middle" fill="#1E8449">PRIORIDAD</text>
+  <text x="895" y="592" class="t" text-anchor="middle">mantener seco · prevenir infección · hervir agua</text>
+
+  <!-- banda inferior con doctrina -->
+  <rect x="40" y="630" width="1020" height="60" fill="#2C3338"/>
+  <text x="550" y="655" class="lbl" text-anchor="middle" font-size="13">MISMO NÚCLEO, PRIORIDADES DISTINTAS</text>
+  <text x="550" y="678" font-size="11" fill="#D9CFB4" text-anchor="middle" font-style="italic">una mochila universal falla por exceso (carga inútil) o carencia (lo crítico se quedó en casa)</text>
+</svg>

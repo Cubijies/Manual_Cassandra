@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">ANATOMÍA DE TRAMPA DE LAZO SEGURA Y MARCADA</text>
+  <text x="40" y="74" class="subtit">PC-14.4 · IMG-03 · 🔴 VITAL · Solo caza menor · Marcar para humanos · Desactivar al irse</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ ESCENA DETALLADA ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#5C3317"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">LAZO SIMPLE EN SENDA ANIMAL · BOSQUE ECUATORIANO</text>
+
+    <g transform="translate(0,28)">
+      <!-- ambiente bosque -->
+      <rect width="780" height="552" fill="#7E5109" opacity="0.3"/>
+      <!-- vegetación alrededor -->
+      <ellipse cx="80" cy="100" rx="50" ry="80" fill="#1E5A2E"/>
+      <ellipse cx="700" cy="100" rx="50" ry="80" fill="#229A4F"/>
+      <ellipse cx="100" cy="450" rx="60" ry="50" fill="#27AE60"/>
+      <ellipse cx="680" cy="460" rx="60" ry="50" fill="#1E5A2E"/>
+
+      <!-- ===== SENDA ANIMAL ESTRECHA (centro) ===== -->
+      <path d="M 100 280 Q 250 290 390 300 Q 530 310 680 295" fill="none" stroke="#A89070" stroke-width="35" opacity="0.6"/>
+      <text x="200" y="270" font-size="10" font-weight="bold" fill="#5C3317" font-style="italic">senda animal estrecha</text>
+      <!-- huellas pequeñas -->
+      <g fill="#3D2817">
+        <ellipse cx="180" cy="290" rx="4" ry="3"/>
+        <ellipse cx="280" cy="298" rx="4" ry="3"/>
+        <ellipse cx="380" cy="300" rx="4" ry="3"/>
+        <ellipse cx="480" cy="305" rx="4" ry="3"/>
+      </g>
+
+      <!-- ===== ESTACA LATERAL (sostén del lazo) ===== -->
+      <g transform="translate(390,330)">
+        <line x1="0" y1="0" x2="0" y2="-80" stroke="#5C3317" stroke-width="6"/>
+        <!-- punta en suelo -->
+        <polygon points="-3,0 3,0 0,5" fill="#3D2817"/>
+        <!-- nudo del lazo arriba -->
+        <ellipse cx="0" cy="-75" rx="5" ry="3" fill="#3D2817"/>
+        <text x="-15" y="-80" text-anchor="end" font-size="10" font-weight="bold" fill="#2C3338">ESTACA</text>
+        <text x="-15" y="-68" text-anchor="end" font-size="9" font-style="italic" fill="#5C6770">firme · enterrada</text>
+      </g>
+
+      <!-- ===== LAZO PEQUEÑO a altura baja ===== -->
+      <g transform="translate(390,310)">
+        <!-- cuerda subiendo de la estaca -->
+        <line x1="0" y1="-55" x2="0" y2="-30" stroke="#7E5109" stroke-width="2"/>
+        <!-- lazo circular pequeño -->
+        <ellipse cx="-20" cy="-15" rx="20" ry="10" fill="none" stroke="#7E5109" stroke-width="2.5"/>
+        <!-- nudo corredizo -->
+        <circle cx="-2" cy="-15" r="4" fill="#7E5109"/>
+        <text x="-50" y="-35" font-size="10" font-weight="bold" fill="#B9770E">LAZO PEQUEÑO</text>
+        <text x="-50" y="-23" font-size="9" font-style="italic" fill="#5C6770">altura baja · solo cabeza</text>
+      </g>
+
+      <!-- ===== RAMAS GUÍA SUAVES (canalizan al animal hacia el lazo) ===== -->
+      <g transform="translate(350,305)">
+        <!-- rama izquierda -->
+        <line x1="-30" y1="0" x2="-10" y2="-15" stroke="#5C3317" stroke-width="3"/>
+        <!-- hojas pequeñas -->
+        <ellipse cx="-20" cy="-8" rx="6" ry="3" fill="#1E5A2E"/>
+        <text x="-50" y="-15" font-size="9" font-weight="bold" fill="#1E5A2E">ramas guía</text>
+      </g>
+      <g transform="translate(430,305)">
+        <line x1="30" y1="0" x2="10" y2="-15" stroke="#5C3317" stroke-width="3"/>
+        <ellipse cx="20" cy="-8" rx="6" ry="3" fill="#1E5A2E"/>
+      </g>
+
+      <!-- ===== MARCA DISCRETA EN ÁRBOL CERCANO (para humanos) ===== -->
+      <g transform="translate(580,250)">
+        <line x1="0" y1="0" x2="0" y2="-100" stroke="#5C3317" stroke-width="8"/>
+        <circle cx="0" cy="-110" r="22" fill="#1E5A2E"/>
+        <!-- marca discreta de carbón (símbolo Cassandra: triangulito) -->
+        <polygon points="-5,-50 5,-50 0,-60" fill="#1B1B1B" stroke="#FBF7EA" stroke-width="0.5"/>
+        <text x="15" y="-50" font-size="9" font-weight="bold" fill="#1B1B1B">marca</text>
+        <text x="15" y="-38" font-size="9" font-style="italic" fill="#5C6770">visible solo si sabes mirar</text>
+      </g>
+
+      <!-- ===== MAPA PEQUEÑO con ubicación ===== -->
+      <g transform="translate(600,440)">
+        <rect x="-50" y="-30" width="100" height="60" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3338">MAPA</text>
+        <!-- mini mapa -->
+        <line x1="-40" y1="0" x2="40" y2="-5" stroke="#5C3317" stroke-width="2" opacity="0.5"/>
+        <line x1="-30" y1="15" x2="30" y2="10" stroke="#5C3317" stroke-width="2" opacity="0.5"/>
+        <!-- punto trampa marcado -->
+        <circle cx="0" cy="5" r="4" fill="#B83227"/>
+        <text x="0" y="22" text-anchor="middle" font-size="8" fill="#B83227" font-weight="bold">trampa</text>
+      </g>
+
+      <!-- vista lateral del animal (pequeño) — referencia escala -->
+      <g transform="translate(180,330)">
+        <!-- conejo pequeño -->
+        <ellipse cx="0" cy="0" rx="14" ry="9" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+        <circle cx="-10" cy="-3" r="6" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+        <!-- orejas largas -->
+        <ellipse cx="-12" cy="-12" rx="2" ry="6" fill="#7E5109"/>
+        <ellipse cx="-8" cy="-12" rx="2" ry="6" fill="#7E5109"/>
+        <!-- ojo -->
+        <circle cx="-12" cy="-4" r="1" fill="#1B1006"/>
+        <text x="0" y="20" text-anchor="middle" font-size="9" font-weight="bold" fill="#5C3317">caza MENOR únicamente</text>
+        <text x="0" y="32" text-anchor="middle" font-size="8" fill="#B83227" font-weight="bold">NO mamíferos grandes</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ ADVERTENCIAS Y REGLAS ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#B83227"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">REGLAS ÉTICAS</text>
+
+    <g transform="translate(15,55)">
+      <g>
+        <circle cx="12" cy="12" r="12" fill="#B83227"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="30" y="10" class="lbl">NO EN SENDERO HUMANO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">jamás en caminos transitados</text>
+      </g>
+      <g transform="translate(0,45)">
+        <circle cx="12" cy="12" r="12" fill="#B9770E"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" class="lbl">REVISAR 2× AL DÍA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">mañana y tarde · sin falta</text>
+      </g>
+      <g transform="translate(0,90)">
+        <circle cx="12" cy="12" r="12" fill="#1B1B1B"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="30" y="10" class="lbl">MARCAR PARA HUMANOS</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">señal discreta en árbol cercano</text>
+      </g>
+      <g transform="translate(0,135)">
+        <circle cx="12" cy="12" r="12" fill="#5C3317"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" class="lbl">MAPA DE UBICACIÓN</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">en tu bitácora · saberla volver</text>
+      </g>
+      <g transform="translate(0,180)">
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="30" y="10" class="lbl">SOLO CAZA MENOR</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">aves, conejos, roedores</text>
+      </g>
+      <g transform="translate(0,225)">
+        <circle cx="12" cy="12" r="12" fill="#B83227"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="30" y="10" class="lbl">★ DESACTIVAR AL IRSE</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">jamás dejar trampas activas</text>
+      </g>
+
+      <!-- prohibido -->
+      <g transform="translate(0,285)">
+        <rect x="-5" y="-12" width="210" height="115" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ PROHIBIDO</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#B83227" font-weight="bold">✕ Trampas en zonas</text>
+        <text x="0" y="44" font-size="10" fill="#B83227" font-weight="bold">  con niños / animales domés.</text>
+        <text x="0" y="60" font-size="10" fill="#B83227" font-weight="bold">✕ Trampas con púas o filo</text>
+        <text x="0" y="76" font-size="10" fill="#B83227" font-weight="bold">✕ Trampas grandes para</text>
+        <text x="0" y="88" font-size="10" fill="#B83227" font-weight="bold">  mamíferos mayores</text>
+      </g>
+
+      <!-- doctrina -->
+      <g transform="translate(0,420)">
+        <rect x="-5" y="-12" width="210" height="130" fill="#FDF2E9" stroke="#7E5109" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#7E5109">★ DOCTRINA</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#7E5109" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">El trampero responsable</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-style="italic">conoce TODAS sus trampas</text>
+        <text x="0" y="62" font-size="10" fill="#2C3338" font-style="italic">y revisa SIEMPRE.</text>
+        <text x="0" y="82" font-size="10" fill="#B83227" font-weight="bold">Una trampa olvidada</text>
+        <text x="0" y="96" font-size="10" fill="#B83227" font-weight="bold">deja un animal sufriendo</text>
+        <text x="0" y="110" font-size="10" fill="#B83227" font-weight="bold">o lesiona a un humano.</text>
+      </g>
+    </g>
+  </g>
+</svg>

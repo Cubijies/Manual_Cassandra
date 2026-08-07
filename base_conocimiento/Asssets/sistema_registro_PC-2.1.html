@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💧 Sistema de Gestión del Agua - Simulador y Registro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f5f7fa;
+            border-bottom: 3px solid #1e3c72;
+            overflow-x: auto;
+        }
+        
+        .nav-tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: 600;
+            color: #555;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(30, 60, 114, 0.1);
+        }
+        
+        .nav-tab.active {
+            background: #1e3c72;
+            color: white;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: white;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .card-title {
+            font-size: 1.5em;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #1e3c72;
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.1);
+        }
+        
+        .form-group small {
+            display: block;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .btn-primary {
+            background: #1e3c72;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2a5298;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .result-box h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-weight: 600;
+        }
+        
+        .result-value {
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 2px solid #bee5eb;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        table th,
+        table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e1e8ed;
+        }
+        
+        table th {
+            background: #1e3c72;
+            color: white;
+            font-weight: 600;
+        }
+        
+        table tr:hover {
+            background: #f5f7fa;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .kpi-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .kpi-title {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        
+        .kpi-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .kpi-unit {
+            font-size: 0.8em;
+            opacity: 0.8;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 20px;
+        }
+        
+        .comparison-table {
+            margin-top: 20px;
+        }
+        
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 200px 1fr 1fr 1fr;
+            gap: 10px;
+            padding: 10px;
+            border-bottom: 1px solid #e1e8ed;
+        }
+        
+        .comparison-row:first-child {
+            background: #1e3c72;
+            color: white;
+            font-weight: 600;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .formula-box {
+            background: #f8f9fa;
+            border-left: 4px solid #1e3c72;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .formula-title {
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+        
+        .formula-content {
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .template-section {
+            margin-bottom: 30px;
+        }
+        
+        .print-template {
+            background: white;
+            padding: 40px;
+            border: 2px solid #333;
+            margin-top: 20px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .nav-tabs, .btn, .header {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tab {
+                font-size: 14px;
+                padding: 12px 15px;
+            }
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            border-bottom: 1px dotted #1e3c72;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 14px;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💧 SISTEMA DE GESTIÓN DEL AGUA</h1>
+            <p>Simulador, Registro Contable y Dashboard de KPIs</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('simulador')">🎯 Simulador</button>
+            <button class="nav-tab" onclick="switchTab('registro')">📝 Registro Contable</button>
+            <button class="nav-tab" onclick="switchTab('dashboard')">📊 Dashboard KPIs</button>
+            <button class="nav-tab" onclick="switchTab('comparacion')">🔄 Comparación</button>
+            <button class="nav-tab" onclick="switchTab('formulas')">📐 Fórmulas</button>
+            <button class="nav-tab" onclick="switchTab('plantillas')">📄 Plantillas</button>
+            <button class="nav-tab" onclick="switchTab('exportar')">💾 Exportar</button>
+        </div>
+        
+        <div class="content">
+            <!-- TAB 1: SIMULADOR -->
+            <div id="simulador" class="tab-content active">
+                <div class="card">
+                    <h2 class="card-title">🎯 Simulador de Sistema de Agua</h2>
+                    
+                    <div class="grid-2">
+                        <div>
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">📍 Datos del Asentamiento</h3>
+                            
+                            <div class="form-group">
+                                <label>Nombre del Asentamiento</label>
+                                <input type="text" id="sim_nombre" placeholder="Ej: Comunidad El Manantial">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Número de Personas</label>
+                                <input type="number" id="sim_personas" value="5" min="1">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    Consumo por Persona (L/día)
+                                    <span class="tooltip">ℹ️
+                                        <span class="tooltiptext">
+                                            Supervivencia: 5 L/día<br>
+                                            Normal: 15 L/día<br>
+                                            Confort: 25 L/día
+                                        </span>
+                                    </span>
+                                </label>
+                                <input type="number" id="sim_consumo_persona" value="15" min="5" step="0.5">
+                                <small>5 L/día = supervivencia | 15 L/día = normal | 25 L/día = confort</small>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">🌧️ Datos de Lluvia</h3>
+                            
+                            <div class="form-group">
+                                <label>Precipitación Anual (mm)</label>
+                                <input type="number" id="sim_precipitacion" value="600" min="0" step="10">
+                                <small>Consulta datos históricos o registra 1 año completo</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Área de Captación del Techo (m²)</label>
+                                <input type="number" id="sim_area_techo" value="45" min="0" step="1">
+                                <small>Mide largo × ancho del techo</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Eficiencia de Captación (%)</label>
+                                <input type="number" id="sim_eficiencia" value="80" min="0" max="100" step="5">
+                                <small>80% = estándar | 60% = techo malo | 90% = sistema óptimo</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid-2" style="margin-top: 20px;">
+                        <div>
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">🐾 Animales (opcional)</h3>
+                            
+                            <div class="form-group">
+                                <label>Gallinas</label>
+                                <input type="number" id="sim_gallinas" value="0" min="0">
+                                <small>0.4 L/día por gallina</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Conejos</label>
+                                <input type="number" id="sim_conejos" value="0" min="0">
+                                <small>0.6 L/día por conejo</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Cabras</label>
+                                <input type="number" id="sim_cabras" value="0" min="0">
+                                <small>5 L/día por cabra</small>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">🌱 Cultivos (opcional)</h3>
+                            
+                            <div class="form-group">
+                                <label>Área de Huerto (m²)</label>
+                                <input type="number" id="sim_area_huerto" value="0" min="0" step="1">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Meses de Riego (1-12)</label>
+                                <input type="number" id="sim_meses_riego" value="8" min="1" max="12">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Riego por m² (L/semana)</label>
+                                <input type="number" id="sim_riego_m2" value="20" min="0" step="5">
+                                <small>Sin mejoras: 20-30 L | Con ollas+mulch: 5-10 L</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h3 style="color: #1e3c72; margin-bottom: 15px;">💧 Almacenamiento Actual</h3>
+                        
+                        <div class="grid-3">
+                            <div class="form-group">
+                                <label>Cisternas (L)</label>
+                                <input type="number" id="sim_almacen_cisterna" value="0" min="0" step="1000">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Barriles/Tanques (L)</label>
+                                <input type="number" id="sim_almacen_barriles" value="0" min="0" step="100">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Otros (L)</label>
+                                <input type="number" id="sim_almacen_otros" value="0" min="0" step="50">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button class="btn btn-primary" onclick="calcularSimulador()">🔄 CALCULAR SIMULACIÓN</button>
+                        <button class="btn btn-warning" onclick="limpiarSimulador()">🗑️ Limpiar</button>
+                    </div>
+                    
+                    <div id="resultados_simulador"></div>
+                </div>
+            </div>
+            
+            <!-- TAB 2: REGISTRO CONTABLE -->
+            <div id="registro" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">📝 Registro Contable de Agua</h2>
+                    
+                    <div class="grid-2">
+                        <div>
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">➕ Nuevo Registro</h3>
+                            
+                            <div class="form-group">
+                                <label>Fecha</label>
+                                <input type="date" id="reg_fecha">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Tipo de Registro</label>
+                                <select id="reg_tipo">
+                                    <option value="entrada">💧 Entrada (Lluvia/Captación)</option>
+                                    <option value="salida">📤 Salida (Consumo)</option>
+                                    <option value="perdida">⚠️ Pérdida (Evaporación/Fuga)</option>
+                                    <option value="medicion">📏 Medición (Nivel Tanques)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Fuente/Destino</label>
+                                <select id="reg_fuente">
+                                    <option value="lluvia_techo">🏠 Lluvia de Techo</option>
+                                    <option value="escorrentia">🌊 Escorrentía</option>
+                                    <option value="manantial">⛲ Manantial</option>
+                                    <option value="pozo">🕳️ Pozo</option>
+                                    <option value="consumo_humano">👤 Consumo Humano</option>
+                                    <option value="consumo_animal">🐾 Consumo Animal</option>
+                                    <option value="riego">🌱 Riego</option>
+                                    <option value="limpieza">🧹 Limpieza</option>
+                                    <option value="perdida_evap">☀️ Evaporación</option>
+                                    <option value="perdida_fuga">💦 Fuga</option>
+                                    <option value="cisterna">🏺 Cisterna</option>
+                                    <option value="barril">🛢️ Barril</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Cantidad (Litros)</label>
+                                <input type="number" id="reg_cantidad" value="0" min="0" step="0.1">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Observaciones</label>
+                                <textarea id="reg_observaciones" rows="3" placeholder="Ej: Lluvia intensa, primera del mes"></textarea>
+                            </div>
+                            
+                            <button class="btn btn-success" onclick="agregarRegistro()">➕ Agregar Registro</button>
+                        </div>
+                        
+                        <div>
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">📊 Resumen Actual</h3>
+                            <div id="resumen_registro"></div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: #1e3c72; margin: 30px 0 15px 0;">📋 Historial de Registros</h3>
+                    <div id="tabla_registros"></div>
+                </div>
+            </div>
+            
+            <!-- TAB 3: DASHBOARD -->
+            <div id="dashboard" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">📊 Dashboard de KPIs</h2>
+                    
+                    <div id="kpis_principales"></div>
+                    
+                    <div class="grid-2" style="margin-top: 30px;">
+                        <div class="card">
+                            <h3 class="card-title">📈 Balance Mensual</h3>
+                            <div id="balance_mensual"></div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3 class="card-title">⚠️ Alertas y Recomendaciones</h3>
+                            <div id="alertas_dashboard"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB 4: COMPARACIÓN -->
+            <div id="comparacion" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">🔄 Comparación: Simulador vs Registros Reales</h2>
+                    
+                    <button class="btn btn-primary" onclick="generarComparacion()">🔄 Generar Comparación</button>
+                    
+                    <div id="resultado_comparacion"></div>
+                </div>
+            </div>
+            
+            <!-- TAB 5: FÓRMULAS -->
+            <div id="formulas" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">📐 Fórmulas y Cálculos</h2>
+                    
+                    <div class="formula-box">
+                        <div class="formula-title">1. Captación de Lluvia Anual</div>
+                        <div class="formula-content">
+                            <strong>Fórmula:</strong> Captación (L) = Área Techo (m²) × Precipitación (mm) × Eficiencia (%)<br>
+                            <strong>Ejemplo:</strong> 45 m² × 600 mm × 0.80 = 21,600 litros/año<br>
+                            <strong>Variables:</strong><br>
+                            - Área Techo: Superficie horizontal del techo<br>
+                            - Precipitación: Total anual en milímetros<br>
+                            - Eficiencia: 60-90% según sistema (pérdidas por evaporación, salpicadura)
+                        </div>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-title">2. Consumo Humano Diario</div>
+                        <div class="formula-content">
+                            <strong>Fórmula:</strong> Consumo (L/día) = Personas × Litros por Persona<br>
+                            <strong>Ejemplo:</strong> 5 personas × 15 L/día = 75 litros/día<br>
+                            <strong>Referencia:</strong><br>
+                            - Supervivencia: 5 L/día (solo beber + cocinar)<br>
+                            - Normal: 15 L/día (beber + cocinar + higiene básica)<br>
+                            - Confort: 25 L/día (incluye limpieza, lavado)
+                        </div>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-title">3. Consumo Animal</div>
+                        <div class="formula-content">
+                            <strong>Fórmula:</strong> Total = (Gallinas × 0.4) + (Conejos × 0.6) + (Cabras × 5) litros/día<br>
+                            <strong>Ejemplo:</strong> (8 × 0.4) + (3 × 0.6) + (2 × 5) = 3.2 + 1.8 + 10 = 15 litros/día<br>
+                            <strong>Consumos estándar:</strong><br>
+                            - Gallina: 0.4 L/día<br>
+                            - Conejo: 0.6 L/día<br>
+                            - Cabra: 5 L/día<br>
+                            - Vaca: 40-60 L/día<br>
+                            - Burro/Caballo: 30-40 L/día
+                        </div>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-title">4. Riego de Cultivos</div>
+                        <div class="formula-content">
+                            <strong>Fórmula:</strong> Total Anual = Área (m²) × Riego Semanal (L/m²) × 4.33 semanas/mes × Meses Riego<br>
+                            <strong>Ejemplo:</strong> 80 m² × 20 L/m²/semana × 4.33 × 8 meses = 55,411 litros/año<br>
+                            <strong>Optimizaciones:</strong><br>
+                            - Sin mejoras: 20-30 L/m²/semana<br>
+                            - Con mulch: -40% (12-18 L/m²/semana)<br>
+                            - Con ollas + mulch: -60% (8-12 L/m²/semana)<br>
+                            - Con ollas + mulch + suelo mejorado: -70% (6-9 L/m²/semana)
+                        </div>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-title">5. Almacenamiento Mínimo Necesario</div>
+                        <div class="formula-content">
+                            <strong>Fórmula:</strong> Almacén (L) = Consumo Diario Total × Días Sin Lluvia<br>
+                            <strong>Ejemplo:</strong> 150 L/día × 120 días sequía = 18,000 litros<br>
+                            <strong>Recomendación:</strong><br>
+                            - Diseñar para año más seco (no promedio)<br>
+                            - Agregar 20% de margen de seguridad<br>
+                            - Distribuir en mínimo 3 puntos diferentes
+                        </div>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-title">6. Eficiencia del Sistema</div>
+                        <div class="formula-content">
+                            <strong>Fórmula:</strong> Eficiencia (%) = (Agua Captada ÷ Agua Necesaria) × 100<br>
+                            <strong>Interpretación:</strong><br>
+                            - &lt; 80%: Crisis grave, déficit crítico<br>
+                            - 80-100%: Límite supervivencia, sin margen<br>
+                            - 100-150%: Estable, margen aceptable<br>
+                            - &gt; 150%: Excedente, considerar expansión productiva
+                        </div>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-title">7. Días de Autonomía</div>
+                        <div class="formula-content">
+                            <strong>Fórmula:</strong> Días = Almacenamiento Total (L) ÷ Consumo Diario (L/día)<br>
+                            <strong>Ejemplo:</strong> 15,000 L ÷ 150 L/día = 100 días de autonomía<br>
+                            <strong>Meta mínima:</strong><br>
+                            - Emergencia: 7 días<br>
+                            - Estable: 30 días<br>
+                            - Seguro: 90+ días (periodo seco completo)
+                        </div>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <div class="formula-title">8. Conversión mm a Litros</div>
+                        <div class="formula-content">
+                            <strong>Fórmula:</strong> 1 mm de lluvia en 1 m² = 1 litro<br>
+                            <strong>Ejemplo:</strong> 50 mm en techo de 40 m² = 50 × 40 = 2,000 litros<br>
+                            <strong>Aplicación práctica:</strong><br>
+                            - Mide lluvia con frasco recto + regla<br>
+                            - Anota milímetros cada mañana<br>
+                            - Multiplica por área de captación<br>
+                            - Aplica eficiencia del sistema (70-90%)
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB 6: PLANTILLAS -->
+            <div id="plantillas" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">📄 Plantillas para Registro Manual</h2>
+                    
+                    <div class="template-section">
+                        <h3>📋 PLANTILLA 1: Registro Diario de Agua</h3>
+                        <button class="btn btn-primary" onclick="imprimirPlantilla('diario')">🖨️ Imprimir</button>
+                        <button class="btn btn-success" onclick="descargarPlantillaCSV('diario')">💾 Descargar CSV</button>
+                        
+                        <div class="print-template" id="template_diario">
+                            <h2 style="text-align: center;">REGISTRO DIARIO DE AGUA</h2>
+                            <p><strong>Semana del:</strong> __________ al __________</p>
+                            <p><strong>Responsable:</strong> _______________________</p>
+                            
+                            <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Lluvia (mm)</th>
+                                    <th>Consumo Humano (L)</th>
+                                    <th>Consumo Animal (L)</th>
+                                    <th>Riego (L)</th>
+                                    <th>Nivel Tanques (%)</th>
+                                    <th>Observaciones</th>
+                                </tr>
+                                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                                <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                            </table>
+                            
+                            <h3 style="margin-top: 30px;">CÁLCULOS SEMANALES:</h3>
+                            <p><strong>Total Lluvia:</strong> ________ mm → Captado: ________ litros (Fórmula: mm × área techo × 0.80)</p>
+                            <p><strong>Total Consumo:</strong> ________ litros</p>
+                            <p><strong>Balance:</strong> ________ litros (Entrada - Salida)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-section">
+                        <h3>📊 PLANTILLA 2: Resumen Mensual</h3>
+                        <button class="btn btn-primary" onclick="imprimirPlantilla('mensual')">🖨️ Imprimir</button>
+                        <button class="btn btn-success" onclick="descargarPlantillaCSV('mensual')">💾 Descargar CSV</button>
+                        
+                        <div class="print-template" id="template_mensual">
+                            <h2 style="text-align: center;">RESUMEN MENSUAL DE AGUA</h2>
+                            <p><strong>Mes/Año:</strong> __________</p>
+                            <p><strong>Asentamiento:</strong> _______________________</p>
+                            
+                            <h3>ENTRADAS (Litros):</h3>
+                            <table border="1" cellpadding="8" cellspacing="0" style="width: 100%;">
+                                <tr><td>Lluvia captada de techo</td><td>__________ L</td></tr>
+                                <tr><td>Escorrentía</td><td>__________ L</td></tr>
+                                <tr><td>Manantial/Pozo</td><td>__________ L</td></tr>
+                                <tr><td>Otras fuentes</td><td>__________ L</td></tr>
+                                <tr><td><strong>TOTAL ENTRADAS</strong></td><td><strong>__________ L</strong></td></tr>
+                            </table>
+                            
+                            <h3 style="margin-top: 20px;">SALIDAS (Litros):</h3>
+                            <table border="1" cellpadding="8" cellspacing="0" style="width: 100%;">
+                                <tr><td>Consumo humano (bebida + cocina + higiene)</td><td>__________ L</td></tr>
+                                <tr><td>Consumo animal</td><td>__________ L</td></tr>
+                                <tr><td>Riego de cultivos</td><td>__________ L</td></tr>
+                                <tr><td>Limpieza general</td><td>__________ L</td></tr>
+                                <tr><td>Pérdidas (evaporación + fugas)</td><td>__________ L</td></tr>
+                                <tr><td><strong>TOTAL SALIDAS</strong></td><td><strong>__________ L</strong></td></tr>
+                            </table>
+                            
+                            <h3 style="margin-top: 20px;">BALANCE:</h3>
+                            <p><strong>Diferencia (Entradas - Salidas):</strong> __________ L</p>
+                            <p><strong>Almacenamiento al inicio del mes:</strong> __________ L</p>
+                            <p><strong>Almacenamiento al final del mes:</strong> __________ L</p>
+                            <p><strong>Días de autonomía actual:</strong> __________ días</p>
+                        </div>
+                    </div>
+                    
+                    <div class="template-section">
+                        <h3>🔧 PLANTILLA 3: Inventario de Infraestructura</h3>
+                        <button class="btn btn-primary" onclick="imprimirPlantilla('inventario')">🖨️ Imprimir</button>
+                        
+                        <div class="print-template" id="template_inventario">
+                            <h2 style="text-align: center;">INVENTARIO DE INFRAESTRUCTURA DE AGUA</h2>
+                            <p><strong>Fecha:</strong> __________</p>
+                            
+                            <h3>CAPTACIÓN:</h3>
+                            <table border="1" cellpadding="8" cellspacing="0" style="width: 100%;">
+                                <tr>
+                                    <th>Elemento</th>
+                                    <th>Cantidad</th>
+                                    <th>Capacidad/Tamaño</th>
+                                    <th>Estado</th>
+                                    <th>Acción Necesaria</th>
+                                </tr>
+                                <tr><td>Techos con canaletas</td><td>___</td><td>___ m²</td><td>⬜Bueno ⬜Regular ⬜Malo</td><td>__________</td></tr>
+                                <tr><td>Zanjas de infiltración</td><td>___</td><td>___ m long.</td><td>⬜Bueno ⬜Regular ⬜Malo</td><td>__________</td></tr>
+                                <tr><td>Canales de escorrentía</td><td>___</td><td>___ m long.</td><td>⬜Bueno ⬜Regular ⬜Malo</td><td>__________</td></tr>
+                            </table>
+                            
+                            <h3 style="margin-top: 20px;">ALMACENAMIENTO:</h3>
+                            <table border="1" cellpadding="8" cellspacing="0" style="width: 100%;">
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Cantidad</th>
+                                    <th>Capacidad Unit.</th>
+                                    <th>Capacidad Total</th>
+                                    <th>Estado</th>
+                                </tr>
+                                <tr><td>Cisternas subterráneas</td><td>___</td><td>___ L</td><td>___ L</td><td>⬜Bueno ⬜Regular ⬜Malo</td></tr>
+                                <tr><td>Barriles/Tanques</td><td>___</td><td>___ L</td><td>___ L</td><td>⬜Bueno ⬜Regular ⬜Malo</td></tr>
+                                <tr><td>Tinajas</td><td>___</td><td>___ L</td><td>___ L</td><td>⬜Bueno ⬜Regular ⬜Malo</td></tr>
+                                <tr><td>Otros</td><td>___</td><td>___ L</td><td>___ L</td><td>⬜Bueno ⬜Regular ⬜Malo</td></tr>
+                                <tr><td colspan="3"><strong>TOTAL ALMACENAMIENTO</strong></td><td><strong>_______ L</strong></td><td></td></tr>
+                            </table>
+                            
+                            <h3 style="margin-top: 20px;">EFICIENCIA DE RIEGO:</h3>
+                            <table border="1" cellpadding="8" cellspacing="0" style="width: 100%;">
+                                <tr><td>Ollas de barro enterradas</td><td>___ unidades</td><td>⬜Sí ⬜No</td></tr>
+                                <tr><td>Mulch (mantillo) aplicado</td><td>___ m² cubiertos</td><td>⬜Sí ⬜No</td></tr>
+                                <tr><td>Suelo mejorado (compost+biocarbón)</td><td>___ m²</td><td>⬜Sí ⬜No</td></tr>
+                                <tr><td>Tanque elevado (gravedad)</td><td>___ L capacidad</td><td>⬜Sí ⬜No</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="template-section">
+                        <h3>⚠️ PLANTILLA 4: Registro de Emergencias</h3>
+                        <button class="btn btn-primary" onclick="imprimirPlantilla('emergencia')">🖨️ Imprimir</button>
+                        
+                        <div class="print-template" id="template_emergencia">
+                            <h2 style="text-align: center; color: red;">⚠️ REGISTRO DE EMERGENCIAS DE AGUA ⚠️</h2>
+                            
+                            <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tipo de Emergencia</th>
+                                    <th>Nivel Crítico</th>
+                                    <th>Acción Tomada</th>
+                                    <th>Responsable</th>
+                                </tr>
+                                <tr><td>&nbsp;</td><td>⬜Fuga ⬜Sequía ⬜Contaminación ⬜Otro:___</td><td>⬜Baja ⬜Media ⬜Alta</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                                <tr><td>&nbsp;</td><td>⬜Fuga ⬜Sequía ⬜Contaminación ⬜Otro:___</td><td>⬜Baja ⬜Media ⬜Alta</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                                <tr><td>&nbsp;</td><td>⬜Fuga ⬜Sequía ⬜Contaminación ⬜Otro:___</td><td>⬜Baja ⬜Media ⬜Alta</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+                            </table>
+                            
+                            <h3 style="margin-top: 30px;">PROTOCOLO DE RACIONAMIENTO (activar cuando almacén &lt; 30 días):</h3>
+                            <table border="1" cellpadding="8" cellspacing="0" style="width: 100%;">
+                                <tr><td><strong>CONSUMO HUMANO:</strong></td><td>Reducir a 7.5 L/persona/día (solo beber + cocinar + mínimo higiene)</td></tr>
+                                <tr><td><strong>ANIMALES:</strong></td><td>Reducir ganado no esencial, vender/sacrificar si es necesario</td></tr>
+                                <tr><td><strong>RIEGO:</strong></td><td>STOP todo excepto cultivos de subsistencia inmediata</td></tr>
+                                <tr><td><strong>LIMPIEZA:</strong></td><td>Suspender completamente, usar tierra/arena para aseo</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info" style="margin-top: 30px;">
+                        <strong>💡 Para Obsidian:</strong><br>
+                        1. Copia estas plantillas a archivos .md separados<br>
+                        2. Usa formato markdown para tablas<br>
+                        3. Agrega dataview queries para totalizar automáticamente<br>
+                        4. Exporta a CSV usando plugin "Obsidian to CSV"
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB 7: EXPORTAR -->
+            <div id="exportar" class="tab-content">
+                <div class="card">
+                    <h2 class="card-title">💾 Exportar Datos</h2>
+                    
+                    <div class="grid-3">
+                        <div class="card">
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">📄 CSV</h3>
+                            <p>Exporta registros a formato CSV para Excel, Google Sheets o análisis externo.</p>
+                            <button class="btn btn-success" onclick="exportarCSV()">⬇️ Descargar CSV</button>
+                        </div>
+                        
+                        <div class="card">
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">📋 PDF</h3>
+                            <p>Genera reporte completo en PDF para imprimir o archivar.</p>
+                            <button class="btn btn-danger" onclick="exportarPDF()">⬇️ Generar PDF</button>
+                        </div>
+                        
+                        <div class="card">
+                            <h3 style="color: #1e3c72; margin-bottom: 15px;">🔧 JSON</h3>
+                            <p>Exporta datos completos en JSON para respaldo o integración con otras herramientas.</p>
+                            <button class="btn btn-warning" onclick="exportarJSON()">⬇️ Descargar JSON</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card" style="margin-top: 30px;">
+                        <h3 style="color: #1e3c72; margin-bottom: 15px;">📥 Importar Datos</h3>
+                        
+                        <div class="form-group">
+                            <label>Importar desde JSON</label>
+                            <input type="file" id="import_json" accept=".json">
+                            <button class="btn btn-primary" onclick="importarJSON()" style="margin-top: 10px;">📥 Importar</button>
+                        </div>
+                        
+                        <div class="alert alert-info" style="margin-top: 20px;">
+                            <strong>💡 Tip:</strong> Usa JSON para respaldar tus datos regularmente. El archivo contiene toda la información del simulador y registros.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // VARIABLES GLOBALES
+        // ==========================================
+        let registros = [];
+        let datosSimulador = {};
+        
+        // ==========================================
+        // FUNCIONES DE NAVEGACIÓN
+        // ==========================================
+        function switchTab(tabName) {
+            // Ocultar todos los tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Desactivar todos los botones
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activar tab seleccionado
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Actualizar contenido según tab
+            if (tabName === 'dashboard') {
+                actualizarDashboard();
+            }
+        }
+        
+        // ==========================================
+        // SIMULADOR
+        // ==========================================
+        function calcularSimulador() {
+            // Obtener valores
+            const nombre = document.getElementById('sim_nombre').value || 'Sin nombre';
+            const personas = parseFloat(document.getElementById('sim_personas').value) || 0;
+            const consumoPersona = parseFloat(document.getElementById('sim_consumo_persona').value) || 15;
+            const precipitacion = parseFloat(document.getElementById('sim_precipitacion').value) || 0;
+            const areaTecho = parseFloat(document.getElementById('sim_area_techo').value) || 0;
+            const eficiencia = parseFloat(document.getElementById('sim_eficiencia').value) / 100 || 0.8;
+            
+            const gallinas = parseFloat(document.getElementById('sim_gallinas').value) || 0;
+            const conejos = parseFloat(document.getElementById('sim_conejos').value) || 0;
+            const cabras = parseFloat(document.getElementById('sim_cabras').value) || 0;
+            
+            const areaHuerto = parseFloat(document.getElementById('sim_area_huerto').value) || 0;
+            const mesesRiego = parseFloat(document.getElementById('sim_meses_riego').value) || 0;
+            const riegoM2 = parseFloat(document.getElementById('sim_riego_m2').value) || 0;
+            
+            const almacenCisterna = parseFloat(document.getElementById('sim_almacen_cisterna').value) || 0;
+            const almacenBarriles = parseFloat(document.getElementById('sim_almacen_barriles').value) || 0;
+            const almacenOtros = parseFloat(document.getElementById('sim_almacen_otros').value) || 0;
+            
+            // CÁLCULOS
+            
+            // 1. Captación de lluvia
+            const captacionAnual = areaTecho * precipitacion * eficiencia;
+            
+            // 2. Consumo humano
+            const consumoHumanoDia = personas * consumoPersona;
+            const consumoHumanoAnual = consumoHumanoDia * 365;
+            
+            // 3. Consumo animal
+            const consumoAnimalDia = (gallinas * 0.4) + (conejos * 0.6) + (cabras * 5);
+            const consumoAnimalAnual = consumoAnimalDia * 365;
+            
+            // 4. Consumo riego
+            const consumoRiegoAnual = areaHuerto * riegoM2 * 4.33 * mesesRiego;
+            
+            // 5. Totales
+            const consumoTotalDia = consumoHumanoDia + consumoAnimalDia + (consumoRiegoAnual / 365);
+            const consumoTotalAnual = consumoHumanoAnual + consumoAnimalAnual + consumoRiegoAnual;
+            
+            const almacenamientoTotal = almacenCisterna + almacenBarriles + almacenOtros;
+            
+            const balance = captacionAnual - consumoTotalAnual;
+            const eficienciaSistema = (captacionAnual / consumoTotalAnual) * 100;
+            const diasAutonomia = almacenamientoTotal / consumoTotalDia;
+            
+            // Guardar datos para comparación
+            datosSimulador = {
+                nombre: nombre,
+                captacionAnual: captacionAnual,
+                consumoTotalAnual: consumoTotalAnual,
+                balance: balance,
+                eficienciaSistema: eficienciaSistema,
+                diasAutonomia: diasAutonomia,
+                consumoHumanoDia: consumoHumanoDia,
+                consumoAnimalDia: consumoAnimalDia,
+                almacenamientoTotal: almacenamientoTotal
+            };
+            
+            // Generar resultados
+            let html = `
+                <div class="result-box">
+                    <h3>📊 RESULTADOS DE LA SIMULACIÓN</h3>
+                    <div class="result-item">
+                        <span class="result-label">💧 Captación anual estimada:</span>
+                        <span class="result-value">${Math.round(captacionAnual).toLocaleString()} L</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">📤 Consumo total anual:</span>
+                        <span class="result-value">${Math.round(consumoTotalAnual).toLocaleString()} L</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">⚖️ Balance (Entrada - Salida):</span>
+                        <span class="result-value" style="color: ${balance >= 0 ? '#4ade80' : '#f87171'}">${balance >= 0 ? '+' : ''}${Math.round(balance).toLocaleString()} L</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">📊 Eficiencia del sistema:</span>
+                        <span class="result-value">${eficienciaSistema.toFixed(1)}%</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">🕐 Días de autonomía actual:</span>
+                        <span class="result-value">${Math.round(diasAutonomia)} días</span>
+                    </div>
+                </div>
+            `;
+            
+            // Análisis y recomendaciones
+            let alertas = '';
+            
+            if (eficienciaSistema < 80) {
+                alertas += `
+                    <div class="alert alert-danger">
+                        <strong>⚠️ CRISIS GRAVE:</strong> Tu sistema solo cubre el ${eficienciaSistema.toFixed(1)}% de tus necesidades. 
+                        Déficit anual: ${Math.abs(Math.round(balance)).toLocaleString()} litros. 
+                        <br><strong>ACCIÓN INMEDIATA:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Reduce consumo de riego implementando ollas + mulch (-60%)</li>
+                            <li>Amplía área de captación (escorrentía de patios/caminos)</li>
+                            <li>Construye cisterna subterránea de emergencia</li>
+                            <li>Considera reducir animales o área de cultivo</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (eficienciaSistema >= 80 && eficienciaSistema < 100) {
+                alertas += `
+                    <div class="alert alert-warning">
+                        <strong>⚠️ LÍMITE DE SUPERVIVENCIA:</strong> Estás en el límite (${eficienciaSistema.toFixed(1)}%). 
+                        Sin margen de error ante sequía extrema.
+                        <br><strong>RECOMENDACIÓN:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Aumenta almacenamiento +30% (seguridad)</li>
+                            <li>Implementa zanjas de infiltración</li>
+                            <li>Optimiza riego con ollas de barro</li>
+                        </ul>
+                    </div>
+                `;
+            } else if (eficienciaSistema >= 100 && eficienciaSistema < 150) {
+                alertas += `
+                    <div class="alert alert-success">
+                        <strong>✅ ESTABLE:</strong> Tu sistema cubre tus necesidades (${eficienciaSistema.toFixed(1)}%). 
+                        Excedente: ${Math.round(balance).toLocaleString()} litros/año.
+                        <br><strong>SIGUIENTE PASO:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Mantén almacenamiento para ${Math.round(diasAutonomia)} días</li>
+                            <li>Monitorea consumo mensualmente</li>
+                            <li>Considera pequeña expansión productiva</li>
+                        </ul>
+                    </div>
+                `;
+            } else {
+                alertas += `
+                    <div class="alert alert-info">
+                        <strong>🎉 EXCEDENTE:</strong> Tu sistema genera ${eficienciaSistema.toFixed(1)}% de lo necesario. 
+                        Excedente: ${Math.round(balance).toLocaleString()} litros/año.
+                        <br><strong>OPORTUNIDADES:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Expandir huerto (producción comercial)</li>
+                            <li>Acuicultura (estanque de peces)</li>
+                            <li>Infiltración estratégica (recargar acuíferos)</li>
+                            <li>Compartir con comunidades cercanas</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (diasAutonomia < 7) {
+                alertas += `
+                    <div class="alert alert-danger">
+                        <strong>🚨 ALMACENAMIENTO CRÍTICO:</strong> Solo ${Math.round(diasAutonomia)} días de autonomía. 
+                        Necesitas mínimo 30 días, ideal 90+ días.
+                        <br><strong>URGENTE:</strong> Construye cisterna de ${Math.round(consumoTotalDia * 90).toLocaleString()} litros.
+                    </div>
+                `;
+            } else if (diasAutonomia >= 7 && diasAutonomia < 30) {
+                alertas += `
+                    <div class="alert alert-warning">
+                        <strong>⚠️ ALMACENAMIENTO INSUFICIENTE:</strong> ${Math.round(diasAutonomia)} días de autonomía. 
+                        Meta mínima: 30 días, ideal: 90+ días.
+                    </div>
+                `;
+            } else if (diasAutonomia >= 90) {
+                alertas += `
+                    <div class="alert alert-success">
+                        <strong>✅ ALMACENAMIENTO EXCELENTE:</strong> ${Math.round(diasAutonomia)} días de autonomía. 
+                        Puedes enfrentar sequías prolongadas con seguridad.
+                    </div>
+                `;
+            }
+            
+            html += alertas;
+            
+            // Desglose detallado
+            html += `
+                <div class="card" style="margin-top: 20px;">
+                    <h3 class="card-title">📋 Desglose Detallado</h3>
+                    <table>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Diario</th>
+                            <th>Anual</th>
+                        </tr>
+                        <tr>
+                            <td>💧 Consumo humano (${personas} personas)</td>
+                            <td>${Math.round(consumoHumanoDia)} L</td>
+                            <td>${Math.round(consumoHumanoAnual).toLocaleString()} L</td>
+                        </tr>
+                        <tr>
+                            <td>🐾 Consumo animal</td>
+                            <td>${Math.round(consumoAnimalDia)} L</td>
+                            <td>${Math.round(consumoAnimalAnual).toLocaleString()} L</td>
+                        </tr>
+                        <tr>
+                            <td>🌱 Riego (${areaHuerto} m² × ${mesesRiego} meses)</td>
+                            <td>${Math.round(consumoRiegoAnual / 365)} L</td>
+                            <td>${Math.round(consumoRiegoAnual).toLocaleString()} L</td>
+                        </tr>
+                        <tr style="font-weight: bold; background: #f0f0f0;">
+                            <td>TOTAL CONSUMO</td>
+                            <td>${Math.round(consumoTotalDia)} L</td>
+                            <td>${Math.round(consumoTotalAnual).toLocaleString()} L</td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+            
+            // Optimizaciones sugeridas
+            if (consumoRiegoAnual > 0 && riegoM2 > 10) {
+                const ahorroOllas = consumoRiegoAnual * 0.6;
+                const ahorroMulch = consumoRiegoAnual * 0.4;
+                const ahorroSuelo = consumoRiegoAnual * 0.7;
+                
+                html += `
+                    <div class="card" style="margin-top: 20px;">
+                        <h3 class="card-title">💡 Optimizaciones Posibles (Riego)</h3>
+                        <table>
+                            <tr>
+                                <th>Mejora</th>
+                                <th>Ahorro Anual</th>
+                                <th>Ahorro %</th>
+                            </tr>
+                            <tr>
+                                <td>🏺 Ollas de barro enterradas</td>
+                                <td>${Math.round(ahorroOllas).toLocaleString()} L</td>
+                                <td>60%</td>
+                            </tr>
+                            <tr>
+                                <td>🌾 Mulch (mantillo)</td>
+                                <td>${Math.round(ahorroMulch).toLocaleString()} L</td>
+                                <td>40%</td>
+                            </tr>
+                            <tr>
+                                <td>🌱 Suelo mejorado (compost + biocarbón)</td>
+                                <td>${Math.round(ahorroSuelo).toLocaleString()} L</td>
+                                <td>70%</td>
+                            </tr>
+                            <tr style="font-weight: bold; background: #d4edda;">
+                                <td>COMBINADO (ollas + mulch + suelo)</td>
+                                <td>${Math.round(ahorroSuelo).toLocaleString()} L</td>
+                                <td>70%</td>
+                            </tr>
+                        </table>
+                        <p style="margin-top: 15px;"><strong>💡 Recomendación:</strong> Con estas 3 mejoras, tu consumo de riego bajaría de ${Math.round(consumoRiegoAnual).toLocaleString()} L a ${Math.round(consumoRiegoAnual * 0.3).toLocaleString()} L/año.</p>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('resultados_simulador').innerHTML = html;
+        }
+        
+        function limpiarSimulador() {
+            if (confirm('¿Seguro que deseas limpiar todos los campos del simulador?')) {
+                document.getElementById('sim_nombre').value = '';
+                document.getElementById('sim_personas').value = '5';
+                document.getElementById('sim_consumo_persona').value = '15';
+                document.getElementById('sim_precipitacion').value = '600';
+                document.getElementById('sim_area_techo').value = '45';
+                document.getElementById('sim_eficiencia').value = '80';
+                document.getElementById('sim_gallinas').value = '0';
+                document.getElementById('sim_conejos').value = '0';
+                document.getElementById('sim_cabras').value = '0';
+                document.getElementById('sim_area_huerto').value = '0';
+                document.getElementById('sim_meses_riego').value = '8';
+                document.getElementById('sim_riego_m2').value = '20';
+                document.getElementById('sim_almacen_cisterna').value = '0';
+                document.getElementById('sim_almacen_barriles').value = '0';
+                document.getElementById('sim_almacen_otros').value = '0';
+                document.getElementById('resultados_simulador').innerHTML = '';
+                datosSimulador = {};
+            }
+        }
+        
+        // ==========================================
+        // REGISTRO CONTABLE
+        // ==========================================
+        function agregarRegistro() {
+            const fecha = document.getElementById('reg_fecha').value;
+            const tipo = document.getElementById('reg_tipo').value;
+            const fuente = document.getElementById('reg_fuente').value;
+            const cantidad = parseFloat(document.getElementById('reg_cantidad').value) || 0;
+            const observaciones = document.getElementById('reg_observaciones').value;
+            
+            if (!fecha) {
+                alert('Por favor selecciona una fecha');
+                return;
+            }
+            
+            if (cantidad <= 0) {
+                alert('La cantidad debe ser mayor a 0');
+                return;
+            }
+            
+            const registro = {
+                id: Date.now(),
+                fecha: fecha,
+                tipo: tipo,
+                fuente: fuente,
+                cantidad: cantidad,
+                observaciones: observaciones,
+                timestamp: new Date().toISOString()
+            };
+            
+            registros.push(registro);
+            guardarEnLocalStorage();
+            
+            // Limpiar formulario
+            document.getElementById('reg_cantidad').value = '0';
+            document.getElementById('reg_observaciones').value = '';
+            
+            // Actualizar tabla y resumen
+            actualizarTablaRegistros();
+            actualizarResumenRegistro();
+            
+            alert('✅ Registro agregado exitosamente');
+        }
+        
+        function actualizarTablaRegistros() {
+            const tabla = document.getElementById('tabla_registros');
+            
+            if (registros.length === 0) {
+                tabla.innerHTML = '<p style="text-align: center; color: #999;">No hay registros aún. Agrega el primero arriba.</p>';
+                return;
+            }
+            
+            let html = `
+                <table>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Tipo</th>
+                        <th>Fuente/Destino</th>
+                        <th>Cantidad (L)</th>
+                        <th>Observaciones</th>
+                        <th>Acciones</th>
+                    </tr>
+            `;
+            
+            // Ordenar por fecha descendente
+            const registrosOrdenados = [...registros].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+            
+            registrosOrdenados.forEach(reg => {
+                const tipoIcon = {
+                    'entrada': '💧',
+                    'salida': '📤',
+                    'perdida': '⚠️',
+                    'medicion': '📏'
+                }[reg.tipo];
+                
+                html += `
+                    <tr>
+                        <td>${new Date(reg.fecha).toLocaleDateString('es-ES')}</td>
+                        <td>${tipoIcon} ${reg.tipo.charAt(0).toUpperCase() + reg.tipo.slice(1)}</td>
+                        <td>${obtenerNombreFuente(reg.fuente)}</td>
+                        <td style="text-align: right; font-weight: bold;">${reg.cantidad.toLocaleString()}</td>
+                        <td>${reg.observaciones || '-'}</td>
+                        <td>
+                            <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="eliminarRegistro(${reg.id})">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</table>';
+            tabla.innerHTML = html;
+        }
+        
+        function obtenerNombreFuente(fuente) {
+            const nombres = {
+                'lluvia_techo': '🏠 Lluvia de Techo',
+                'escorrentia': '🌊 Escorrentía',
+                'manantial': '⛲ Manantial',
+                'pozo': '🕳️ Pozo',
+                'consumo_humano': '👤 Consumo Humano',
+                'consumo_animal': '🐾 Consumo Animal',
+                'riego': '🌱 Riego',
+                'limpieza': '�� Limpieza',
+                'perdida_evap': '☀️ Evaporación',
+                'perdida_fuga': '💦 Fuga',
+                'cisterna': '🏺 Cisterna',
+                'barril': '🛢️ Barril'
+            };
+            return nombres[fuente] || fuente;
+        }
+        
+        function eliminarRegistro(id) {
+            if (confirm('¿Seguro que deseas eliminar este registro?')) {
+                registros = registros.filter(r => r.id !== id);
+                guardarEnLocalStorage();
+                actualizarTablaRegistros();
+                actualizarResumenRegistro();
+            }
+        }
+        
+        function actualizarResumenRegistro() {
+            const resumen = document.getElementById('resumen_registro');
+            
+            if (registros.length === 0) {
+                resumen.innerHTML = '<p style="text-align: center; color: #999;">Sin datos para resumen</p>';
+                return;
+            }
+            
+            // Calcular totales
+            let totalEntradas = 0;
+            let totalSalidas = 0;
+            let totalPerdidas = 0;
+            
+            registros.forEach(reg => {
+                if (reg.tipo === 'entrada') totalEntradas += reg.cantidad;
+                else if (reg.tipo === 'salida') totalSalidas += reg.cantidad;
+                else if (reg.tipo === 'perdida') totalPerdidas += reg.cantidad;
+            });
+            
+            const balance = totalEntradas - totalSalidas - totalPerdidas;
+            
+            let html = `
+                <div class="kpi-grid">
+                    <div class="kpi-card" style="background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);">
+                        <div class="kpi-title">💧 ENTRADAS</div>
+                        <div class="kpi-value">${Math.round(totalEntradas).toLocaleString()}</div>
+                        <div class="kpi-unit">litros</div>
+                    </div>
+                    
+                    <div class="kpi-card" style="background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);">
+                        <div class="kpi-title">📤 SALIDAS</div>
+                        <div class="kpi-value">${Math.round(totalSalidas).toLocaleString()}</div>
+                        <div class="kpi-unit">litros</div>
+                    </div>
+                    
+                    <div class="kpi-card" style="background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);">
+                        <div class="kpi-title">⚠️ PÉRDIDAS</div>
+                        <div class="kpi-value">${Math.round(totalPerdidas).toLocaleString()}</div>
+                        <div class="kpi-unit">litros</div>
+                    </div>
+                    
+                    <div class="kpi-card" style="background: linear-gradient(135deg, ${balance >= 0 ? '#4ade80, #22c55e' : '#f87171, #dc2626'});">
+                        <div class="kpi-title">⚖️ BALANCE</div>
+                        <div class="kpi-value">${balance >= 0 ? '+' : ''}${Math.round(balance).toLocaleString()}</div>
+                        <div class="kpi-unit">litros</div>
+                    </div>
+                </div>
+            `;
+            
+            resumen.innerHTML = html;
+        }
+        
+        // ==========================================
+        // DASHBOARD
+        // ==========================================
+        function actualizarDashboard() {
+            actualizarKPIsPrincipales();
+            actualizarBalanceMensual();
+            actualizarAlertasDashboard();
+        }
+        
+        function actualizarKPIsPrincipales() {
+            const container = document.getElementById('kpis_principales');
+            
+            if (registros.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999;">Agrega registros para ver KPIs</p>';
+                return;
+            }
+            
+            // Calcular KPIs
+            let totalEntradas = 0;
+            let totalSalidas = 0;
+            let totalPerdidas = 0;
+            let registrosUltimos30Dias = 0;
+            
+            const hace30Dias = new Date();
+            hace30Dias.setDate(hace30Dias.getDate() - 30);
+            
+            registros.forEach(reg => {
+                if (reg.tipo === 'entrada') totalEntradas += reg.cantidad;
+                else if (reg.tipo === 'salida') totalSalidas += reg.cantidad;
+                else if (reg.tipo === 'perdida') totalPerdidas += reg.cantidad;
+                
+                if (new Date(reg.fecha) >= hace30Dias) registrosUltimos30Dias++;
+            });
+            
+            const balance = totalEntradas - totalSalidas - totalPerdidas;
+            const eficiencia = totalEntradas > 0 ? ((totalEntradas - totalPerdidas) / totalEntradas * 100) : 0;
+            const promedioRegistrosDia = registrosUltimos30Dias / 30;
+            
+            let html = `
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-title">💧 TOTAL ENTRADAS</div>
+                        <div class="kpi-value">${Math.round(totalEntradas).toLocaleString()}</div>
+                        <div class="kpi-unit">litros acumulados</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-title">📤 TOTAL SALIDAS</div>
+                        <div class="kpi-value">${Math.round(totalSalidas).toLocaleString()}</div>
+                        <div class="kpi-unit">litros consumidos</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-title">⚖️ BALANCE TOTAL</div>
+                        <div class="kpi-value">${balance >= 0 ? '+' : ''}${Math.round(balance).toLocaleString()}</div>
+                        <div class="kpi-unit">litros</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-title">📊 EFICIENCIA</div>
+                        <div class="kpi-value">${eficiencia.toFixed(1)}%</div>
+                        <div class="kpi-unit">aprovechamiento</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-title">📝 REGISTROS TOTALES</div>
+                        <div class="kpi-value">${registros.length}</div>
+                        <div class="kpi-unit">entradas en sistema</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-title">📅 ACTIVIDAD (30d)</div>
+                        <div class="kpi-value">${promedioRegistrosDia.toFixed(1)}</div>
+                        <div class="kpi-unit">registros/día</div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        function actualizarBalanceMensual() {
+            const container = document.getElementById('balance_mensual');
+            
+            if (registros.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999;">Sin datos para balance mensual</p>';
+                return;
+            }
+            
+            // Agrupar por mes
+            const meses = {};
+            
+            registros.forEach(reg => {
+                const fecha = new Date(reg.fecha);
+                const mesKey = `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}`;
+                
+                if (!meses[mesKey]) {
+                    meses[mesKey] = { entradas: 0, salidas: 0, perdidas: 0 };
+                }
+                
+                if (reg.tipo === 'entrada') meses[mesKey].entradas += reg.cantidad;
+                else if (reg.tipo === 'salida') meses[mesKey].salidas += reg.cantidad;
+                else if (reg.tipo === 'perdida') meses[mesKey].perdidas += reg.cantidad;
+            });
+            
+            let html = '<table><tr><th>Mes</th><th>Entradas (L)</th><th>Salidas (L)</th><th>Pérdidas (L)</th><th>Balance (L)</th></tr>';
+            
+            Object.keys(meses).sort().reverse().forEach(mesKey => {
+                const data = meses[mesKey];
+                const balance = data.entradas - data.salidas - data.perdidas;
+                const [año, mes] = mesKey.split('-');
+                const nombreMes = new Date(año, parseInt(mes) - 1, 1).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+                
+                html += `
+                    <tr>
+                        <td>${nombreMes.charAt(0).toUpperCase() + nombreMes.slice(1)}</td>
+                        <td style="color: #22c55e; font-weight: bold;">${Math.round(data.entradas).toLocaleString()}</td>
+                        <td style="color: #dc2626; font-weight: bold;">${Math.round(data.salidas).toLocaleString()}</td>
+                        <td style="color: #ea580c; font-weight: bold;">${Math.round(data.perdidas).toLocaleString()}</td>
+                        <td style="color: ${balance >= 0 ? '#22c55e' : '#dc2626'}; font-weight: bold;">${balance >= 0 ? '+' : ''}${Math.round(balance).toLocaleString()}</td>
+                    </tr>
+                `;
+            });
+            
+            html += '</table>';
+            container.innerHTML = html;
+        }
+        
+        function actualizarAlertasDashboard() {
+            const container = document.getElementById('alertas_dashboard');
+            let html = '';
+            
+            // Verificar últimos registros
+            const ultimoRegistro = registros.length > 0 ? new Date(registros[registros.length - 1].fecha) : null;
+            if (ultimoRegistro) {
+                const diasSinRegistro = Math.floor((new Date() - ultimoRegistro) / (1000 * 60 * 60 * 24));
+                
+                if (diasSinRegistro > 7) {
+                    html += `
+                        <div class="alert alert-warning">
+                            ⚠️ Han pasado ${diasSinRegistro} días desde el último registro. Recuerda actualizar diariamente.
+                        </div>
+                    `;
+                }
+            }
+            
+            // Verificar balance
+            let totalEntradas = 0, totalSalidas = 0;
+            registros.forEach(reg => {
+                if (reg.tipo === 'entrada') totalEntradas += reg.cantidad;
+                else if (reg.tipo === 'salida') totalSalidas += reg.cantidad;
+            });
+            
+            if (totalSalidas > totalEntradas) {
+                html += `
+                    <div class="alert alert-danger">
+                        🚨 ALERTA: Estás consumiendo más agua de la que captas. Balance negativo: ${Math.round(totalEntradas - totalSalidas).toLocaleString()} L
+                    </div>
+                `;
+            }
+            
+            // Comparar con simulador si existe
+            if (datosSimulador.consumoTotalAnual && registros.length > 0) {
+                const consumoRealDiario = totalSalidas / registros.length;
+                const consumoSimuladoDiario = datosSimulador.consumoTotalAnual / 365;
+                const diferencia = ((consumoRealDiario - consumoSimuladoDiario) / consumoSimuladoDiario * 100);
+                
+                if (Math.abs(diferencia) > 20) {
+                    html += `
+                        <div class="alert alert-info">
+                            ℹ️ Tu consumo real difiere ${diferencia > 0 ? '+' : ''}${diferencia.toFixed(1)}% del simulado. 
+                            Real: ${Math.round(consumoRealDiario)} L/día vs Simulado: ${Math.round(consumoSimuladoDiario)} L/día
+                        </div>
+                    `;
+                }
+            }
+            
+            if (html === '') {
+                html = '<div class="alert alert-success">✅ Todo en orden. Sistema funcionando correctamente.</div>';
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        // ==========================================
+        // COMPARACIÓN
+        // ==========================================
+        function generarComparacion() {
+            const container = document.getElementById('resultado_comparacion');
+            
+            if (Object.keys(datosSimulador).length === 0) {
+                container.innerHTML = '<div class="alert alert-warning">⚠️ Primero ejecuta el simulador en la pestaña "Simulador"</div>';
+                return;
+            }
+            
+            if (registros.length === 0) {
+                container.innerHTML = '<div class="alert alert-warning">⚠️ Primero agrega registros en la pestaña "Registro Contable"</div>';
+                return;
+            }
+            
+            // Calcular datos reales
+            let entradasReales = 0;
+            let salidasReales = 0;
+            let perdidasReales = 0;
+            
+            registros.forEach(reg => {
+                if (reg.tipo === 'entrada') entradasReales += reg.cantidad;
+                else if (reg.tipo === 'salida') salidasReales += reg.cantidad;
+                else if (reg.tipo === 'perdida') perdidasReales += reg.cantidad;
+            });
+            
+            // Días con datos
+            const primerRegistro = new Date(registros[0].fecha);
+            const ultimoRegistro = new Date(registros[registros.length - 1].fecha);
+            const diasConDatos = Math.ceil((ultimoRegistro - primerRegistro) / (1000 * 60 * 60 * 24)) + 1;
+            
+            // Proyectar a anual
+            const factorAnualizacion = 365 / diasConDatos;
+            const entradasAnualesReales = entradasReales * factorAnualizacion;
+            const salidasAnualesReales = salidasReales * factorAnualizacion;
+            
+            const balanceReal = entradasAnualesReales - salidasAnualesReales;
+            const eficienciaReal = (entradasAnualesReales / salidasAnualesReales) * 100;
+            
+            let html = `
+                <div class="card" style="margin-top: 20px;">
+                    <h3 class="card-title">📊 Datos de Análisis</h3>
+                    <p><strong>Periodo de registros:</strong> ${diasConDatos} días (${primerRegistro.toLocaleDateString('es-ES')} - ${ultimoRegistro.toLocaleDateString('es-ES')})</p>
+                    <p><strong>Total de registros:</strong> ${registros.length}</p>
+                    <p><strong>Proyección:</strong> Datos proyectados a base anual (×${factorAnualizacion.toFixed(2)})</p>
+                </div>
+                
+                <div class="comparison-table">
+                    <div class="comparison-row">
+                        <div><strong>Métrica</strong></div>
+                        <div><strong>🎯 Simulador</strong></div>
+                        <div><strong>📝 Registros Reales</strong></div>
+                        <div><strong>📊 Diferencia</strong></div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div>Captación Anual</div>
+                        <div>${Math.round(datosSimulador.captacionAnual).toLocaleString()} L</div>
+                        <div>${Math.round(entradasAnualesReales).toLocaleString()} L</div>
+                        <div style="color: ${entradasAnualesReales >= datosSimulador.captacionAnual ? '#22c55e' : '#dc2626'}">
+                            ${((entradasAnualesReales - datosSimulador.captacionAnual) / datosSimulador.captacionAnual * 100).toFixed(1)}%
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div>Consumo Anual</div>
+                        <div>${Math.round(datosSimulador.consumoTotalAnual).toLocaleString()} L</div>
+                        <div>${Math.round(salidasAnualesReales).toLocaleString()} L</div>
+                        <div style="color: ${salidasAnualesReales <= datosSimulador.consumoTotalAnual ? '#22c55e' : '#dc2626'}">
+                            ${((salidasAnualesReales - datosSimulador.consumoTotalAnual) / datosSimulador.consumoTotalAnual * 100).toFixed(1)}%
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div>Balance Anual</div>
+                        <div>${Math.round(datosSimulador.balance).toLocaleString()} L</div>
+                        <div>${Math.round(balanceReal).toLocaleString()} L</div>
+                        <div style="color: ${balanceReal >= datosSimulador.balance ? '#22c55e' : '#dc2626'}">
+                            ${Math.round(balanceReal - datosSimulador.balance).toLocaleString()} L
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-row">
+                        <div>Eficiencia Sistema</div>
+                        <div>${datosSimulador.eficienciaSistema.toFixed(1)}%</div>
+                        <div>${eficienciaReal.toFixed(1)}%</div>
+                        <div style="color: ${eficienciaReal >= datosSimulador.eficienciaSistema ? '#22c55e' : '#dc2626'}">
+                            ${(eficienciaReal - datosSimulador.eficienciaSistema).toFixed(1)}%
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Análisis de desviaciones
+            const desviacionCaptacion = Math.abs((entradasAnualesReales - datosSimulador.captacionAnual) / datosSimulador.captacionAnual * 100);
+            const desviacionConsumo = Math.abs((salidasAnualesReales - datosSimulador.consumoTotalAnual) / datosSimulador.consumoTotalAnual * 100);
+            
+            html += '<div class="card" style="margin-top: 20px;"><h3 class="card-title">🔍 Análisis de Desviaciones</h3>';
+            
+            if (desviacionCaptacion > 20) {
+                html += `
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Captación:</strong> Desviación de ${desviacionCaptacion.toFixed(1)}% respecto al simulador.<br>
+                        <strong>Posibles causas:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Lluvia real diferente a la estimada</li>
+                            <li>Eficiencia de canaletas menor/mayor a lo esperado</li>
+                            <li>Pérdidas por evaporación no consideradas</li>
+                            <li>Área de captación mal calculada</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (desviacionConsumo > 20) {
+                html += `
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Consumo:</strong> Desviación de ${desviacionConsumo.toFixed(1)}% respecto al simulador.<br>
+                        <strong>Posibles causas:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Consumo humano real diferente al estimado</li>
+                            <li>Riego más/menos intensivo</li>
+                            <li>Pérdidas por fugas no detectadas</li>
+                            <li>Cambios en número de animales o personas</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            if (desviacionCaptacion <= 20 && desviacionConsumo <= 20) {
+                html += `
+                    <div class="alert alert-success">
+                        ✅ <strong>Excelente:</strong> Las desviaciones son menores al 20%. Tu simulador está bien calibrado con la realidad.
+                    </div>
+                `;
+            }
+            
+            html += '</div>';
+            
+            container.innerHTML = html;
+        }
+        
+        // ==========================================
+        // PLANTILLAS
+        // ==========================================
+        function imprimirPlantilla(tipo) {
+            const elemento = document.getElementById(`template_${tipo}`);
+            const ventana = window.open('', '', 'width=800,height=600');
+            ventana.document.write('<html><head><title>Plantilla - ' + tipo + '</title>');
+            ventana.document.write('<style>body{font-family:Arial;padding:20px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #000;padding:8px;text-align:left;}</style>');
+            ventana.document.write('</head><body>');
+            ventana.document.write(elemento.innerHTML);
+            ventana.document.write('</body></html>');
+            ventana.document.close();
+            ventana.print();
+        }
+        
+        function descargarPlantillaCSV(tipo) {
+            let csv = '';
+            
+            if (tipo === 'diario') {
+                csv = 'Fecha,Lluvia (mm),Consumo Humano (L),Consumo Animal (L),Riego (L),Nivel Tanques (%),Observaciones\n';
+                for (let i = 0; i < 7; i++) {
+                    csv += ',,,,,,,\n';
+                }
+            } else if (tipo === 'mensual') {
+                csv = 'Concepto,Litros\n';
+                csv += 'Lluvia captada de techo,\n';
+                csv += 'Escorrentía,\n';
+                csv += 'Manantial/Pozo,\n';
+                csv += 'Consumo humano,\n';
+                csv += 'Consumo animal,\n';
+                csv += 'Riego,\n';
+                csv += 'Limpieza,\n';
+                csv += 'Pérdidas,\n';
+            }
+            
+            descargarArchivo(`plantilla_${tipo}.csv`, csv, 'text/csv');
+        }
+        
+        // ==========================================
+        // EXPORTAR/IMPORTAR
+        // ==========================================
+        function exportarCSV() {
+            if (registros.length === 0) {
+                alert('No hay registros para exportar');
+                return;
+            }
+            
+            let csv = 'Fecha,Tipo,Fuente/Destino,Cantidad (L),Observaciones\n';
+            
+            registros.forEach(reg => {
+                csv += `${reg.fecha},${reg.tipo},${obtenerNombreFuente(reg.fuente)},${reg.cantidad},"${reg.observaciones}"\n`;
+            });
+            
+            descargarArchivo('registros_agua.csv', csv, 'text/csv');
+        }
+        
+        function exportarPDF() {
+            alert('📋 Funcionalidad PDF:\n\nPara generar PDF:\n1. Presiona Ctrl+P (Cmd+P en Mac)\n2. Selecciona "Guardar como PDF"\n3. Imprime esta página\n\nAlternativamente, usa herramientas online como "HTML to PDF" con esta página.');
+        }
+        
+        function exportarJSON() {
+            const datos = {
+                version: '1.0',
+                fecha_exportacion: new Date().toISOString(),
+                simulador: datosSimulador,
+                registros: registros
+            };
+            
+            const json = JSON.stringify(datos, null, 2);
+            descargarArchivo('datos_agua.json', json, 'application/json');
+        }
+        
+        function importarJSON() {
+            const archivo = document.getElementById('import_json').files[0];
+            
+            if (!archivo) {
+                alert('Por favor selecciona un archivo JSON');
+                return;
+            }
+            
+            const lector = new FileReader();
+            
+            lector.onload = function(e) {
+                try {
+                    const datos = JSON.parse(e.target.result);
+                    
+                    if (confirm('⚠️ ADVERTENCIA:\n\nEsto sobrescribirá todos los datos actuales.\n¿Deseas continuar?')) {
+                        if (datos.simulador) datosSimulador = datos.simulador;
+                        if (datos.registros) registros = datos.registros;
+                        
+                        guardarEnLocalStorage();
+                        actualizarTablaRegistros();
+                        actualizarResumenRegistro();
+                        
+                        alert('✅ Datos importados exitosamente');
+                    }
+                } catch (error) {
+                    alert('❌ Error al leer el archivo JSON:\n' + error.message);
+                }
+            };
+            
+            lector.readAsText(archivo);
+        }
+        
+        function descargarArchivo(nombre, contenido, tipo) {
+            const blob = new Blob([contenido], { type: tipo });
+            const url = URL.createObjectURL(blob);
+            const enlace = document.createElement('a');
+            enlace.href = url;
+            enlace.download = nombre;
+            document.body.appendChild(enlace);
+            enlace.click();
+            document.body.removeChild(enlace);
+            URL.revokeObjectURL(url);
+        }
+        
+        // ==========================================
+        // PERSISTENCIA (LocalStorage)
+        // ==========================================
+        function guardarEnLocalStorage() {
+            localStorage.setItem('registros_agua', JSON.stringify(registros));
+            localStorage.setItem('datos_simulador', JSON.stringify(datosSimulador));
+        }
+        
+        function cargarDesdeLocalStorage() {
+            const registrosGuardados = localStorage.getItem('registros_agua');
+            const simuladorGuardado = localStorage.getItem('datos_simulador');
+            
+            if (registrosGuardados) {
+                registros = JSON.parse(registrosGuardados);
+                actualizarTablaRegistros();
+                actualizarResumenRegistro();
+            }
+            
+            if (simuladorGuardado) {
+                datosSimulador = JSON.parse(simuladorGuardado);
+            }
+        }
+        
+        // ==========================================
+        // INICIALIZACIÓN
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Establecer fecha de hoy por defecto
+            document.getElementById('reg_fecha').valueAsDate = new Date();
+            
+            // Cargar datos guardados
+            cargarDesdeLocalStorage();
+            
+            // Actualizar dashboard si hay datos
+            if (registros.length > 0) {
+                actualizarDashboard();
+            }
+        });
+    </script>
+</body>
+</html>

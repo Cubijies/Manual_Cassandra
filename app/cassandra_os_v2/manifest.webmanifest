@@ -1,0 +1,20 @@
+{
+  "name": "Cassandra OS v2",
+  "short_name": "Cassandra OS",
+  "description": "Manual civil de resiliencia offline: crisis, KIR, rutas, fieldbook, entrenamiento e impresión.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101513",
+  "theme_color": "#101513",
+  "lang": "es-EC",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">PERDIDO EN SELVA AMAZÓNICA · ALTO · MARCAR · ELEVAR · AGUA</text>
+  <text x="40" y="74" class="subtit">PC-14.15 · IMG-03 · 🔴 VITAL · NO seguir caminando · Punto marcado · Esperar</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL VERDE: PROTOCOLO CORRECTO ============ -->
+  <g transform="translate(40,110)">
+    <rect width="660" height="580" fill="#F5F1DC" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="660" height="28" fill="#1E8449"/>
+    <text x="330" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ DETENER · MARCAR · ELEVAR · AGUA</text>
+
+    <g transform="translate(0,28)">
+      <!-- selva densa de fondo -->
+      <rect width="660" height="552" fill="#5C3317" opacity="0.3"/>
+      <ellipse cx="80" cy="80" rx="55" ry="70" fill="#1E5A2E"/>
+      <ellipse cx="180" cy="60" rx="60" ry="75" fill="#229A4F"/>
+      <ellipse cx="320" cy="70" rx="55" ry="70" fill="#27AE60"/>
+      <ellipse cx="450" cy="60" rx="60" ry="75" fill="#1E5A2E"/>
+      <ellipse cx="580" cy="80" rx="55" ry="70" fill="#229A4F"/>
+      <!-- lluvia -->
+      <g stroke="#5DADE2" stroke-width="1.5" opacity="0.7">
+        <line x1="120" y1="20" x2="118" y2="35"/>
+        <line x1="220" y1="15" x2="218" y2="30"/>
+        <line x1="340" y1="25" x2="338" y2="40"/>
+        <line x1="440" y1="18" x2="438" y2="33"/>
+        <line x1="540" y1="22" x2="538" y2="37"/>
+      </g>
+
+      <!-- PISO con hojarasca -->
+      <rect y="300" width="660" height="252" fill="#7E5109" opacity="0.5"/>
+      <g fill="#1E5A2E" opacity="0.7">
+        <ellipse cx="100" cy="450" rx="20" ry="8" transform="rotate(20 100 450)"/>
+        <ellipse cx="500" cy="480" rx="22" ry="9" transform="rotate(-30 500 480)"/>
+      </g>
+
+      <!-- ===== CÍRCULO DE SEGURIDAD MARCADO ===== -->
+      <circle cx="330" cy="380" r="100" fill="#FBF7EA" opacity="0.15" stroke="#1E8449" stroke-width="2.5" stroke-dasharray="6,4"/>
+      
+      <!-- marcas con piedras y carbón en círculo -->
+      <g fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5">
+        <circle cx="330" cy="280" r="5"/>
+        <circle cx="400" cy="310" r="5"/>
+        <circle cx="430" cy="380" r="5"/>
+        <circle cx="400" cy="450" r="5"/>
+        <circle cx="330" cy="480" r="5"/>
+        <circle cx="260" cy="450" r="5"/>
+        <circle cx="230" cy="380" r="5"/>
+        <circle cx="260" cy="310" r="5"/>
+      </g>
+      <!-- marca grande X de carbón en árbol -->
+      <g transform="translate(420,200)">
+        <line x1="0" y1="0" x2="0" y2="-50" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-8" y1="-30" x2="8" y2="-15" stroke="#1B1B1B" stroke-width="4"/>
+        <line x1="8" y1="-30" x2="-8" y2="-15" stroke="#1B1B1B" stroke-width="4"/>
+      </g>
+      <text x="445" y="195" font-size="9" font-weight="bold" fill="#1B1B1B">marca de carbón</text>
+
+      <!-- ===== PLATAFORMA BAJA con techo inclinado (centro) ===== -->
+      <g transform="translate(330,400)">
+        <!-- soportes -->
+        <line x1="-40" y1="0" x2="-40" y2="25" stroke="#5C3317" stroke-width="4"/>
+        <line x1="40" y1="0" x2="40" y2="25" stroke="#5C3317" stroke-width="4"/>
+        <!-- plataforma -->
+        <rect x="-50" y="-5" width="100" height="6" fill="#8B6F47" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- techo inclinado -->
+        <polygon points="-45,-5 45,-5 25,-50 -25,-50" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- hojas como tejas -->
+        <ellipse cx="-30" cy="-35" rx="15" ry="6" fill="#27AE60" transform="rotate(-10 -30 -35)"/>
+        <ellipse cx="-10" cy="-30" rx="15" ry="6" fill="#229A4F" transform="rotate(5 -10 -30)"/>
+        <ellipse cx="10" cy="-32" rx="15" ry="6" fill="#27AE60" transform="rotate(-5 10 -32)"/>
+        <ellipse cx="30" cy="-35" rx="15" ry="6" fill="#229A4F" transform="rotate(10 30 -35)"/>
+      </g>
+      <text x="330" y="450" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">CAMA ELEVADA · TECHO INCLINADO</text>
+
+      <!-- ===== GRUPO DETENIDO ===== -->
+      <g transform="translate(280,400)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- mano sobre oreja (escuchando agua) -->
+        <line x1="6" y1="-3" x2="12" y2="-8" stroke="#F5DEB3" stroke-width="3"/>
+      </g>
+      <text x="280" y="430" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">escucha agua</text>
+      
+      <g transform="translate(380,405)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#A569BD" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+
+      <!-- recipiente de agua tratada -->
+      <g transform="translate(420,420)">
+        <rect x="-10" y="-12" width="20" height="20" fill="#A9D8E8" stroke="#1E8449" stroke-width="2"/>
+        <rect x="-12" y="-15" width="24" height="5" fill="#5DADE2" stroke="#2C3338"/>
+        <text x="0" y="0" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">H₂O</text>
+        <text x="0" y="22" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">agua tratada</text>
+      </g>
+
+      <!-- RUTA POR TRAMOS con señales a altura de ojos -->
+      <g>
+        <!-- tramo 1 -->
+        <line x1="430" y1="380" x2="500" y2="350" stroke="#F4D03F" stroke-width="2.5" stroke-dasharray="4,3"/>
+        <!-- señal en tronco a altura de ojos -->
+        <g transform="translate(505,330)">
+          <line x1="0" y1="0" x2="0" y2="-50" stroke="#5C3317" stroke-width="5"/>
+          <line x1="-3" y1="-20" x2="3" y2="-20" stroke="#FBF7EA" stroke-width="3"/>
+          <line x1="-3" y1="-25" x2="3" y2="-25" stroke="#FBF7EA" stroke-width="3"/>
+        </g>
+        <!-- tramo 2 (vuelta) -->
+        <path d="M 510 320 Q 470 280 430 280" fill="none" stroke="#F4D03F" stroke-width="2.5" stroke-dasharray="4,3"/>
+        <polygon points="432,277 422,280 432,283" fill="#F4D03F"/>
+        <text x="545" y="295" font-size="9" font-weight="bold" fill="#B9770E">ruta por tramos</text>
+      </g>
+
+      <!-- etiqueta CÍRCULO -->
+      <text x="330" y="280" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">★ PUNTO MARCADO ★</text>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO: ERROR (caminar solo) ============ -->
+  <g transform="translate(720,110)">
+    <rect width="340" height="580" fill="#F5F1DC" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="340" height="28" fill="#B83227"/>
+    <text x="170" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ CAMINAR SIN MARCAS</text>
+
+    <g transform="translate(0,28)">
+      <rect width="340" height="552" fill="#5C3317" opacity="0.4"/>
+      <!-- selva muy densa -->
+      <ellipse cx="60" cy="100" rx="50" ry="80" fill="#1E5A2E"/>
+      <ellipse cx="160" cy="80" rx="55" ry="90" fill="#229A4F"/>
+      <ellipse cx="260" cy="100" rx="50" ry="80" fill="#1E5A2E"/>
+      <ellipse cx="80" cy="280" rx="60" ry="80" fill="#229A4F"/>
+      <ellipse cx="220" cy="290" rx="55" ry="75" fill="#1E5A2E"/>
+      <ellipse cx="300" cy="320" rx="40" ry="60" fill="#27AE60"/>
+      <!-- piso -->
+      <rect y="380" width="340" height="172" fill="#7E5109" opacity="0.5"/>
+
+      <!-- persona SOLA caminando hacia vegetación densa -->
+      <g transform="translate(170,420)">
+        <ellipse cx="0" cy="35" rx="22" ry="6" fill="#2C3338" opacity="0.4"/>
+        <circle cx="0" cy="-25" r="11" fill="#F5DEB3" stroke="#B83227" stroke-width="1.5"/>
+        <!-- cara asustada/confundida -->
+        <circle cx="-4" cy="-27" r="1.5" fill="#2C3338"/>
+        <circle cx="4" cy="-27" r="1.5" fill="#2C3338"/>
+        <path d="M -3 -20 q 3 -2 6 0" fill="none" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -13 -13 L -15 22 L 15 22 L 13 -13 Z" fill="#3498DB" stroke="#B83227" stroke-width="1.5"/>
+        <!-- pasos -->
+        <line x1="-5" y1="22" x2="-12" y2="38" stroke="#34495E" stroke-width="4"/>
+        <line x1="5" y1="22" x2="12" y2="38" stroke="#34495E" stroke-width="4"/>
+        <!-- brazos extendidos buscando ruta -->
+        <line x1="-13" y1="-5" x2="-25" y2="5" stroke="#3498DB" stroke-width="4"/>
+        <line x1="13" y1="-5" x2="25" y2="5" stroke="#3498DB" stroke-width="4"/>
+      </g>
+
+      <!-- sin marcas atrás (cuestionamientos) -->
+      <text x="170" y="320" text-anchor="middle" font-size="30" font-weight="bold" fill="#B83227">?</text>
+      <text x="60" y="280" text-anchor="middle" font-size="22" font-weight="bold" fill="#B83227">?</text>
+      <text x="280" y="280" text-anchor="middle" font-size="22" font-weight="bold" fill="#B83227">?</text>
+
+      <!-- símbolo prohibido -->
+      <g transform="translate(170,440)">
+        <circle r="60" fill="none" stroke="#B83227" stroke-width="6" opacity="0.5"/>
+        <line x1="-42" y1="-42" x2="42" y2="42" stroke="#B83227" stroke-width="6" opacity="0.5"/>
+      </g>
+    </g>
+
+    <!-- errores -->
+    <g transform="translate(15,545)">
+      <text x="0" y="0" font-size="9" font-weight="bold" fill="#B83227">✕ Sigue caminando solo</text>
+      <text x="0" y="14" font-size="9" font-weight="bold" fill="#B83227">✕ Sin marcas ni señales</text>
+      <text x="0" y="28" font-size="9" font-weight="bold" fill="#B83227">✕ Persigue sonidos · se pierde +</text>
+    </g>
+  </g>
+</svg>

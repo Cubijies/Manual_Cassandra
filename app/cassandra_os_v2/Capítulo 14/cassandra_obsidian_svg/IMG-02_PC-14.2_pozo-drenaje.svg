@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+    <pattern id="arenaP" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#E8DCB0"/>
+      <circle cx="2" cy="3" r="0.6" fill="#A89070"/>
+      <circle cx="6" cy="7" r="0.6" fill="#A89070"/>
+      <circle cx="9" cy="2" r="0.6" fill="#A89070"/>
+    </pattern>
+    <pattern id="gravaP" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#D5C8A0"/>
+      <circle cx="3" cy="4" r="1.5" fill="#7F8C8D"/>
+      <circle cx="9" cy="9" r="2" fill="#95A5A6"/>
+      <circle cx="12" cy="2" r="1.5" fill="#7F8C8D"/>
+    </pattern>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">POZO DE DRENAJE JUNTO A FUENTE TURBIA</text>
+  <text x="40" y="74" class="subtit">PC-14.2 · IMG-02 · 🔴 VITAL · Filtra SEDIMENTO · NO elimina microbios · HERVIR siempre</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ CORTE TRANSVERSAL ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#34495E"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CORTE TRANSVERSAL · RIBERA DE RÍO TURBIO</text>
+
+    <!-- cielo -->
+    <rect y="28" width="780" height="80" fill="#D5E5EA"/>
+    
+    <!-- RÍO TURBIO (izquierda) -->
+    <g>
+      <rect x="0" y="108" width="280" height="252" fill="#A89070" opacity="0.9"/>
+      <!-- ondas superficie -->
+      <path d="M 0 110 q 30 -3 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke="#7E5109" stroke-width="1.5"/>
+      <!-- partículas turbias en el agua -->
+      <g fill="#5C3317" opacity="0.6">
+        <circle cx="40" cy="150" r="2"/>
+        <circle cx="100" cy="180" r="3"/>
+        <circle cx="160" cy="220" r="2"/>
+        <circle cx="220" cy="170" r="2.5"/>
+        <circle cx="60" cy="260" r="2"/>
+        <circle cx="140" cy="290" r="3"/>
+        <circle cx="200" cy="320" r="2"/>
+      </g>
+      <!-- símbolo turbidez -->
+      <text x="140" y="200" text-anchor="middle" font-size="36" font-weight="bold" fill="#7E5109" opacity="0.5">~</text>
+      <text x="140" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#7E5109">RÍO TURBIO</text>
+      <text x="140" y="135" text-anchor="middle" font-size="10" font-style="italic" fill="#7E5109">sedimento alto</text>
+    </g>
+
+    <!-- ORILLA / borde -->
+    <path d="M 280 108 L 290 360" stroke="#5C3317" stroke-width="3" fill="none"/>
+
+    <!-- TERRENO derecho con capas (corte) -->
+    <!-- Capa arena/grava (filtrante) -->
+    <rect x="280" y="108" width="500" height="80" fill="url(#arenaP)"/>
+    <text x="525" y="135" text-anchor="middle" font-size="11" font-weight="bold" fill="#5C3317">SUELO SECO</text>
+    <text x="525" y="155" text-anchor="middle" font-size="9" fill="#5C6770" font-style="italic">terreno sólido para acampar</text>
+
+    <!-- Capa arena gruesa (200-300px) -->
+    <rect x="280" y="188" width="500" height="60" fill="url(#arenaP)"/>
+    <text x="700" y="225" text-anchor="end" font-size="10" font-weight="bold" fill="#5C3317">ARENA FINA</text>
+    <text x="700" y="240" text-anchor="end" font-size="9" fill="#5C6770" font-style="italic">filtra partículas pequeñas</text>
+
+    <!-- Capa grava media -->
+    <rect x="280" y="248" width="500" height="60" fill="url(#gravaP)"/>
+    <text x="700" y="285" text-anchor="end" font-size="10" font-weight="bold" fill="#5C3317">ARENA + GRAVA</text>
+    <text x="700" y="300" text-anchor="end" font-size="9" fill="#5C6770" font-style="italic">filtra sedimento grueso</text>
+
+    <!-- Capa subsuelo profundo -->
+    <rect x="280" y="308" width="500" height="80" fill="#5C3317"/>
+    <text x="700" y="345" text-anchor="end" font-size="10" font-weight="bold" fill="#FBF7EA">SUBSUELO COMPACTO</text>
+
+    <!-- ===== POZO DE DRENAJE (cavado) ===== -->
+    <g transform="translate(380,108)">
+      <!-- forma del pozo -->
+      <path d="M -25 0 L -30 200 L 30 200 L 25 0 Z" fill="#3D2817" stroke="#2C3338" stroke-width="2.5"/>
+      <!-- agua DENTRO del pozo (filtrada, mucho más clara) -->
+      <path d="M -28 80 L -29 200 L 29 200 L 28 80 Z" fill="#5DADE2" opacity="0.8"/>
+      <!-- nivel del agua -->
+      <line x1="-28" y1="80" x2="28" y2="80" stroke="#2874A6" stroke-width="2"/>
+      <!-- pocas partículas (algo filtrado) -->
+      <circle cx="-10" cy="140" r="1" fill="#5C3317"/>
+      <circle cx="15" cy="170" r="1" fill="#5C3317"/>
+
+      <!-- flechas filtración entrando -->
+      <g stroke="#5DADE2" stroke-width="2" stroke-dasharray="3,2" opacity="0.7">
+        <path d="M -50 130 L -28 130"/>
+        <path d="M -50 160 L -28 160"/>
+        <path d="M -50 190 L -28 190"/>
+      </g>
+      <polygon points="-30,128 -22,131 -30,134" fill="#5DADE2" opacity="0.8"/>
+      <polygon points="-30,158 -22,161 -30,164" fill="#5DADE2" opacity="0.8"/>
+      <polygon points="-30,188 -22,191 -30,194" fill="#5DADE2" opacity="0.8"/>
+    </g>
+
+    <!-- etiquetas pozo -->
+    <g transform="translate(380,90)">
+      <rect x="-50" y="-15" width="100" height="22" fill="#1E8449"/>
+      <text x="0" y="0" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">POZO DE DRENAJE</text>
+    </g>
+
+    <!-- distancia al río -->
+    <g transform="translate(330,420)">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#B83227" stroke-width="2"/>
+      <line x1="0" y1="-5" x2="0" y2="5" stroke="#B83227" stroke-width="2"/>
+      <line x1="100" y1="-5" x2="100" y2="5" stroke="#B83227" stroke-width="2"/>
+      <text x="50" y="-7" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">1–3 m</text>
+    </g>
+
+    <!-- persona recogiendo agua del pozo -->
+    <g transform="translate(490,140)">
+      <circle cx="0" cy="-25" r="11" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -13 -13 L -15 30 L 15 30 L 13 -13 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-8" cy="32" rx="10" ry="3" fill="#5C3317"/>
+      <ellipse cx="8" cy="32" rx="10" ry="3" fill="#5C3317"/>
+      <!-- brazo con cuerda al pozo -->
+      <line x1="-13" y1="0" x2="-50" y2="50" stroke="#F5DEB3" stroke-width="4" stroke-linecap="round"/>
+      <!-- cuerda -->
+      <line x1="-55" y1="55" x2="-55" y2="150" stroke="#7E5109" stroke-width="1.5"/>
+      <!-- balde -->
+      <rect x="-65" y="150" width="20" height="20" fill="#5D6D7E" stroke="#2C3338" stroke-width="1.5"/>
+      <rect x="-67" y="148" width="24" height="4" fill="#34495E"/>
+    </g>
+
+    <!-- pasos del proceso (abajo) -->
+    <g transform="translate(40,470)">
+      <rect width="700" height="100" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <rect width="700" height="22" fill="#34495E"/>
+      <text x="350" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">PROCESO COMPLETO · 4 PASOS OBLIGATORIOS</text>
+      
+      <g transform="translate(20,40)">
+        <circle cx="14" cy="14" r="14" fill="#2874A6"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="35" y="14" font-size="11" font-weight="bold" fill="#2C3338">DRENAR</text>
+        <text x="35" y="28" font-size="9" fill="#5C6770">pozo a 1–3 m de orilla</text>
+      </g>
+      <g transform="translate(180,40)">
+        <circle cx="14" cy="14" r="14" fill="#B9770E"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="35" y="14" font-size="11" font-weight="bold" fill="#2C3338">DECANTAR</text>
+        <text x="35" y="28" font-size="9" fill="#5C6770">reposar 30 min mínimo</text>
+      </g>
+      <g transform="translate(340,40)">
+        <circle cx="14" cy="14" r="14" fill="#7E5109"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="35" y="14" font-size="11" font-weight="bold" fill="#2C3338">FILTRAR</text>
+        <text x="35" y="28" font-size="9" fill="#5C6770">tela fina + carbón</text>
+      </g>
+      <g transform="translate(500,40)">
+        <circle cx="14" cy="14" r="14" fill="#B83227"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="35" y="14" font-size="11" font-weight="bold" fill="#2C3338">HERVIR ≥ 1 min</text>
+        <text x="35" y="28" font-size="9" fill="#B83227">★ paso INNEGOCIABLE</text>
+      </g>
+      <text x="350" y="80" text-anchor="middle" font-size="10" fill="#B83227" font-weight="bold">⚠ El pozo filtra SEDIMENTO, no MICROBIOS. Sin hervir = diarrea garantizada.</text>
+    </g>
+  </g>
+
+  <!-- ============ ADVERTENCIA SÍMBOLO + LEYENDA ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#B83227"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">ADVERTENCIA CRÍTICA</text>
+
+    <g transform="translate(20,55)">
+      <!-- símbolo peligro grande -->
+      <g transform="translate(90,40)">
+        <polygon points="0,-30 35,30 -35,30" fill="#F4D03F" stroke="#2C3338" stroke-width="3"/>
+        <text x="0" y="22" text-anchor="middle" font-size="36" font-weight="bold" fill="#2C3338">!</text>
+      </g>
+      <text x="90" y="100" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">EL POZO NO ELIMINA</text>
+      <text x="90" y="113" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">MICROBIOS POR SÍ SOLO</text>
+
+      <!-- qué filtra y qué no -->
+      <g transform="translate(0,140)">
+        <rect width="180" height="120" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">✓ SÍ FILTRA</text>
+        <line x1="10" y1="25" x2="170" y2="25" stroke="#1E8449" stroke-width="0.5"/>
+        <text x="10" y="42" font-size="10" fill="#2C3338">▸ Sedimento grueso</text>
+        <text x="10" y="58" font-size="10" fill="#2C3338">▸ Arena, lodo</text>
+        <text x="10" y="74" font-size="10" fill="#2C3338">▸ Hojas, residuos</text>
+        <text x="10" y="90" font-size="10" fill="#2C3338">▸ Algunas algas</text>
+        <text x="10" y="106" font-size="10" fill="#1E8449" font-weight="bold">→ agua CLARA</text>
+      </g>
+
+      <g transform="translate(0,275)">
+        <rect width="180" height="120" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="90" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ NO FILTRA</text>
+        <line x1="10" y1="25" x2="170" y2="25" stroke="#B83227" stroke-width="0.5"/>
+        <text x="10" y="42" font-size="10" fill="#2C3338">▸ Bacterias (E. coli)</text>
+        <text x="10" y="58" font-size="10" fill="#2C3338">▸ Virus (hepatitis A)</text>
+        <text x="10" y="74" font-size="10" fill="#2C3338">▸ Parásitos (Giardia)</text>
+        <text x="10" y="90" font-size="10" fill="#2C3338">▸ Químicos disueltos</text>
+        <text x="10" y="106" font-size="10" fill="#B83227" font-weight="bold">→ agua AÚN CONTAMINADA</text>
+      </g>
+
+      <!-- jerarquía -->
+      <g transform="translate(0,410)">
+        <rect width="180" height="120" fill="#2C3338"/>
+        <text x="90" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4D03F">★ JERARQUÍA</text>
+        <line x1="10" y1="28" x2="170" y2="28" stroke="#F4D03F" stroke-width="0.5"/>
+        <text x="90" y="46" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">DRENAR</text>
+        <text x="90" y="58" text-anchor="middle" font-size="10" fill="#FBF7EA">↓</text>
+        <text x="90" y="72" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">DECANTAR</text>
+        <text x="90" y="84" text-anchor="middle" font-size="10" fill="#FBF7EA">↓</text>
+        <text x="90" y="98" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">FILTRAR</text>
+        <text x="90" y="110" text-anchor="middle" font-size="10" fill="#FBF7EA">↓</text>
+        <text x="90" y="124" text-anchor="middle" font-size="10" font-weight="bold" fill="#F4D03F">★ HERVIR ★</text>
+      </g>
+    </g>
+  </g>
+</svg>

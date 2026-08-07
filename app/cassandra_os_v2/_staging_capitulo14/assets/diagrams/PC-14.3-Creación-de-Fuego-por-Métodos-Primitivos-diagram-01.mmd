@@ -1,0 +1,19 @@
+﻿> flowchart TD
+>     A[Necesidad de fuego] --> B{¿Sitio seguro?}
+>     B -->|No| C[Seleccionar o preparar sitio: despejar, elevar, proteger viento]
+>     B -->|Sí| D[Clasificar combustible]
+>     C --> D
+>     D --> E[Preparar yesca y nido]
+>     E --> F{¿Método de ignición disponible?}
+>     F -->|Alfa: encendedor/ferrocerio| G[Encender yesca]
+>     F -->|Beta: arco/percusión/lente| H[Generar brasa o chispa]
+>     F -->|Gamma: brasa conservada| I[Reactivar brasa]
+>     H --> J[Transferir a nido de yesca]
+>     I --> J
+>     G --> K[Escalar: ramitas → leña mediana → leña mayor]
+>     J --> K
+>     K --> L[Uso: calor, agua, cocción, secado, señal]
+>     L --> M{¿Conservar brasa?}
+>     M -->|Sí| N[Empacar brasa en material carbonizado/yesquero]
+>     M -->|No| O[Apagar, dispersar calor, verificar ceniza fría]
+>

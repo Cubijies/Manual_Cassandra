@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌊 Simulador de Conservación Post-Colapso</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .method-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .method-card {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            text-align: center;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .method-card.active {
+            border-color: #3b82f6;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .method-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #1e3a8a;
+        }
+
+        .method-card .emoji {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .simulator-panel {
+            display: none;
+            background: #f9fafb;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .simulator-panel.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .results {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            border: 3px solid #3b82f6;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .results h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .result-item {
+            background: #f3f4f6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #3b82f6;
+        }
+
+        .result-item h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .result-item p {
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border-left: 5px solid #ef4444;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .warning-box h4 {
+            color: #991b1b;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .success-box {
+            background: #f0fdf4;
+            border-left: 5px solid #22c55e;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .success-box h4 {
+            color: #166534;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            padding: 15px;
+            border-left: 3px solid #3b82f6;
+            margin-left: 20px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -9px;
+            top: 20px;
+            width: 15px;
+            height: 15px;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+
+        .progress-bar {
+            background: #e5e7eb;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            height: 100%;
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .info-tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: #3b82f6;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .info-tooltip:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e3a8a;
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            font-size: 0.9em;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .method-selector {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌊 Simulador de Conservación Post-Colapso</h1>
+            <p>Calcula rendimientos, tiempos y recursos necesarios para preservar alimentos sin tecnología</p>
+        </div>
+
+        <div class="main-content">
+            <div class="warning-box">
+                <h4>🚨 IMPORTANTE: Este es un Simulador Educativo</h4>
+                <p><strong>Este simulador complementa el protocolo completo en Markdown para Obsidian.</strong> Los cálculos aquí presentados son aproximaciones basadas en condiciones ideales. Para instrucciones detalladas, procedimientos paso a paso, técnicas de seguridad y troubleshooting completo, <strong>consulta el protocolo maestro completo</strong>.</p>
+                <p style="margin-top: 10px;">⚠️ La conservación de alimentos requiere precisión, higiene estricta y monitoreo constante. Los resultados reales pueden variar según:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Temperatura y humedad ambiente</li>
+                    <li>Calidad de la materia prima</li>
+                    <li>Exactitud en las mediciones</li>
+                    <li>Condiciones de almacenamiento</li>
+                </ul>
+            </div>
+
+            <h2 style="margin-bottom: 20px; color: #1e3a8a;">Selecciona el Método de Conservación</h2>
+            
+            <div class="method-selector">
+                <div class="method-card" onclick="selectMethod('curado-seco')">
+                    <div class="emoji">🥓</div>
+                    <h3>Curado en Seco</h3>
+                    <p>Carnes, jamones, pancetas</p>
+                </div>
+                
+                <div class="method-card" onclick="selectMethod('curado-humedo')">
+                    <div class="emoji">🐟</div>
+                    <h3>Curado en Húmedo</h3>
+                    <p>Pescados, aves</p>
+                </div>
+                
+                <div class="method-card" onclick="selectMethod('confitado')">
+                    <div class="emoji">🍎</div>
+                    <h3>Confitado</h3>
+                    <p>Frutas firmes</p>
+                </div>
+                
+                <div class="method-card" onclick="selectMethod('mermelada')">
+                    <div class="emoji">🍓</div>
+                    <h3>Mermelada</h3>
+                    <p>Frutas varias</p>
+                </div>
+                
+                <div class="method-card" onclick="selectMethod('jerky')">
+                    <div class="emoji">🥩</div>
+                    <h3>Carne Seca (Jerky)</h3>
+                    <p>Charqui, deshidratado</p>
+                </div>
+            </div>
+
+            <!-- Panel Curado Seco -->
+            <div id="panel-curado-seco" class="simulator-panel">
+                <h2 style="color: #1e3a8a; margin-bottom: 20px;">🥓 Simulador: Curado en Seco</h2>
+                
+                <div class="input-group">
+                    <label>Tipo de Carne <span class="info-tooltip" data-tooltip="Selecciona el corte que vas a curar">ℹ️</span></label>
+                    <select id="tipo-carne-seco">
+                        <option value="panceta">Panceta</option>
+                        <option value="jamon">Jamón entero</option>
+                        <option value="lomo">Lomo de cerdo</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Peso de la Carne (kg) <span class="info-tooltip" data-tooltip="Peso fresco antes de curar">ℹ️</span></label>
+                    <input type="number" id="peso-carne-seco" min="0.5" max="20" step="0.1" value="5" placeholder="Ejemplo: 5">
+                </div>
+
+                <div class="input-group">
+                    <label>Porcentaje de Sal (%) <span class="info-tooltip" data-tooltip="Entre 2.25% y 3.5% es seguro">ℹ️</span></label>
+                    <input type="number" id="sal-porcentaje" min="2.25" max="3.5" step="0.25" value="3" placeholder="Ejemplo: 3">
+                </div>
+
+                <button class="btn" onclick="calcularCuradoSeco()">🧮 Calcular Curado</button>
+
+                <div id="results-curado-seco" class="results"></div>
+            </div>
+
+            <!-- Panel Curado Húmedo -->
+            <div id="panel-curado-humedo" class="simulator-panel">
+                <h2 style="color: #1e3a8a; margin-bottom: 20px;">🐟 Simulador: Curado en Húmedo</h2>
+                
+                <div class="input-group">
+                    <label>Tipo de Pescado</label>
+                    <select id="tipo-pescado">
+                        <option value="filetes">Filetes</option>
+                        <option value="entero">Pescado entero</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Peso del Pescado (kg)</label>
+                    <input type="number" id="peso-pescado" min="0.5" max="15" step="0.1" value="5" placeholder="Ejemplo: 5">
+                </div>
+
+                <div class="input-group">
+                    <label>Salinidad de Salmuera (%)</label>
+                    <input type="number" id="salinidad" min="16" max="20" step="1" value="18" placeholder="Ejemplo: 18">
+                </div>
+
+                <button class="btn" onclick="calcularCuradoHumedo()">🧮 Calcular Salmuera</button>
+
+                <div id="results-curado-humedo" class="results"></div>
+            </div>
+
+            <!-- Panel Confitado -->
+            <div id="panel-confitado" class="simulator-panel">
+                <h2 style="color: #1e3a8a; margin-bottom: 20px;">🍎 Simulador: Confitado de Frutas</h2>
+                
+                <div class="input-group">
+                    <label>Tipo de Fruta</label>
+                    <select id="tipo-fruta">
+                        <option value="manzana">Manzanas</option>
+                        <option value="durazno">Duraznos</option>
+                        <option value="citricos">Cítricos</option>
+                        <option value="cereza">Cerezas</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Peso de Fruta Fresca (kg)</label>
+                    <input type="number" id="peso-fruta" min="0.5" max="20" step="0.1" value="4" placeholder="Ejemplo: 4">
+                </div>
+
+                <button class="btn" onclick="calcularConfitado()">🧮 Calcular Confitado</button>
+
+                <div id="results-confitado" class="results"></div>
+            </div>
+
+            <!-- Panel Mermelada -->
+            <div id="panel-mermelada" class="simulator-panel">
+                <h2 style="color: #1e3a8a; margin-bottom: 20px;">🍓 Simulador: Mermelada</h2>
+                
+                <div class="input-group">
+                    <label>Tipo de Fruta</label>
+                    <select id="tipo-fruta-mermelada">
+                        <option value="durazno">Durazno</option>
+                        <option value="fresa">Fresa</option>
+                        <option value="ciruela">Ciruela</option>
+                        <option value="mora">Mora</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Peso de Fruta (kg)</label>
+                    <input type="number" id="peso-fruta-mermelada" min="0.5" max="10" step="0.1" value="3" placeholder="Ejemplo: 3">
+                </div>
+
+                <div class="input-group">
+                    <label>Proporción Azúcar (fruta:azúcar)</label>
+                    <select id="proporcion-azucar">
+                        <option value="0.8">1:0.8 (Menos dulce)</option>
+                        <option value="1" selected>1:1 (Equilibrado)</option>
+                        <option value="1.2">1:1.2 (Más dulce)</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="calcularMermelada()">🧮 Calcular Mermelada</button>
+
+                <div id="results-mermelada" class="results"></div>
+            </div>
+
+            <!-- Panel Jerky -->
+            <div id="panel-jerky" class="simulator-panel">
+                <h2 style="color: #1e3a8a; margin-bottom: 20px;">🥩 Simulador: Carne Seca (Jerky)</h2>
+                
+                <div class="input-group">
+                    <label>Tipo de Carne</label>
+                    <select id="tipo-carne-jerky">
+                        <option value="vacuno">Vacuno (Redondo/Contra)</option>
+                        <option value="caza">Caza (Ciervo/Alce)</option>
+                        <option value="ave">Pechuga de Ave</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Peso de Carne Magra (kg)</label>
+                    <input type="number" id="peso-carne-jerky" min="0.5" max="15" step="0.1" value="5" placeholder="Ejemplo: 5">
+                </div>
+
+                <div class="input-group">
+                    <label>Método de Secado</label>
+                    <select id="metodo-secado">
+                        <option value="solar">Secador Solar (6-10 horas)</option>
+                        <option value="aire">Aire Libre (3-7 días)</option>
+                        <option value="fuego">Cerca de Fuego (8-16 horas)</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="calcularJerky()">🧮 Calcular Jerky</button>
+
+                <div id="results-jerky" class="results"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectMethod(method) {
+            // Desactivar todos los cards
+            document.querySelectorAll('.method-card').forEach(card => {
+                card.classList.remove('active');
+            });
+
+            // Ocultar todos los paneles
+            document.querySelectorAll('.simulator-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            // Activar el card seleccionado
+            event.currentTarget.classList.add('active');
+
+            // Mostrar el panel correspondiente
+            const panel = document.getElementById(`panel-${method}`);
+            if (panel) {
+                panel.classList.add('active');
+                panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function calcularCuradoSeco() {
+            const tipo = document.getElementById('tipo-carne-seco').value;
+            const peso = parseFloat(document.getElementById('peso-carne-seco').value);
+            const salPorcentaje = parseFloat(document.getElementById('sal-porcentaje').value);
+
+            if (!peso || !salPorcentaje) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+
+            // Cálculos
+            const salNecesaria = (peso * salPorcentaje / 100).toFixed(0);
+            const especias = Math.max(5, (peso * 0.002).toFixed(1));
+            const rendimiento = tipo === 'panceta' ? 0.8 : (tipo === 'jamon' ? 0.75 : 0.8);
+            const pesoFinal = (peso * rendimiento).toFixed(2);
+            const tiempoCurado = tipo === 'jamon' ? '7-10 semanas' : (tipo === 'lomo' ? '5-7 semanas' : '5-7 semanas');
+            const tiempoMaduracion = tipo === 'jamon' ? '4-8 semanas' : '3-4 semanas';
+            const duracionAlmacenaje = tipo === 'jamon' ? '8-12 meses' : '6-12 meses';
+
+            const resultsDiv = document.getElementById('results-curado-seco');
+            resultsDiv.innerHTML = `
+                <h2>📊 Resultados del Curado en Seco</h2>
+                
+                <div class="success-box">
+                    <h4>✅ Ingredientes Necesarios</h4>
+                    <p><strong>Sal marina:</strong> ${salNecesaria} g (${salPorcentaje}% del peso)</p>
+                    <p><strong>Especias sugeridas:</strong> ${especias} g (pimienta, ajo, laurel, romero)</p>
+                    <p><strong>Tipo de carne:</strong> ${tipo.charAt(0).toUpperCase() + tipo.slice(1)}</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📈 Rendimiento Esperado</h3>
+                    <p><strong>Peso inicial:</strong> ${peso} kg</p>
+                    <p><strong>Peso final estimado:</strong> ${pesoFinal} kg (${(rendimiento * 100).toFixed(0)}% del original)</p>
+                    <p><strong>Pérdida de agua:</strong> ${(peso - pesoFinal).toFixed(2)} kg</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>⏱️ Tiempo Total</h3>
+                    <p><strong>Fase de curado activo:</strong> ${tiempoCurado}</p>
+                    <p><strong>Fase de maduración:</strong> ${tiempoMaduracion}</p>
+                    <p><strong>Tiempo total aproximado:</strong> ${tipo === 'jamon' ? '11-18 semanas' : '8-11 semanas'}</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📦 Almacenamiento</h3>
+                    <p><strong>Duración estimada:</strong> ${duracionAlmacenaje}</p>
+                    <p><strong>Condiciones:</strong> Temperatura 5-15°C, humedad 60-70%, oscuro</p>
+                    <p><strong>Envoltura:</strong> Gasa o paño de lino, o frasco de cerámica</p>
+                </div>
+
+                <div class="timeline">
+                    <h3 style="margin-bottom: 15px;">📅 Línea de Tiempo Detallada</h3>
+                    <div class="timeline-item">
+                        <strong>Semanas 1-2:</strong> Extracción máxima de agua. Observar líquido oscuro (normal).
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Semanas 3-4:</strong> Penetración profunda. Carne se endurece, color marrón oscuro.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Semanas 4-7:</strong> Maduración y equilibrado. Envolver en gasa, colgar en sótano.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Evaluación final:</strong> Textura firma, color uniforme, aroma profundo.
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 20px;">
+                    <h4>⚠️ Puntos Críticos de Seguridad</h4>
+                    <p>• Temperatura debe mantenerse entre 2-8°C durante todo el curado</p>
+                    <p>• Si aparece moho verde o negro: DESCARTAR</p>
+                    <p>• Verificar penetración con corte transversal antes de almacenar</p>
+                    <p>• El centro NO debe estar rosado al finalizar</p>
+                </div>
+            `;
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function calcularCuradoHumedo() {
+            const tipo = document.getElementById('tipo-pescado').value;
+            const peso = parseFloat(document.getElementById('peso-pescado').value);
+            const salinidad = parseFloat(document.getElementById('salinidad').value);
+
+            if (!peso || !salinidad) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+
+            // Cálculos
+            const aguaNecesaria = (peso * 0.5).toFixed(1);
+            const salNecesaria = (aguaNecesaria * salinidad / 100).toFixed(0);
+            const rendimiento = tipo === 'entero' ? 0.85 : 0.9;
+            const pesoFinal = (peso * rendimiento).toFixed(2);
+            const tiempoCurado = tipo === 'entero' ? '7-10 días' : '5-7 días';
+
+            const resultsDiv = document.getElementById('results-curado-humedo');
+            resultsDiv.innerHTML = `
+                <h2>📊 Resultados del Curado en Húmedo</h2>
+                
+                <div class="success-box">
+                    <h4>✅ Salmuera Necesaria</h4>
+                    <p><strong>Agua:</strong> ${aguaNecesaria} litros (destilada o muy limpia)</p>
+                    <p><strong>Sal marina:</strong> ${salNecesaria} g (salinidad ${salinidad}%)</p>
+                    <p><strong>Especias:</strong> 4 hojas de laurel, 5 g de eneldo (opcional)</p>
+                    <p><strong>Total de salmuera:</strong> ~${(parseFloat(aguaNecesaria) + parseFloat(salNecesaria)/1000).toFixed(2)} litros</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>🧪 Prueba del Huevo (Sin Balanza)</h3>
+                    <p>Para verificar la salinidad sin instrumentos:</p>
+                    <p>✓ Huevo fresco debe <strong>FLOTAR EN LA SUPERFICIE</strong></p>
+                    <p>✗ Si se hunde: Añade más sal</p>
+                    <p>✓ Si flota bien: Salmuera lista (${salinidad}%)</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📈 Rendimiento Esperado</h3>
+                    <p><strong>Peso inicial:</strong> ${peso} kg</p>
+                    <p><strong>Peso final estimado:</strong> ${pesoFinal} kg (${(rendimiento * 100).toFixed(0)}% del original)</p>
+                    <p><strong>Tipo:</strong> ${tipo === 'entero' ? 'Pescado entero' : 'Filetes'}</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>⏱️ Tiempo y Temperatura</h3>
+                    <p><strong>Duración del curado:</strong> ${tiempoCurado}</p>
+                    <p><strong>Temperatura requerida:</strong> 5-10°C (ESTRICTO)</p>
+                    <p><strong>Ubicación:</strong> Sótano frío, cueva, o ambiente controlado</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📦 Opciones de Almacenamiento</h3>
+                    <p><strong>Opción 1 - En salmuera:</strong> 4-6 meses en frascos sellados</p>
+                    <p><strong>Opción 2 - Secado posterior:</strong> 2-3 meses colgado en gasa</p>
+                </div>
+
+                <div class="timeline">
+                    <h3 style="margin-bottom: 15px;">📅 Monitoreo Día a Día</h3>
+                    <div class="timeline-item">
+                        <strong>Días 1-3:</strong> Color cambia a gris pálido. Mantener sumergido.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Días 4-5:</strong> Textura se endurece. Aroma marino intenso.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Días 6-7:</strong> Evaluación con corte transversal. Color uniforme = listo.
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 20px;">
+                    <h4>⚠️ Señales de Peligro - DESCARTAR SI:</h4>
+                    <p>• Olor a podrido o amoniaco</p>
+                    <p>• Textura gelatinosa o viscosa</p>
+                    <p>• Color gris muy oscuro uniforme</p>
+                    <p>• Presencia de moho o insectos</p>
+                </div>
+            `;
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function calcularConfitado() {
+            const tipo = document.getElementById('tipo-fruta').value;
+            const peso = parseFloat(document.getElementById('peso-fruta').value);
+
+            if (!peso) {
+                alert('Por favor ingresa el peso de la fruta');
+                return;
+            }
+
+            // Cálculos
+            const azucarTotal = (peso * 1.5).toFixed(1);
+            const agua = (peso * 0.25).toFixed(1);
+            const azucarDia1 = (azucarTotal * 0.33).toFixed(0);
+            const azucarDia3 = (azucarTotal * 0.25).toFixed(0);
+            const azucarDia6 = (azucarTotal * 0.25).toFixed(0);
+            const azucarDia9 = (azucarTotal * 0.17).toFixed(0);
+            const rendimiento = 0.65;
+            const pesoFinal = (peso * rendimiento).toFixed(2);
+
+            const nombreFruta = {
+                'manzana': 'Manzanas',
+                'durazno': 'Duraznos',
+                'citricos': 'Cítricos',
+                'cereza': 'Cerezas'
+            }[tipo];
+
+            const resultsDiv = document.getElementById('results-confitado');
+            resultsDiv.innerHTML = `
+                <h2>📊 Resultados del Confitado</h2>
+                
+                <div class="success-box">
+                    <h4>✅ Ingredientes Totales</h4>
+                    <p><strong>Fruta fresca:</strong> ${peso} kg (${nombreFruta})</p>
+                    <p><strong>Azúcar total:</strong> ${azucarTotal} kg (proporción 1.5:1)</p>
+                    <p><strong>Agua inicial:</strong> ${agua} litros</p>
+                    <p><strong>Ácido cítrico:</strong> ${(peso * 15).toFixed(0)} g (limón fresco)</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📅 Distribución de Azúcar por Etapas</h3>
+                    <p><strong>Día 1 (Primer jarabe):</strong> ${azucarDia1} g + ${agua} L agua</p>
+                    <p><strong>Día 3 (Aumento 1):</strong> +${azucarDia3} g</p>
+                    <p><strong>Día 6 (Aumento 2):</strong> +${azucarDia6} g</p>
+                    <p><strong>Día 9 (Aumento 3):</strong> +${azucarDia9} g</p>
+                    <p style="margin-top: 10px;"><em>Distribución progresiva para osmosis gradual</em></p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📈 Rendimiento Esperado</h3>
+                    <p><strong>Peso inicial:</strong> ${peso} kg fruta fresca</p>
+                    <p><strong>Peso final:</strong> ${pesoFinal} kg fruta confitada</p>
+                    <p><strong>Concentración final:</strong> >65-70°Brix (muy seguro)</p>
+                    <p><strong>Estado final:</strong> Translúcida, flexible, dulce intenso</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>⏱️ Tiempo Total</h3>
+                    <p><strong>Duración completa:</strong> 12-14 días</p>
+                    <p><strong>Intervenciones:</strong> Cada 3 días (4 intervenciones)</p>
+                    <p><strong>Temperatura:</strong> Ambiente (15-25°C)</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📦 Opciones de Almacenamiento</h3>
+                    <p><strong>Opción 1 - En jarabe:</strong> 8-12 meses en frasco sellado</p>
+                    <p><strong>Opción 2 - Escarchadas secas:</strong> 6-9 meses, muy estables</p>
+                    <p><strong>Condiciones:</strong> Sótano fresco, oscuro</p>
+                </div>
+
+                <div class="timeline">
+                    <h3 style="margin-bottom: 15px;">📅 Proceso Día a Día</h3>
+                    <div class="timeline-item">
+                        <strong>Día 1:</strong> Preparar jarabe inicial (${azucarDia1} g azúcar). Verter sobre fruta.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Día 3:</strong> Retirar líquido, añadir ${azucarDia3} g azúcar, devolver.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Día 6:</strong> Retirar líquido, añadir ${azucarDia6} g azúcar, devolver.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Día 9:</strong> Retirar líquido, añadir ${azucarDia9} g azúcar (final), devolver.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Día 12-14:</strong> Evaluar punto final. Fruta debe ser translúcida.
+                    </div>
+                </div>
+
+                <div class="success-box" style="margin-top: 20px;">
+                    <h4>✅ Prueba de Punto Final</h4>
+                    <p><strong>Concentración:</strong> Toca jarabe con dedo. Debe ser EXTREMADAMENTE pegajoso</p>
+                    <p><strong>Textura fruta:</strong> Translúcida (luz pasa), flexible pero firme</p>
+                    <p><strong>Sabor:</strong> Dulce intenso con sabor frutal presente</p>
+                </div>
+
+                <div class="warning-box" style="margin-top: 20px;">
+                    <h4>⚠️ Descartar Si:</h4>
+                    <p>• Olor a fermentación o alcohol</p>
+                    <p>• Burbujeo activo (levaduras)</p>
+                    <p>• Moho visible de cualquier tipo</p>
+                    <p>• Fruta se desintegra completamente</p>
+                </div>
+            `;
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function calcularMermelada() {
+            const tipo = document.getElementById('tipo-fruta-mermelada').value;
+            const peso = parseFloat(document.getElementById('peso-fruta-mermelada').value);
+            const proporcion = parseFloat(document.getElementById('proporcion-azucar').value);
+
+            if (!peso || !proporcion) {
+                alert('Por favor completa todos los campos');
+                return;
+            }
+
+            // Cálculos
+            const azucar = (peso * proporcion).toFixed(1);
+            const agua = 100; // mL fijos
+            const acidoCitrico = (peso * 8).toFixed(0);
+            const rendimiento = 0.65;
+            const pesoFinal = (peso * rendimiento).toFixed(2);
+            const frascos = Math.ceil(pesoFinal * 2); // ~500 mL por frasco
+
+            const nombreFruta = {
+                'durazno': 'Durazno',
+                'fresa': 'Fresa',
+                'ciruela': 'Ciruela',
+                'mora': 'Mora'
+            }[tipo];
+
+            const tiempoCoccion = tipo === 'ciruela' ? '60-75 minutos' : '75-90 minutos';
+
+            const resultsDiv = document.getElementById('results-mermelada');
+            resultsDiv.innerHTML = `
+                <h2>📊 Resultados de la Mermelada</h2>
+                
+                <div class="success-box">
+                    <h4>✅ Ingredientes Necesarios</h4>
+                    <p><strong>Fruta fresca:</strong> ${peso} kg (${nombreFruta})</p>
+                    <p><strong>Azúcar:</strong> ${azucar} kg (proporción 1:${proporcion})</p>
+                    <p><strong>Agua inicial:</strong> ${agua} mL (evitar pegado)</p>
+                    <p><strong>Ácido cítrico:</strong> ${acidoCitrico} g (limón fresco o seco)</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📈 Rendimiento Final</h3>
+                    <p><strong>Peso inicial fruta:</strong> ${peso} kg</p>
+                    <p><strong>Mermelada final:</strong> ~${pesoFinal} kg</p>
+                    <p><strong>Frascos necesarios:</strong> ${frascos} frascos de 500 mL</p>
+                    <p><strong>Reducción:</strong> ${((1 - rendimiento) * 100).toFixed(0)}% (evaporación de agua)</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>⏱️ Tiempo de Cocción</h3>
+                    <p><strong>Cocción inicial:</strong> 30 minutos (solo fruta + agua)</p>
+                    <p><strong>Con azúcar:</strong> ${tiempoCoccion} adicionales</p>
+                    <p><strong>Tiempo total:</strong> ${tipo === 'ciruela' ? '~90-105 min' : '~105-120 min'}</p>
+                    <p><strong>Temperatura:</strong> 85-105°C (hervir suave)</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>🧪 Prueba de Punto Final (Sin Termómetro)</h3>
+                    <p><strong>Método de la Vaina:</strong></p>
+                    <p>1. Vierte gota en plato frío</p>
+                    <p>2. Deja enfriar 30 segundos</p>
+                    <p>3. Pasa dedo sobre la gota</p>
+                    <p>✓ Si forma <strong>VAINA</strong> (se parte limpio) = LISTA</p>
+                    <p>✗ Si corre junto = Necesita más cocción</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📦 Almacenamiento</h3>
+                    <p><strong>Duración:</strong> 12-24 meses</p>
+                    <p><strong>Ubicación:</strong> Sótano fresco (10-20°C), OSCURIDAD TOTAL</p>
+                    <p><strong>Sellado:</strong> Hermético (tapa metal + goma O cera de abeja)</p>
+                    <p><strong>Inspección:</strong> Día siguiente verificar sello firme</p>
+                </div>
+
+                <div class="timeline">
+                    <h3 style="margin-bottom: 15px;">📅 Proceso de Cocción Detallado</h3>
+                    <div class="timeline-item">
+                        <strong>Minutos 0-30:</strong> Fruta + agua + ácido. Hervir suave. Color frutal se desarrolla.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Minuto 30:</strong> Añadir TODO el azúcar (${azucar} kg). Revolver frecuentemente.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Minutos 30-60:</strong> Burbujeo profundo. Revolver cada 3-5 min. Color oscurece.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Minutos 60-90:</strong> Volumen reduce 30-40%. Prueba de vaina cada 10 min.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Punto final:</strong> Forma vaina, color caramelo oscuro, viscosa. Envasar CALIENTE.
+                    </div>
+                </div>
+
+                <div class="warning-box" style="margin-top: 20px;">
+                    <h4>⚠️ Puntos Críticos</h4>
+                    <p>• <strong>REVOLVER FRECUENTEMENTE:</strong> El azúcar se quema en el fondo</p>
+                    <p>• <strong>ENVASAR CALIENTE:</strong> La mermelada debe estar a 70-80°C</p>
+                    <p>• <strong>ESTERILIZAR FRASCOS:</strong> Hervir 10 minutos antes de llenar</p>
+                    <p>• <strong>INVERTIR FRASCOS:</strong> 2-3 minutos después de sellar (sella hermético)</p>
+                </div>
+
+                <div class="success-box" style="margin-top: 20px;">
+                    <h4>✅ Señales de Éxito</h4>
+                    <p>• Color marrón oscuro (como caramelo)</p>
+                    <p>• Burbujeo lento y profundo</p>
+                    <p>• Forma vaina clara en prueba de plato</p>
+                    <p>• Aroma frutal intenso y caramelizado</p>
+                    <p>• Tapa firme al día siguiente (no se hunde)</p>
+                </div>
+            `;
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function calcularJerky() {
+            const tipo = document.getElementById('tipo-carne-jerky').value;
+            const peso = parseFloat(document.getElementById('peso-carne-jerky').value);
+            const metodo = document.getElementById('metodo-secado').value;
+
+            if (!peso) {
+                alert('Por favor ingresa el peso de la carne');
+                return;
+            }
+
+            // Cálculos
+            const rendimiento = tipo === 'vacuno' ? 0.27 : (tipo === 'caza' ? 0.30 : 0.25);
+            const pesoFinal = (peso * rendimiento).toFixed(2);
+            const sal = (peso * 0.015).toFixed(0);
+            const marinada = (peso * 60).toFixed(0);
+            const vinagre = (peso * 30).toFixed(0);
+            const especias = Math.max(5, (peso * 0.003).toFixed(1));
+
+            const nombreCarne = {
+                'vacuno': 'Vacuno (Redondo/Contra)',
+                'caza': 'Caza Mayor (Ciervo/Alce)',
+                'ave': 'Pechuga de Ave'
+            }[tipo];
+
+            const tiempoSecado = {
+                'solar': '6-10 horas',
+                'aire': '3-7 días',
+                'fuego': '8-16 horas'
+            }[metodo];
+
+            const metodoNombre = {
+                'solar': 'Secador Solar (Recomendado)',
+                'aire': 'Aire Libre (Tradicional)',
+                'fuego': 'Cerca de Fuego (Emergencia)'
+            }[metodo];
+
+            const resultsDiv = document.getElementById('results-jerky');
+            resultsDiv.innerHTML = `
+                <h2>📊 Resultados de Carne Seca (Jerky)</h2>
+                
+                <div class="warning-box">
+                    <h4>🚨 PRINCIPIO CRÍTICO: La Grasa es el Enemigo</h4>
+                    <p><strong>Recorte OBSESIVO de grasa:</strong> Elimina TODA la grasa visible, tejido conectivo y membranas plateadas.</p>
+                    <p><strong>Por qué:</strong> La grasa NO se deshidrata y se enrancia rápidamente, arruinando todo el producto.</p>
+                    <p><strong>Resultado:</strong> Solo carne magra roja = Producto de calidad superior</p>
+                </div>
+
+                <div class="success-box">
+                    <h4>✅ Ingredientes para Marinada</h4>
+                    <p><strong>Carne magra:</strong> ${peso} kg (${nombreCarne})</p>
+                    <p><strong>OPCIÓN A - Marinada húmeda:</strong></p>
+                    <p style="margin-left: 20px;">• Salsa de soja: ${marinada} mL</p>
+                    <p style="margin-left: 20px;">• Vinagre: ${vinagre} mL (sidra o blanco)</p>
+                    <p style="margin-left: 20px;">• Especias: ${especias} g (ajo, cebolla, pimienta)</p>
+                    <p><strong>OPCIÓN B - Curado seco:</strong></p>
+                    <p style="margin-left: 20px;">• Sal: ${sal} g (2.5% del peso)</p>
+                    <p style="margin-left: 20px;">• Especias: ${especias} g</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📈 Rendimiento Esperado</h3>
+                    <p><strong>Peso inicial (magro):</strong> ${peso} kg</p>
+                    <p><strong>Jerky final:</strong> ${pesoFinal} kg</p>
+                    <p><strong>Rendimiento:</strong> ${(rendimiento * 100).toFixed(0)}% del peso original</p>
+                    <p><strong>Proporción:</strong> ${(1/rendimiento).toFixed(1)}:1 (fresco:seco)</p>
+                    <p><strong>Pérdida de agua:</strong> ${(peso - pesoFinal).toFixed(2)} kg</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>✂️ Preparación Pre-Secado</h3>
+                    <p><strong>1. Semi-congelación:</strong> 1-2 horas en congelador</p>
+                    <p style="margin-left: 20px;">→ Carne muy firme pero NO rígida como piedra</p>
+                    <p><strong>2. Grosor de corte:</strong> 3-5 mm (UNIFORME)</p>
+                    <p style="margin-left: 20px;">→ Consistencia > exactitud</p>
+                    <p><strong>3. Dirección:</strong></p>
+                    <p style="margin-left: 20px;">• A favor fibra = Tradicional, muy masticable</p>
+                    <p style="margin-left: 20px;">• Contra fibra = Tierno, quebradizo</p>
+                    <p><strong>4. Marinada:</strong> 6-24 horas en frío (<4°C)</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>⏱️ Tiempo de Secado</h3>
+                    <p><strong>Método seleccionado:</strong> ${metodoNombre}</p>
+                    <p><strong>Duración:</strong> ${tiempoSecado}</p>
+                    <p><strong>Temperatura ideal:</strong> 60-70°C (si aplicable)</p>
+                    <p><strong>Ventilación:</strong> Excelente (crítico)</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>🧪 Prueba del Doblado (LA PRUEBA DEFINITIVA)</h3>
+                    <p><strong>Procedimiento:</strong></p>
+                    <p>1. Retira UNA tira del secador</p>
+                    <p>2. Deja ENFRIAR completamente (5-10 min)</p>
+                    <p>3. Dobla lentamente hasta 90 grados</p>
+                    <p>4. Observa la superficie exterior:</p>
+                    <p style="margin-left: 20px;">✓ <strong>Se dobla y muestra FINAS GRIETAS BLANCAS</strong> = PERFECTO</p>
+                    <p style="margin-left: 20px;">✗ Se dobla fácil sin grietas = Necesita más secado</p>
+                    <p style="margin-left: 20px;">✗ Se rompe con "snap" = Demasiado seco (aún comestible)</p>
+                </div>
+
+                <div class="result-item">
+                    <h3>📦 Almacenamiento</h3>
+                    <p><strong>Acondicionamiento:</strong> 7 días en frasco cerrado (redistribuye humedad)</p>
+                    <p><strong>Óptimo:</strong> Vacuum + frío = 6-12+ meses</p>
+                    <p><strong>Bueno:</strong> Frasco hermético = 6-12 meses</p>
+                    <p><strong>Aceptable:</strong> Ambiente fresco = 1-2 meses</p>
+                </div>
+
+                <div class="timeline">
+                    <h3 style="margin-bottom: 15px;">📅 Proceso Completo</h3>
+                    <div class="timeline-item">
+                        <strong>Preparación (Día -1):</strong> Recorte obsesivo de grasa. Semi-congelación. Corte de tiras.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Marinada (6-24 horas):</strong> Sumergir en marinada. Refrigerar <4°C.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Secado (${tiempoSecado}):</strong> Método ${metodoNombre}. Ventilación excelente.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Prueba final:</strong> Prueba del doblado. Debe mostrar grietas blancas.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Acondicionamiento (7 días):</strong> En frasco cerrado. Redistribuye humedad residual.
+                    </div>
+                    <div class="timeline-item">
+                        <strong>Almacenamiento:</strong> Frasco hermético en lugar fresco y oscuro.
+                    </div>
+                </div>
+
+                <div class="success-box" style="margin-top: 20px;">
+                    <h4>✅ Usos Avanzados</h4>
+                    <p><strong>Pemmican (Ración Definitiva):</strong></p>
+                    <p style="margin-left: 20px;">• Muele ${pesoFinal} kg jerky hasta polvo</p>
+                    <p style="margin-left: 20px;">• Mezcla con ${pesoFinal} kg sebo derretido (1:1)</p>
+                    <p style="margin-left: 20px;">• Prensa en bloques → Estable AÑOS a temperatura ambiente</p>
+                    <p style="margin-top: 10px;"><strong>"Carne de Olla" Instantánea:</strong></p>
+                    <p style="margin-left: 20px;">• Rompe jerky en trozos, añade a sopa/guiso</p>
+                    <p style="margin-left: 20px;">• 20-30 min cocción → Se ablanda y enriquece el caldo</p>
+                </div>
+
+                <div class="result-item" style="background: #dbeafe; border-left-color: #1e40af;">
+                    <h3>💪 Valor Nutricional (Por 100g Jerky)</h3>
+                    <p><strong>Calorías:</strong> 150-180 kcal</p>
+                    <p><strong>Proteína:</strong> 35-40 g (EXCEPCIONAL)</p>
+                    <p><strong>Grasas:</strong> 1-3 g (mínimo)</p>
+                    <p><strong>Hierro:</strong> 10-15 mg (muy alto)</p>
+                    <p><strong>Zinc:</strong> 5-8 mg (muy alto)</p>
+                    <p style="margin-top: 10px;"><em>Alimento de supervivencia ideal: ligero, denso en proteína, portable</em></p>
+                </div>
+
+                <div class="warning-box" style="margin-top: 20px;">
+                    <h4>⚠️ Troubleshooting</h4>
+                    <p><strong>Moho durante secado:</strong> DESECHA TODO. Ventilación insuficiente o tiras muy gruesas.</p>
+                    <p><strong>Sabor rancio rápido:</strong> Grasa residual. Próxima vez: Recorte obsesivo.</p>
+                    <p><strong>Textura blanda:</strong> NO seguro almacenar. Devuelve a secador.</p>
+                    <p><strong>Superficie pegajosa:</strong> Humedad excesiva. Acondicionamiento más largo.</p>
+                </div>
+            `;
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Inicialización
+        window.onload = function() {
+            console.log('Simulador de Conservación Post-Colapso cargado');
+        };
+    </script>
+</body>
+</html>

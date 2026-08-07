@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:13px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="emerg" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#B83227"/>
+      <stop offset="1" stop-color="#E08070"/>
+    </linearGradient>
+    <linearGradient id="trans" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#E67E22"/>
+      <stop offset="1" stop-color="#F4D03F"/>
+    </linearGradient>
+    <linearGradient id="rutin" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#B9770E"/>
+      <stop offset="1" stop-color="#E8D49A"/>
+    </linearGradient>
+    <linearGradient id="campa" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#2874A6"/>
+      <stop offset="1" stop-color="#A9D8E8"/>
+    </linearGradient>
+    <linearGradient id="comun" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#1E8449"/>
+      <stop offset="1" stop-color="#A8C99B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">PRIORIDADES POR DÍA · D0 · D1 · D3 · D7 · D30</text>
+  <text x="40" y="74" class="subtit">PC-14.15 · IMG-09 · 🔴 VITAL · transición de EMERGENCIA → SISTEMA · no vivas el día 30 con lógica del día 0</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- línea temporal global -->
+  <g transform="translate(0,150)">
+    <text x="120" y="0" class="h" text-anchor="middle">⚠ EMERGENCIA</text>
+    <text x="320" y="0" class="h" text-anchor="middle">→</text>
+    <text x="540" y="0" class="h" text-anchor="middle">RUTINA</text>
+    <text x="750" y="0" class="h" text-anchor="middle">→</text>
+    <text x="950" y="0" class="h" text-anchor="middle">SISTEMA · COMUNIDAD</text>
+  </g>
+
+  <!-- 5 COLUMNAS -->
+  <!-- DÍA 0 -->
+  <rect x="40" y="180" width="200" height="430" fill="url(#emerg)" stroke="#2C3338" stroke-width="2"/>
+  <rect x="40" y="180" width="200" height="40" fill="#B83227"/>
+  <text x="140" y="206" class="ttile" text-anchor="middle" font-size="15">DÍA 0</text>
+
+  <g transform="translate(60,240)" font-size="11" fill="#fff">
+    <text x="0" y="0" font-weight="bold" font-size="11">⚠ SOBREVIVIR</text>
+    <text x="0" y="14" class="ts" fill="#FBF7EA">0–24 horas</text>
+
+    <!-- ítems -->
+    <g transform="translate(0,35)">
+      <circle cx="8" cy="8" r="8" fill="#FBF7EA"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#B83227">!</text>
+      <text x="22" y="12" font-weight="bold">SALIR DE PELIGRO</text>
+      <text x="22" y="26" font-size="10" fill="#FBF7EA">zona segura YA</text>
+    </g>
+    <g transform="translate(0,90)">
+      <circle cx="8" cy="8" r="8" fill="#FBF7EA"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#B83227">N°</text>
+      <text x="22" y="12" font-weight="bold">CONTAR</text>
+      <text x="22" y="26" font-size="10" fill="#FBF7EA">¿estamos todos?</text>
+    </g>
+    <g transform="translate(0,145)">
+      <circle cx="8" cy="8" r="8" fill="#FBF7EA"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#2874A6">💧</text>
+      <text x="22" y="12" font-weight="bold">AGUA</text>
+      <text x="22" y="26" font-size="10" fill="#FBF7EA">mínima inmediata</text>
+    </g>
+    <g transform="translate(0,200)">
+      <circle cx="8" cy="8" r="8" fill="#FBF7EA"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#5C3317">⌂</text>
+      <text x="22" y="12" font-weight="bold">REFUGIO</text>
+      <text x="22" y="26" font-size="10" fill="#FBF7EA">cualquier sombra/abrigo</text>
+    </g>
+    <g transform="translate(0,255)">
+      <circle cx="8" cy="8" r="8" fill="#FBF7EA"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#B83227">+</text>
+      <text x="22" y="12" font-weight="bold">HERIDOS</text>
+      <text x="22" y="26" font-size="10" fill="#FBF7EA">triaje · sangrar = ya</text>
+    </g>
+    <g transform="translate(0,310)">
+      <circle cx="8" cy="8" r="8" fill="#FBF7EA"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#5C3317">📍</text>
+      <text x="22" y="12" font-weight="bold">MENSAJE</text>
+      <text x="22" y="26" font-size="10" fill="#FBF7EA">dejar dónde estamos</text>
+    </g>
+  </g>
+
+  <!-- DÍA 1 -->
+  <rect x="245" y="180" width="200" height="430" fill="url(#trans)" stroke="#2C3338" stroke-width="2"/>
+  <rect x="245" y="180" width="200" height="40" fill="#E67E22"/>
+  <text x="345" y="206" class="ttile" text-anchor="middle" font-size="15">DÍA 1</text>
+
+  <g transform="translate(265,240)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" font-weight="bold">→ ESTABILIZAR</text>
+    <text x="0" y="14" class="ts">24–48 horas</text>
+
+    <g transform="translate(0,35)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#5DADE2">💧</text>
+      <text x="22" y="12" font-weight="bold">FUENTE DE AGUA</text>
+      <text x="22" y="26" font-size="10">identificar y filtrar</text>
+    </g>
+    <g transform="translate(0,90)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">📢</text>
+      <text x="22" y="12" font-weight="bold">SEÑAL</text>
+      <text x="22" y="26" font-size="10">SOS visible · humo</text>
+    </g>
+    <g transform="translate(0,145)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">⏱</text>
+      <text x="22" y="12" font-weight="bold">RUTINA BÁSICA</text>
+      <text x="22" y="26" font-size="10">despertar · comida · sueño</text>
+    </g>
+    <g transform="translate(0,200)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🔥</text>
+      <text x="22" y="12" font-weight="bold">FUEGO ESTABLE</text>
+      <text x="22" y="26" font-size="10">para hervir + calentar</text>
+    </g>
+    <g transform="translate(0,255)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">👁</text>
+      <text x="22" y="12" font-weight="bold">VIGILANCIA</text>
+      <text x="22" y="26" font-size="10">turnos · primer cuidador</text>
+    </g>
+    <g transform="translate(0,310)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">📓</text>
+      <text x="22" y="12" font-weight="bold">BITÁCORA</text>
+      <text x="22" y="26" font-size="10">primer registro</text>
+    </g>
+  </g>
+
+  <!-- DÍA 3 -->
+  <rect x="450" y="180" width="200" height="430" fill="url(#rutin)" stroke="#2C3338" stroke-width="2"/>
+  <rect x="450" y="180" width="200" height="40" fill="#B9770E"/>
+  <text x="550" y="206" class="ttile" text-anchor="middle" font-size="15">DÍA 3</text>
+
+  <g transform="translate(470,240)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" font-weight="bold">▸ HIGIENIZAR</text>
+    <text x="0" y="14" class="ts">72 horas</text>
+
+    <g transform="translate(0,35)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🚽</text>
+      <text x="22" y="12" font-weight="bold">LETRINA</text>
+      <text x="22" y="26" font-size="10">≥15 m del agua</text>
+    </g>
+    <g transform="translate(0,90)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🧼</text>
+      <text x="22" y="12" font-weight="bold">HIGIENE</text>
+      <text x="22" y="26" font-size="10">lavado manos · pies</text>
+    </g>
+    <g transform="translate(0,145)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🗑</text>
+      <text x="22" y="12" font-weight="bold">BASURA</text>
+      <text x="22" y="26" font-size="10">4 categorías separadas</text>
+    </g>
+    <g transform="translate(0,200)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🍲</text>
+      <text x="22" y="12" font-weight="bold">COCINA</text>
+      <text x="22" y="26" font-size="10">2 personas asignadas</text>
+    </g>
+    <g transform="translate(0,255)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🦟</text>
+      <text x="22" y="12" font-weight="bold">PLAGAS</text>
+      <text x="22" y="26" font-size="10">control mosquitos · ratas</text>
+    </g>
+    <g transform="translate(0,310)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">👣</text>
+      <text x="22" y="12" font-weight="bold">REVISIÓN PIES</text>
+      <text x="22" y="26" font-size="10">2× al día (todos)</text>
+    </g>
+  </g>
+
+  <!-- DÍA 7 -->
+  <rect x="655" y="180" width="200" height="430" fill="url(#campa)" stroke="#2C3338" stroke-width="2"/>
+  <rect x="655" y="180" width="200" height="40" fill="#2874A6"/>
+  <text x="755" y="206" class="ttile" text-anchor="middle" font-size="15">DÍA 7</text>
+
+  <g transform="translate(675,240)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" font-weight="bold">▸ MANTENER</text>
+    <text x="0" y="14" class="ts">1 semana</text>
+
+    <g transform="translate(0,35)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🔧</text>
+      <text x="22" y="12" font-weight="bold">MANTENIMIENTO</text>
+      <text x="22" y="26" font-size="10">inspección semanal kit</text>
+    </g>
+    <g transform="translate(0,90)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🗺</text>
+      <text x="22" y="12" font-weight="bold">RUTAS</text>
+      <text x="22" y="26" font-size="10">reconocer 2-3 alternativas</text>
+    </g>
+    <g transform="translate(0,145)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">😊</text>
+      <text x="22" y="12" font-weight="bold">MORAL</text>
+      <text x="22" y="26" font-size="10">ritual cierre del día</text>
+    </g>
+    <g transform="translate(0,200)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🌱</text>
+      <text x="22" y="12" font-weight="bold">RESERVAS</text>
+      <text x="22" y="26" font-size="10">acumular agua, leña, comida</text>
+    </g>
+    <g transform="translate(0,255)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">👥</text>
+      <text x="22" y="12" font-weight="bold">RED CUIDADO</text>
+      <text x="22" y="26" font-size="10">cuidador 1° + suplente</text>
+    </g>
+    <g transform="translate(0,310)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">📡</text>
+      <text x="22" y="12" font-weight="bold">CONTACTO</text>
+      <text x="22" y="26" font-size="10">señales periódicas</text>
+    </g>
+  </g>
+
+  <!-- DÍA 30 -->
+  <rect x="860" y="180" width="200" height="430" fill="url(#comun)" stroke="#2C3338" stroke-width="2"/>
+  <rect x="860" y="180" width="200" height="40" fill="#1E8449"/>
+  <text x="960" y="206" class="ttile" text-anchor="middle" font-size="15">DÍA 30</text>
+
+  <g transform="translate(880,240)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" font-weight="bold">▸ COMUNIDAD</text>
+    <text x="0" y="14" class="ts">1 mes</text>
+
+    <g transform="translate(0,35)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🏘</text>
+      <text x="22" y="12" font-weight="bold">COMUNIDAD</text>
+      <text x="22" y="26" font-size="10">roles · asambleas</text>
+    </g>
+    <g transform="translate(0,90)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🧑‍🏫</text>
+      <text x="22" y="12" font-weight="bold">ENSEÑANZA</text>
+      <text x="22" y="26" font-size="10">transmitir saber a niños</text>
+    </g>
+    <g transform="translate(0,145)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🌾</text>
+      <text x="22" y="12" font-weight="bold">PRODUCCIÓN</text>
+      <text x="22" y="26" font-size="10">cultivo · cría · pesca</text>
+    </g>
+    <g transform="translate(0,200)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🚪</text>
+      <text x="22" y="12" font-weight="bold">PLAN EVACUACIÓN</text>
+      <text x="22" y="26" font-size="10">si hay que dejarlo todo</text>
+    </g>
+    <g transform="translate(0,255)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">⚖</text>
+      <text x="22" y="12" font-weight="bold">JUSTICIA</text>
+      <text x="22" y="26" font-size="10">resolver conflictos sin pánico</text>
+    </g>
+    <g transform="translate(0,310)">
+      <circle cx="8" cy="8" r="8" fill="#2C3338"/>
+      <text x="8" y="12" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">🤝</text>
+      <text x="22" y="12" font-weight="bold">REDES EXTERNAS</text>
+      <text x="22" y="26" font-size="10">otras comunidades</text>
+    </g>
+  </g>
+
+  <!-- línea temporal inferior -->
+  <line x1="60" y1="625" x2="1040" y2="625" stroke="#2C3338" stroke-width="3"/>
+  <g fill="#2C3338">
+    <circle cx="140" cy="625" r="6"/>
+    <circle cx="345" cy="625" r="6"/>
+    <circle cx="550" cy="625" r="6"/>
+    <circle cx="755" cy="625" r="6"/>
+    <circle cx="960" cy="625" r="6"/>
+  </g>
+
+  <!-- banda doctrinal inferior -->
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">DE EMERGENCIA → A SISTEMA · CADA DÍA TIENE PRIORIDADES DISTINTAS · NO VIVAS EL D30 CON LÓGICA DEL D0</text>
+</svg>

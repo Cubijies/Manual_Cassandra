@@ -1,0 +1,13 @@
+﻿> flowchart TD
+>     A[Necesidad de fuego] --> B{¿Amenaza humana cercana?}
+>     B -->|Sí| C[Fuego pequeño, bajo humo, oculto por relieve]
+>     B -->|No| D{¿Necesitas rescate/señal?}
+>     D -->|Sí| E[Humo visible controlado en zona segura]
+>     D -->|No| F{¿Necesitas calor vital?}
+>     F -->|Sí| G[Fogón eficiente + ventilación + guardia]
+>     F -->|No| H[Evitar fuego o conservar brasa]
+>     C --> I[Apagar y borrar firma al salir]
+>     E --> I
+>     G --> I
+>     H --> I
+>

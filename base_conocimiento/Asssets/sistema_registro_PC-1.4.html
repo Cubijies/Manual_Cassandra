@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Sistema de Gestión de Acolchado</title>
+    <style>
+        :root {
+            --primary: #2d5016;
+            --primary-light: #4a7c2c;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --border: #dee2e6;
+            --shadow: rgba(0,0,0,0.1);
+            --radius: 8px;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 32px var(--shadow);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .header p { font-size: 1.1rem; opacity: 0.95; }
+        
+        .tabs {
+            display: flex;
+            background: var(--light);
+            border-bottom: 3px solid var(--primary);
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .tab-button {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px 20px;
+            background: var(--light);
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button:hover { background: white; color: var(--primary); }
+        .tab-button.active { background: white; color: var(--primary); border-bottom-color: var(--primary); }
+        
+        .tab-content { display: none; padding: 30px; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group { display: flex; flex-direction: column; }
+        
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.1);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-light); transform: translateY(-2px); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-warning { background: var(--warning); color: var(--dark); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-info { background: var(--info); color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        
+        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .alert-success { background: #d4edda; color: #155724; border-left: 4px solid var(--success); }
+        .alert-warning { background: #fff3cd; color: #856404; border-left: 4px solid var(--warning); }
+        .alert-danger { background: #f8d7da; color: #721c24; border-left: 4px solid var(--danger); }
+        .alert-info { background: #d1ecf1; color: #0c5460; border-left: 4px solid var(--info); }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .metric-card:hover { transform: translateY(-5px); }
+        .metric-icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .metric-label { font-size: 0.9rem; opacity: 0.9; margin-bottom: 5px; }
+        .metric-value { font-size: 2rem; font-weight: 700; }
+        .metric-unit { font-size: 1rem; opacity: 0.8; }
+        
+        .slider-container { margin: 20px 0; }
+        .slider-label { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: 600; }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: var(--border);
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            border: none;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) { background: var(--light); }
+        tr:hover { background: #e8f5e9; }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin: 20px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .plantilla-contenido {
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .plantilla-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .plantilla-btn {
+            padding: 15px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .plantilla-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        
+        .plantilla-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .text-center { text-align: center; }
+        .mb-20 { margin-bottom: 20px; }
+        .mt-20 { margin-top: 20px; }
+        .no-print { }
+        
+        @media print {
+            .no-print, .tabs, .btn, .header { display: none !important; }
+            .tab-content { display: block !important; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+            .plantilla-contenido { 
+                max-height: none; 
+                font-size: 10pt; 
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .btn-group { flex-direction: column; }
+            .plantilla-selector { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header no-print">
+            <h1>🌱 Sistema de Gestión de Acolchado</h1>
+            <p>Simulador • Registro • Plantillas Imprimibles • Exportación Múltiple</p>
+        </div>
+
+        <div class="tabs no-print">
+            <button class="tab-button active" onclick="openTab('simulador')">🎮 Simulador</button>
+            <button class="tab-button" onclick="openTab('registro')">📊 Registro</button>
+            <button class="tab-button" onclick="openTab('plantillas')">📝 Plantillas</button>
+            <button class="tab-button" onclick="openTab('formulas')">🧮 Fórmulas</button>
+            <button class="tab-button" onclick="openTab('exportar')">💾 Exportar</button>
+        </div>
+
+        <!-- TAB SIMULADOR -->
+        <div id="simulador" class="tab-content active">
+            <div class="alert alert-info">
+                <span style="font-size: 1.5rem;">ℹ️</span>
+                <div>
+                    <strong>Simulador de Acolchado</strong><br>
+                    Configure los parámetros y obtenga proyecciones en tiempo real.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">⚙️ Configuración</h2>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">📏 Área (m²)</label>
+                        <input type="number" id="sim-area" class="form-control" value="10" min="1" oninput="calcularSimulacion()">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🌍 Zona Climática</label>
+                        <select id="sim-clima" class="form-control" onchange="calcularSimulacion()">
+                            <option value="humedo">🌧️ Húmedo (>800mm/año)</option>
+                            <option value="templado" selected>☀️ Templado (500-800mm)</option>
+                            <option value="seco">🏜️ Seco (<500mm)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🍂 Material</label>
+                        <select id="sim-material" class="form-control" onchange="calcularSimulacion()">
+                            <option value="paja" selected>🌾 Paja</option>
+                            <option value="hojas">🍂 Hojas</option>
+                            <option value="hierba">🌿 Hierba seca</option>
+                            <option value="mixto">🔄 Mixto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>📏 Profundidad:</span>
+                        <strong><span id="profundidad-valor">12</span> cm</strong>
+                    </div>
+                    <input type="range" id="sim-profundidad" min="5" max="30" value="12" oninput="updateProfundidad(); calcularSimulacion()">
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Resultados</h2>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
+                        <div class="metric-icon">💧</div>
+                        <div class="metric-label">Ahorro Agua (Año 1)</div>
+                        <div class="metric-value"><span id="result-agua">0</span><span class="metric-unit">L</span></div>
+                    </div>
+
+                    <div class="metric-card" style="background: linear-gradient(135deg, #4CAF50, #388E3C);">
+                        <div class="metric-icon">⏱️</div>
+                        <div class="metric-label">Ahorro Trabajo</div>
+                        <div class="metric-value"><span id="result-trabajo">0</span><span class="metric-unit">h</span></div>
+                    </div>
+
+                    <div class="metric-card" style="background: linear-gradient(135deg, #FF9800, #F57C00);">
+                        <div class="metric-icon">🍂</div>
+                        <div class="metric-label">Material Necesario</div>
+                        <div class="metric-value"><span id="result-material">0</span><span class="metric-unit">kg</span></div>
+                    </div>
+
+                    <div class="metric-card" style="background: linear-gradient(135deg, #9C27B0, #7B1FA2);">
+                        <div class="metric-icon">📈</div>
+                        <div class="metric-label">Mejora (Año 3)</div>
+                        <div class="metric-value">+<span id="result-mejora">25</span><span class="metric-unit">%</span></div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">📅 Proyección 5 Años</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Año</th>
+                            <th>💧 Ahorro Agua (L)</th>
+                            <th>⏱️ Trabajo (h)</th>
+                            <th>📊 Rendimiento</th>
+                        </tr>
+                    </thead>
+                    <tbody id="proyeccion-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB REGISTRO -->
+        <div id="registro" class="tab-content">
+            <div class="alert alert-success">
+                <span style="font-size: 1.5rem;">📊</span>
+                <div>
+                    <strong>Registro de Bancales</strong><br>
+                    Los datos se guardan automáticamente en su navegador.
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">➕ Nuevo Bancal</h2>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" id="bancal-nombre" class="form-control" placeholder="Ej: Bancal A">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Área (m²)</label>
+                        <input type="number" id="bancal-area" class="form-control" placeholder="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Fecha</label>
+                        <input type="date" id="bancal-fecha" class="form-control">
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="agregarBancal()">✅ Crear Bancal</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">📋 Mis Bancales</h2>
+                </div>
+                <div id="lista-bancales"></div>
+            </div>
+        </div>
+
+        <!-- TAB PLANTILLAS -->
+        <div id="plantillas" class="tab-content">
+            <div class="alert alert-success">
+                <span style="font-size: 1.5rem;">📝</span>
+                <div>
+                    <strong>Plantillas para Registro Manual</strong><br>
+                    Seleccione una plantilla, cópiela o imprímala para uso en campo.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">Seleccionar Plantilla</h3>
+                
+                <div class="plantilla-selector">
+                    <div class="plantilla-btn active" onclick="mostrarPlantilla('inicial')">
+                        📄 Registro Inicial
+                    </div>
+                    <div class="plantilla-btn" onclick="mostrarPlantilla('semanal')">
+                        📅 Seguimiento Semanal
+                    </div>
+                    <div class="plantilla-btn" onclick="mostrarPlantilla('cosecha')">
+                        🌾 Evaluación Final
+                    </div>
+                    <div class="plantilla-btn" onclick="mostrarPlantilla('anual')">
+                        📊 Resumen Anual
+                    </div>
+                </div>
+
+                <div class="btn-group no-print">
+                    <button class="btn btn-info" onclick="copiarPlantilla()">📋 Copiar Texto</button>
+                    <button class="btn btn-success" onclick="imprimirPlantilla()">🖨️ Imprimir PDF</button>
+                    <button class="btn btn-warning" onclick="exportarPlantillaMarkdown()">📝 Descargar Markdown</button>
+                    <button class="btn btn-primary" onclick="exportarPlantillaCSV()">📊 Descargar CSV</button>
+                </div>
+
+                <div id="plantilla-display" class="mt-20"></div>
+            </div>
+        </div>
+
+        <!-- TAB FORMULAS -->
+        <div id="formulas" class="tab-content">
+            <div class="alert alert-info">
+                <span style="font-size: 1.5rem;">🧮</span>
+                <div><strong>Fórmulas de Referencia</strong><br>Para cálculos manuales en campo.</div>
+            </div>
+
+            <div class="card">
+                <div style="background: #f8f9fa; border-left: 4px solid var(--primary); padding: 15px; margin: 15px 0; border-radius: 8px;">
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 10px;">1. ÁREA DEL BANCAL</div>
+                    <div style="background: white; padding: 10px; border-radius: 4px; font-family: monospace;">Área (m²) = Largo (m) × Ancho (m)
+
+Ejemplo: 5m × 2m = 10 m²</div>
+                </div>
+
+                <div style="background: #f8f9fa; border-left: 4px solid var(--primary); padding: 15px; margin: 15px 0; border-radius: 8px;">
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 10px;">2. MATERIAL NECESARIO</div>
+                    <div style="background: white; padding: 10px; border-radius: 4px; font-family: monospace;">Material (kg) = Área × Densidad × (Profundidad/12)
+
+Densidades (para 10-12cm profundidad):
+- Paja: 6.5 kg/m²
+- Hojas: 4.5 kg/m²
+- Hierba: 5.5 kg/m²
+- Mixto: 5.8 kg/m²
+
+Ejemplo: 10m² con paja a 12cm
+= 10 × 6.5 × (12/12) = 65 kg</div>
+                </div>
+
+                <div style="background: #f8f9fa; border-left: 4px solid var(--primary); padding: 15px; margin: 15px 0; border-radius: 8px;">
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 10px;">3. AGUA PRE-ACOLCHADO</div>
+                    <div style="background: white; padding: 10px; border-radius: 4px; font-family: monospace;">Agua Mínima (L) = Área × 15
+Agua Ideal (L) = Área × 20
+
+Ejemplo: Bancal de 10m²
+Mínimo: 10 × 15 = 150 L
+Ideal: 10 × 20 = 200 L</div>
+                </div>
+
+                <div style="background: #f8f9fa; border-left: 4px solid var(--primary); padding: 15px; margin: 15px 0; border-radius: 8px;">
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 10px;">4. AHORRO DE AGUA</div>
+                    <div style="background: white; padding: 10px; border-radius: 4px; font-family: monospace;">Sin Acolchado (L/sem) = Área × 7
+Con Acolchado (L/sem) = Área × 2
+Ahorro = Sin Acolchado - Con Acolchado
+
+Ejemplo: 10m² durante 20 semanas
+Sin: 10 × 7 × 20 = 1,400 L
+Con: 10 × 2 × 20 = 400 L
+Ahorro: 1,000 L (71%)</div>
+                </div>
+
+                <div style="background: #f8f9fa; border-left: 4px solid var(--primary); padding: 15px; margin: 15px 0; border-radius: 8px;">
+                    <div style="font-weight: 700; color: var(--primary); margin-bottom: 10px;">5. CANTIDAD DE RECARGA</div>
+                    <div style="background: white; padding: 10px; border-radius: 4px; font-family: monospace;">Diferencia (cm) = Prof. Deseada - Prof. Actual
+Material (kg) = Área × Densidad × (Diferencia/12)
+
+Ejemplo: Recarga de 10m² con paja
+Actual: 5cm | Deseada: 12cm
+Diferencia: 7cm
+Material: 10 × 6.5 × (7/12) = 38 kg</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB EXPORTAR -->
+        <div id="exportar" class="tab-content">
+            <div class="alert alert-success">
+                <span style="font-size: 1.5rem;">💾</span>
+                <div><strong>Exportación de Datos</strong><br>Descargue sus registros en múltiples formatos.</div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">📤 Exportar Bancales</h3>
+                <div class="btn-group">
+                    <button class="btn btn-success" onclick="exportarCSV()">📊 Exportar CSV</button>
+                    <button class="btn btn-info" onclick="exportarJSON()">💾 Exportar JSON</button>
+                    <button class="btn btn-warning" onclick="exportarMarkdown()">📝 Exportar Markdown</button>
+                </div>
+
+                <div style="height: 2px; background: #ddd; margin: 30px 0;"></div>
+
+                <h3 class="section-title">📥 Importar Datos</h3>
+                <div class="alert alert-warning">
+                    <span style="font-size: 1.3rem;">⚠️</span>
+                    <div>Importar sobrescribirá los datos actuales. Exporte un respaldo primero.</div>
+                </div>
+                
+                <input type="file" id="import-file" class="form-control mb-20" accept=".json">
+                <button class="btn btn-primary" onclick="importarDatos()">📥 Importar JSON</button>
+
+                <div style="height: 2px; background: #ddd; margin: 30px 0;"></div>
+
+                <h3 class="section-title">🗑️ Gestión</h3>
+                <div class="alert alert-danger">
+                    <span style="font-size: 1.3rem;">⚠️</span>
+                    <div><strong>Zona de Peligro:</strong> Estas acciones son permanentes.</div>
+                </div>
+                
+                <button class="btn btn-danger" onclick="limpiarTodo()">🗑️ Borrar Todos los Datos</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== VARIABLES GLOBALES ====================
+        let bancales = [];
+        let plantillaActual = 'inicial';
+        
+        const DENSIDADES = {
+            'paja': 6.5,
+            'hojas': 4.5,
+            'hierba': 5.5,
+            'mixto': 5.8
+        };
+        
+        const FACTORES_CLIMA = {
+            'humedo': { aguaSin: 5, aguaCon: 1.5 },
+            'templado': { aguaSin: 7, aguaCon: 2 },
+            'seco': { aguaSin: 9, aguaCon: 2.5 }
+        };
+
+        const PLANTILLAS = {
+            inicial: `# 🌱 REGISTRO INICIAL DE BANCAL
+
+═══════════════════════════════════════════════════════════
+
+## 📋 INFORMACIÓN BÁSICA
+
+Nombre del Bancal: _________________________________________
+Fecha de Aplicación: _____ / _____ / _________
+Ubicación: _________________________________________________
+
+## 📏 DIMENSIONES
+
+Largo: _________ m  |  Ancho: _________ m
+Área Total: _________ m²
+
+FÓRMULA: Área = Largo × Ancho
+
+## 🌱 CULTIVO
+
+Cultivo Principal: _________________________________________
+Variedad: __________________________________________________
+Número de Plantas: _______
+Espaciamiento: _______ cm entre plantas
+
+## 💧 ESTADO DEL SUELO PRE-ACOLCHADO
+
+Última lluvia/riego: Hace _____ días
+
+Estado de humedad:
+☐ Seco  ☐ Ligeramente húmedo  ☐ Húmedo  ☐ Saturado
+
+Color del suelo:
+☐ Gris/pálido  ☐ Marrón claro  ☐ Marrón oscuro  ☐ Negro
+
+Textura:
+☐ Compacto/duro  ☐ Medio  ☐ Suelto/esponjoso
+
+Vida visible:
+Lombrices: ☐ Ninguna  ☐ 1-5  ☐ 5-10  ☐ 10+
+
+## 🍂 MATERIAL APLICADO
+
+Material: __________________________________________________
+Origen: ____________________________________________________
+Profundidad: _______ cm
+Cantidad Total: _______ kg
+
+FÓRMULA MATERIAL:
+Para profundidad 10-15cm:
+- Paja: 5-8 kg/m²
+- Hojas: 3-6 kg/m²
+- Hierba seca: 4-7 kg/m²
+
+Cantidad = Área × kg/m² del material
+
+## 🌊 RIEGO PRE-ACOLCHADO
+
+Agua aplicada: _______ litros
+Método: ☐ Manual  ☐ Manguera  ☐ Goteo  ☐ Lluvia natural
+
+FÓRMULA:
+Agua necesaria = Área × 15-20 litros/m²
+
+Penetración verificada:
+☐ Sí (palo entra 20-30cm)  ☐ No
+
+## ⚠️ CHECKLIST CRÍTICO
+
+ANTES de aplicar:
+☐ Malezas perennes eliminadas completamente
+☐ Suelo regado profundamente
+☐ Material libre de semillas
+☐ Material libre de enfermedades
+
+DURANTE aplicación:
+☐ Profundidad mínima 10-12cm
+☐ Círculo 5-8cm libre alrededor tallos
+☐ Cobertura uniforme
+☐ Material bien distribuido
+
+## 📝 OBSERVACIONES
+
+_______________________________________________________________
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════
+Firma: _________  Fecha: ___/___/______
+Próxima revisión: ___/___/______
+`,
+
+            semanal: `# 📅 SEGUIMIENTO SEMANAL
+
+═══════════════════════════════════════════════════════════
+
+Bancal: __________________________  Semana #: _____
+Fecha: ___/___/_____  Días desde aplicación: _____
+
+## 📏 ESTADO DEL ACOLCHADO
+
+Profundidad actual: _______ cm
+Profundidad inicial: _______ cm
+Reducción: _______ cm
+
+FÓRMULA: % Reducción = (Inicial - Actual)/Inicial × 100
+
+Estado visual:
+☐ Intacto  ☐ Compactado  ☐ Muy compactado  ☐ Disperso
+
+Necesita recarga:
+☐ No (>8cm)  ☐ Pronto (5-8cm)  ☐ Urgente (<5cm)
+
+## 💧 HUMEDAD DEL SUELO
+
+Humedad bajo acolchado:
+☐ Seco  ☐ Ligeramente húmedo  ☐ Húmedo  ☐ Muy húmedo
+
+Lluvia esta semana: ______ mm
+Riego aplicado: ______ litros
+
+FÓRMULA RIEGO:
+Sin acolchado: 6-8 L/m²/semana
+Con acolchado: 1.5-2.5 L/m²/semana (70% ahorro)
+
+Para este bancal (_____ m²):
+Recomendado: _____ m² × 2 L = _____ litros/semana
+
+## 🌿 CONTROL DE MALEZAS
+
+Malezas en 1m²: _____ unidades
+
+FÓRMULA:
+Total bancal ≈ Malezas/m² × Área total
+
+Tipos:
+☐ Anuales pequeñas  ☐ Perennes  ☐ Plántulas
+
+Tiempo deshierbe: ______ minutos
+
+## 🪱 VIDA DEL SUELO
+
+Lombrices visibles: _____ unidades
+Micelio blanco: ☐ Sí  ☐ No
+
+Otros organismos:
+☐ Milpiés  ☐ Escarabajos  ☐ Hormigas
+☐ Arañas  ☐ Babosas (_____ unidades)
+
+## 🌱 SALUD DE LAS PLANTAS
+
+Estado general:
+☐ Excelente  ☐ Bueno  ☐ Regular  ☐ Malo
+
+Altura promedio: _______ cm
+Crecimiento desde semana pasada: +_______ cm
+
+Señales de estrés:
+☐ Ninguna
+☐ Hojas amarillas (☐ inferiores ☐ superiores)
+☐ Hojas marchitas
+☐ Tallos débiles
+
+Floración: ☐ Aún no  ☐ Iniciando  ☐ Plena
+Fructificación: ☐ Aún no  ☐ Primeros frutos  ☐ Desarrollo
+
+## 🐛 PLAGAS
+
+☐ Ninguna
+☐ Pulgones (☐ leve ☐ moderado ☐ severo)
+☐ Orugas (_____ unidades)
+☐ Babosas (_____ unidades)
+☐ Otros: _______________________________________________
+
+Daño estimado: ☐ <5%  ☐ 5-10%  ☐ 10-25%  ☐ >25%
+
+## 🔧 ACCIONES REALIZADAS
+
+☐ Riego (_____ L)
+☐ Recarga acolchado (_____ kg, profundidad: ___ cm)
+☐ Deshierbe (_____ min)
+☐ Control plagas
+☐ Fertilización
+☐ Poda
+☐ Otro: _______________________________________________
+
+## 📝 OBSERVACIONES
+
+_______________________________________________________________
+_______________________________________________________________
+
+═══════════════════════════════════════════════════════════
+Próxima revisión: ___/___/______
+`,
+
+            cosecha: `# 🌾 EVALUACIÓN FINAL Y COSECHA
+
+═══════════════════════════════════════════════════════════
+
+Bancal: _______________________________
+Fecha de Cosecha: ___/___/_____
+Duración Total: _____ días
+
+## 📊 RENDIMIENTO FINAL
+
+Cultivo: _______________________________
+Rendimiento total: _______ kg
+Área: _______ m²
+
+FÓRMULA:
+Rendimiento/m² = Total (kg) / Área (m²)
+= _______ kg/m²
+
+Calidad: ☐ Baja  ☐ Media  ☐ Alta  ☐ Excelente
+
+Observaciones de calidad:
+_______________________________________________________________
+_______________________________________________________________
+
+## 💧 AGUA TOTAL UTILIZADA
+
+Agua aplicada: _______ litros
+Lluvia estimada: _______ litros
+TOTAL: _______ litros
+
+FÓRMULA: Agua/m² = Total / Área = _______ L/m²
+
+COMPARACIÓN:
+Sin acolchado: Área × 7 L/m²/sem × Semanas = _______ L
+Con acolchado: _______ L
+Ahorro: _______ L (______ %)
+
+## ⏱️ TRABAJO INVERTIDO
+
+Deshierbe: _______ h
+Riego: _______ h
+Mantenimiento acolchado: _______ h
+Otras tareas: _______ h
+TOTAL: _______ horas
+
+COMPARACIÓN:
+Sin acolchado: Área × 0.5 h/m²/sem × Semanas = _______ h
+Ahorro: _______ h (______ %)
+
+## 🌿 CONTROL DE MALEZAS
+
+Malezas promedio: _____ /m²
+Sin acolchado (estimado): 40-60 /m²
+Reducción: _______ %
+
+## 🪱 CALIDAD DEL SUELO (Final vs Inicial)
+
+| Aspecto | Inicial | Final | Mejora |
+|---------|---------|-------|--------|
+| Color | ☐Pálido☐Medio☐Oscuro | ☐Pálido☐Medio☐Oscuro | ☐Sí☐No |
+| Textura | ☐Duro☐Medio☐Suelto | ☐Duro☐Medio☐Suelto | ☐Sí☐No |
+| Lombrices | _____ | _____ | _____ |
+| Humus (cm) | _____ | _____ | _____ |
+
+## ✅ LO QUE FUNCIONÓ
+
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+
+## ❌ LO QUE NO FUNCIONÓ
+
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+
+## 🔄 CAMBIOS PRÓXIMA TEMPORADA
+
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+
+## 📋 PLAN PARA ESTE BANCAL
+
+Próximo cultivo: ___________________________________________
+Fecha siembra: ___/___/_____
+Preparación:
+☐ Mantener acolchado
+☐ Recarga (_____ kg)
+☐ Añadir compost
+☐ Cultivo cobertura
+☐ Otro: _______________________________________________
+
+═══════════════════════════════════════════════════════════
+
+VEREDICTO FINAL:
+☐ ⭐⭐⭐⭐⭐ EXCELENTE
+☐ ⭐⭐⭐⭐ MUY BUENO
+☐ ⭐⭐⭐ BUENO
+☐ ⭐⭐ REGULAR
+☐ ⭐ MALO
+
+Firma: _________  Fecha: ___/___/______
+`,
+
+            anual: `# 📊 RESUMEN ANUAL DEL SISTEMA
+
+═══════════════════════════════════════════════════════════
+
+Año: _________
+Área Total: _______ m²
+Número de Bancales: _______
+
+## 🌱 BANCALES GESTIONADOS
+
+| Bancal | Área | Cultivo | Rendim. (kg) | Estado |
+|--------|------|---------|--------------|--------|
+|        |      |         |              | ☐A ☐I  |
+|        |      |         |              | ☐A ☐I  |
+|        |      |         |              | ☐A ☐I  |
+
+*A=Activo, I=Inactivo*
+
+Rendimiento total: _______ kg
+Promedio: _______ kg/m²
+
+## 💧 AGUA UTILIZADA
+
+Total aplicada: _______ litros
+Agua/m²: _______ L/m²
+
+COMPARACIÓN:
+Sin acolchado: Área × 7 × 52 = _______ L
+Con acolchado: _______ L
+AHORRO: _______ litros (______ %)
+
+## 🍂 MATERIAL DE ACOLCHADO
+
+| Tipo | Cantidad (kg) | Origen | Costo |
+|------|---------------|--------|-------|
+|      |               | ☐Propio☐Comprado | $____ |
+|      |               | ☐Propio☐Comprado | $____ |
+
+TOTAL: _______ kg
+% Autosuficiencia: (Propio/Total) × 100 = _______ %
+
+## ⏱️ TRABAJO
+
+| Tarea | Horas | vs Sin Acolchado | Ahorro |
+|-------|-------|------------------|--------|
+| Deshierbe | _____ | _____ | ___% |
+| Riego | _____ | _____ | ___% |
+| Mantenimiento | _____ | - | - |
+| TOTAL | _____ | _____ | ___% |
+
+## 🌍 EVOLUCIÓN DEL SUELO
+
+| Indicador | Inicio | Final | Cambio |
+|-----------|--------|-------|--------|
+| Color (1-5) | _____ | _____ | +/-___ |
+| Textura (1-5) | _____ | _____ | +/-___ |
+| Lombrices | _____ | _____ | +/-___ |
+| Humus (cm) | _____ | _____ | +/-___ |
+
+Tendencia: ☐ ⬆️ Mejorando  ☐ → Estable  ☐ ↘️ Deteriorando
+
+## 📈 KPIs
+
+Rendimiento/m²: _______ kg/m²
+Agua/kg producido: _______ L/kg
+Trabajo/kg: _______ h/kg
+% Biomasa propia: _______ %
+% Reducción malezas: _______ %
+
+## 🎯 OBJETIVOS vs RESULTADOS
+
+| Objetivo | Meta | Real | ¿Logrado? |
+|----------|------|------|-----------|
+| Ahorro agua | ___% | ___% | ☐Sí ☐No |
+| Reducción trabajo | ___% | ___% | ☐Sí ☐No |
+| Control malezas | ___% | ___% | ☐Sí ☐No |
+
+## 📚 APRENDIZAJES
+
+### Top 5 Éxitos:
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+4. ___________________________________________________________
+5. ___________________________________________________________
+
+### Top 5 Desafíos:
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+4. ___________________________________________________________
+5. ___________________________________________________________
+
+## 🔮 PLAN PRÓXIMO AÑO
+
+Expansión: ☐ Mantener  ☐ Expandir a ___m²  ☐ Reducir
+
+Mejoras planificadas:
+1. ___________________________________________________________
+2. ___________________________________________________________
+3. ___________________________________________________________
+
+Material a acopiar:
+- _________________________  Cantidad: _____  Cuándo: ______
+- _________________________  Cantidad: _____  Cuándo: ______
+
+═══════════════════════════════════════════════════════════
+
+EVALUACIÓN GLOBAL (1-10): _____
+
+☐ ⭐⭐⭐⭐⭐ Año excepcional
+☐ ⭐⭐⭐⭐ Muy buen año
+☐ ⭐⭐⭐ Buen año
+☐ ⭐⭐ Año regular
+☐ ⭐ Año difícil
+
+Completado por: _______________  Fecha: ___/___/______
+`
+        };
+
+        // ==================== INICIALIZACIÓN ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarDatos();
+            calcularSimulacion();
+            mostrarPlantilla('inicial');
+            
+            const hoy = new Date().toISOString().split('T')[0];
+            const campoFecha = document.getElementById('bancal-fecha');
+            if (campoFecha) campoFecha.value = hoy;
+        });
+
+        // ==================== PESTAÑAS ====================
+        function openTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) selectedTab.classList.add('active');
+            
+            const clickedButton = event.target;
+            if (clickedButton) clickedButton.classList.add('active');
+        }
+
+        // ==================== SIMULADOR ====================
+        function updateProfundidad() {
+            const valor = document.getElementById('sim-profundidad').value;
+            document.getElementById('profundidad-valor').textContent = valor;
+        }
+
+        function calcularSimulacion() {
+            const area = parseFloat(document.getElementById('sim-area').value) || 10;
+            const clima = document.getElementById('sim-clima').value;
+            const material = document.getElementById('sim-material').value;
+            const profundidad = parseFloat(document.getElementById('sim-profundidad').value) || 12;
+            
+            const factorClima = FACTORES_CLIMA[clima];
+            const densidad = DENSIDADES[material];
+            
+            const aguaSin = area * factorClima.aguaSin * 52;
+            const aguaCon = area * factorClima.aguaCon * 52;
+            const ahorroAgua = Math.round(aguaSin - aguaCon);
+            
+            const trabajoSin = area * 0.5 * 52;
+            const trabajoCon = area * 0.03 * 52;
+            const ahorroTrabajo = Math.round(trabajoSin - trabajoCon);
+            
+            const materialTotal = Math.round(area * densidad * (profundidad / 12));
+            
+            document.getElementById('result-agua').textContent = ahorroAgua.toLocaleString();
+            document.getElementById('result-trabajo').textContent = ahorroTrabajo;
+            document.getElementById('result-material').textContent = materialTotal.toLocaleString();
+            
+            generarTablaProyeccion(area, factorClima);
+        }
+
+        function generarTablaProyeccion(area, factorClima) {
+            const tbody = document.getElementById('proyeccion-body');
+            tbody.innerHTML = '';
+            
+            for (let ano = 1; ano <= 5; ano++) {
+                const factorMejora = 1 + (ano * 0.08);
+                const aguaSin = Math.round(area * factorClima.aguaSin * 52);
+                const aguaCon = Math.round(area * factorClima.aguaCon * 52 / factorMejora);
+                const ahorro = aguaSin - aguaCon;
+                const trabajo = Math.round(area * 0.03 * 52 / factorMejora);
+                const mejora = ano === 1 ? 5 : ano === 2 ? 15 : ano === 3 ? 25 : ano === 4 ? 32 : 38;
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>Año ${ano}</strong></td>
+                    <td>${ahorro.toLocaleString()} L</td>
+                    <td>${trabajo} h</td>
+                    <td>+${mejora}%</td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        // ==================== BANCALES ====================
+        function agregarBancal() {
+            const nombre = document.getElementById('bancal-nombre').value.trim();
+            const area = parseFloat(document.getElementById('bancal-area').value);
+            const fecha = document.getElementById('bancal-fecha').value;
+            
+            if (!nombre || !area || !fecha) {
+                alert('❌ Complete todos los campos');
+                return;
+            }
+            
+            const bancal = {
+                id: Date.now(),
+                nombre: nombre,
+                area: area,
+                fecha: fecha,
+                registros: []
+            };
+            
+            bancales.push(bancal);
+            guardarDatos();
+            
+            document.getElementById('bancal-nombre').value = '';
+            document.getElementById('bancal-area').value = '';
+            
+            alert('✅ Bancal creado: ' + nombre);
+            cargarListaBancales();
+        }
+
+        function cargarListaBancales() {
+            const contenedor = document.getElementById('lista-bancales');
+            
+            if (bancales.length === 0) {
+                contenedor.innerHTML = '<p class="text-center" style="color: #666;">No hay bancales registrados.</p>';
+                return;
+            }
+            
+            let html = '';
+            bancales.forEach(b => {
+                html += `
+                    <div class="card">
+                        <h3 style="color: var(--primary);">🌱 ${b.nombre}</h3>
+                        <p><strong>Área:</strong> ${b.area} m² | <strong>Fecha:</strong> ${new Date(b.fecha).toLocaleDateString('es-ES')}</p>
+                        <button class="btn btn-danger" onclick="eliminarBancal(${b.id})">🗑️ Eliminar</button>
+                    </div>
+                `;
+            });
+            
+            contenedor.innerHTML = html;
+        }
+
+        function eliminarBancal(id) {
+            if (confirm('¿Eliminar este bancal?')) {
+                bancales = bancales.filter(b => b.id !== id);
+                guardarDatos();
+                cargarListaBancales();
+            }
+        }
+
+        // ==================== PLANTILLAS ====================
+        function mostrarPlantilla(tipo) {
+            plantillaActual = tipo;
+            
+            const botones = document.querySelectorAll('.plantilla-btn');
+            botones.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const display = document.getElementById('plantilla-display');
+            display.innerHTML = `<div class="plantilla-contenido" id="plantilla-texto">${PLANTILLAS[tipo]}</div>`;
+        }
+
+        function copiarPlantilla() {
+            const texto = document.getElementById('plantilla-texto').textContent;
+            
+            const temp = document.createElement('textarea');
+            temp.value = texto;
+            document.body.appendChild(temp);
+            temp.select();
+            
+            try {
+                document.execCommand('copy');
+                alert('✅ Plantilla copiada al portapapeles!');
+            } catch (err) {
+                alert('❌ Error al copiar. Use Ctrl+C manualmente.');
+            }
+            
+            document.body.removeChild(temp);
+        }
+
+        function imprimirPlantilla() {
+            window.print();
+        }
+
+        function exportarPlantillaMarkdown() {
+            const texto = PLANTILLAS[plantillaActual];
+            const nombre = `plantilla_${plantillaActual}_${new Date().toISOString().split('T')[0]}.md`;
+            descargarArchivo(texto, nombre, 'text/markdown');
+        }
+
+        function exportarPlantillaCSV() {
+            let csv = 'Campo,Valor\n';
+            const lineas = PLANTILLAS[plantillaActual].split('\n');
+            
+            lineas.forEach(linea => {
+                if (linea.includes(':') && !linea.startsWith('#')) {
+                    const partes = linea.split(':');
+                    if (partes.length === 2) {
+                        csv += `"${partes[0].trim()}","${partes[1].trim()}"\n`;
+                    }
+                }
+            });
+            
+            const nombre = `plantilla_${plantillaActual}_${new Date().toISOString().split('T')[0]}.csv`;
+            descargarArchivo(csv, nombre, 'text/csv');
+        }
+
+        // ==================== EXPORTAR ====================
+        function exportarCSV() {
+            let csv = 'ID,Nombre,Area_m2,Fecha\n';
+            bancales.forEach(b => {
+                csv += `${b.id},"${b.nombre}",${b.area},${b.fecha}\n`;
+            });
+            
+            descargarArchivo(csv, 'bancales_' + new Date().toISOString().split('T')[0] + '.csv', 'text/csv');
+        }
+
+        function exportarJSON() {
+            const datos = {
+                version: '1.0',
+                fecha: new Date().toISOString(),
+                bancales: bancales
+            };
+            
+            const json = JSON.stringify(datos, null, 2);
+            descargarArchivo(json, 'respaldo_' + new Date().toISOString().split('T')[0] + '.json', 'application/json');
+        }
+
+        function exportarMarkdown() {
+            let md = `# 🌱 Bancales - Exportación\n\n`;
+            md += `**Fecha:** ${new Date().toLocaleDateString('es-ES')}\n\n`;
+            md += `---\n\n`;
+            
+            bancales.forEach(b => {
+                md += `## ${b.nombre}\n\n`;
+                md += `- **Área:** ${b.area} m²\n`;
+                md += `- **Fecha:** ${new Date(b.fecha).toLocaleDateString('es-ES')}\n\n`;
+                md += `---\n\n`;
+            });
+            
+            descargarArchivo(md, 'bancales_' + new Date().toISOString().split('T')[0] + '.md', 'text/markdown');
+        }
+
+        function descargarArchivo(contenido, nombre, tipo) {
+            const blob = new Blob([contenido], { type: tipo });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = nombre;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Archivo descargado: ' + nombre);
+        }
+
+        function importarDatos() {
+            const fileInput = document.getElementById('import-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('❌ Seleccione un archivo JSON');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const datos = JSON.parse(e.target.result);
+                    
+                    if (confirm('⚠️ ¿Importar datos? Esto sobrescribirá los actuales.')) {
+                        bancales = datos.bancales || [];
+                        guardarDatos();
+                        cargarListaBancales();
+                        alert('✅ Datos importados correctamente');
+                    }
+                } catch (error) {
+                    alert('❌ Error al importar: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function limpiarTodo() {
+            if (confirm('🚨 ¿Está SEGURO de eliminar TODOS los datos?\n\nEsta acción es PERMANENTE.')) {
+                if (confirm('Segunda confirmación:\n\n¿Realmente desea borrar TODO?')) {
+                    bancales = [];
+                    localStorage.clear();
+                    alert('✅ Todos los datos eliminados');
+                    location.reload();
+                }
+            }
+        }
+
+        // ==================== ALMACENAMIENTO ====================
+        function guardarDatos() {
+            try {
+                localStorage.setItem('bancales_acolchado', JSON.stringify(bancales));
+                return true;
+            } catch (e) {
+                console.error('Error al guardar:', e);
+                return false;
+            }
+        }
+
+        function cargarDatos() {
+            try {
+                const datos = localStorage.getItem('bancales_acolchado');
+                if (datos) {
+                    bancales = JSON.parse(datos);
+                    cargarListaBancales();
+                }
+            } catch (e) {
+                console.error('Error al cargar:', e);
+            }
+        }
+    </script>
+</body>
+</html>

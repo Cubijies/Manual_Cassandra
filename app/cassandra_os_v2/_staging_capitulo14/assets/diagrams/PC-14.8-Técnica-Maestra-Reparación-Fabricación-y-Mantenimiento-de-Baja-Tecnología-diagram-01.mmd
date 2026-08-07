@@ -1,0 +1,15 @@
+﻿> flowchart TD
+>     A[Falla o desgaste detectado] --> B{¿Función crítica?}
+>     B -->|No| C[Postergar, reciclar o usar como material]
+>     B -->|Sí| D[Inspección: material, grieta, humedad, carga, contaminación]
+>     D --> E{¿Riesgo letal si falla?}
+>     E -->|Sí| F[Reparación estructural o reemplazo; no improvisar en uso crítico]
+>     E -->|No| G[Reparación temporal aceptable]
+>     F --> H[Prueba gradual de carga/uso]
+>     G --> H
+>     H --> I{¿Supera prueba?}
+>     I -->|Sí| J[Marcar límite y mantener]
+>     I -->|No| K[Reparar de nuevo, degradar función o abandonar]
+>     J --> L[Calendario de revisión]
+>     K --> L
+>

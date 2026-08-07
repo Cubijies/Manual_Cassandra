@@ -1,0 +1,3585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥛 Sistema Lácteo Integral v5.0 - Con NPEs Completas</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5568d3;
+            --secondary: #764ba2;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .header .subtitle {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .header .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-item .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+        
+        .stat-item .label {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .tab:hover {
+            color: var(--primary);
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .card-header {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--light);
+            color: var(--dark);
+        }
+        
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            border-left: 4px solid;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-color: var(--success);
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-color: var(--warning);
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: var(--danger);
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-color: var(--info);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        tr:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+        
+        .table-container {
+            max-height: 500px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+        
+        .metric-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .metric-card .icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .metric-card .value {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .metric-card .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-state .icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+        
+        .plantilla-preview {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            background: #fafafa;
+            margin: 20px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .header, .tabs, .button-group, .btn, .no-print {
+                display: none !important;
+            }
+            .content {
+                padding: 0;
+            }
+            .plantilla-formulario {
+                page-break-after: always;
+            }
+            @page {
+                size: A4;
+                margin: 15mm;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .tabs {
+                font-size: 13px;
+            }
+            .tab {
+                padding: 12px 15px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥛 Sistema Lácteo Integral v5.0</h1>
+            <p class="subtitle">Sistema Completo con NPEs 6.7.1 a 6.7.6 - Gestión Total de Productos Lácteos</p>
+            
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="value" id="stat-total-registros">0</div>
+                    <div class="label">Registros</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value" id="stat-produccion-total">0</div>
+                    <div class="label">Litros Totales</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value" id="stat-productos-elaborados">0</div>
+                    <div class="label">Productos Elaborados</div>
+                </div>
+                <div class="stat-item">
+                    <div class="value" id="stat-inventario-total">0</div>
+                    <div class="label">kg en Inventario</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+                        <div class="tabs">
+                <button class="tab active" onclick="showTab('dashboard', this)">📊 Dashboard</button>
+                <button class="tab" onclick="showTab('registro', this)">📝 Registro Diario</button>
+                <button class="tab" onclick="showTab('productos', this)">🏭 Productos</button>
+                <button class="tab" onclick="showTab('simulador', this)">🎮 Simulador</button>
+                <button class="tab" onclick="showTab('comparativa', this)">📈 Comparativa</button>
+                <button class="tab" onclick="showTab('inventario', this)">📦 Inventario</button>
+                <button class="tab" onclick="showTab('historial', this)">📅 Historial</button>
+                <button class="tab" onclick="showTab('plantillas', this)">🖨️ Plantillas</button>
+                <button class="tab" onclick="showTab('exportar', this)">💾 Exportar</button>
+            </div>
+            <!-- ============================================ -->
+            <!-- TAB: DASHBOARD -->
+            <!-- ============================================ -->
+            <div id="tab-dashboard" class="tab-content active">
+                <h2>📊 Dashboard General</h2>
+                
+                <div id="dashboard-alerts"></div>
+                
+                <div class="metric-cards">
+                    <div class="metric-card">
+                        <div class="icon">📅</div>
+                        <div class="label">Producción Hoy</div>
+                        <div class="value" id="dashboard-hoy">0</div>
+                        <div class="label">litros</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="icon">📊</div>
+                        <div class="label">Promedio 7 días</div>
+                        <div class="value" id="dashboard-promedio7">0</div>
+                        <div class="label">litros/día</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="icon">🧀</div>
+                        <div class="label">Productos en Inventario</div>
+                        <div class="value" id="dashboard-productos-total">0</div>
+                        <div class="label">items</div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="icon">⚡</div>
+                        <div class="label">Eficiencia Transformación</div>
+                        <div class="value" id="dashboard-eficiencia">0</div>
+                        <div class="label">%</div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">📈 Producción Últimos 30 Días</div>
+                    <div class="chart-container">
+                        <canvas id="chart-dashboard-produccion"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🏭 Distribución de Transformación (Últimos 30 días)</div>
+                    <div class="chart-container">
+                        <canvas id="chart-dashboard-transformacion"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- ============================================ -->
+            <!-- TAB: REGISTRO DIARIO -->
+            <!-- ============================================ -->
+            <div id="tab-registro" class="tab-content">
+                <h2>📝 Registro de Producción Diaria</h2>
+                
+                <div class="card">
+                    <div class="card-header">➕ Nuevo Registro</div>
+                    
+                    <form id="form-registro" onsubmit="guardarRegistro(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>📅 Fecha:</label>
+                                <input type="date" id="reg-fecha" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>🐐 Animal ID:</label>
+                                <input type="text" id="reg-animal" placeholder="A001" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>🌡️ Temperatura (°C):</label>
+                                <input type="number" id="reg-temperatura" step="0.1" placeholder="20">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>🌤️ Clima:</label>
+                                <select id="reg-clima">
+                                    <option value="soleado">☀️ Soleado</option>
+                                    <option value="nublado">☁️ Nublado</option>
+                                    <option value="lluvia">🌧️ Lluvia</option>
+                                    <option value="frio">❄️ Frío</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin: 20px 0 10px 0;">🌅 Ordeño Mañana</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>⏰ Hora:</label>
+                                <input type="time" id="reg-hora-manana">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>🥛 Litros:</label>
+                                <input type="number" id="reg-litros-manana" step="0.1" min="0" placeholder="0" onchange="actualizarResumenTransformacion()">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>✅ Calidad:</label>
+                                <select id="reg-calidad-manana">
+                                    <option value="excelente">🟢 Excelente</option>
+                                    <option value="buena">🟡 Buena</option>
+                                    <option value="regular">🟠 Regular</option>
+                                    <option value="mala">🔴 Mala</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <h4 style="margin: 20px 0 10px 0;">🌆 Ordeño Tarde</h4>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>⏰ Hora:</label>
+                                <input type="time" id="reg-hora-tarde">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>🥛 Litros:</label>
+                                <input type="number" id="reg-litros-tarde" step="0.1" min="0" placeholder="0" onchange="actualizarResumenTransformacion()">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>✅ Calidad:</label>
+                                <select id="reg-calidad-tarde">
+                                    <option value="excelente">🟢 Excelente</option>
+                                    <option value="buena">🟡 Buena</option>
+                                    <option value="regular">🟠 Regular</option>
+                                    <option value="mala">🔴 Mala</option>
+                                </select>
+                            </div>
+                        </div>
+                        <h4 style="margin: 20px 0 10px 0;">🏭 Productos Elaborados de Esta Producción</h4>
+
+                        <div class="alert alert-info">
+                            <strong>💡 Ayuda:</strong> Registra aquí los productos que elaboraste con la leche de hoy.
+                            El sistema calculará automáticamente los rendimientos y actualizará el inventario.
+                        </div>
+
+                        <!-- FERMENTOS LÍQUIDOS (NPE-6.7.1) -->
+                        <div class="card" style="background: #f0f8ff; margin: 15px 0;">
+                            <div class="card-header" style="background: #667eea; color: white;">
+                                🥛 Fermentos Líquidos (NPE-6.7.1)
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Yogur Natural (L):</label>
+                                    <input type="number" id="reg-yogur-natural" step="0.1" min="0" placeholder="0" onchange="calcularRendimiento('yogur_natural')">
+                                    <small id="info-yogur-natural" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Yogur Griego (kg):</label>
+                                    <input type="number" id="reg-yogur-griego" step="0.1" min="0" placeholder="0" onchange="calcularRendimiento('yogur_griego')">
+                                    <small id="info-yogur-griego" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Kéfir (L):</label>
+                                    <input type="number" id="reg-kefir" step="0.1" min="0" placeholder="0" onchange="calcularRendimiento('kefir')">
+                                    <small id="info-kefir" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Otras Fermentadas (L):</label>
+                                    <input type="number" id="reg-otras-fermentadas" step="0.1" min="0" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CONCENTRADOS DE GRASA (NPE-6.7.2) -->
+                        <div class="card" style="background: #fffaed; margin: 15px 0;">
+                            <div class="card-header" style="background: #ffc107; color: #333;">
+                                🧈 Concentrados de Grasa (NPE-6.7.2)
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Mantequilla (kg):</label>
+                                    <input type="number" id="reg-mantequilla" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('mantequilla')">
+                                    <small id="info-mantequilla" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Ghee/Mantequilla Clarificada (kg):</label>
+                                    <input type="number" id="reg-ghee" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('ghee')">
+                                    <small id="info-ghee" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Nata/Crema (L):</label>
+                                    <input type="number" id="reg-nata" step="0.1" min="0" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QUESOS FRESCOS (NPE-6.7.3) -->
+                        <div class="card" style="background: #f0fff4; margin: 15px 0;">
+                            <div class="card-header" style="background: #28a745; color: white;">
+                                🧀 Quesos Frescos y Ácidos (NPE-6.7.3)
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Queso Fresco Ácido (kg):</label>
+                                    <input type="number" id="reg-queso-fresco-acido" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('queso_fresco')">
+                                    <small id="info-queso-fresco" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Ricotta (kg):</label>
+                                    <input type="number" id="reg-ricotta" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('ricotta')">
+                                    <small id="info-ricotta" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Paneer (kg):</label>
+                                    <input type="number" id="reg-paneer" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('paneer')">
+                                    <small id="info-paneer" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Requesón (kg):</label>
+                                    <input type="number" id="reg-requeson" step="0.01" min="0" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QUESOS CURADOS (NPE-6.7.4) -->
+                        <div class="card" style="background: #fff5f5; margin: 15px 0;">
+                            <div class="card-header" style="background: #dc3545; color: white;">
+                                🧀 Quesos Curados - Pasta Prensada (NPE-6.7.4)
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Pasta Blanda (kg):</label>
+                                    <input type="number" id="reg-pasta-blanda" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('queso_pasta_blanda')">
+                                    <small id="info-queso-pasta-blanda" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Pasta Semidura (kg):</label>
+                                    <input type="number" id="reg-pasta-semidura" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('queso_pasta_semidura')">
+                                    <small id="info-queso-pasta-semidura" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Pasta Dura (kg):</label>
+                                    <input type="number" id="reg-pasta-dura" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('queso_pasta_dura')">
+                                    <small id="info-queso-pasta-dura" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Pasta Extra-Dura (kg):</label>
+                                    <input type="number" id="reg-pasta-extra-dura" step="0.01" min="0" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUBPRODUCTOS (NPE-6.7.5) -->
+                        <div class="card" style="background: #f5f5f5; margin: 15px 0;">
+                            <div class="card-header" style="background: #6c757d; color: white;">
+                                💧 Subproductos - Suero (NPE-6.7.5)
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Suero Dulce (L):</label>
+                                    <input type="number" id="reg-suero-dulce" step="0.1" min="0" placeholder="0">
+                                    <small style="color: #666; display: block; margin-top: 3px;">
+                                        Del proceso de quesería con cuajo
+                                    </small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Suero Ácido (L):</label>
+                                    <input type="number" id="reg-suero-acido" step="0.1" min="0" placeholder="0">
+                                    <small style="color: #666; display: block; margin-top: 3px;">
+                                        Del proceso ácido (yogur, quesos frescos)
+                                    </small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Suero de Mantequilla (L):</label>
+                                    <input type="number" id="reg-suero-mantequilla" step="0.1" min="0" placeholder="0">
+                                    <small style="color: #666; display: block; margin-top: 3px;">
+                                        Buttermilk del batido de nata
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- QUESOS ENMOHECIDOS (NPE-6.7.6) - AVANZADO -->
+                        <div class="card" style="background: #f0f0ff; margin: 15px 0;">
+                            <div class="card-header" style="background: #764ba2; color: white;">
+                                🍄 Quesos Enmohecidos (NPE-6.7.6) - Avanzado
+                            </div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>Corteza Blanca - tipo Brie (kg):</label>
+                                    <input type="number" id="reg-corteza-blanca" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('queso_corteza_blanca')">
+                                    <small id="info-queso-corteza-blanca" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>Vetas Azules - tipo Roquefort (kg):</label>
+                                    <input type="number" id="reg-vetas-azules" step="0.01" min="0" placeholder="0" onchange="calcularRendimiento('queso_vetas_azules')">
+                                    <small id="info-queso-vetas-azules" style="color: #666; display: block; margin-top: 3px;"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RESUMEN DE TRANSFORMACIÓN -->
+                        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin: 15px 0;">
+                            <div class="card-header" style="background: rgba(0,0,0,0.2); color: white;">
+                                📊 Resumen de Transformación del Día
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; padding: 10px;">
+                                <div style="text-align: center; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                                    <div style="font-size: 0.9em; opacity: 0.9;">Leche Producida</div>
+                                    <div style="font-size: 1.8em; font-weight: bold;" id="resumen-leche-total">0 L</div>
+                                </div>
+                                
+                                <div style="text-align: center; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                                    <div style="font-size: 0.9em; opacity: 0.9;">Leche Transformada</div>
+                                    <div style="font-size: 1.8em; font-weight: bold;" id="resumen-leche-usada">0 L</div>
+                                </div>
+                                
+                                <div style="text-align: center; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                                    <div style="font-size: 0.9em; opacity: 0.9;">Productos Elaborados</div>
+                                    <div style="font-size: 1.8em; font-weight: bold;" id="resumen-num-productos">0</div>
+                                </div>
+                                
+                                <div style="text-align: center; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                                    <div style="font-size: 0.9em; opacity: 0.9;">Eficiencia Media</div>
+                                    <div style="font-size: 1.8em; font-weight: bold;" id="resumen-eficiencia">0%</div>
+                                </div>
+                            </div>
+                            <div id="alerta-balance-leche" style="padding: 10px; margin-top: 10px;"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>📝 Observaciones:</label>
+                            <textarea id="reg-notas" rows="3" placeholder="Notas del día..."></textarea>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-success">
+                                ✅ Guardar Registro
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="limpiarFormularioRegistro()">
+                                🔄 Limpiar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- ============================================ -->
+            <!-- TAB: DASHBOARD DE PRODUCTOS -->
+            <!-- ============================================ -->
+            <div id="tab-productos" class="tab-content">
+                <h2>📊 Dashboard de Productos Elaborados</h2>
+                
+                <div class="alert alert-info">
+                    <strong>📈 Análisis:</strong> Este panel muestra estadísticas detalladas de todos tus productos elaborados
+                    organizados por NPE (Norma de Procedimiento Específica).
+                </div>
+                
+                <!-- Métricas Generales -->
+                <div class="metric-cards">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="icon">🥛</div>
+                        <div class="label">Total Leche Transformada</div>
+                        <div class="value" id="productos-leche-transformada">0</div>
+                        <div class="label">litros</div>
+                    </div>
+                    
+                    <div class="metric-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="icon">🏭</div>
+                        <div class="label">Productos Únicos</div>
+                        <div class="value" id="productos-tipos-unicos">0</div>
+                        <div class="label">tipos diferentes</div>
+                    </div>
+                    
+                    <div class="metric-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="icon">📦</div>
+                        <div class="label">Total en Inventario</div>
+                        <div class="value" id="productos-total-inventario">0</div>
+                        <div class="label">kg/L</div>
+                    </div>
+                    
+                    <div class="metric-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <div class="icon">⚡</div>
+                        <div class="label">Eficiencia Promedio</div>
+                        <div class="value" id="productos-eficiencia-promedio">0</div>
+                        <div class="label">%</div>
+                    </div>
+                </div>
+                
+                <!-- Distribución por NPE -->
+                <div class="card">
+                    <div class="card-header">📋 Distribución de Producción por NPE</div>
+                    <div class="chart-container">
+                        <canvas id="chart-productos-por-npe"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Tabla Detallada por Categoría -->
+                <div class="card">
+                    <div class="card-header">🥛 NPE-6.7.1: Fermentos Líquidos</div>
+                    <div id="tabla-fermentos"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🧈 NPE-6.7.2: Concentrados de Grasa</div>
+                    <div id="tabla-grasas"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🧀 NPE-6.7.3: Quesos Frescos</div>
+                    <div id="tabla-quesos-frescos"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🧀 NPE-6.7.4: Quesos Curados</div>
+                    <div id="tabla-quesos-curados"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">💧 NPE-6.7.5: Subproductos (Suero)</div>
+                    <div id="tabla-subproductos"></div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🍄 NPE-6.7.6: Quesos Enmohecidos</div>
+                    <div id="tabla-enmohecidos"></div>
+                </div>
+                
+                <!-- Gráfico de Tendencias -->
+                <div class="card">
+                    <div class="card-header">📈 Tendencia de Producción (Últimos 30 días)</div>
+                    <div class="chart-container">
+                        <canvas id="chart-tendencia-productos"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Análisis de Eficiencia -->
+                <div class="card">
+                    <div class="card-header">⚡ Análisis de Eficiencia de Transformación</div>
+                    <div class="chart-container">
+                        <canvas id="chart-eficiencia-productos"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- ============================================ -->
+            <!-- TAB: SIMULADOR -->
+            <!-- ============================================ -->
+            <div id="tab-simulador" class="tab-content">
+                <h2>🎮 Simulador de Escenarios</h2>
+                
+                <div class="card">
+                    <div class="card-header">⚙️ Configuración</div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>🐐 Número de animales:</label>
+                            <input type="number" id="sim-animales" value="1" min="1" max="50">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🥛 Producción L/día/animal:</label>
+                            <input type="number" id="sim-produccion" value="2.5" min="0.5" max="30" step="0.1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🌱 Estación:</label>
+                            <select id="sim-estacion">
+                                <option value="primavera">🌱 Primavera (×1.0)</option>
+                                <option value="verano">☀️ Verano (×1.1)</option>
+                                <option value="otono">🍂 Otoño (×0.8)</option>
+                                <option value="invierno">❄️ Invierno (×0.6)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>📅 Días a simular:</label>
+                            <input type="number" id="sim-dias" value="180" min="30" max="365" step="30">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🧀 % para queso curado:</label>
+                            <input type="number" id="sim-pct-queso" value="60" min="0" max="100">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🥛 % para consumo fresco:</label>
+                            <input type="number" id="sim-pct-consumo" value="30" min="0" max="100">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🔄 % para trueque:</label>
+                            <input type="number" id="sim-pct-trueque" value="10" min="0" max="100">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>👨‍👩‍👧‍👦 Personas en familia:</label>
+                            <input type="number" id="sim-personas" value="4" min="1" max="20">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🍽️ Consumo kg/día/persona:</label>
+                            <input type="number" id="sim-consumo-persona" value="0.075" min="0.05" max="0.5" step="0.025">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>⚖️ Rendimiento queso (kg/L):</label>
+                            <input type="number" id="sim-rendimiento" value="0.14" min="0.1" max="0.2" step="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="ejecutarSimulacion()">
+                            🚀 Simular Ahora
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="simulacion-resultados" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">📊 Resultados</div>
+                        <div id="sim-alertas"></div>
+                        
+                        <div class="metric-cards">
+                            <div class="metric-card">
+                                <div class="label">Producción Total</div>
+                                <div class="value" id="sim-result-produccion">0</div>
+                                <div class="label">litros</div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="label">Queso Producido</div>
+                                <div class="value" id="sim-result-queso">0</div>
+                                <div class="label">kg</div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="label">Días de Autonomía</div>
+                                <div class="value" id="sim-result-autonomia">0</div>
+                                <div class="label">días</div>
+                            </div>
+                            
+                            <div class="metric-card">
+                                <div class="label">Balance Final</div>
+                                <div class="value" id="sim-result-balance">0</div>
+                                <div class="label">kg</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="chart-simulacion"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ============================================ -->
+            <!-- TAB: COMPARATIVA -->
+            <!-- ============================================ -->
+            <div id="tab-comparativa" class="tab-content">
+                <h2>📈 Comparativa: Proyección vs Realidad</h2>
+                
+                <div id="comparativa-sin-datos" class="empty-state">
+                    <div class="icon">📊</div>
+                    <p>Necesitas tener una simulación activa Y registros reales para ver la comparativa</p>
+                </div>
+                
+                <div id="comparativa-contenido" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">📊 Gráfico Comparativo</div>
+                        <div class="chart-container">
+                            <canvas id="chart-comparativa"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ============================================ -->
+            <!-- TAB: INVENTARIO MEJORADO -->
+            <!-- ============================================ -->
+            <div id="tab-inventario" class="tab-content">
+                <h2>📦 Inventario de Productos Lácteos</h2>
+                
+                <!-- Resumen General -->
+                <div class="metric-cards">
+                    <div class="metric-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="icon">📦</div>
+                        <div class="label">Items Totales</div>
+                        <div class="value" id="inv-total-items">0</div>
+                        <div class="label">productos</div>
+                    </div>
+                    
+                    <div class="metric-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+                        <div class="icon">⚖️</div>
+                        <div class="label">Peso Total</div>
+                        <div class="value" id="inv-peso-total">0</div>
+                        <div class="label">kg</div>
+                    </div>
+                    
+                    <div class="metric-card" style="background: linear-gradient(135deg, #ffc107 0%, #ff6b6b 100%);">
+                        <div class="icon">⚠️</div>
+                        <div class="label">Próximos a Vencer</div>
+                        <div class="value" id="inv-proximos-vencer">0</div>
+                        <div class="label">items (&lt;7 días)</div>
+                    </div>
+                    
+                    <div class="metric-card" style="background: linear-gradient(135deg, #17a2b8 0%, #00d2ff 100%);">
+                        <div class="icon">🧀</div>
+                        <div class="label">Quesos Curando</div>
+                        <div class="value" id="inv-quesos-curando">0</div>
+                        <div class="label">unidades</div>
+                    </div>
+                </div>
+                
+                <!-- Filtros de Visualización -->
+                <div class="card">
+                    <div class="card-header">🔍 Filtros de Inventario</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Categoría NPE:</label>
+                            <select id="filtro-categoria" onchange="actualizarTablaInventario()">
+                                <option value="todos">Todos los Productos</option>
+                                <option value="fermentos">🥛 Fermentos (NPE-6.7.1)</option>
+                                <option value="grasas">🧈 Grasas (NPE-6.7.2)</option>
+                                <option value="quesos_frescos">🧀 Quesos Frescos (NPE-6.7.3)</option>
+                                <option value="quesos_curados">🧀 Quesos Curados (NPE-6.7.4)</option>
+                                <option value="subproductos">💧 Subproductos (NPE-6.7.5)</option>
+                                <option value="quesos_enmohecidos">🍄 Quesos Enmohecidos (NPE-6.7.6)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Estado:</label>
+                            <select id="filtro-estado" onchange="actualizarTablaInventario()">
+                                <option value="todos">Todos</option>
+                                <option value="vigente">✅ Vigente (&gt;7 días)</option>
+                                <option value="proximo">⚠️ Próximo a vencer (≤7 días)</option>
+                                <option value="vencido">❌ Vencido</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Ordenar por:</label>
+                            <select id="filtro-orden" onchange="actualizarTablaInventario()">
+                                <option value="fecha_desc">Fecha elaboración (reciente primero)</option>
+                                <option value="fecha_asc">Fecha elaboración (antiguo primero)</option>
+                                <option value="vencimiento_asc">Vencimiento (próximo primero)</option>
+                                <option value="peso_desc">Peso (mayor primero)</option>
+                                <option value="tipo">Tipo de producto</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <!-- Añadir Manual al Inventario -->
+                <div class="card">
+                    <div class="card-header">➕ Añadir Producto Manualmente al Inventario</div>
+                    
+                    <div class="alert alert-info">
+                        💡 <strong>Nota:</strong> Los productos del registro diario se añaden automáticamente. 
+                        Usa este formulario solo para añadir productos externos o ajustes.
+                    </div>
+                    
+                    <form id="form-inventario" onsubmit="agregarInventarioManual(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>📅 Fecha de elaboración:</label>
+                                <input type="date" id="inv-fecha" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>📋 Categoría NPE:</label>
+                                <select id="inv-categoria-npe" required onchange="cargarProductosPorNPE()">
+                                    <option value="">Selecciona categoría...</option>
+                                    <option value="fermentos">🥛 Fermentos (NPE-6.7.1)</option>
+                                    <option value="grasas">🧈 Grasas (NPE-6.7.2)</option>
+                                    <option value="quesos_frescos">🧀 Quesos Frescos (NPE-6.7.3)</option>
+                                    <option value="quesos_curados">🧀 Quesos Curados (NPE-6.7.4)</option>
+                                    <option value="subproductos">💧 Subproductos (NPE-6.7.5)</option>
+                                    <option value="quesos_enmohecidos">🍄 Quesos Enmohecidos (NPE-6.7.6)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>🧀 Tipo de producto:</label>
+                                <select id="inv-tipo-producto" required>
+                                    <option value="">Primero selecciona categoría...</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>⚖️ Peso/Volumen:</label>
+                                <input type="number" id="inv-peso" step="0.01" min="0" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>📏 Unidad:</label>
+                                <select id="inv-unidad">
+                                    <option value="kg">Kilogramos (kg)</option>
+                                    <option value="L">Litros (L)</option>
+                                    <option value="unidades">Unidades</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>📍 Ubicación:</label>
+                                <input type="text" id="inv-ubicacion" placeholder="Bodega, Refrigerador, Cueva..." required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>⏳ Días hasta vencimiento:</label>
+                                <input type="number" id="inv-dias-venc" min="1" placeholder="Auto según tipo">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>🔖 ID del lote:</label>
+                                <input type="text" id="inv-id" placeholder="Auto-generado" value="">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>📝 Notas:</label>
+                            <textarea id="inv-notas" rows="2" placeholder="Método, calidad, observaciones..."></textarea>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button type="submit" class="btn btn-success">
+                                ✅ Añadir a Inventario
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="limpiarFormularioInventario()">
+                                🔄 Limpiar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Tabla de Inventario -->
+                <div class="card">
+                    <div class="card-header">
+                        📊 Inventario Actual
+                        <span style="float: right; font-size: 0.9em; font-weight: normal;">
+                            <span id="inv-items-mostrados">0</span> items mostrados
+                        </span>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Lote</th>
+                                    <th>NPE</th>
+                                    <th>Producto</th>
+                                    <th>Fecha Elab.</th>
+                                    <th>Cantidad</th>
+                                    <th>Ubicación</th>
+                                    <th>Vencimiento</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-inventario"></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Gráfico de Composición del Inventario -->
+                <div class="card">
+                    <div class="card-header">📊 Composición del Inventario por Categoría</div>
+                    <div class="chart-container">
+                        <canvas id="chart-inventario-composicion"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- ============================================ -->
+            <!-- TAB: HISTORIAL -->
+            <!-- ============================================ -->
+            <div id="tab-historial" class="tab-content">
+                <h2>📅 Historial de Producción</h2>
+                
+                <div class="card">
+                    <div class="card-header">📊 Registros</div>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Animal</th>
+                                    <th>Mañana (L)</th>
+                                    <th>Tarde (L)</th>
+                                    <th>Total (L)</th>
+                                    <th>Productos</th>
+                                    <th>Temp (°C)</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-historial"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- ============================================ -->
+            <!-- TAB: PLANTILLAS IMPRIMIBLES -->
+            <!-- ============================================ -->
+            <div id="tab-plantillas" class="tab-content">
+                <h2>🖨️ Plantillas Imprimibles para Registro Manual</h2>
+                
+                <div class="alert alert-info">
+                    <strong>💡 ¿Para qué sirven estas plantillas?</strong><br>
+                    En escenarios sin electricidad puedes imprimir estas plantillas, llenar los registros a mano,
+                    y después (cuando vuelva la corriente) digitalizar los datos en este sistema.
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">📋 Selecciona el Tipo de Plantilla</div>
+                    
+                    <div class="form-group">
+                        <label>Tipo de plantilla a generar:</label>
+                        <select id="tipo-plantilla" onchange="actualizarVistaPrevia()">
+                            <option value="registro-diario">📝 Registro Diario de Producción</option>
+                            <option value="registro-semanal">📅 Registro Semanal Consolidado</option>
+                            <option value="inventario">📦 Hoja de Inventario</option>
+                            <option value="simulacion-manual">🧮 Hoja de Cálculo Manual (Simulador)</option>
+                            <option value="comparativa-manual">📊 Tabla de Comparación Real vs Proyectado</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Cantidad de páginas/formularios:</label>
+                        <input type="number" id="cantidad-copias" value="30" min="1" max="365">
+                        <small style="display:block; margin-top:5px; color:#666;">
+                            30 hojas = 1 mes | 90 hojas = 1 trimestre | 365 hojas = 1 año
+                        </small>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="imprimirPlantilla()">
+                            🖨️ Imprimir Directamente
+                        </button>
+                        <button class="btn btn-success" onclick="descargarPlantillaCSV()">
+                            📊 Descargar CSV (Excel)
+                        </button>
+                        <button class="btn btn-secondary" onclick="descargarPlantillaTXT()">
+                            📄 Descargar TXT
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">👁️ Vista Previa</div>
+                    <div id="vista-previa-plantilla" class="plantilla-preview">
+                        <!-- Contenido generado dinámicamente -->
+                    </div>
+                </div>
+            </div>
+            <!-- ============================================ -->
+            <!-- TAB: EXPORTAR -->
+            <!-- ============================================ -->
+            <div id="tab-exportar" class="tab-content">
+                <h2>💾 Exportar e Importar Datos</h2>
+                
+                <div class="card">
+                    <div class="card-header">📤 Exportar</div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="exportarJSON()">
+                            📋 Exportar JSON (Completo)
+                        </button>
+                        <button class="btn btn-success" onclick="exportarCSVProduccion()">
+                            📊 Exportar CSV (Producción)
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.print()">
+                            🖨️ Imprimir/PDF
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">📥 Importar</div>
+                    
+                    <div class="form-group">
+                        <label>Selecciona archivo JSON:</label>
+                        <input type="file" id="file-import" accept=".json" onchange="importarJSON(event)">
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <strong>⚠️ Advertencia:</strong> Al importar se sobrescribirán los datos actuales.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">🗑️ Gestión de Datos</div>
+                    
+                    <div class="button-group">
+                        <button class="btn btn-danger" onclick="borrarTodosDatos()">
+                            🗑️ Borrar TODOS los Datos
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <script>
+        // =============================================
+        // SISTEMA DE ALMACENAMIENTO (LocalStorage)
+        // =============================================
+        
+        const DB = {
+            registros: 'lacteos_registros',
+            inventario: 'lacteos_inventario',
+            simulacion: 'lacteos_simulacion'
+        };
+        
+        function guardarDatos(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+        
+        function cargarDatos(key) {
+            const data = localStorage.getItem(key);
+            return data ? JSON.parse(data) : null;
+        }
+        
+        function obtenerRegistros() {
+            return cargarDatos(DB.registros) || [];
+        }
+        
+        function obtenerInventario() {
+            return cargarDatos(DB.inventario) || [];
+        }
+        
+        function obtenerSimulacion() {
+            return cargarDatos(DB.simulacion);
+        }
+        
+        // =============================================
+        // RENDIMIENTOS TEÓRICOS POR PRODUCTO (NPEs)
+        // =============================================
+        
+        const RENDIMIENTOS_TEORICOS = {
+            // NPE-6.7.1: Fermentos Líquidos
+            yogur_natural: { 
+                litros_leche: 1, 
+                cantidad_producto: 1.03, 
+                unidad: 'L',
+                npe: 'NPE-6.7.1',
+                nombre: 'Yogur Natural',
+                categoria: 'fermentos'
+            },
+            yogur_griego: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.5, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.1',
+                nombre: 'Yogur Griego',
+                categoria: 'fermentos'
+            },
+            kefir: { 
+                litros_leche: 1, 
+                cantidad_producto: 1, 
+                unidad: 'L',
+                npe: 'NPE-6.7.1',
+                nombre: 'Kéfir',
+                categoria: 'fermentos'
+            },
+            
+            // NPE-6.7.2: Mantequilla
+            mantequilla: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.04, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.2',
+                nombre: 'Mantequilla',
+                categoria: 'grasas'
+            },
+            ghee: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.035, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.2',
+                nombre: 'Ghee',
+                categoria: 'grasas'
+            },
+            
+            // NPE-6.7.3: Quesos Frescos
+            queso_fresco: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.15, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.3',
+                nombre: 'Queso Fresco',
+                categoria: 'quesos_frescos'
+            },
+            ricotta: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.18, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.3',
+                nombre: 'Ricotta',
+                categoria: 'quesos_frescos'
+            },
+            paneer: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.17, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.3',
+                nombre: 'Paneer',
+                categoria: 'quesos_frescos'
+            },
+            
+            // NPE-6.7.4: Quesos Curados
+            queso_pasta_blanda: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.12, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.4',
+                nombre: 'Queso Pasta Blanda',
+                categoria: 'quesos_curados'
+            },
+            queso_pasta_semidura: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.10, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.4',
+                nombre: 'Queso Pasta Semidura',
+                categoria: 'quesos_curados'
+            },
+            queso_pasta_dura: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.08, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.4',
+                nombre: 'Queso Pasta Dura',
+                categoria: 'quesos_curados'
+            },
+            
+            // NPE-6.7.6: Quesos Enmohecidos
+            queso_corteza_blanca: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.11, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.6',
+                nombre: 'Queso Corteza Blanca',
+                categoria: 'quesos_enmohecidos'
+            },
+            queso_vetas_azules: { 
+                litros_leche: 1, 
+                cantidad_producto: 0.09, 
+                unidad: 'kg',
+                npe: 'NPE-6.7.6',
+                nombre: 'Queso Vetas Azules',
+                categoria: 'quesos_enmohecidos'
+            }
+        };
+        
+        // =============================================
+        // PRODUCTOS POR CATEGORÍA NPE (para inventario)
+        // =============================================
+        
+        const PRODUCTOS_POR_CATEGORIA = {
+            'fermentos': [
+                { value: 'Yogur Natural', label: 'Yogur Natural', dias_venc: 10 },
+                { value: 'Yogur Griego', label: 'Yogur Griego', dias_venc: 10 },
+                { value: 'Kéfir', label: 'Kéfir', dias_venc: 10 },
+                { value: 'Otras Fermentadas', label: 'Otras Leches Fermentadas', dias_venc: 7 }
+            ],
+            'grasas': [
+                { value: 'Mantequilla', label: 'Mantequilla', dias_venc: 30 },
+                { value: 'Ghee', label: 'Ghee/Mantequilla Clarificada', dias_venc: 180 },
+                { value: 'Nata', label: 'Nata/Crema', dias_venc: 7 }
+            ],
+            'quesos_frescos': [
+                { value: 'Queso Fresco', label: 'Queso Fresco Ácido', dias_venc: 14 },
+                { value: 'Ricotta', label: 'Ricotta', dias_venc: 14 },
+                { value: 'Paneer', label: 'Paneer', dias_venc: 14 },
+                { value: 'Requesón', label: 'Requesón', dias_venc: 10 }
+            ],
+            'quesos_curados': [
+                { value: 'Queso Pasta Blanda', label: 'Pasta Blanda', dias_venc: 60 },
+                { value: 'Queso Pasta Semidura', label: 'Pasta Semidura', dias_venc: 120 },
+                { value: 'Queso Pasta Dura', label: 'Pasta Dura', dias_venc: 180 },
+                { value: 'Queso Pasta Extra-Dura', label: 'Pasta Extra-Dura', dias_venc: 365 }
+            ],
+            'subproductos': [
+                { value: 'Suero Dulce', label: 'Suero Dulce', dias_venc: 3 },
+                { value: 'Suero Ácido', label: 'Suero Ácido', dias_venc: 3 },
+                { value: 'Suero de Mantequilla', label: 'Suero de Mantequilla (Buttermilk)', dias_venc: 7 }
+            ],
+            'quesos_enmohecidos': [
+                { value: 'Queso Corteza Blanca', label: 'Corteza Blanca (tipo Brie)', dias_venc: 90 },
+                { value: 'Queso Vetas Azules', label: 'Vetas Azules (tipo Roquefort)', dias_venc: 90 }
+            ]
+        };
+        
+        const NPE_LABELS = {
+            'fermentos': 'NPE-6.7.1',
+            'grasas': 'NPE-6.7.2',
+            'quesos_frescos': 'NPE-6.7.3',
+            'quesos_curados': 'NPE-6.7.4',
+            'subproductos': 'NPE-6.7.5',
+            'quesos_enmohecidos': 'NPE-6.7.6'
+        };
+        
+        // =============================================
+        // MODIFICADORES ESTACIONALES
+        // =============================================
+        
+        const MODIFICADORES_ESTACIONALES = {
+            primavera: 1.0,
+            verano: 1.1,
+            otono: 0.8,
+            invierno: 0.6
+        };
+        
+        // =============================================
+        // INICIALIZACIÓN
+        // =============================================
+        
+        window.addEventListener('load', () => {
+            console.log('🥛 Sistema Lácteo Integral v5.0 iniciado');
+            
+            const hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('reg-fecha').value = hoy;
+            document.getElementById('inv-fecha').value = hoy;
+            
+            actualizarDashboard();
+            actualizarEstadisticasHeader();
+            actualizarHistorial();
+            actualizarTablaInventario();
+            actualizarVistaPrevia();
+        });
+                // =============================================
+        // NAVEGACIÓN ENTRE TABS (SOLUCIÓN DEFINITIVA)
+        // =============================================
+        
+        function showTab(tabName, elemento) {
+            console.log('Cambiando a tab:', tabName); // Debug
+            
+            // Remover active de todos
+            document.querySelectorAll('.tab-content').forEach(t => {
+                t.classList.remove('active');
+                t.style.display = 'none';
+            });
+            
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.remove('active');
+            });
+            
+            // Activar el contenido
+            const tabContent = document.getElementById('tab-' + tabName);
+            if (tabContent) {
+                tabContent.classList.add('active');
+                tabContent.style.display = 'block';
+            } else {
+                console.error('❌ No se encontró el tab:', 'tab-' + tabName);
+                mostrarAlerta('danger', 'Error: Tab no encontrado');
+                return;
+            }
+            
+            // Activar el botón
+            if (elemento) {
+                elemento.classList.add('active');
+            } else {
+                // Buscar y activar el botón correcto
+                document.querySelectorAll('.tab').forEach(btn => {
+                    const onclick = btn.getAttribute('onclick');
+                    if (onclick && onclick.includes("'" + tabName + "'")) {
+                        btn.classList.add('active');
+                    }
+                });
+            }
+            
+            // Actualizar contenido
+            try {
+                switch(tabName) {
+                    case 'dashboard':
+                        actualizarDashboard();
+                        break;
+                    case 'historial':
+                        actualizarHistorial();
+                        break;
+                    case 'inventario':
+                        actualizarTablaInventario();
+                        break;
+                    case 'productos':
+                        actualizarDashboardProductos();
+                        break;
+                    case 'plantillas':
+                        actualizarVistaPrevia();
+                        break;
+                }
+            } catch (error) {
+                console.error('Error al actualizar tab:', error);
+            }
+        }
+        
+        // Inicializar tabs al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Asegurar que el dashboard esté visible al inicio
+            const dashboardTab = document.getElementById('tab-dashboard');
+            if (dashboardTab) {
+                dashboardTab.style.display = 'block';
+            }
+        });
+        
+        // =============================================
+        // FUNCIÓN: Calcular Rendimiento en Tiempo Real
+        // =============================================
+        
+        function calcularRendimiento(tipoProducto) {
+            const producto = RENDIMIENTOS_TEORICOS[tipoProducto];
+            if (!producto) return;
+            
+            const inputId = 'reg-' + tipoProducto.replace(/_/g, '-');
+            const infoId = 'info-' + tipoProducto.replace(/_/g, '-');
+            
+            const cantidadProducida = parseFloat(document.getElementById(inputId)?.value) || 0;
+            
+            if (cantidadProducida > 0) {
+                const litrosNecesarios = cantidadProducida / producto.cantidad_producto;
+                const rendimientoReal = (cantidadProducida / litrosNecesarios) * 100;
+                const rendimientoTeorico = producto.cantidad_producto * 100;
+                
+                let mensaje = `📊 Leche necesaria: ${litrosNecesarios.toFixed(2)} L`;
+                
+                if (rendimientoReal >= rendimientoTeorico * 0.9) {
+                    mensaje += ` | ✅ Excelente rendimiento`;
+                } else if (rendimientoReal >= rendimientoTeorico * 0.75) {
+                    mensaje += ` | 🟡 Rendimiento aceptable`;
+                } else {
+                    mensaje += ` | ⚠️ Rendimiento bajo`;
+                }
+                
+                document.getElementById(infoId).textContent = mensaje;
+                document.getElementById(infoId).style.color = '#667eea';
+            } else {
+                document.getElementById(infoId).textContent = '';
+            }
+            
+            actualizarResumenTransformacion();
+        }
+        
+        // =============================================
+        // FUNCIÓN: Actualizar Resumen de Transformación
+        // =============================================
+        
+        function actualizarResumenTransformacion() {
+            const litrosMañana = parseFloat(document.getElementById('reg-litros-manana')?.value) || 0;
+            const litrosTarde = parseFloat(document.getElementById('reg-litros-tarde')?.value) || 0;
+            const lecheTotal = litrosMañana + litrosTarde;
+            
+            let lecheUsada = 0;
+            let numProductos = 0;
+            let eficiencias = [];
+            
+            // Recorrer todos los productos
+            Object.keys(RENDIMIENTOS_TEORICOS).forEach(tipoProducto => {
+                const inputId = 'reg-' + tipoProducto.replace(/_/g, '-');
+                const cantidad = parseFloat(document.getElementById(inputId)?.value) || 0;
+                
+                if (cantidad > 0) {
+                    const producto = RENDIMIENTOS_TEORICOS[tipoProducto];
+                    const litrosNecesarios = cantidad / producto.cantidad_producto;
+                    lecheUsada += litrosNecesarios;
+                    numProductos++;
+                    
+                    const eficienciaReal = (cantidad / litrosNecesarios) / producto.cantidad_producto;
+                    eficiencias.push(eficienciaReal);
+                }
+            });
+            
+            const eficienciaMedia = eficiencias.length > 0 
+                ? (eficiencias.reduce((a, b) => a + b, 0) / eficiencias.length) * 100 
+                : 0;
+            
+            document.getElementById('resumen-leche-total').textContent = lecheTotal.toFixed(1) + ' L';
+            document.getElementById('resumen-leche-usada').textContent = lecheUsada.toFixed(1) + ' L';
+            document.getElementById('resumen-num-productos').textContent = numProductos;
+            document.getElementById('resumen-eficiencia').textContent = eficienciaMedia.toFixed(0) + '%';
+            
+            // Alerta de balance
+            const alertaDiv = document.getElementById('alerta-balance-leche');
+            if (lecheUsada > lecheTotal) {
+                alertaDiv.innerHTML = `
+                    <div style="background: rgba(255,255,255,0.3); padding: 10px; border-radius: 8px; border-left: 4px solid #ffc107;">
+                        ⚠️ <strong>Advertencia:</strong> Estás registrando más leche transformada (${lecheUsada.toFixed(1)}L) 
+                        que la producida (${lecheTotal.toFixed(1)}L). Verifica los datos.
+                    </div>
+                `;
+            } else if (lecheUsada > 0) {
+                const sobrante = lecheTotal - lecheUsada;
+                alertaDiv.innerHTML = `
+                    <div style="background: rgba(255,255,255,0.2); padding: 10px; border-radius: 8px;">
+                        ✅ Balance correcto | Sobrante: ${sobrante.toFixed(1)}L 
+                        (${((sobrante/lecheTotal)*100).toFixed(0)}% sin transformar)
+                    </div>
+                `;
+            } else {
+                alertaDiv.innerHTML = '';
+            }
+        }
+        // =============================================
+        // FUNCIÓN: Calcular Análisis de Transformación
+        // =============================================
+        
+        function calcularAnalisisTransformacion(productos, lecheTotal) {
+            let lecheUsadaTotal = 0;
+            let numProductos = 0;
+            let detalleProductos = [];
+            let eficiencias = [];
+            
+            Object.keys(productos).forEach(key => {
+                const cantidad = productos[key];
+                if (cantidad > 0) {
+                    // Buscar en rendimientos teóricos
+                    const tipoProducto = key.replace(/_/g, '_');
+                    const productoInfo = RENDIMIENTOS_TEORICOS[tipoProducto];
+                    
+                    if (productoInfo) {
+                        const litrosNecesarios = cantidad / productoInfo.cantidad_producto;
+                        lecheUsadaTotal += litrosNecesarios;
+                        
+                        const eficienciaReal = cantidad / litrosNecesarios;
+                        const eficienciaTeorica = productoInfo.cantidad_producto;
+                        const porcentajeEficiencia = (eficienciaReal / eficienciaTeorica) * 100;
+                        
+                        eficiencias.push(porcentajeEficiencia);
+                        
+                        detalleProductos.push({
+                            nombre: productoInfo.nombre,
+                            cantidad: cantidad,
+                            unidad: productoInfo.unidad,
+                            leche_usada: litrosNecesarios,
+                            eficiencia: porcentajeEficiencia,
+                            npe: productoInfo.npe,
+                            categoria: productoInfo.categoria
+                        });
+                        
+                        numProductos++;
+                    }
+                }
+            });
+            
+            const eficienciaMedia = eficiencias.length > 0 
+                ? eficiencias.reduce((a, b) => a + b, 0) / eficiencias.length 
+                : 0;
+            
+            const lecheNoTransformada = lecheTotal - lecheUsadaTotal;
+            const porcentajeTransformado = lecheTotal > 0 ? (lecheUsadaTotal / lecheTotal) * 100 : 0;
+            
+            return {
+                leche_producida: lecheTotal,
+                leche_usada: lecheUsadaTotal,
+                leche_sin_transformar: lecheNoTransformada,
+                porcentaje_transformado: porcentajeTransformado,
+                num_productos: numProductos,
+                eficiencia_media: eficienciaMedia,
+                detalle_productos: detalleProductos,
+                balance_correcto: lecheUsadaTotal <= lecheTotal
+            };
+        }
+        
+               // =============================================
+        // FUNCIÓN MEJORADA: Guardar Registro Completo
+        // =============================================
+        
+        function guardarRegistro(event) {
+            event.preventDefault();
+            
+            const litrosMañana = parseFloat(document.getElementById('reg-litros-manana').value) || 0;
+            const litrosTarde = parseFloat(document.getElementById('reg-litros-tarde').value) || 0;
+            const totalLitros = litrosMañana + litrosTarde;
+            
+            // Recopilar TODOS los productos elaborados
+            const productosElaborados = {
+                // NPE-6.7.1: Fermentos
+                yogur_natural: parseFloat(document.getElementById('reg-yogur-natural')?.value) || 0,
+                yogur_griego: parseFloat(document.getElementById('reg-yogur-griego')?.value) || 0,
+                kefir: parseFloat(document.getElementById('reg-kefir')?.value) || 0,
+                otras_fermentadas: parseFloat(document.getElementById('reg-otras-fermentadas')?.value) || 0,
+                
+                // NPE-6.7.2: Grasas
+                mantequilla: parseFloat(document.getElementById('reg-mantequilla')?.value) || 0,
+                ghee: parseFloat(document.getElementById('reg-ghee')?.value) || 0,
+                nata: parseFloat(document.getElementById('reg-nata')?.value) || 0,
+                
+                // NPE-6.7.3: Quesos Frescos
+                queso_fresco_acido: parseFloat(document.getElementById('reg-queso-fresco-acido')?.value) || 0,
+                ricotta: parseFloat(document.getElementById('reg-ricotta')?.value) || 0,
+                paneer: parseFloat(document.getElementById('reg-paneer')?.value) || 0,
+                requeson: parseFloat(document.getElementById('reg-requeson')?.value) || 0,
+                
+                // NPE-6.7.4: Quesos Curados
+                pasta_blanda: parseFloat(document.getElementById('reg-pasta-blanda')?.value) || 0,
+                pasta_semidura: parseFloat(document.getElementById('reg-pasta-semidura')?.value) || 0,
+                pasta_dura: parseFloat(document.getElementById('reg-pasta-dura')?.value) || 0,
+                pasta_extra_dura: parseFloat(document.getElementById('reg-pasta-extra-dura')?.value) || 0,
+                
+                // NPE-6.7.5: Subproductos
+                suero_dulce: parseFloat(document.getElementById('reg-suero-dulce')?.value) || 0,
+                suero_acido: parseFloat(document.getElementById('reg-suero-acido')?.value) || 0,
+                suero_mantequilla: parseFloat(document.getElementById('reg-suero-mantequilla')?.value) || 0,
+                
+                // NPE-6.7.6: Quesos Enmohecidos
+                corteza_blanca: parseFloat(document.getElementById('reg-corteza-blanca')?.value) || 0,
+                vetas_azules: parseFloat(document.getElementById('reg-vetas-azules')?.value) || 0
+            };
+            
+            // Calcular leche usada y rendimientos
+            const analisisTransformacion = calcularAnalisisTransformacion(productosElaborados, totalLitros);
+            
+            const registro = {
+                id: Date.now(),
+                fecha: document.getElementById('reg-fecha').value,
+                animal_id: document.getElementById('reg-animal').value,
+                temperatura: parseFloat(document.getElementById('reg-temperatura').value) || null,
+                clima: document.getElementById('reg-clima').value,
+                
+                ordeño_mañana: {
+                    hora: document.getElementById('reg-hora-manana').value,
+                    litros: litrosMañana,
+                    calidad: document.getElementById('reg-calidad-manana').value
+                },
+                ordeño_tarde: {
+                    hora: document.getElementById('reg-hora-tarde').value,
+                    litros: litrosTarde,
+                    calidad: document.getElementById('reg-calidad-tarde').value
+                },
+                
+                total_litros: totalLitros,
+                
+                // NUEVO: Productos elaborados completos
+                productos_elaborados: productosElaborados,
+                
+                // NUEVO: Análisis de transformación
+                analisis_transformacion: analisisTransformacion,
+                
+                notas: document.getElementById('reg-notas').value
+            };
+            
+            const registros = obtenerRegistros();
+            registros.push(registro);
+            guardarDatos(DB.registros, registros);
+            
+            // Añadir automáticamente al inventario los productos elaborados
+            añadirProductosAInventario(registro);
+            
+            mostrarAlerta('success', `✅ Registro guardado: ${totalLitros.toFixed(1)}L producidos, ${analisisTransformacion.num_productos} productos elaborados`);
+            limpiarFormularioRegistro();
+            actualizarDashboard();
+            actualizarEstadisticasHeader();
+            actualizarHistorial();
+        }
+        
+        // =============================================
+        // FUNCIÓN: Añadir Productos Automáticamente al Inventario
+        // =============================================
+        
+        function añadirProductosAInventario(registro) {
+            const inventario = obtenerInventario();
+            const fecha = registro.fecha;
+            
+            registro.analisis_transformacion.detalle_productos.forEach((producto, index) => {
+                // Definir días de vencimiento según categoría
+                let diasVencimiento = 7; // Por defecto: 7 días
+                
+                if (producto.categoria === 'quesos_curados') {
+                    diasVencimiento = 180; // 6 meses
+                } else if (producto.categoria === 'quesos_enmohecidos') {
+                    diasVencimiento = 90; // 3 meses
+                } else if (producto.categoria === 'quesos_frescos') {
+                    diasVencimiento = 14; // 2 semanas
+                } else if (producto.categoria === 'fermentos') {
+                    diasVencimiento = 10; // 10 días
+                } else if (producto.categoria === 'grasas') {
+                    diasVencimiento = 30; // 1 mes (en refrigeración)
+                }
+                
+                const fechaVenc = new Date(fecha);
+                fechaVenc.setDate(fechaVenc.getDate() + diasVencimiento);
+                
+                const itemInventario = {
+                    id: Date.now() + index,
+                    item_id: `${producto.npe}-${fecha}-${index + 1}`,
+                    fecha_elaboracion: fecha,
+                    tipo: producto.nombre,
+                    categoria: producto.categoria,
+                    npe: producto.npe,
+                    peso_inicial: producto.cantidad,
+                    peso_actual: producto.cantidad,
+                    unidad: producto.unidad,
+                    ubicacion: 'Producción Diaria',
+                    fecha_vencimiento: fechaVenc.toISOString().split('T')[0],
+                    dias_vencimiento: diasVencimiento,
+                    notas: `Auto-generado del registro ${registro.animal_id} | Eficiencia: ${producto.eficiencia.toFixed(0)}%`,
+                    leche_usada: producto.leche_usada,
+                    registro_origen_id: registro.id
+                };
+                
+                inventario.push(itemInventario);
+            });
+            
+            guardarDatos(DB.inventario, inventario);
+        }
+        
+        // =============================================
+        // FUNCIÓN MEJORADA: Limpiar Formulario Registro
+        // =============================================
+        
+        function limpiarFormularioRegistro() {
+            document.getElementById('form-registro').reset();
+            const hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('reg-fecha').value = hoy;
+            
+            // Limpiar todos los campos de información de rendimiento
+            Object.keys(RENDIMIENTOS_TEORICOS).forEach(tipo => {
+                const infoId = 'info-' + tipo.replace(/_/g, '-');
+                const elemento = document.getElementById(infoId);
+                if (elemento) {
+                    elemento.textContent = '';
+                }
+            });
+            
+            // Limpiar resumen
+            document.getElementById('resumen-leche-total').textContent = '0 L';
+            document.getElementById('resumen-leche-usada').textContent = '0 L';
+            document.getElementById('resumen-num-productos').textContent = '0';
+            document.getElementById('resumen-eficiencia').textContent = '0%';
+            document.getElementById('alerta-balance-leche').innerHTML = '';
+        }
+        
+        // =============================================
+        // FUNCIÓN: Mostrar Alertas
+        // =============================================
+        
+        function mostrarAlerta(tipo, mensaje) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${tipo}`;
+            alertDiv.textContent = mensaje;
+            
+            const container = document.querySelector('.content');
+            container.insertBefore(alertDiv, container.firstChild);
+            
+            setTimeout(() => alertDiv.remove(), 5000);
+        }
+        // =============================================
+        // DASHBOARD PRINCIPAL
+        // =============================================
+        
+        function actualizarDashboard() {
+            const registros = obtenerRegistros();
+            
+            if (registros.length === 0) {
+                document.getElementById('dashboard-hoy').textContent = '0';
+                document.getElementById('dashboard-promedio7').textContent = '0';
+                document.getElementById('dashboard-productos-total').textContent = '0';
+                document.getElementById('dashboard-eficiencia').textContent = '0';
+                return;
+            }
+            
+            const hoy = new Date().toISOString().split('T')[0];
+            const regHoy = registros.filter(r => r.fecha === hoy);
+            const produccionHoy = regHoy.reduce((sum, r) => sum + r.total_litros, 0);
+            
+            document.getElementById('dashboard-hoy').textContent = produccionHoy.toFixed(1);
+            
+            const hace7dias = new Date();
+            hace7dias.setDate(hace7dias.getDate() - 7);
+            const fecha7dias = hace7dias.toISOString().split('T')[0];
+            
+            const regs7dias = registros.filter(r => r.fecha >= fecha7dias);
+            const promedio7 = regs7dias.length > 0 ?
+                regs7dias.reduce((sum, r) => sum + r.total_litros, 0) / 7 : 0;
+            
+            document.getElementById('dashboard-promedio7').textContent = promedio7.toFixed(1);
+            
+            const inventario = obtenerInventario();
+            document.getElementById('dashboard-productos-total').textContent = inventario.length;
+            
+            // Calcular eficiencia promedio
+            let eficiencias = [];
+            registros.forEach(reg => {
+                if (reg.analisis_transformacion && reg.analisis_transformacion.eficiencia_media > 0) {
+                    eficiencias.push(reg.analisis_transformacion.eficiencia_media);
+                }
+            });
+            const eficienciaPromedio = eficiencias.length > 0 
+                ? eficiencias.reduce((a, b) => a + b, 0) / eficiencias.length 
+                : 0;
+            
+            document.getElementById('dashboard-eficiencia').textContent = eficienciaPromedio.toFixed(0);
+            
+            crearGraficoDashboard(registros);
+            crearGraficoDashboardTransformacion(registros);
+        }
+        
+        function crearGraficoDashboard(registros) {
+            const ctx = document.getElementById('chart-dashboard-produccion');
+            if (!ctx) return;
+            
+            if (window.chartDashboard) {
+                window.chartDashboard.destroy();
+            }
+            
+            const hace30 = new Date();
+            hace30.setDate(hace30.getDate() - 30);
+            const fecha30 = hace30.toISOString().split('T')[0];
+            
+            const regs30 = registros
+                .filter(r => r.fecha >= fecha30)
+                .sort((a, b) => a.fecha.localeCompare(b.fecha));
+            
+            window.chartDashboard = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: regs30.map(r => r.fecha),
+                    datasets: [{
+                        label: 'Producción (litros)',
+                        data: regs30.map(r => r.total_litros),
+                        borderColor: 'rgb(102, 126, 234)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+        
+        function crearGraficoDashboardTransformacion(registros) {
+            const ctx = document.getElementById('chart-dashboard-transformacion');
+            if (!ctx) return;
+            
+            if (window.chartDashboardTransf) {
+                window.chartDashboardTransf.destroy();
+            }
+            
+            const hace30 = new Date();
+            hace30.setDate(hace30.getDate() - 30);
+            const fecha30 = hace30.toISOString().split('T')[0];
+            
+            const regs30 = registros.filter(r => r.fecha >= fecha30);
+            
+            const categorias = {};
+            regs30.forEach(reg => {
+                if (reg.analisis_transformacion?.detalle_productos) {
+                    reg.analisis_transformacion.detalle_productos.forEach(prod => {
+                        if (!categorias[prod.categoria]) {
+                            categorias[prod.categoria] = 0;
+                        }
+                        categorias[prod.categoria] += prod.leche_usada;
+                    });
+                }
+            });
+            
+            const labels = Object.keys(categorias).map(cat => NPE_LABELS[cat] || cat);
+            const data = Object.values(categorias);
+            
+            window.chartDashboardTransf = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: [
+                            '#667eea',
+                            '#ffc107',
+                            '#28a745',
+                            '#dc3545',
+                            '#6c757d',
+                            '#764ba2'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Litros de Leche Transformados por NPE'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function actualizarEstadisticasHeader() {
+            const registros = obtenerRegistros();
+            const inventario = obtenerInventario();
+            
+            document.getElementById('stat-total-registros').textContent = registros.length;
+            
+            const totalLitros = registros.reduce((sum, r) => sum + r.total_litros, 0);
+            document.getElementById('stat-produccion-total').textContent = totalLitros.toFixed(0);
+            
+            // Contar productos elaborados
+            let totalProductos = 0;
+            registros.forEach(reg => {
+                if (reg.analisis_transformacion) {
+                    totalProductos += reg.analisis_transformacion.num_productos;
+                }
+            });
+            document.getElementById('stat-productos-elaborados').textContent = totalProductos;
+            
+            const pesoTotal = inventario.reduce((sum, i) => sum + i.peso_actual, 0);
+            document.getElementById('stat-inventario-total').textContent = pesoTotal.toFixed(1);
+        }
+        // =============================================
+        // DASHBOARD DE PRODUCTOS
+        // =============================================
+        
+        function actualizarDashboardProductos() {
+            const registros = obtenerRegistros();
+            const inventario = obtenerInventario();
+            
+            if (registros.length === 0) {
+                document.getElementById('productos-leche-transformada').textContent = '0';
+                document.getElementById('productos-tipos-unicos').textContent = '0';
+                document.getElementById('productos-total-inventario').textContent = '0';
+                document.getElementById('productos-eficiencia-promedio').textContent = '0';
+                return;
+            }
+            
+            // Calcular métricas generales
+            let lecheTransformadaTotal = 0;
+            let eficiencias = [];
+            let productosPorTipo = {};
+            
+            registros.forEach(reg => {
+                if (reg.analisis_transformacion) {
+                    lecheTransformadaTotal += reg.analisis_transformacion.leche_usada || 0;
+                    
+                    if (reg.analisis_transformacion.eficiencia_media > 0) {
+                        eficiencias.push(reg.analisis_transformacion.eficiencia_media);
+                    }
+                    
+                    reg.analisis_transformacion.detalle_productos?.forEach(prod => {
+                        if (!productosPorTipo[prod.nombre]) {
+                            productosPorTipo[prod.nombre] = {
+                                cantidad: 0,
+                                unidad: prod.unidad,
+                                categoria: prod.categoria,
+                                npe: prod.npe,
+                                leche_usada: 0,
+                                lotes: 0
+                            };
+                        }
+                        productosPorTipo[prod.nombre].cantidad += prod.cantidad;
+                        productosPorTipo[prod.nombre].leche_usada += prod.leche_usada;
+                        productosPorTipo[prod.nombre].lotes += 1;
+                    });
+                }
+            });
+            
+            const eficienciaPromedio = eficiencias.length > 0 
+                ? eficiencias.reduce((a, b) => a + b, 0) / eficiencias.length 
+                : 0;
+            
+            const tiposUnicos = Object.keys(productosPorTipo).length;
+            
+            const totalInventario = inventario.reduce((sum, item) => sum + item.peso_actual, 0);
+            
+            // Actualizar métricas
+            document.getElementById('productos-leche-transformada').textContent = lecheTransformadaTotal.toFixed(1);
+            document.getElementById('productos-tipos-unicos').textContent = tiposUnicos;
+            document.getElementById('productos-total-inventario').textContent = totalInventario.toFixed(2);
+            document.getElementById('productos-eficiencia-promedio').textContent = eficienciaPromedio.toFixed(0);
+            
+            // Generar tablas por categoría
+            generarTablasPorCategoria(productosPorTipo);
+            
+            // Generar gráficos
+            crearGraficoProductosPorNPE(productosPorTipo);
+            crearGraficoTendenciaProductos(registros);
+            crearGraficoEficienciaProductos(registros);
+        }
+        
+        // =============================================
+        // GENERAR TABLAS POR CATEGORÍA
+        // =============================================
+        
+        function generarTablasPorCategoria(productosPorTipo) {
+            const categorias = {
+                'fermentos': 'tabla-fermentos',
+                'grasas': 'tabla-grasas',
+                'quesos_frescos': 'tabla-quesos-frescos',
+                'quesos_curados': 'tabla-quesos-curados',
+                'subproductos': 'tabla-subproductos',
+                'quesos_enmohecidos': 'tabla-enmohecidos'
+            };
+            
+            Object.keys(categorias).forEach(categoria => {
+                const productos = Object.entries(productosPorTipo).filter(([nombre, info]) => 
+                    info.categoria === categoria
+                );
+                
+                const divId = categorias[categoria];
+                const div = document.getElementById(divId);
+                
+                if (!div) return;
+                
+                if (productos.length === 0) {
+                    div.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">No hay producción registrada en esta categoría</p>';
+                    return;
+                }
+                
+                let html = `
+                    <table style="width:100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: #f0f0f0;">
+                                <th style="padding:10px; text-align:left;">Producto</th>
+                                <th style="padding:10px; text-align:right;">Cantidad Total</th>
+                                <th style="padding:10px; text-align:right;">Leche Usada</th>
+                                <th style="padding:10px; text-align:right;">Lotes</th>
+                                <th style="padding:10px; text-align:right;">Rendimiento Promedio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                productos.forEach(([nombre, info]) => {
+                    const rendimientoPromedio = (info.cantidad / info.leche_usada) * 100;
+                    
+                    html += `
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding:10px;"><strong>${nombre}</strong></td>
+                            <td style="padding:10px; text-align:right;">${info.cantidad.toFixed(2)} ${info.unidad}</td>
+                            <td style="padding:10px; text-align:right;">${info.leche_usada.toFixed(1)} L</td>
+                            <td style="padding:10px; text-align:right;">${info.lotes}</td>
+                            <td style="padding:10px; text-align:right;">${rendimientoPromedio.toFixed(1)}%</td>
+                        </tr>
+                    `;
+                });
+                
+                html += `
+                        </tbody>
+                    </table>
+                `;
+                
+                div.innerHTML = html;
+            });
+        }
+        
+        // =============================================
+        // GRÁFICO: Productos por NPE
+        // =============================================
+        
+        function crearGraficoProductosPorNPE(productosPorTipo) {
+            const ctx = document.getElementById('chart-productos-por-npe');
+            if (!ctx) return;
+            
+            if (window.chartProductosNPE) {
+                window.chartProductosNPE.destroy();
+            }
+            
+            const npes = {};
+            Object.values(productosPorTipo).forEach(info => {
+                if (!npes[info.npe]) {
+                    npes[info.npe] = 0;
+                }
+                npes[info.npe] += info.leche_usada;
+            });
+            
+            window.chartProductosNPE = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(npes),
+                    datasets: [{
+                        data: Object.values(npes),
+                        backgroundColor: [
+                            '#667eea',
+                            '#ffc107',
+                            '#28a745',
+                            '#dc3545',
+                            '#6c757d',
+                            '#764ba2'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Litros de Leche Usados por NPE'
+                        }
+                    }
+                }
+            });
+        }
+        // =============================================
+        // GRÁFICO: Tendencia de Producción de Productos
+        // =============================================
+        
+        function crearGraficoTendenciaProductos(registros) {
+            const ctx = document.getElementById('chart-tendencia-productos');
+            if (!ctx) return;
+            
+            if (window.chartTendenciaProductos) {
+                window.chartTendenciaProductos.destroy();
+            }
+            
+            // Filtrar últimos 30 días
+            const hace30 = new Date();
+            hace30.setDate(hace30.getDate() - 30);
+            const fecha30 = hace30.toISOString().split('T')[0];
+            
+            const regs30 = registros
+                .filter(r => r.fecha >= fecha30)
+                .sort((a, b) => a.fecha.localeCompare(b.fecha));
+            
+            // Agrupar por categoría
+            const categorias = {
+                'fermentos': { label: 'Fermentos', color: '#667eea', data: [] },
+                'grasas': { label: 'Mantequilla/Ghee', color: '#ffc107', data: [] },
+                'quesos_frescos': { label: 'Quesos Frescos', color: '#28a745', data: [] },
+                'quesos_curados': { label: 'Quesos Curados', color: '#dc3545', data: [] },
+                'quesos_enmohecidos': { label: 'Quesos Enmohecidos', color: '#764ba2', data: [] }
+            };
+            
+            const fechas = regs30.map(r => r.fecha);
+            
+            // Inicializar arrays de datos
+            Object.keys(categorias).forEach(cat => {
+                categorias[cat].data = new Array(fechas.length).fill(0);
+            });
+            
+            // Llenar datos
+            regs30.forEach((reg, index) => {
+                if (reg.analisis_transformacion?.detalle_productos) {
+                    reg.analisis_transformacion.detalle_productos.forEach(prod => {
+                        if (categorias[prod.categoria]) {
+                            categorias[prod.categoria].data[index] += prod.leche_usada;
+                        }
+                    });
+                }
+            });
+            
+            const datasets = Object.values(categorias).map(cat => ({
+                label: cat.label,
+                data: cat.data,
+                borderColor: cat.color,
+                backgroundColor: cat.color + '33',
+                tension: 0.4,
+                fill: true
+            }));
+            
+            window.chartTendenciaProductos = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: fechas,
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Litros de leche usados por categoría de producto'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Litros de leche'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // =============================================
+        // GRÁFICO: Eficiencia de Productos
+        // =============================================
+        
+        function crearGraficoEficienciaProductos(registros) {
+            const ctx = document.getElementById('chart-eficiencia-productos');
+            if (!ctx) return;
+            
+            if (window.chartEficienciaProductos) {
+                window.chartEficienciaProductos.destroy();
+            }
+            
+            // Agrupar eficiencias por tipo de producto
+            const eficienciasPorProducto = {};
+            
+            registros.forEach(reg => {
+                if (reg.analisis_transformacion?.detalle_productos) {
+                    reg.analisis_transformacion.detalle_productos.forEach(prod => {
+                        if (!eficienciasPorProducto[prod.nombre]) {
+                            eficienciasPorProducto[prod.nombre] = [];
+                        }
+                        eficienciasPorProducto[prod.nombre].push(prod.eficiencia);
+                    });
+                }
+            });
+            
+            // Calcular promedios
+            const productos = Object.keys(eficienciasPorProducto);
+            const eficienciasPromedio = productos.map(prod => {
+                const eficiencias = eficienciasPorProducto[prod];
+                return eficiencias.reduce((a, b) => a + b, 0) / eficiencias.length;
+            });
+            
+            // Colores según eficiencia
+            const colores = eficienciasPromedio.map(ef => {
+                if (ef >= 90) return '#28a745'; // Verde: Excelente
+                if (ef >= 75) return '#ffc107'; // Amarillo: Aceptable
+                return '#dc3545'; // Rojo: Bajo
+            });
+            
+            window.chartEficienciaProductos = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: productos,
+                    datasets: [{
+                        label: 'Eficiencia Promedio (%)',
+                        data: eficienciasPromedio,
+                        backgroundColor: colores,
+                        borderColor: colores,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Eficiencia de Transformación por Producto'
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 120,
+                            title: {
+                                display: true,
+                                text: 'Eficiencia (%)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        // =============================================
+        // CARGAR PRODUCTOS POR NPE
+        // =============================================
+        
+        function cargarProductosPorNPE() {
+            const categoria = document.getElementById('inv-categoria-npe').value;
+            const selectProducto = document.getElementById('inv-tipo-producto');
+            const inputDias = document.getElementById('inv-dias-venc');
+            
+            selectProducto.innerHTML = '<option value="">Selecciona producto...</option>';
+            
+            if (categoria && PRODUCTOS_POR_CATEGORIA[categoria]) {
+                PRODUCTOS_POR_CATEGORIA[categoria].forEach(prod => {
+                    const option = document.createElement('option');
+                    option.value = prod.value;
+                    option.textContent = prod.label;
+                    option.dataset.diasVenc = prod.dias_venc;
+                    selectProducto.appendChild(option);
+                });
+            }
+            
+            // Auto-llenar días de vencimiento
+            selectProducto.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                if (selectedOption.dataset.diasVenc) {
+                    inputDias.value = selectedOption.dataset.diasVenc;
+                }
+            });
+        }
+        
+        // =============================================
+        // AGREGAR INVENTARIO MANUAL
+        // =============================================
+        
+        function agregarInventarioManual(event) {
+            event.preventDefault();
+            
+            const categoria = document.getElementById('inv-categoria-npe').value;
+            const tipo = document.getElementById('inv-tipo-producto').value;
+            const diasVenc = parseInt(document.getElementById('inv-dias-venc').value);
+            
+            const fechaElab = document.getElementById('inv-fecha').value;
+            const fechaVenc = new Date(fechaElab);
+            fechaVenc.setDate(fechaVenc.getDate() + diasVenc);
+            
+            const item = {
+                id: Date.now(),
+                item_id: document.getElementById('inv-id').value || `${NPE_LABELS[categoria]}-${fechaElab}-${Date.now()}`,
+                fecha_elaboracion: fechaElab,
+                tipo: tipo,
+                categoria: categoria,
+                npe: NPE_LABELS[categoria],
+                peso_inicial: parseFloat(document.getElementById('inv-peso').value),
+                peso_actual: parseFloat(document.getElementById('inv-peso').value),
+                unidad: document.getElementById('inv-unidad').value,
+                ubicacion: document.getElementById('inv-ubicacion').value,
+                fecha_vencimiento: fechaVenc.toISOString().split('T')[0],
+                dias_vencimiento: diasVenc,
+                notas: document.getElementById('inv-notas').value,
+                origen: 'manual'
+            };
+            
+            const inventario = obtenerInventario();
+            inventario.push(item);
+            guardarDatos(DB.inventario, inventario);
+            
+            mostrarAlerta('success', '✅ Producto añadido al inventario manualmente');
+            limpiarFormularioInventario();
+            actualizarTablaInventario();
+            actualizarDashboard();
+            actualizarEstadisticasHeader();
+        }
+        
+        // =============================================
+        // LIMPIAR FORMULARIO INVENTARIO
+        // =============================================
+        
+        function limpiarFormularioInventario() {
+            document.getElementById('form-inventario').reset();
+            const hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('inv-fecha').value = hoy;
+            document.getElementById('inv-tipo-producto').innerHTML = '<option value="">Primero selecciona categoría...</option>';
+        }
+        
+        // =============================================
+        // ACTUALIZAR TABLA INVENTARIO
+        // =============================================
+        
+        function actualizarTablaInventario() {
+            let inventario = obtenerInventario();
+            const tbody = document.getElementById('tbody-inventario');
+            
+            // Aplicar filtros
+            const filtroCategoria = document.getElementById('filtro-categoria')?.value || 'todos';
+            const filtroEstado = document.getElementById('filtro-estado')?.value || 'todos';
+            const filtroOrden = document.getElementById('filtro-orden')?.value || 'fecha_desc';
+            
+            if (filtroCategoria !== 'todos') {
+                inventario = inventario.filter(i => i.categoria === filtroCategoria);
+            }
+            
+            if (filtroEstado !== 'todos') {
+                inventario = inventario.filter(i => {
+                    const diasRestantes = calcularDiasRestantes(i);
+                    if (filtroEstado === 'vigente') return diasRestantes > 7;
+                    if (filtroEstado === 'proximo') return diasRestantes <= 7 && diasRestantes >= 0;
+                    if (filtroEstado === 'vencido') return diasRestantes < 0;
+                    return true;
+                });
+            }
+            
+            // Ordenar
+            inventario.sort((a, b) => {
+                if (filtroOrden === 'fecha_desc') return b.fecha_elaboracion.localeCompare(a.fecha_elaboracion);
+                if (filtroOrden === 'fecha_asc') return a.fecha_elaboracion.localeCompare(b.fecha_elaboracion);
+                if (filtroOrden === 'vencimiento_asc') return a.fecha_vencimiento.localeCompare(b.fecha_vencimiento);
+                if (filtroOrden === 'peso_desc') return b.peso_actual - a.peso_actual;
+                if (filtroOrden === 'tipo') return a.tipo.localeCompare(b.tipo);
+                return 0;
+            });
+            
+            // Actualizar contador
+            if (document.getElementById('inv-items-mostrados')) {
+                document.getElementById('inv-items-mostrados').textContent = inventario.length;
+            }
+            
+            // Actualizar métricas
+            const totalItems = obtenerInventario().length;
+            const pesoTotal = obtenerInventario().reduce((sum, i) => sum + i.peso_actual, 0);
+            const proximosVencer = obtenerInventario().filter(i => {
+                const dias = calcularDiasRestantes(i);
+                return dias <= 7 && dias >= 0;
+            }).length;
+            const quesosCurando = obtenerInventario().filter(i => 
+                i.categoria === 'quesos_curados' || i.categoria === 'quesos_enmohecidos'
+            ).length;
+            
+            if (document.getElementById('inv-total-items')) {
+                document.getElementById('inv-total-items').textContent = totalItems;
+            }
+            if (document.getElementById('inv-peso-total')) {
+                document.getElementById('inv-peso-total').textContent = pesoTotal.toFixed(2);
+            }
+            if (document.getElementById('inv-proximos-vencer')) {
+                document.getElementById('inv-proximos-vencer').textContent = proximosVencer;
+            }
+            if (document.getElementById('inv-quesos-curando')) {
+                document.getElementById('inv-quesos-curando').textContent = quesosCurando;
+            }
+            
+            if (inventario.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:40px; color:#999;">No hay items que coincidan con los filtros</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = inventario.map(item => {
+                const diasRestantes = calcularDiasRestantes(item);
+                let estadoBadge, estadoTexto, estadoColor;
+                
+                if (diasRestantes < 0) {
+                    estadoBadge = '❌';
+                    estadoTexto = 'VENCIDO';
+                    estadoColor = '#dc3545';
+                } else if (diasRestantes <= 7) {
+                    estadoBadge = '⚠️';
+                    estadoTexto = `${diasRestantes} días`;
+                    estadoColor = '#ffc107';
+                } else if (diasRestantes <= 30) {
+                    estadoBadge = '🟡';
+                    estadoTexto = `${diasRestantes} días`;
+                    estadoColor = '#17a2b8';
+                } else {
+                    estadoBadge = '✅';
+                    estadoTexto = `${diasRestantes} días`;
+                    estadoColor = '#28a745';
+                }
+                
+                return `
+                    <tr style="border-left: 4px solid ${estadoColor};">
+                        <td><strong>${item.item_id}</strong></td>
+                        <td><span style="background:#667eea; color:white; padding:3px 8px; border-radius:4px; font-size:11px;">${item.npe}</span></td>
+                        <td>${item.tipo}</td>
+                        <td>${item.fecha_elaboracion}</td>
+                        <td><strong>${item.peso_actual.toFixed(2)}</strong> ${item.unidad}</td>
+                        <td>${item.ubicacion}</td>
+                        <td>${item.fecha_vencimiento}</td>
+                        <td style="color: ${estadoColor}; font-weight: bold;">${estadoBadge} ${estadoTexto}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" onclick="eliminarInventario(${item.id})" title="Eliminar">
+                                🗑️
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="consumirInventario(${item.id})" title="Marcar como consumido">
+                                ✔️
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            // Actualizar gráfico de composición
+            crearGraficoComposicionInventario();
+        }
+        
+        // =============================================
+        // CALCULAR DÍAS RESTANTES
+        // =============================================
+        
+        function calcularDiasRestantes(item) {
+            const hoy = new Date();
+            const venc = new Date(item.fecha_vencimiento);
+            return Math.ceil((venc - hoy) / (1000 * 60 * 60 * 24));
+        }
+        
+        // =============================================
+        // ELIMINAR INVENTARIO
+        // =============================================
+        
+        function eliminarInventario(id) {
+            if (!confirm('¿Eliminar este item?')) return;
+            
+            let inventario = obtenerInventario();
+            inventario = inventario.filter(i => i.id !== id);
+            guardarDatos(DB.inventario, inventario);
+            
+            actualizarTablaInventario();
+            actualizarDashboard();
+        }
+        
+        // =============================================
+        // CONSUMIR INVENTARIO
+        // =============================================
+        
+        function consumirInventario(id) {
+            const inventario = obtenerInventario();
+            const index = inventario.findIndex(i => i.id === id);
+            
+            if (index === -1) return;
+            
+            const item = inventario[index];
+            const cantidadConsumida = prompt(`¿Cuántos ${item.unidad} de "${item.tipo}" se consumieron?`, item.peso_actual);
+            
+            if (cantidadConsumida === null) return;
+            
+            const cantidad = parseFloat(cantidadConsumida);
+            
+            if (isNaN(cantidad) || cantidad <= 0) {
+                mostrarAlerta('danger', '❌ Cantidad inválida');
+                return;
+            }
+            
+            if (cantidad >= item.peso_actual) {
+                // Consumo total: eliminar
+                inventario.splice(index, 1);
+                mostrarAlerta('success', `✅ "${item.tipo}" consumido completamente y eliminado del inventario`);
+            } else {
+                // Consumo parcial: reducir
+                item.peso_actual -= cantidad;
+                mostrarAlerta('success', `✅ ${cantidad} ${item.unidad} consumidos. Quedan ${item.peso_actual.toFixed(2)} ${item.unidad}`);
+            }
+            
+            guardarDatos(DB.inventario, inventario);
+            actualizarTablaInventario();
+            actualizarDashboard();
+        }
+        
+        // =============================================
+        // GRÁFICO: Composición del Inventario
+        // =============================================
+        
+        function crearGraficoComposicionInventario() {
+            const ctx = document.getElementById('chart-inventario-composicion');
+            if (!ctx) return;
+            
+            if (window.chartInventarioComp) {
+                window.chartInventarioComp.destroy();
+            }
+            
+            const inventario = obtenerInventario();
+            const composicion = {};
+            
+            inventario.forEach(item => {
+                const cat = item.categoria || 'sin_categoria';
+                if (!composicion[cat]) {
+                    composicion[cat] = 0;
+                }
+                composicion[cat] += item.peso_actual;
+            });
+            
+            const labels = Object.keys(composicion).map(cat => NPE_LABELS[cat] || cat);
+            const data = Object.values(composicion);
+            
+            window.chartInventarioComp = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: [
+                            '#667eea',
+                            '#ffc107',
+                            '#28a745',
+                            '#dc3545',
+                            '#6c757d',
+                            '#764ba2'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Distribución de Inventario por NPE (kg/L)'
+                        }
+                    }
+                }
+            });
+        }
+        // =============================================
+        // SIMULADOR
+        // =============================================
+        
+        let simulacionActual = null;
+        
+        function ejecutarSimulacion() {
+            const config = {
+                numAnimales: parseFloat(document.getElementById('sim-animales').value),
+                produccionAnimal: parseFloat(document.getElementById('sim-produccion').value),
+                estacion: document.getElementById('sim-estacion').value,
+                diasSimular: parseInt(document.getElementById('sim-dias').value),
+                pctQueso: parseFloat(document.getElementById('sim-pct-queso').value),
+                pctConsumo: parseFloat(document.getElementById('sim-pct-consumo').value),
+                pctTrueque: parseFloat(document.getElementById('sim-pct-trueque').value),
+                numPersonas: parseInt(document.getElementById('sim-personas').value),
+                consumoPersona: parseFloat(document.getElementById('sim-consumo-persona').value),
+                rendimientoQueso: parseFloat(document.getElementById('sim-rendimiento').value)
+            };
+            
+            const sumaPct = config.pctQueso + config.pctConsumo + config.pctTrueque;
+            if (Math.abs(sumaPct - 100) > 0.1) {
+                mostrarAlerta('danger', `⚠️ Los porcentajes deben sumar 100%. Actual: ${sumaPct}%`);
+                return;
+            }
+            
+            const modEstacional = MODIFICADORES_ESTACIONALES[config.estacion];
+            const produccionTotal = config.numAnimales * config.produccionAnimal * config.diasSimular * modEstacional;
+            
+            const litrosQueso = produccionTotal * (config.pctQueso / 100);
+            const kgQuesoProducido = litrosQueso * config.rendimientoQueso;
+            const kgConsumoNecesario = config.numPersonas * config.consumoPersona * config.diasSimular;
+            
+            const balance = kgQuesoProducido - kgConsumoNecesario;
+            const diasAutonomia = config.consumoPersona > 0 ? 
+                kgQuesoProducido / (config.numPersonas * config.consumoPersona) : 0;
+            
+            simulacionActual = {
+                config: config,
+                fecha: new Date().toISOString(),
+                produccionTotal: produccionTotal,
+                kgQuesoProducido: kgQuesoProducido,
+                kgConsumoNecesario: kgConsumoNecesario,
+                balance: balance,
+                diasAutonomia: diasAutonomia,
+                suficiente: balance >= 0,
+                produccionDiaria: config.numAnimales * config.produccionAnimal * modEstacional
+            };
+            
+            guardarDatos(DB.simulacion, simulacionActual);
+            mostrarResultadosSimulacion();
+        }
+        
+        function mostrarResultadosSimulacion() {
+            const sim = simulacionActual;
+            
+            document.getElementById('simulacion-resultados').style.display = 'block';
+            
+            const alertaHTML = sim.suficiente ?
+                `<div class="alert alert-success">✅ <strong>SUFICIENTE</strong> - Excedente de ${sim.balance.toFixed(2)} kg</div>` :
+                `<div class="alert alert-danger">❌ <strong>DÉFICIT</strong> - Faltan ${Math.abs(sim.balance).toFixed(2)} kg</div>`;
+            
+            document.getElementById('sim-alertas').innerHTML = alertaHTML;
+            
+            document.getElementById('sim-result-produccion').textContent = sim.produccionTotal.toFixed(1);
+            document.getElementById('sim-result-queso').textContent = sim.kgQuesoProducido.toFixed(2);
+            document.getElementById('sim-result-autonomia').textContent = sim.diasAutonomia.toFixed(0);
+            document.getElementById('sim-result-balance').textContent = sim.balance.toFixed(2);
+            
+            crearGraficoSimulacion();
+            actualizarDashboard();
+        }
+        
+        function crearGraficoSimulacion() {
+            const ctx = document.getElementById('chart-simulacion');
+            if (!ctx) return;
+            
+            if (window.chartSimulacion) {
+                window.chartSimulacion.destroy();
+            }
+            
+            const sim = simulacionActual;
+            
+            window.chartSimulacion = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Queso Producido', 'Consumo Necesario'],
+                    datasets: [{
+                        label: 'Kilogramos',
+                        data: [sim.kgQuesoProducido, sim.kgConsumoNecesario],
+                        backgroundColor: [
+                            sim.suficiente ? 'rgba(40, 167, 69, 0.8)' : 'rgba(220, 53, 69, 0.8)',
+                            'rgba(102, 126, 234, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+        // =============================================
+        // HISTORIAL
+        // =============================================
+        
+        function actualizarHistorial() {
+            const registros = obtenerRegistros();
+            const tbody = document.getElementById('tbody-historial');
+            
+            if (registros.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Sin registros</td></tr>';
+                return;
+            }
+            
+            const sorted = registros.sort((a, b) => b.fecha.localeCompare(a.fecha));
+            
+            tbody.innerHTML = sorted.map(reg => {
+                const numProductos = reg.analisis_transformacion?.num_productos || 0;
+                
+                return `
+                    <tr>
+                        <td>${reg.fecha}</td>
+                        <td>${reg.animal_id}</td>
+                        <td>${reg.ordeño_mañana.litros.toFixed(1)}</td>
+                        <td>${reg.ordeño_tarde.litros.toFixed(1)}</td>
+                        <td><strong>${reg.total_litros.toFixed(1)}</strong></td>
+                        <td><span style="background:#667eea; color:white; padding:4px 8px; border-radius:4px;">${numProductos} productos</span></td>
+                        <td>${reg.temperatura || '-'}</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" onclick="eliminarRegistro(${reg.id})">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+        
+        function eliminarRegistro(id) {
+            if (!confirm('¿Eliminar este registro?')) return;
+            
+            let registros = obtenerRegistros();
+            registros = registros.filter(r => r.id !== id);
+            guardarDatos(DB.registros, registros);
+            
+            actualizarHistorial();
+            actualizarDashboard();
+            actualizarEstadisticasHeader();
+        }
+        // =============================================
+        // PLANTILLAS IMPRIMIBLES
+        // =============================================
+        
+        const PLANTILLAS_CONFIG = {
+            'registro-diario': {
+                titulo: 'Registro Diario de Producción Láctea',
+                tipo: 'formulario'
+            },
+            'registro-semanal': {
+                titulo: 'Registro Semanal Consolidado',
+                tipo: 'tabla'
+            },
+            'inventario': {
+                titulo: 'Hoja de Inventario',
+                tipo: 'tabla'
+            },
+            'simulacion-manual': {
+                titulo: 'Hoja de Cálculo Manual - Simulador',
+                tipo: 'calculadora'
+            },
+            'comparativa-manual': {
+                titulo: 'Tabla Comparativa Real vs Proyectado',
+                tipo: 'tabla'
+            }
+        };
+        
+        function actualizarVistaPrevia() {
+            const tipo = document.getElementById('tipo-plantilla')?.value;
+            if (!tipo) return;
+            
+            const config = PLANTILLAS_CONFIG[tipo];
+            const vistaPrevia = document.getElementById('vista-previa-plantilla');
+            
+            if (!vistaPrevia) return;
+            
+            let html = '';
+            
+            if (tipo === 'registro-diario') {
+                html = generarFormularioRegistroDiario(1);
+            } else if (tipo === 'registro-semanal') {
+                html = generarTablaRegistroSemanal();
+            } else if (tipo === 'inventario') {
+                html = generarTablaInventario();
+            } else if (tipo === 'simulacion-manual') {
+                html = generarCalculadoraManual();
+            } else if (tipo === 'comparativa-manual') {
+                html = generarTablaComparativa();
+            }
+            
+            vistaPrevia.innerHTML = html;
+        }
+        
+        function generarFormularioRegistroDiario(numPagina) {
+            return `
+                <div style="border: 2px solid #000; padding: 15px; font-family: Arial;">
+                    <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 15px;">
+                        <h3 style="margin: 0;">📝 Registro Diario de Producción</h3>
+                        <span style="font-weight: bold;">Hoja ${numPagina}</span>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <div>
+                            <strong>Fecha:</strong> ___/___/____
+                        </div>
+                        <div>
+                            <strong>Animal ID:</strong> __________
+                        </div>
+                        <div>
+                            <strong>Temperatura:</strong> ____°C
+                        </div>
+                        <div>
+                            <strong>Clima:</strong> ☐ Sol ☐ Nublado ☐ Lluvia
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f0f0f0; padding: 8px; margin: 10px 0; font-weight: bold;">
+                        🌅 ORDEÑO MAÑANA
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <div><strong>Hora:</strong> _____</div>
+                        <div><strong>Litros:</strong> _______</div>
+                        <div><strong>Calidad:</strong> ☐ Excelente ☐ Buena ☐ Regular</div>
+                    </div>
+                    
+                    <div style="background: #f0f0f0; padding: 8px; margin: 10px 0; font-weight: bold;">
+                        🌆 ORDEÑO TARDE
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                        <div><strong>Hora:</strong> _____</div>
+                        <div><strong>Litros:</strong> _______</div>
+                        <div><strong>Calidad:</strong> ☐ Excelente ☐ Buena ☐ Regular</div>
+                    </div>
+                    
+                    <div style="background: #f0f0f0; padding: 8px; margin: 10px 0; font-weight: bold;">
+                        🏭 PRODUCTOS ELABORADOS (NPEs 6.7.1 - 6.7.6)
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 15px; font-size: 12px;">
+                        <div><strong>Yogur:</strong> ____L</div>
+                        <div><strong>Kéfir:</strong> ____L</div>
+                        <div><strong>Mantequilla:</strong> ____kg</div>
+                        <div><strong>Ghee:</strong> ____kg</div>
+                        <div><strong>Q.Fresco:</strong> ____kg</div>
+                        <div><strong>Ricotta:</strong> ____kg</div>
+                        <div><strong>Q.Curado:</strong> ____kg</div>
+                        <div><strong>Suero:</strong> ____L</div>
+                        <div><strong>Otros:</strong> ____</div>
+                    </div>
+                    
+                    <div style="margin-top: 20px;">
+                        <strong>Observaciones:</strong>
+                        <div style="border: 1px solid #ccc; min-height: 60px; padding: 5px;"></div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding-top: 10px; border-top: 1px solid #ccc; font-size: 12px;">
+                        <strong>Responsable:</strong> _________________ &nbsp;&nbsp; <strong>Firma:</strong> _________________
+                    </div>
+                </div>
+            `;
+        }
+        
+        function generarTablaRegistroSemanal() {
+            return `
+                <h3 style="text-align: center;">📅 Registro Semanal de Producción</h3>
+                <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+                    <thead>
+                        <tr style="background: #667eea; color: white;">
+                            <th style="border: 1px solid #000; padding: 8px;">Día</th>
+                            <th style="border: 1px solid #000; padding: 8px;">Fecha</th>
+                            <th style="border: 1px solid #000; padding: 8px;">Mañana (L)</th>
+                            <th style="border: 1px solid #000; padding: 8px;">Tarde (L)</th>
+                            <th style="border: 1px solid #000; padding: 8px;">Total (L)</th>
+                            <th style="border: 1px solid #000; padding: 8px;">Productos</th>
+                            <th style="border: 1px solid #000; padding: 8px;">Observaciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'].map(dia => `
+                            <tr>
+                                <td style="border: 1px solid #ccc; padding: 8px;">${dia}</td>
+                                <td style="border: 1px solid #ccc; padding: 8px;"></td>
+                                <td style="border: 1px solid #ccc; padding: 8px;"></td>
+                                <td style="border: 1px solid #ccc; padding: 8px;"></td>
+                                <td style="border: 1px solid #ccc; padding: 8px;"></td>
+                                <td style="border: 1px solid #ccc; padding: 8px;"></td>
+                                <td style="border: 1px solid #ccc; padding: 8px;"></td>
+                            </tr>
+                        `).join('')}
+                        <tr style="background: #f0f0f0; font-weight: bold;">
+                            <td colspan="2" style="border: 1px solid #000; padding: 8px;">TOTALES:</td>
+                            <td style="border: 1px solid #000; padding: 8px;"></td>
+                            <td style="border: 1px solid #000; padding: 8px;"></td>
+                            <td style="border: 1px solid #000; padding: 8px;"></td>
+                            <td style="border: 1px solid #000; padding: 8px;"></td>
+                            <td style="border: 1px solid #000; padding: 8px;"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            `;
+        }
+        
+        function generarTablaInventario() {
+            let filas = '';
+            for (let i = 0; i < 20; i++) {
+                filas += `
+                    <tr>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                    </tr>
+                `;
+            }
+            
+            return `
+                <h3 style="text-align: center;">📦 Hoja de Inventario de Productos Lácteos</h3>
+                <p style="text-align: center; font-size: 12px;">NPEs 6.7.1 - 6.7.6</p>
+                <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
+                    <thead>
+                        <tr style="background: #667eea; color: white;">
+                            <th style="border: 1px solid #000; padding: 6px;">ID Lote</th>
+                            <th style="border: 1px solid #000; padding: 6px;">NPE</th>
+                            <th style="border: 1px solid #000; padding: 6px;">Producto</th>
+                            <th style="border: 1px solid #000; padding: 6px;">Fecha Elab.</th>
+                            <th style="border: 1px solid #000; padding: 6px;">Peso/Vol.</th>
+                            <th style="border: 1px solid #000; padding: 6px;">Ubicación</th>
+                            <th style="border: 1px solid #000; padding: 6px;">Vencimiento</th>
+                        </tr>
+                    </thead>
+                    <tbody>${filas}</tbody>
+                </table>
+            `;
+        }
+        function generarCalculadoraManual() {
+            return `
+                <div style="border: 2px solid #000; padding: 20px;">
+                    <h2 style="text-align: center;">🧮 Hoja de Cálculo Manual - Simulador</h2>
+                    <p style="background: #fff3cd; padding: 10px; border-left: 4px solid #ffc107;">
+                        <strong>📝 Instrucciones:</strong> Completa los valores en orden. Usa calculadora para las fórmulas.
+                    </p>
+                    
+                    <div style="margin: 20px 0; border: 1px solid #ccc; padding: 15px; background: #f0f8ff;">
+                        <h3>PARÁMETROS DE ENTRADA</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 8px; width: 60%; border: 1px solid #ccc;">Número de animales</td>
+                                <td style="padding: 8px; width: 10%; background: #e0e0e0; border: 1px solid #ccc;">A</td>
+                                <td style="padding: 8px; background: #ffffcc; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ccc;">Producción por animal (L/día)</td>
+                                <td style="padding: 8px; background: #e0e0e0; border: 1px solid #ccc;">B</td>
+                                <td style="padding: 8px; background: #ffffcc; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ccc;">Días a simular</td>
+                                <td style="padding: 8px; background: #e0e0e0; border: 1px solid #ccc;">C</td>
+                                <td style="padding: 8px; background: #ffffcc; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ccc;">Factor estacional (0.6-1.1)</td>
+                                <td style="padding: 8px; background: #e0e0e0; border: 1px solid #ccc;">D</td>
+                                <td style="padding: 8px; background: #ffffcc; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ccc;">% para queso curado</td>
+                                <td style="padding: 8px; background: #e0e0e0; border: 1px solid #ccc;">E</td>
+                                <td style="padding: 8px; background: #ffffcc; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ccc;">Rendimiento queso (kg/L)</td>
+                                <td style="padding: 8px; background: #e0e0e0; border: 1px solid #ccc;">F</td>
+                                <td style="padding: 8px; background: #ffffcc; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ccc;">Consumo familiar (kg/día)</td>
+                                <td style="padding: 8px; background: #e0e0e0; border: 1px solid #ccc;">G</td>
+                                <td style="padding: 8px; background: #ffffcc; border: 1px solid #ccc;"></td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div style="margin: 20px 0; border: 1px solid #ccc; padding: 15px;">
+                        <h3>CÁLCULOS (Completa con calculadora)</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 8px; width: 50%; border: 1px solid #ccc;"><strong>Producción total leche</strong></td>
+                                <td style="padding: 8px; width: 25%; background: #f0f0f0; border: 1px solid #ccc;">A × B × C × D</td>
+                                <td style="padding: 8px; background: #d4edda; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ccc;"><strong>Litros para queso</strong></td>
+                                <td style="padding: 8px; background: #f0f0f0; border: 1px solid #ccc;">H × (E ÷ 100)</td>
+                                <td style="padding: 8px; background: #d4edda; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ccc;"><strong>Kg queso producido</strong></td>
+                                <td style="padding: 8px; background: #f0f0f0; border: 1px solid #ccc;">I × F</td>
+                                <td style="padding: 8px; background: #d4edda; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px; border: 1px solid #ccc;"><strong>Kg consumo necesario</strong></td>
+                                <td style="padding: 8px; background: #f0f0f0; border: 1px solid #ccc;">G × C</td>
+                                <td style="padding: 8px; background: #d4edda; border: 1px solid #ccc;"></td>
+                            </tr>
+                            <tr style="background: #ffffcc;">
+                                <td style="padding: 8px; border: 1px solid #000;"><strong>BALANCE FINAL</strong></td>
+                                <td style="padding: 8px; border: 1px solid #000;">J - K</td>
+                                <td style="padding: 8px; border: 1px solid #000;"></td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    <div style="padding: 10px; background: #fff3cd; border-left: 4px solid #ffc107;">
+                        <strong>📊 INTERPRETACIÓN:</strong><br>
+                        • Si L > 0 → SUFICIENTE ✅<br>
+                        • Si L < 0 → DÉFICIT ❌
+                    </div>
+                    
+                    <div style="margin-top: 20px; border-top: 2px solid #000; padding-top: 10px;">
+                        <h4>Rendimientos Teóricos por NPE:</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 11px;">
+                            <div><strong>NPE-6.7.1 Yogur:</strong> 1.03 L/L leche</div>
+                            <div><strong>NPE-6.7.2 Mantequilla:</strong> 0.04 kg/L leche</div>
+                            <div><strong>NPE-6.7.3 Q.Fresco:</strong> 0.15 kg/L leche</div>
+                            <div><strong>NPE-6.7.4 Q.Curado:</strong> 0.08-0.12 kg/L leche</div>
+                            <div><strong>NPE-6.7.2 Ghee:</strong> 0.035 kg/L leche</div>
+                            <div><strong>NPE-6.7.6 Q.Enmohecido:</strong> 0.09-0.11 kg/L leche</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function generarTablaComparativa() {
+            let filas = '';
+            for (let i = 0; i < 30; i++) {
+                filas += `
+                    <tr>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                        <td style="border: 1px solid #ccc; padding: 6px;"></td>
+                    </tr>
+                `;
+            }
+            
+            return `
+                <h3 style="text-align: center;">📊 Comparativa Real vs Proyectado</h3>
+                <table style="width: 100%; border-collapse: collapse; font-size: 11px;">
+                    <thead>
+                        <tr style="background: #667eea; color: white;">
+                            <th style="border: 1px solid #000; padding: 6px;">Fecha</th>
+                            <th style="border: 1px solid #000; padding: 6px;">Real (L)</th>
+                            <th style="border: 1px solid #000; padding: 6px;">Proyectado (L)</th>
+                            <th style="border: 1px solid #000; padding: 6px;">Diferencia</th>
+                            <th style="border: 1px solid #000; padding: 6px;">% Desviación</th>
+                        </tr>
+                    </thead>
+                    <tbody>${filas}</tbody>
+                </table>
+            `;
+        }
+        
+        // =============================================
+        // FUNCIONES DE IMPRESIÓN Y DESCARGA
+        // =============================================
+        
+        function imprimirPlantilla() {
+            const tipo = document.getElementById('tipo-plantilla')?.value;
+            const cantidad = parseInt(document.getElementById('cantidad-copias')?.value) || 1;
+            
+            if (!tipo) {
+                mostrarAlerta('warning', '⚠️ Selecciona un tipo de plantilla');
+                return;
+            }
+            
+            let htmlCompleto = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Plantilla - ${PLANTILLAS_CONFIG[tipo].titulo}</title>
+                    <style>
+                        @page { size: A4; margin: 15mm; }
+                        body { font-family: Arial, sans-serif; font-size: 12pt; }
+                        .plantilla { page-break-after: always; }
+                        .plantilla:last-child { page-break-after: auto; }
+                    </style>
+                </head>
+                <body>
+            `;
+            
+            for (let i = 1; i <= cantidad; i++) {
+                htmlCompleto += '<div class="plantilla">';
+                
+                if (tipo === 'registro-diario') {
+                    htmlCompleto += generarFormularioRegistroDiario(i);
+                } else if (tipo === 'registro-semanal') {
+                    htmlCompleto += generarTablaRegistroSemanal();
+                } else if (tipo === 'inventario') {
+                    htmlCompleto += generarTablaInventario();
+                } else if (tipo === 'simulacion-manual') {
+                    htmlCompleto += generarCalculadoraManual();
+                } else if (tipo === 'comparativa-manual') {
+                    htmlCompleto += generarTablaComparativa();
+                }
+                
+                htmlCompleto += '</div>';
+            }
+            
+            htmlCompleto += '</body></html>';
+            
+            const ventana = window.open('', '_blank');
+            ventana.document.write(htmlCompleto);
+            ventana.document.close();
+            
+            setTimeout(() => {
+                ventana.print();
+            }, 500);
+        }
+        
+        function descargarPlantillaCSV() {
+            const tipo = document.getElementById('tipo-plantilla')?.value;
+            const cantidad = parseInt(document.getElementById('cantidad-copias')?.value) || 1;
+            
+            if (!tipo) {
+                mostrarAlerta('warning', '⚠️ Selecciona un tipo de plantilla');
+                return;
+            }
+            
+            let csv = '';
+            
+            if (tipo === 'registro-diario') {
+                csv = 'Fecha,Animal_ID,Clima,Hora_Mañana,Litros_Mañana,Hora_Tarde,Litros_Tarde,Total_Dia,Yogur,Mantequilla,Queso,Observaciones\n';
+                for (let i = 0; i < cantidad; i++) {
+                    csv += ',,,,,,,,,,,\n';
+                }
+            } else if (tipo === 'simulacion-manual') {
+                csv = 'SIMULADOR MANUAL - NPEs 6.7.1 a 6.7.6\n\n';
+                csv += 'PARÁMETROS,VALOR\n';
+                csv += 'Número de animales,\n';
+                csv += 'Producción L/día,\n';
+                csv += 'Días a simular,\n';
+                csv += 'Factor estacional,\n';
+                csv += '% queso curado,\n';
+                csv += 'Rendimiento kg/L,\n';
+                csv += 'Consumo kg/día,\n';
+                csv += '\nRESULTADOS,FÓRMULA (Excel)\n';
+                csv += 'Producción total,=B2*B3*B4*B5\n';
+                csv += 'Kg queso,=(B2*B3*B4*B5)*(B6/100)*B7\n';
+                csv += 'Kg consumo,=B8*B4\n';
+                csv += 'BALANCE,=B11-B12\n';
+            } else if (tipo === 'inventario') {
+                csv = 'ID_Lote,NPE,Producto,Fecha_Elab,Peso_Vol,Unidad,Ubicacion,Vencimiento,Estado\n';
+                for (let i = 0; i < cantidad; i++) {
+                    csv += ',,,,,,,,\n';
+                }
+            }
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `plantilla_${tipo}_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            
+            mostrarAlerta('success', '✅ Plantilla CSV descargada');
+        }
+        
+        function descargarPlantillaTXT() {
+            const tipo = document.getElementById('tipo-plantilla')?.value;
+            const cantidad = parseInt(document.getElementById('cantidad-copias')?.value) || 1;
+            
+            if (!tipo) {
+                mostrarAlerta('warning', '⚠️ Selecciona un tipo de plantilla');
+                return;
+            }
+            
+            let txt = '═'.repeat(70) + '\n';
+            txt += PLANTILLAS_CONFIG[tipo].titulo.toUpperCase() + '\n';
+            txt += 'Sistema Lácteo Integral v5.0 - NPEs 6.7.1 a 6.7.6\n';
+            txt += '═'.repeat(70) + '\n\n';
+            
+            for (let i = 1; i <= cantidad; i++) {
+                txt += `\n${'─'.repeat(70)}\n`;
+                txt += `HOJA ${i} de ${cantidad}\n`;
+                txt += '─'.repeat(70) + '\n\n';
+                
+                if (tipo === 'registro-diario') {
+                    txt += 'Fecha: ___/___/____     Animal ID: _______\n';
+                    txt += 'Clima: [ ] Sol  [ ] Nublado  [ ] Lluvia\n\n';
+                    txt += '┌─ ORDEÑO MAÑANA ─────────────────────────┐\n';
+                    txt += '│ Hora: _____     Litros: _______         │\n';
+                    txt += '│ Calidad: [ ] Excelente [ ] Buena        │\n';
+                    txt += '└─────────────────────────────────────────┘\n\n';
+                    txt += '┌─ ORDEÑO TARDE ──────────────────────────┐\n';
+                    txt += '│ Hora: _____     Litros: _______         │\n';
+                    txt += '│ Calidad: [ ] Excelente [ ] Buena        │\n';
+                    txt += '└─────────────────────────────────────────┘\n\n';
+                    txt += 'PRODUCTOS ELABORADOS (NPEs):\n';
+                    txt += '  Yogur (6.7.1): _____ L\n';
+                    txt += '  Mantequilla (6.7.2): _____ kg\n';
+                    txt += '  Queso Fresco (6.7.3): _____ kg\n';
+                    txt += '  Queso Curado (6.7.4): _____ kg\n';
+                    txt += '  Suero (6.7.5): _____ L\n\n';
+                    txt += 'TOTAL DÍA: _______ litros\n\n';
+                    txt += 'OBSERVACIONES:\n';
+                    txt += '_'.repeat(60) + '\n';
+                    txt += '_'.repeat(60) + '\n\n';
+                    txt += 'Responsable: ________________\n';
+                }
+            }
+            
+            const blob = new Blob([txt], { type: 'text/plain;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `plantilla_${tipo}_${new Date().toISOString().split('T')[0]}.txt`;
+            a.click();
+            
+            mostrarAlerta('success', '✅ Plantilla TXT descargada');
+        }
+        // =============================================
+        // EXPORTAR/IMPORTAR
+        // =============================================
+        
+        function exportarJSON() {
+            const data = {
+                version: '5.0',
+                fecha_exportacion: new Date().toISOString(),
+                registros: obtenerRegistros(),
+                inventario: obtenerInventario(),
+                simulacion: obtenerSimulacion(),
+                estadisticas: {
+                    total_registros: obtenerRegistros().length,
+                    total_productos_inventario: obtenerInventario().length,
+                    total_litros_producidos: obtenerRegistros().reduce((sum, r) => sum + r.total_litros, 0)
+                }
+            };
+            
+            const json = JSON.stringify(data, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `lacteos_completo_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            
+            mostrarAlerta('success', '✅ Datos exportados correctamente');
+        }
+        
+        function exportarCSVProduccion() {
+            const registros = obtenerRegistros();
+            
+            if (registros.length === 0) {
+                mostrarAlerta('warning', '⚠️ No hay registros para exportar');
+                return;
+            }
+            
+            let csv = 'Fecha,Animal,Mañana_L,Tarde_L,Total_L,Temperatura,Clima,Num_Productos,Leche_Transformada,Eficiencia,Notas\n';
+            
+            registros.forEach(r => {
+                const numProductos = r.analisis_transformacion?.num_productos || 0;
+                const lecheTransformada = r.analisis_transformacion?.leche_usada || 0;
+                const eficiencia = r.analisis_transformacion?.eficiencia_media || 0;
+                
+                csv += `${r.fecha},${r.animal_id},${r.ordeño_mañana.litros},${r.ordeño_tarde.litros},${r.total_litros},${r.temperatura||''},${r.clima},${numProductos},${lecheTransformada.toFixed(2)},${eficiencia.toFixed(1)},"${r.notas}"\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `produccion_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            
+            mostrarAlerta('success', '✅ CSV exportado');
+        }
+        
+        function importarJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    // Validar que sea un archivo del sistema
+                    if (!data.version) {
+                        mostrarAlerta('danger', '❌ Archivo no válido: formato desconocido');
+                        return;
+                    }
+                    
+                    if (data.registros) guardarDatos(DB.registros, data.registros);
+                    if (data.inventario) guardarDatos(DB.inventario, data.inventario);
+                    if (data.simulacion) guardarDatos(DB.simulacion, data.simulacion);
+                    
+                    mostrarAlerta('success', `✅ Datos importados correctamente (versión ${data.version})`);
+                    
+                    actualizarDashboard();
+                    actualizarHistorial();
+                    actualizarTablaInventario();
+                    actualizarEstadisticasHeader();
+                    
+                    event.target.value = '';
+                } catch (error) {
+                    mostrarAlerta('danger', '❌ Error al importar: archivo JSON inválido');
+                    console.error(error);
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        function borrarTodosDatos() {
+            if (!confirm('⚠️ ¿ELIMINAR TODOS LOS DATOS?\n\nEsta acción no se puede deshacer.')) return;
+            if (!confirm('¿Estás completamente seguro?\n\nSe eliminarán:\n- Todos los registros de producción\n- Todo el inventario\n- La simulación guardada')) return;
+            
+            localStorage.removeItem(DB.registros);
+            localStorage.removeItem(DB.inventario);
+            localStorage.removeItem(DB.simulacion);
+            
+            mostrarAlerta('success', '✅ Todos los datos eliminados');
+            
+            actualizarDashboard();
+            actualizarHistorial();
+            actualizarTablaInventario();
+            actualizarEstadisticasHeader();
+            
+            // Limpiar también los dashboards de productos
+            if (typeof actualizarDashboardProductos === 'function') {
+                actualizarDashboardProductos();
+            }
+        }
+        
+    </script>
+</body>
+</html>

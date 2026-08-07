@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CUIDADO SEGURO DE NIÑOS Y VULNERABLES</text>
+  <text x="40" y="74" class="subtit">NTA-14.16.8 · IMG-02 · 🔴 VITAL · Visible · Asignado · Suplente señalado · Herramientas lejos</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ ESCENA CAMPAMENTO ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#2C3338"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CAMPAMENTO FAMILIAR · CUIDADO ORGANIZADO</text>
+
+    <rect y="28" width="780" height="552" fill="#E8DCB0"/>
+    <!-- vegetación -->
+    <ellipse cx="100" cy="120" rx="40" ry="25" fill="#82E0AA" opacity="0.5"/>
+    <ellipse cx="680" cy="140" rx="50" ry="30" fill="#82E0AA" opacity="0.5"/>
+    <ellipse cx="100" cy="500" rx="45" ry="28" fill="#82E0AA" opacity="0.5"/>
+
+    <!-- ZONA REFUGIO FAMILIAR (centro) -->
+    <g transform="translate(390,250)">
+      <rect x="-100" y="-50" width="200" height="100" fill="#D5F0DE" opacity="0.3" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <!-- 2 refugios -->
+      <g transform="translate(-50,-10)">
+        <polygon points="-20,15 20,15 0,-10" fill="#8B6F47" stroke="#2C3338" stroke-width="1.5"/>
+        <polygon points="-20,15 20,15 18,25 -18,25" fill="#6B5638" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(20,-5)">
+        <polygon points="-20,15 20,15 0,-10" fill="#8B6F47" stroke="#2C3338" stroke-width="1.5"/>
+        <polygon points="-20,15 20,15 18,25 -18,25" fill="#6B5638" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+      <text x="0" y="-58" text-anchor="middle" class="lbl" fill="#1E8449">ZONA DE CUIDADO VISIBLE</text>
+    </g>
+
+    <!-- ====== TRÍOS VULNERABLE + CUIDADOR PRINCIPAL + SUPLENTE ====== -->
+    
+    <!-- TRÍO 1: NIÑO + adulto asignado -->
+    <g transform="translate(180,350)">
+      <!-- niño -->
+      <g transform="translate(0,0)">
+        <circle r="7" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -8 5 L -10 25 L 10 25 L 8 5 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1.5"/>
+        <ellipse cx="-5" cy="27" rx="7" ry="3" fill="#5C3317"/>
+        <ellipse cx="5" cy="27" rx="7" ry="3" fill="#5C3317"/>
+        <text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3338">NIÑO</text>
+      </g>
+      <!-- cuidador asignado (verde, cerca) -->
+      <g transform="translate(28,5)">
+        <circle r="8" fill="#F5DEB3" stroke="#1E8449" stroke-width="2"/>
+        <path d="M -9 6 L -11 28 L 11 28 L 9 6 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- estrella indicador asignado -->
+        <text x="0" y="-12" text-anchor="middle" font-size="14" fill="#1E8449">★</text>
+      </g>
+      <!-- línea de vínculo -->
+      <line x1="7" y1="10" x2="20" y2="11" stroke="#1E8449" stroke-width="2" stroke-dasharray="2,2"/>
+      <!-- suplente señalado (al lado, gris claro) -->
+      <g transform="translate(65,5)">
+        <circle r="7" fill="#F5DEB3" stroke="#5C6770" stroke-width="1.5"/>
+        <path d="M -8 5 L -10 25 L 10 25 L 8 5 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="10" font-weight="bold" fill="#5C6770">SUP</text>
+      </g>
+      <!-- línea suplente más discreta -->
+      <line x1="36" y1="14" x2="57" y2="14" stroke="#5C6770" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="22" y="55" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">cuidador + suplente</text>
+    </g>
+
+    <!-- TRÍO 2: ANCIANO -->
+    <g transform="translate(180,180)">
+      <g transform="translate(0,0)">
+        <circle r="8" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -10 -8 q 10 -2 20 0" fill="none" stroke="#FBF7EA" stroke-width="3"/>
+        <path d="M -9 6 L -11 26 L 11 26 L 9 6 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="8" y1="0" x2="14" y2="28" stroke="#5C3317" stroke-width="2.5"/>
+        <text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3338">ANCIANO</text>
+      </g>
+      <g transform="translate(30,5)">
+        <circle r="8" fill="#F5DEB3" stroke="#1E8449" stroke-width="2"/>
+        <path d="M -9 6 L -11 28 L 11 28 L 9 6 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.5"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="14" fill="#1E8449">★</text>
+      </g>
+      <line x1="8" y1="10" x2="22" y2="11" stroke="#1E8449" stroke-width="2" stroke-dasharray="2,2"/>
+      <g transform="translate(68,5)">
+        <circle r="7" fill="#F5DEB3" stroke="#5C6770" stroke-width="1.5"/>
+        <path d="M -8 5 L -10 25 L 10 25 L 8 5 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="10" font-weight="bold" fill="#5C6770">SUP</text>
+      </g>
+      <line x1="38" y1="14" x2="60" y2="14" stroke="#5C6770" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="25" y="55" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">asistido visible</text>
+    </g>
+
+    <!-- TRÍO 3: ENFERMO en zona limpia con privacidad -->
+    <g transform="translate(550,180)">
+      <!-- panel pequeño de privacidad -->
+      <rect x="-50" y="-35" width="100" height="80" fill="#FADBD8" opacity="0.5" stroke="#A569BD" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="0" y="-45" text-anchor="middle" font-size="9" font-weight="bold" fill="#7D3C98">ZONA LIMPIA · PRIVADA</text>
+      <!-- catre con enfermo -->
+      <rect x="-25" y="-5" width="50" height="20" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="0" cy="5" rx="20" ry="6" fill="#A9D8E8" opacity="0.7"/>
+      <text x="0" y="30" text-anchor="middle" font-size="9" font-weight="bold" fill="#A569BD">ENFERMO</text>
+      <!-- cuidador al lado -->
+      <g transform="translate(40,0)">
+        <circle r="7" fill="#F5DEB3" stroke="#1E8449" stroke-width="2"/>
+        <path d="M -8 5 L -10 25 L 10 25 L 8 5 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="12" fill="#1E8449">★</text>
+      </g>
+      <line x1="20" y1="0" x2="33" y2="3" stroke="#1E8449" stroke-width="2" stroke-dasharray="2,2"/>
+    </g>
+
+    <!-- TRÍO 4: BEBÉ con madre -->
+    <g transform="translate(550,360)">
+      <!-- madre con bebé -->
+      <circle r="9" fill="#F5DEB3" stroke="#1E8449" stroke-width="2"/>
+      <path d="M -11 6 L -13 30 L 13 30 L 11 6 Z" fill="#A569BD" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- bebé en brazos -->
+      <ellipse cx="0" cy="12" rx="6" ry="4" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+      <text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3338">BEBÉ + madre</text>
+      <text x="0" y="50" text-anchor="middle" font-size="14" fill="#1E8449">★</text>
+      <!-- suplente -->
+      <g transform="translate(35,5)">
+        <circle r="7" fill="#F5DEB3" stroke="#5C6770" stroke-width="1.5"/>
+        <path d="M -8 5 L -10 25 L 10 25 L 8 5 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="10" font-weight="bold" fill="#5C6770">SUP</text>
+      </g>
+      <line x1="15" y1="10" x2="27" y2="14" stroke="#5C6770" stroke-width="1" stroke-dasharray="3,2"/>
+    </g>
+
+    <!-- HERRAMIENTAS LEJOS (esquina) -->
+    <g transform="translate(700,470)">
+      <rect x="-50" y="-25" width="100" height="50" fill="#E5E8E8" stroke="#5C6770" stroke-width="2"/>
+      <text x="0" y="-32" text-anchor="middle" font-size="9" font-weight="bold" fill="#5C6770">HERRAMIENTAS</text>
+      <!-- machete -->
+      <line x1="-30" y1="-5" x2="-10" y2="-5" stroke="#7F8C8D" stroke-width="4"/>
+      <rect x="-35" y="-7" width="6" height="4" fill="#5C3317"/>
+      <!-- cuchillo -->
+      <line x1="0" y1="0" x2="20" y2="0" stroke="#7F8C8D" stroke-width="3"/>
+      <rect x="-3" y="-2" width="5" height="4" fill="#5C3317"/>
+      <!-- hacha -->
+      <line x1="10" y1="10" x2="25" y2="20" stroke="#5C3317" stroke-width="3"/>
+      <polygon points="25,18 32,15 32,25 25,22" fill="#7F8C8D" stroke="#2C3338"/>
+      <text x="0" y="40" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">LEJOS de niños</text>
+      <!-- línea distancia -->
+      <line x1="-60" y1="-10" x2="-100" y2="-50" stroke="#B83227" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="-85" y="-55" font-size="8" fill="#B83227" font-weight="bold">≥ 5 m</text>
+    </g>
+
+    <!-- leyenda inferior -->
+    <g transform="translate(20,540)">
+      <rect width="740" height="32" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+      <text x="370" y="15" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">★ = CUIDADOR ASIGNADO · SUP = SUPLENTE SEÑALADO · NADIE VULNERABLE SOLO ★</text>
+      <text x="370" y="27" text-anchor="middle" font-size="9" fill="#2C3338">Cada vulnerable tiene su par. Si el principal falla, el suplente toma el relevo sin discusión.</text>
+    </g>
+  </g>
+
+  <!-- ============ REGLAS (derecha) ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#1E8449"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">REGLAS DE CUIDADO</text>
+
+    <g transform="translate(15,55)">
+      <g>
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">NADIE SOLO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Vulnerable + cuidador</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">+ suplente, siempre</text>
+      </g>
+      <g transform="translate(0,55)">
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">CUIDADOR SEGURO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Adulto conocido</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">por la familia</text>
+      </g>
+      <g transform="translate(0,110)">
+        <circle cx="12" cy="12" r="12" fill="#A569BD"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">PRIVACIDAD</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Pantalla en higiene</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">lactancia, enfermo</text>
+      </g>
+      <g transform="translate(0,165)">
+        <circle cx="12" cy="12" r="12" fill="#3498DB"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">PEDIR AYUDA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Sin vergüenza</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">silbato si urge</text>
+      </g>
+      <g transform="translate(0,220)">
+        <circle cx="12" cy="12" r="12" fill="#B83227"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">HERRAMIENTAS LEJOS</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Filo · fuego · químico</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">a más de 5 m</text>
+      </g>
+      <g transform="translate(0,275)">
+        <circle cx="12" cy="12" r="12" fill="#5C6770"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">SIN AISLAMIENTO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Visible desde el grupo</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">aunque tenga privacidad</text>
+      </g>
+
+      <!-- símbolos clave -->
+      <g transform="translate(0,345)">
+        <rect x="-5" y="-12" width="200" height="100" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="95" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">SÍMBOLOS DEL SISTEMA</text>
+        <line x1="0" y1="15" x2="190" y2="15" stroke="#1E8449" stroke-width="0.5"/>
+        <text x="10" y="35" font-size="14" font-weight="bold" fill="#1E8449">★</text>
+        <text x="30" y="35" font-size="10" fill="#2C3338" font-weight="bold">cuidador asignado</text>
+        <text x="10" y="55" font-size="10" font-weight="bold" fill="#5C6770">SUP</text>
+        <text x="40" y="55" font-size="10" fill="#2C3338" font-weight="bold">suplente señalado</text>
+        <text x="10" y="75" font-size="14" font-weight="bold" fill="#1E8449">—</text>
+        <text x="25" y="75" font-size="10" fill="#2C3338" font-weight="bold">vínculo activo · línea</text>
+      </g>
+
+      <!-- doctrina -->
+      <g transform="translate(0,460)">
+        <rect x="-5" y="-12" width="200" height="75" fill="#FDF2E9" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="95" y="3" text-anchor="middle" font-size="10" font-weight="bold" fill="#B9770E">★ EL CUIDADO NO SE</text>
+        <text x="95" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="#B9770E">"DA POR HECHO"</text>
+        <text x="0" y="34" font-size="9" fill="#2C3338" font-style="italic">se asigna por nombre,</text>
+        <text x="0" y="46" font-size="9" fill="#2C3338" font-style="italic">se revisa por turno,</text>
+        <text x="0" y="58" font-size="9" fill="#2C3338" font-style="italic">se nombra al relevo.</text>
+      </g>
+    </g>
+  </g>
+</svg>

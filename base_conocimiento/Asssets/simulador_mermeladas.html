@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Elaboración de Mermeladas - NPE-6.2.6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .phase {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .phase.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .step-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group select,
+        .input-group input[type="number"],
+        .input-group input[type="range"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .input-group select:focus,
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 5px solid #0c5460;
+            color: #0c5460;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 5px solid #856404;
+            color: #856404;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 5px solid #155724;
+            color: #155724;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 5px solid #721c24;
+            color: #721c24;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .simulation-area {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pot {
+            width: 200px;
+            height: 150px;
+            background: #333;
+            border-radius: 0 0 50% 50%;
+            position: relative;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .pot-content {
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            background: #c41e3a;
+            border-radius: 0 0 40% 40%;
+            transition: height 0.5s, background 0.5s;
+        }
+
+        .bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: 0;
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: rise 2s infinite;
+        }
+
+        @keyframes rise {
+            0% { bottom: 0; opacity: 1; }
+            100% { bottom: 100%; opacity: 0; }
+        }
+
+        .temperature-display {
+            font-size: 3em;
+            font-weight: bold;
+            color: #c41e3a;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .checklist {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checklist-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .checklist-item.checked {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .summary-card h4 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .timer-display {
+            font-size: 4em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .jar-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .jar {
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(180deg, #fff 0%, #f0f0f0 100%);
+            border: 3px solid #999;
+            border-radius: 5px 5px 15px 15px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .jar-lid {
+            position: absolute;
+            top: -8px;
+            left: -5px;
+            right: -5px;
+            height: 15px;
+            background: #c41e3a;
+            border-radius: 3px;
+        }
+
+        .jar-content {
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            right: 5px;
+            height: 70%;
+            background: #c41e3a;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .nav-buttons button {
+            flex: 1;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍓 Simulador de Elaboración de Mermeladas 🫙</h1>
+            <p>Protocolo NPE-6.2.6 - Aprende haciendo virtualmente</p>
+        </div>
+
+        <div class="content">
+            <!-- Fase 0: Inicio -->
+            <div class="phase active" id="phase-0">
+                <div class="step-card">
+                    <h3>🎯 Bienvenido al Simulador Interactivo</h3>
+                    <p style="margin: 15px 0;">Este simulador te guiará paso a paso por el proceso completo de elaboración de mermeladas. Aprenderás a:</p>
+                    <ul style="margin: 15px 0 15px 30px; line-height: 1.8;">
+                        <li>Seleccionar ingredientes apropiados</li>
+                        <li>Calcular cantidades correctas</li>
+                        <li>Reconocer el punto de gelificación</li>
+                        <li>Envasar y procesar correctamente</li>
+                        <li>Resolver problemas comunes</li>
+                    </ul>
+                    
+                    <div class="alert alert-info">
+                        <span style="font-size: 1.5em;">💡</span>
+                        <span>Este simulador es educativo. Después de practicar aquí, consulta el protocolo completo antes de hacer mermelada real.</span>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <span style="font-size: 1.5em;">⚠️</span>
+                        <span><strong>IMPORTANTE:</strong> Este simulador NO reemplaza la lectura del protocolo completo. Es una herramienta de práctica y visualización.</span>
+                    </div>
+
+                    <button class="btn" onclick="goToPhase(1)">🚀 Comenzar Simulación</button>
+                </div>
+            </div>
+
+            <!-- Fase 1: Selección de Ingredientes -->
+            <div class="phase" id="phase-1">
+                <div class="step-card">
+                    <h3>🍎 Fase 1: Selección de Ingredientes</h3>
+                    
+                    <div class="input-group">
+                        <label>Selecciona tu fruta:</label>
+                        <select id="fruit-type" onchange="updateFruitInfo()">
+                            <option value="">-- Elige una fruta --</option>
+                            <option value="strawberry">🍓 Fresa (Baja pectina, Media acidez)</option>
+                            <option value="blackberry">🫐 Mora (Media pectina, Media acidez)</option>
+                            <option value="quince">🍐 Membrillo (Alta pectina, Alta acidez)</option>
+                            <option value="peach">🍑 Durazno (Baja pectina, Media acidez)</option>
+                            <option value="apple">🍎 Manzana verde (Alta pectina, Alta acidez)</option>
+                            <option value="plum">🍑 Ciruela (Media pectina, Media acidez)</option>
+                        </select>
+                    </div>
+
+                    <div id="fruit-info"></div>
+
+                    <div class="input-group">
+                        <label>Cantidad de fruta (kg):</label>
+                        <input type="number" id="fruit-amount" min="1" max="10" value="2" onchange="calculateIngredients()">
+                        <small style="color: #666;">Recomendado: 2-3 kg para principiantes</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Altitud de tu ubicación (metros):</label>
+                        <input type="number" id="altitude" min="0" max="4000" value="2600" onchange="calculateIngredients()">
+                        <small style="color: #666;">Esto afecta el tiempo de procesado</small>
+                    </div>
+
+                    <div id="ingredients-summary"></div>
+
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="goToPhase(0)">⬅️ Volver</button>
+                        <button class="btn" onclick="goToPhase(2)" id="btn-phase-1">➡️ Continuar a Preparación</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fase 2: Preparación -->
+            <div class="phase" id="phase-2">
+                <div class="step-card">
+                    <h3>🧹 Fase 2: Preparación y Esterilización</h3>
+                    
+                    <div class="checklist">
+                        <h4 style="margin-bottom: 15px;">Lista de Verificación Pre-Cocción:</h4>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Frascos lavados e inspeccionados (sin grietas)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Frascos hirviendo en agua (10+ minutos)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Tapas nuevas preparadas en agua caliente</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>4-5 platos pequeños en lugar frío</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Fruta lavada y cortada</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Azúcar medido correctamente</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Limón/ácido preparado</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Cuchara de madera, espumadera, embudo listos</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <span style="font-size: 1.5em;">⏱️</span>
+                        <span>Tiempo estimado de preparación: 30-45 minutos</span>
+                    </div>
+
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="goToPhase(1)">⬅️ Volver</button>
+                        <button class="btn" onclick="checkPreparation()">✅ Verificar y Continuar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fase 3: Cocción -->
+            <div class="phase" id="phase-3">
+                <div class="step-card">
+                    <h3>🔥 Fase 3: Cocción y Gelificación</h3>
+                    
+                    <div class="simulation-area">
+                        <h4>Olla de Cocción</h4>
+                        <div class="pot">
+                            <div class="pot-content" id="pot-content" style="height: 20%;">
+                                <div class="bubbles" id="bubbles"></div>
+                            </div>
+                        </div>
+                        <div class="temperature-display" id="temp-display">25°C</div>
+                        <p id="cooking-status">Listo para comenzar</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Control de fuego:</label>
+                        <input type="range" id="heat-control" min="0" max="100" value="0" oninput="adjustHeat(this.value)">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9em; color: #666;">
+                            <span>Apagado</span>
+                            <span>Bajo</span>
+                            <span>Medio</span>
+                            <span>Alto</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-display" id="cooking-timer">00:00</div>
+
+                    <div id="cooking-alerts"></div>
+
+                    <div class="nav-buttons">
+                        <button class="btn btn-secondary" onclick="resetCooking()">🔄 Reiniciar Cocción</button>
+                        <button class="btn" onclick="testGelPoint()" id="btn-test-gel" disabled>🧪 Probar Punto de Gel</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fase 4: Prueba del Plato -->
+            <div class="phase" id="phase-4">
+                <div class="step-card">
+                    <h3>❄️ Fase 4: Prueba del Plato Frío</h3>
+                    
+                    <div class="simulation-area">
+                        <h4>Plato de Prueba</h4>
+                        <div style="width: 150px; height: 150px; background: white; border: 3px solid #333; border-radius: 50%; margin: 20px auto; position: relative; box-shadow: 0 4px 8px rgba(0,0,0,0.2);">
+                            <div id="jam-drop" style="width: 60px; height: 60px; background: #c41e3a; border-radius: 50%; position: absolute; top: 45px; left: 45px; transition: all 0.5s;"></div>
+                        </div>
+                        <p style="margin: 20px 0;">Espera 60 segundos...</p>
+                        <div class="timer-display" id="test-timer">60</div>
+                    </div>
+
+                    <button class="btn" onclick="performWrinkleTest()" id="btn-wrinkle-test" disabled>👆 Empujar con el Dedo</button>
+
+                    <div id="test-result"></div>
+
+                    <div class="nav-buttons" id="test-navigation" style="display: none;">
+                        <button class="btn btn-secondary" onclick="goToPhase(3)">⬅️ Volver a Cocinar</button>
+                        <button class="btn" onclick="goToPhase(5)">➡️ Continuar a Envasado</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fase 5: Envasado -->
+            <div class="phase" id="phase-5">
+                <div class="step-card">
+                    <h3>🫙 Fase 5: Envasado y Sellado</h3>
+                    
+                    <div class="jar-container" id="jar-container"></div>
+
+                    <div class="input-group">
+                        <label>Número de frascos a llenar:</label>
+                        <input type="number" id="jar-count" min="1" max="10" value="3" onchange="generateJars()">
+                    </div>
+
+                    <div class="checklist">
+                        <h4 style="margin-bottom: 15px;">Proceso de Envasado:</h4>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Sacar frasco caliente del agua</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Llenar dejando 1 cm de espacio superior</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Limpiar borde con trapo húmedo</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Colocar disco de tapa (nueva)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Enroscar anillo con "punta de dedos"</span>
+                        </div>
+                    </div>
+
+                    <button class="btn" onclick="goToPhase(6)">➡️ Continuar a Procesado</button>
+                </div>
+            </div>
+
+            <!-- Fase 6: Procesado -->
+            <div class="phase" id="phase-6">
+                <div class="step-card">
+                    <h3>♨️ Fase 6: Baño de Agua (Procesado)</h3>
+                    
+                    <div class="simulation-area">
+                        <h4>Olla de Procesado</h4>
+                        <p>Frascos en agua hirviendo...</p>
+                        <div class="timer-display" id="processing-timer">00:00</div>
+                        <p id="processing-status">Presiona iniciar cuando el agua hierva</p>
+                    </div>
+
+                    <div id="processing-time-info"></div>
+
+                    <button class="btn" onclick="startProcessing()" id="btn-start-processing">🔥 Iniciar Procesado</button>
+                    <button class="btn" onclick="goToPhase(7)" id="btn-finish-processing" style="display: none;">✅ Procesado Completo - Continuar</button>
+
+                    <div class="alert alert-warning">
+                        <span style="font-size: 1.5em;">⚠️</span>
+                        <span>NO retires los frascos antes de que termine el tiempo. Espera 5 minutos adicionales en agua caliente.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fase 7: Resultado Final -->
+            <div class="phase" id="phase-7">
+                <div class="step-card">
+                    <h3>🎉 Fase 7: Enfriado y Verificación del Sello</h3>
+                    
+                    <div class="alert alert-success">
+                        <span style="font-size: 2em;">✅</span>
+                        <span><strong>¡Felicitaciones!</strong> Has completado el proceso de elaboración de mermelada.</span>
+                    </div>
+
+                    <div class="summary-grid" id="final-summary"></div>
+
+                    <div class="checklist">
+                        <h4 style="margin-bottom: 15px;">Verificación del Sello (después de 24 horas):</h4>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Presionar centro del disco - ¿Está cóncavo (hundido)?</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>¿Al presionar NO hace "clic-clac"?</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>¿Se mantiene firme y no se mueve?</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Etiquetar: Contenido, Fecha, Lote</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <input type="checkbox">
+                            <span>Almacenar en lugar fresco y oscuro</span>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <span style="font-size: 1.5em;">📚</span>
+                        <span>Ahora que has practicado virtualmente, consulta el protocolo completo antes de hacer mermelada real. ¡Buena suerte!</span>
+                    </div>
+
+                    <div class="nav-buttons">
+                        <button class="btn" onclick="downloadCertificate()">📜 Descargar Certificado de Práctica</button>
+                        <button class="btn btn-secondary" onclick="resetSimulation()">🔄 Comenzar Nueva Simulación</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Progreso -->
+            <div class="progress-bar" style="margin-top: 30px;">
+                <div class="progress-fill" id="progress-bar" style="width: 0%;">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let currentPhase = 0;
+        let simulationData = {
+            fruit: '',
+            fruitAmount: 2,
+            altitude: 2600,
+            sugarAmount: 0,
+            lemonAmount: 0,
+            needsPectin: false,
+            processingTime: 0,
+            cookingTime: 0,
+            temperature: 25,
+            jarsCount: 3
+        };
+
+        let cookingInterval = null;
+        let cookingSeconds = 0;
+        let processingInterval = null;
+        let processingSeconds = 0;
+
+        // Información de frutas
+        const fruitData = {
+            strawberry: {
+                name: 'Fresa',
+                pectin: 'baja',
+                acid: 'media',
+                needsPectin: true,
+                lemonTbsp: 2,
+                emoji: '🍓'
+            },
+            blackberry: {
+                name: 'Mora',
+                pectin: 'media',
+                acid: 'media',
+                needsPectin: false,
+                lemonTbsp: 1,
+                emoji: '🫐'
+            },
+            quince: {
+                name: 'Membrillo',
+                pectin: 'alta',
+                acid: 'alta',
+                needsPectin: false,
+                lemonTbsp: 0,
+                emoji: '🍐'
+            },
+            peach: {
+                name: 'Durazno',
+                pectin: 'baja',
+                acid: 'media',
+                needsPectin: true,
+                lemonTbsp: 2,
+                emoji: '🍑'
+            },
+            apple: {
+                name: 'Manzana verde',
+                pectin: 'alta',
+                acid: 'alta',
+                needsPectin: false,
+                lemonTbsp: 0,
+                emoji: '🍎'
+            },
+            plum: {
+                name: 'Ciruela',
+                pectin: 'media',
+                acid: 'media',
+                needsPectin: false,
+                lemonTbsp: 1,
+                emoji: '🍑'
+            }
+        };
+
+        // Navegación entre fases
+        function goToPhase(phase) {
+            document.querySelectorAll('.phase').forEach(p => p.classList.remove('active'));
+            document.getElementById(`phase-${phase}`).classList.add('active');
+            currentPhase = phase;
+            updateProgressBar();
+            window.scrollTo(0, 0);
+        }
+
+        function updateProgressBar() {
+            const progress = (currentPhase / 7) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('progress-bar').textContent = Math.round(progress) + '%';
+        }
+
+        // Fase 1: Selección de ingredientes
+        function updateFruitInfo() {
+            const fruitType = document.getElementById('fruit-type').value;
+            if (!fruitType) return;
+
+            const fruit = fruitData[fruitType];
+            simulationData.fruit = fruitType;
+
+            const infoDiv = document.getElementById('fruit-info');
+            const pectinColor = fruit.pectin === 'alta' ? '#28a745' : fruit.pectin === 'media' ? '#ffc107' : '#dc3545';
+            const acidColor = fruit.acid === 'alta' ? '#28a745' : fruit.acid === 'media' ? '#ffc107' : '#dc3545';
+
+            infoDiv.innerHTML = `
+                <div class="alert alert-info">
+                    <span style="font-size: 2em;">${fruit.emoji}</span>
+                    <div>
+                        <strong>${fruit.name}</strong><br>
+                        Pectina: <span style="color: ${pectinColor}; font-weight: bold;">${fruit.pectin.toUpperCase()}</span><br>
+                        Acidez: <span style="color: ${acidColor}; font-weight: bold;">${fruit.acid.toUpperCase()}</span><br>
+                        ${fruit.needsPectin ? '⚠️ Necesita pectina adicional' : '✅ No necesita pectina adicional'}
+                    </div>
+                </div>
+            `;
+
+            calculateIngredients();
+        }
+
+        function calculateIngredients() {
+            const fruitType = document.getElementById('fruit-type').value;
+            if (!fruitType) return;
+
+            const fruit = fruitData[fruitType];
+            const amount = parseFloat(document.getElementById('fruit-amount').value) || 2;
+            const altitude = parseFloat(document.getElementById('altitude').value) || 0;
+
+            simulationData.fruitAmount = amount;
+            simulationData.altitude = altitude;
+            simulationData.sugarAmount = amount;
+            simulationData.lemonAmount = amount * fruit.lemonTbsp;
+            simulationData.needsPectin = fruit.needsPectin;
+
+            // Calcular tiempo de procesado según altitud
+            let baseTime = 10; // minutos para 500ml a nivel del mar
+            if (altitude > 3000) baseTime = 25;
+            else if (altitude > 2000) baseTime = 20;
+            else if (altitude > 1000) baseTime = 15;
+            simulationData.processingTime = baseTime;
+
+            const summaryDiv = document.getElementById('ingredients-summary');
+            summaryDiv.innerHTML = `
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>Fruta</h4>
+                        <div class="value">${amount} kg</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Azúcar</h4>
+                        <div class="value">${simulationData.sugarAmount} kg</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Zumo de Limón</h4>
+                        <div class="value">${simulationData.lemonAmount} cdas</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Tiempo Procesado</h4>
+                        <div class="value">${simulationData.processingTime} min</div>
+                    </div>
+                </div>
+                ${fruit.needsPectin ? '<div class="alert alert-warning"><span style="font-size: 1.5em;">📦</span><span>No olvides añadir pectina comercial según las instrucciones del paquete</span></div>' : ''}
+                <div class="alert alert-success">
+                    <span style="font-size: 1.5em;">📊</span>
+                    <span>Rendimiento esperado: ${Math.round(amount * 1.6)} kg de mermelada (~${Math.round((amount * 1.6) / 0.5)} frascos de 500ml)</span>
+                </div>
+            `;
+        }
+
+        // Fase 2: Preparación
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            if (checkbox.checked) {
+                element.classList.add('checked');
+            } else {
+                element.classList.remove('checked');
+            }
+        }
+
+        function checkPreparation() {
+            const checkboxes = document.querySelectorAll('#phase-2 input[type="checkbox"]');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+
+            if (!allChecked) {
+                alert('⚠️ Por favor, verifica todos los items de la lista antes de continuar. Cada paso es importante para el éxito.');
+                return;
+            }
+
+            alert('✅ ¡Excelente! Todo está preparado correctamente. Ahora procederemos a la cocción.');
+            goToPhase(3);
+        }
+
+        // Fase 3: Cocción
+        function adjustHeat(value) {
+            const heat = parseInt(value);
+            const potContent = document.getElementById('pot-content');
+            const tempDisplay = document.getElementById('temp-display');
+            const statusText = document.getElementById('cooking-status');
+            const testButton = document.getElementById('btn-test-gel');
+
+            if (heat === 0) {
+                clearInterval(cookingInterval);
+                statusText.textContent = 'Fuego apagado - Sin cocción';
+                clearBubbles();
+                return;
+            }
+
+            // Iniciar cocción si no está iniciada
+            if (!cookingInterval) {
+                startCooking();
+            }
+
+            // Calcular temperatura según el calor
+            let targetTemp = 25 + (heat * 0.8); // Máximo ~105°C
+            simulationData.temperature = Math.min(targetTemp, 105);
+
+            // Actualizar visual
+            potContent.style.height = Math.min(20 + (cookingSeconds / 20), 80) + '%';
+            
+            // Color según temperatura
+            if (simulationData.temperature < 70) {
+                potContent.style.background = '#c41e3a';
+            } else if (simulationData.temperature < 100) {
+                potContent.style.background = '#d32f2f';
+                addBubbles(3);
+            } else {
+                potContent.style.background = '#b71c1c';
+                addBubbles(8);
+            }
+
+            tempDisplay.textContent = Math.round(simulationData.temperature) + '°C';
+
+            // Mensajes de estado
+            if (heat < 25) {
+                statusText.textContent = 'Fuego bajo - Disolviendo azúcar...';
+                statusText.style.color = '#666';
+            } else if (heat < 60) {
+                statusText.textContent = 'Fuego medio - Cocción en progreso...';
+                statusText.style.color = '#ff9800';
+            } else {
+                statusText.textContent = 'Fuego alto - Ebullición vigorosa';
+                statusText.style.color = '#f44336';
+            }
+
+            // Alertas de cocción
+            updateCookingAlerts();
+
+            // Habilitar prueba de gel después de 20 minutos
+            if (cookingSeconds >= 1200 && simulationData.temperature >= 100) {
+                testButton.disabled = false;
+            }
+        }
+
+        function startCooking() {
+            cookingInterval = setInterval(() => {
+                cookingSeconds++;
+                simulationData.cookingTime = cookingSeconds;
+                const minutes = Math.floor(cookingSeconds / 60);
+                const seconds = cookingSeconds % 60;
+                document.getElementById('cooking-timer').textContent = 
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                
+                updateCookingAlerts();
+            }, 1000);
+        }
+
+        function updateCookingAlerts() {
+            const alertsDiv = document.getElementById('cooking-alerts');
+            const heat = parseInt(document.getElementById('heat-control').value);
+            
+            let alerts = '';
+
+            if (cookingSeconds < 300 && heat > 50) {
+                alerts += '<div class="alert alert-warning"><span style="font-size: 1.5em;">⚠️</span><span>CUIDADO: Reduce el fuego. Primero debes disolver el azúcar completamente a fuego BAJO (5-10 minutos).</span></div>';
+            }
+
+            if (cookingSeconds >= 300 && cookingSeconds < 600 && heat < 70) {
+                alerts += '<div class="alert alert-info"><span style="font-size: 1.5em;">💡</span><span>Ahora puedes aumentar el fuego para ebullición vigorosa.</span></div>';
+            }
+
+            if (cookingSeconds >= 1200 && simulationData.temperature >= 100) {
+                alerts += '<div class="alert alert-success"><span style="font-size: 1.5em;">✅</span><span>Ya puedes hacer la prueba del plato. Mínimo 20 minutos de hervor alcanzado.</span></div>';
+            }
+
+            if (cookingSeconds > 2400) {
+                alerts += '<div class="alert alert-danger"><span style="font-size: 1.5em;">🚨</span><span>ALERTA: Has cocinado más de 40 minutos. Riesgo de sobrecocción. Haz la prueba del plato YA.</span></div>';
+            }
+
+            if (simulationData.temperature > 107) {
+                alerts += '<div class="alert alert-danger"><span style="font-size: 1.5em;">🔥</span><span>TEMPERATURA MUY ALTA - ¡Reduce el fuego! Riesgo de quemado.</span></div>';
+            }
+
+            alertsDiv.innerHTML = alerts;
+        }
+
+        function addBubbles(count) {
+            const bubblesContainer = document.getElementById('bubbles');
+            bubblesContainer.innerHTML = '';
+            
+            for (let i = 0; i < count; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.left = Math.random() * 80 + 10 + '%';
+                bubble.style.animationDelay = Math.random() * 2 + 's';
+                bubble.style.animationDuration = 1 + Math.random() * 2 + 's';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        function clearBubbles() {
+            document.getElementById('bubbles').innerHTML = '';
+        }
+
+        function resetCooking() {
+            clearInterval(cookingInterval);
+            cookingInterval = null;
+            cookingSeconds = 0;
+            simulationData.temperature = 25;
+            document.getElementById('cooking-timer').textContent = '00:00';
+            document.getElementById('temp-display').textContent = '25°C';
+            document.getElementById('cooking-status').textContent = 'Listo para comenzar';
+            document.getElementById('heat-control').value = 0;
+            document.getElementById('pot-content').style.height = '20%';
+            document.getElementById('pot-content').style.background = '#c41e3a';
+            document.getElementById('btn-test-gel').disabled = true;
+            clearBubbles();
+            document.getElementById('cooking-alerts').innerHTML = '';
+        }
+
+        function testGelPoint() {
+            if (cookingSeconds < 1200) {
+                alert('⏱️ Aún no has cocinado suficiente tiempo. Mínimo 20 minutos de hervor vigoroso.');
+                return;
+            }
+
+            if (simulationData.temperature < 100) {
+                alert('🌡️ La temperatura es muy baja. Debe estar hirviendo vigorosamente (100°C+).');
+                return;
+            }
+
+            // Pausar cocción para la prueba
+            clearInterval(cookingInterval);
+            document.getElementById('heat-control').value = 0;
+            clearBubbles();
+
+            goToPhase(4);
+            startPlateTest();
+        }
+
+        // Fase 4: Prueba del plato
+        function startPlateTest() {
+            let countdown = 60;
+            const timerDisplay = document.getElementById('test-timer');
+            const testButton = document.getElementById('btn-wrinkle-test');
+
+            testButton.disabled = true;
+
+            const countInterval = setInterval(() => {
+                countdown--;
+                timerDisplay.textContent = countdown;
+
+                if (countdown === 0) {
+                    clearInterval(countInterval);
+                    testButton.disabled = false;
+                    timerDisplay.textContent = '¡Listo!';
+                    timerDisplay.style.color = '#28a745';
+                }
+            }, 1000);
+        }
+
+        function performWrinkleTest() {
+            const jamDrop = document.getElementById('jam-drop');
+            const resultDiv = document.getElementById('test-result');
+            const navigation = document.getElementById('test-navigation');
+
+            // Simular empuje
+            jamDrop.style.transform = 'scale(0.9)';
+            
+            setTimeout(() => {
+                jamDrop.style.transform = 'scale(1)';
+                
+                // Determinar resultado basado en tiempo de cocción y temperatura
+                const isReady = cookingSeconds >= 1800 && cookingSeconds <= 2700 && 
+                               simulationData.temperature >= 104 && simulationData.temperature <= 106;
+
+                if (isReady) {
+                    // PUNTO PERFECTO
+                    jamDrop.style.borderRadius = '50% 50% 40% 40%'; // Arrugado
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-success">
+                            <span style="font-size: 2em;">✅</span>
+                            <div>
+                                <strong>¡PUNTO PERFECTO!</strong><br>
+                                La superficie se arruga al empujar. La mermelada está lista para envasar.
+                                <br><br>
+                                📊 Datos de cocción:<br>
+                                • Tiempo: ${Math.floor(cookingSeconds/60)} minutos<br>
+                                • Temperatura final: ${Math.round(simulationData.temperature)}°C<br>
+                                • Estado: Gelificación óptima
+                            </div>
+                        </div>
+                    `;
+                    navigation.style.display = 'flex';
+                } else if (cookingSeconds < 1800 || simulationData.temperature < 104) {
+                    // AÚN LÍQUIDO
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-warning">
+                            <span style="font-size: 2em;">⏱️</span>
+                            <div>
+                                <strong>AÚN LÍQUIDO</strong><br>
+                                La mermelada corre como agua. Necesita más cocción.
+                                <br><br>
+                                Recomendación: Vuelve a cocinar 10-15 minutos más y repite la prueba.
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary" onclick="goToPhase(3); continueCooking()">🔙 Continuar Cocción</button>
+                    `;
+                } else {
+                    // PASADO DE PUNTO
+                    jamDrop.style.borderRadius = '10%';
+                    resultDiv.innerHTML = `
+                        <div class="alert alert-danger">
+                            <span style="font-size: 2em;">⚠️</span>
+                            <div>
+                                <strong>PASADO DE PUNTO</strong><br>
+                                La mermelada está muy dura, casi como caramelo. Has cocinado demasiado.
+                                <br><br>
+                                Opciones:<br>
+                                • Añade 100-200ml de agua y calienta suavemente<br>
+                                • O úsala como base de glaseados/rellenos<br>
+                                <br>
+                                Para fines del simulador, continuaremos al envasado.
+                            </div>
+                        </div>
+                    `;
+                    navigation.style.display = 'flex';
+                }
+            }, 500);
+        }
+
+        function continueCooking() {
+            // Retomar cocción desde donde quedó
+            document.getElementById('heat-control').value = 75;
+            adjustHeat(75);
+        }
+
+        // Fase 5: Envasado
+        function generateJars() {
+            const count = parseInt(document.getElementById('jar-count').value) || 3;
+            simulationData.jarsCount = count;
+            const container = document.getElementById('jar-container');
+            
+            container.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                container.innerHTML += `
+                    <div class="jar">
+                        <div class="jar-lid"></div>
+                        <div class="jar-content"></div>
+                    </div>
+                `;
+            }
+        }
+
+        // Fase 6: Procesado
+        function startProcessing() {
+            const infoDiv = document.getElementById('processing-time-info');
+            const fruit = fruitData[simulationData.fruit];
+            
+            infoDiv.innerHTML = `
+                <div class="alert alert-info">
+                    <span style="font-size: 1.5em;">ℹ️</span>
+                    <div>
+                        <strong>Tiempo calculado para tu situación:</strong><br>
+                        • Altitud: ${simulationData.altitude}m<br>
+                        • Tiempo necesario: ${simulationData.processingTime} minutos<br>
+                        • Fruta: ${fruit.name} ${fruit.emoji}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('btn-start-processing').style.display = 'none';
+            document.getElementById('processing-status').textContent = 'Procesando... Mantén el hervor constante';
+
+            processingSeconds = 0;
+            const targetSeconds = simulationData.processingTime * 60;
+
+            processingInterval = setInterval(() => {
+                processingSeconds++;
+                const minutes = Math.floor(processingSeconds / 60);
+                const seconds = processingSeconds % 60;
+                document.getElementById('processing-timer').textContent = 
+                    `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+                if (processingSeconds >= targetSeconds) {
+                    clearInterval(processingInterval);
+                    document.getElementById('processing-status').textContent = '✅ ¡Procesado completo! Espera 5 minutos antes de sacar los frascos.';
+                    document.getElementById('processing-status').style.color = '#28a745';
+                    
+                    setTimeout(() => {
+                        document.getElementById('btn-finish-processing').style.display = 'block';
+                        document.getElementById('processing-status').textContent = '✅ Ahora puedes sacar los frascos y dejarlos enfriar 24 horas.';
+                    }, 5000);
+                }
+            }, 100); // Acelerado para simulación (100ms en vez de 1000ms)
+        }
+
+        // Fase 7: Resultado final
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generar frascos iniciales
+            setTimeout(() => generateJars(), 100);
+        });
+
+        function showFinalSummary() {
+            const summaryDiv = document.getElementById('final-summary');
+            const fruit = fruitData[simulationData.fruit];
+            
+            summaryDiv.innerHTML = `
+                <div class="summary-card">
+                    <h4>Fruta Procesada</h4>
+                    <div class="value">${fruit.emoji} ${fruit.name}</div>
+                </div>
+                <div class="summary-card">
+                    <h4>Cantidad</h4>
+                    <div class="value">${simulationData.fruitAmount} kg</div>
+                </div>
+                <div class="summary-card">
+                    <h4>Tiempo Total</h4>
+                    <div class="value">${Math.floor(cookingSeconds/60)} min</div>
+                </div>
+                <div class="summary-card">
+                    <h4>Frascos Producidos</h4>
+                    <div class="value">${simulationData.jarsCount} 🫙</div>
+                </div>
+                <div class="summary-card">
+                    <h4>Temperatura Final</h4>
+                    <div class="value">${Math.round(simulationData.temperature)}°C</div>
+                </div>
+                <div class="summary-card">
+                    <h4>Duración Estimada</h4>
+                    <div class="value">1-2 años</div>
+                </div>
+            `;
+        }
+
+        // Añadir observer para cuando se muestre la fase 7
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.target.id === 'phase-7' && mutation.target.classList.contains('active')) {
+                    showFinalSummary();
+                }
+            });
+        });
+
+        // Configurar observer cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            const phase7 = document.getElementById('phase-7');
+            if (phase7) {
+                observer.observe(phase7, { attributes: true, attributeFilter: ['class'] });
+            }
+        });
+
+        function downloadCertificate() {
+            const fruit = fruitData[simulationData.fruit];
+            const date = new Date().toLocaleDateString('es-ES');
+            
+            const certificate = `
+═══════════════════════════════════════════════════
+    CERTIFICADO DE PRÁCTICA - SIMULADOR NPE-6.2.6
+═══════════════════════════════════════════════════
+
+Se certifica que el usuario ha completado exitosamente
+la simulación de elaboración de mermelada con los
+siguientes parámetros:
+
+DATOS DE LA SIMULACIÓN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Fruta procesada: ${fruit.name} ${fruit.emoji}
+Cantidad: ${simulationData.fruitAmount} kg
+Altitud: ${simulationData.altitude} metros
+Tiempo de cocción: ${Math.floor(cookingSeconds/60)} minutos
+Temperatura alcanzada: ${Math.round(simulationData.temperature)}°C
+Frascos producidos: ${simulationData.jarsCount}
+Fecha de simulación: ${date}
+
+FASES COMPLETADAS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Selección de ingredientes
+✅ Preparación y esterilización
+✅ Cocción y gelificación
+✅ Prueba del plato frío
+✅ Envasado y sellado
+✅ Procesado en baño de agua
+✅ Verificación final
+
+PRÓXIMO PASO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Lee el protocolo completo NPE-6.2.6 antes de hacer
+mermelada real. Este simulador es una herramienta
+educativa, no un sustituto de la lectura completa.
+
+¡Estás listo para tu primer lote real!
+
+═══════════════════════════════════════════════════
+            Simulador NPE-6.2.6 - 2025
+═══════════════════════════════════════════════════
+`;
+
+            const blob = new Blob([certificate], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Certificado_Mermelada_${date.replace(/\//g, '-')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            alert('📜 ¡Certificado descargado! Guárdalo como recuerdo de tu práctica.');
+        }
+
+        function resetSimulation() {
+            if (!confirm('¿Estás seguro de que quieres reiniciar la simulación? Se perderá todo el progreso.')) {
+                return;
+            }
+
+            // Resetear variables
+            currentPhase = 0;
+            simulationData = {
+                fruit: '',
+                fruitAmount: 2,
+                altitude: 2600,
+                sugarAmount: 0,
+                lemonAmount: 0,
+                needsPectin: false,
+                processingTime: 0,
+                cookingTime: 0,
+                temperature: 25,
+                jarsCount: 3
+            };
+            cookingSeconds = 0;
+            processingSeconds = 0;
+            clearInterval(cookingInterval);
+            clearInterval(processingInterval);
+            cookingInterval = null;
+            processingInterval = null;
+
+            // Resetear formularios
+            document.getElementById('fruit-type').value = '';
+            document.getElementById('fruit-amount').value = 2;
+            document.getElementById('altitude').value = 2600;
+            document.getElementById('jar-count').value = 3;
+            document.getElementById('heat-control').value = 0;
+
+            // Limpiar contenidos
+            document.getElementById('fruit-info').innerHTML = '';
+            document.getElementById('ingredients-summary').innerHTML = '';
+            document.getElementById('cooking-alerts').innerHTML = '';
+            document.getElementById('test-result').innerHTML = '';
+
+            // Desmarcar checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.checked = false;
+                cb.parentElement.classList.remove('checked');
+            });
+
+            // Volver a fase 0
+            goToPhase(0);
+            
+            alert('🔄 Simulación reiniciada. ¡Comienza de nuevo cuando estés listo!');
+        }
+
+        // Inicialización
+        updateProgressBar();
+    </script>
+</body>
+</html>

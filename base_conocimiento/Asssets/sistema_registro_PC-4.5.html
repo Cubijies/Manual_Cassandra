@@ -1,0 +1,2872 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPAT - Sistema de Planificación Agrícola de Tubérculos Andinos (PC-4.5)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-deep: #0f0a05;
+            --bg-panel: #1a1408;
+            --bg-card: #261e10;
+            --accent: #cd853f; /* Marrón tierra/papa */
+            --accent-hover: #a0522d;
+            --accent-gold: #daa520; /* Dorado cosecha */
+            --accent-orange: #ff6b35; /* Naranja oca */
+            --accent-pink: #db7093; /* Rosa melloco */
+            --accent-yellow: #f0e68c; /* Amarillo mashua */
+            --accent-purple: #9370db; /* Morado papa */
+            --text-main: #e4d4c4;
+            --text-muted: #8a7a6a;
+            --border: #3a2a1a;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --frost: #87ceeb;
+        }
+
+        * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg-panel); }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; height: 100vh; background: var(--bg-deep); color: var(--text-main); display: flex; overflow: hidden; }
+
+        /* --- SIDEBAR & NAVIGATION --- */
+        #sidebar { width: 70px; background: #0a0705; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding-top: 20px; z-index: 100; flex-shrink: 0; }
+        .nav-btn { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; cursor: pointer; color: #5a4a3a; font-size: 1.4em; border-radius: 10px; transition: 0.3s; }
+        .nav-btn:hover, .nav-btn.active { color: #000; background: var(--accent); box-shadow: 0 0 15px rgba(205, 133, 63, 0.4); }
+
+        /* --- MAIN CONTENT --- */
+        #main-container { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        
+        .header-bar { height: 60px; background: var(--bg-panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 30px; justify-content: space-between; }
+        .header-title { font-size: 1.2em; font-weight: 800; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; }
+        .header-subtitle { font-size: 0.7em; color: var(--text-muted); margin-left: 10px; }
+
+        .content-area { flex: 1; overflow-y: auto; padding: 30px; position: relative; }
+        .section { display: none; animation: fadeIn 0.4s; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- CARDS & FORMS --- */
+        .card { background: var(--bg-card); padding: 20px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; }
+        .card h3 { color: var(--accent); margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; font-size: 1em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+        .card h3 i { color: var(--accent-gold); }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .grid-6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; }
+
+        label { display: block; margin-bottom: 5px; font-size: 0.85em; color: var(--text-muted); font-weight: bold; }
+        input, select, textarea { width: 100%; background: #0a0805; border: 1px solid #4a3a2a; color: white; padding: 10px; border-radius: 4px; margin-bottom: 15px; font-family: inherit; }
+        input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 5px rgba(205, 133, 63, 0.3); }
+
+        button { background: var(--accent); color: black; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        button:hover { background: var(--accent-hover); box-shadow: 0 0 10px rgba(205, 133, 63, 0.3); }
+        .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+        .btn-outline:hover { background: var(--accent); color: black; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-gold { background: var(--accent-gold); color: black; }
+        .btn-frost { background: var(--frost); color: black; }
+
+        /* --- STAT CARDS --- */
+        .stat-card { background: linear-gradient(135deg, var(--bg-card) 0%, #352515 100%); padding: 20px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+        .stat-value { font-size: 2.2em; font-weight: bold; color: var(--accent-gold); }
+        .stat-label { font-size: 0.8em; color: var(--text-muted); text-transform: uppercase; margin-top: 5px; }
+        .stat-icon { font-size: 1.5em; margin-bottom: 10px; }
+
+        /* --- CULTIVO BADGES --- */
+        .cultivo-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
+        .badge-papa { background: #8b7355; color: #fff; }
+        .badge-oca { background: #ff6b35; color: #fff; }
+        .badge-melloco { background: #dc143c; color: #fff; }
+        .badge-mashua { background: #ffd700; color: #333; }
+        .badge-arracacha { background: #fffaf0; color: #333; }
+        .badge-jicama { background: #f5deb3; color: #333; }
+
+        /* --- PROTOCOL VIEWER (E-BOOK) --- */
+        .protocol-layout { display: flex; height: calc(100vh - 120px); gap: 20px; }
+        .protocol-nav { width: 280px; background: var(--bg-card); overflow-y: auto; padding: 15px; border-radius: 8px; flex-shrink: 0; }
+        .protocol-nav a { display: block; padding: 8px; color: #9a8a7a; text-decoration: none; border-left: 2px solid transparent; margin-bottom: 5px; font-size: 0.9em; cursor: pointer; }
+        .protocol-nav a:hover, .protocol-nav a.active { color: var(--accent); border-left-color: var(--accent); background: rgba(205,133,63,0.05); }
+        .protocol-content { flex: 1; background: #faf0e6; color: #222; padding: 40px; overflow-y: auto; border-radius: 8px; line-height: 1.7; font-family: Georgia, serif; }
+        
+        .protocol-content h1 { color: #5d3a1a; font-size: 1.8em; border-bottom: 2px solid #cd853f; }
+        .protocol-content h2 { color: #6d4a2a; font-size: 1.5em; border-bottom: 1px solid #dca; margin-top: 30px; }
+        .protocol-content h3 { color: #7d5a3a; font-size: 1.2em; }
+        .protocol-content table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .protocol-content th, .protocol-content td { border: 1px solid #999; padding: 8px; text-align: left; }
+        .protocol-content th { background: #e4d4c4; }
+        .protocol-content .warning-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 15px 0; }
+        .protocol-content .info-box { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 15px 0; }
+        .protocol-content .danger-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 15px; margin: 15px 0; }
+        .protocol-content .frost-box { background: #e0f7fa; border-left: 4px solid #00bcd4; padding: 15px; margin: 15px 0; }
+
+        /* --- EXCEL TABLE STYLES --- */
+        .excel-table { width: 100%; border-collapse: collapse; font-size: 0.9em; background: #0f0a05; }
+        .excel-table th { background: #2a1a0a; color: var(--accent); padding: 10px; text-align: left; border: 1px solid #4a3a2a; }
+        .excel-table td { padding: 8px; border: 1px solid #4a3a2a; color: #ddc; }
+        .excel-table input { background: transparent; border: none; margin: 0; padding: 5px; width: 100%; text-align: right; color: #fff; }
+        .excel-table input:focus { background: #000; }
+        .total-row td { font-weight: bold; background: #2a1a0a; color: var(--accent-gold); }
+
+        /* --- CALENDAR GRID --- */
+        .calendar-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 15px; }
+        .calendar-month { background: var(--bg-card); padding: 10px; border-radius: 4px; text-align: center; font-size: 0.75em; border: 1px solid var(--border); }
+        .calendar-month.active { border-color: var(--accent); background: rgba(205,133,63,0.1); }
+        .calendar-month .month-name { font-weight: bold; color: var(--accent); }
+        .calendar-activity { display: flex; gap: 2px; justify-content: center; margin-top: 5px; flex-wrap: wrap; }
+        .activity-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot-siembra { background: #4CAF50; }
+        .dot-cosecha { background: #FF9800; }
+        .dot-helada { background: #2196F3; }
+        .dot-proceso { background: #9C27B0; }
+
+        /* --- LANDING SCREEN --- */
+        #landing-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0f0a05 0%, #2a1a0a 50%, #1a0f05 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .landing-content {
+            max-width: 900px;
+            padding: 50px;
+            border: 1px solid #4a3a2a;
+            border-radius: 15px;
+            background: rgba(38, 30, 16, 0.95);
+            box-shadow: 0 0 80px rgba(205, 133, 63, 0.2);
+        }
+
+        .landing-icon { font-size: 4em; margin-bottom: 20px; }
+        
+        .landing-title {
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--accent);
+            margin: 0;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .landing-subtitle {
+            font-size: 1.1em;
+            color: #9a8a7a;
+            margin: 10px 0 30px 0;
+            font-weight: 300;
+        }
+
+        .landing-desc {
+            font-size: 0.95em;
+            color: #7a6a5a;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-top: 1px solid #4a3a2a;
+            border-bottom: 1px solid #4a3a2a;
+        }
+
+        .landing-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-landing {
+            padding: 18px 35px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-secondary { background: transparent; border: 2px solid #5a4a3a; color: #a99; }
+        .btn-tertiary { background: var(--accent-gold); color: #000; }
+
+        .btn-landing:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+        .landing-footer {
+            margin-top: 30px;
+            font-size: 0.8em;
+            color: #5a4a3a;
+        }
+
+        .hidden { opacity: 0; pointer-events: none; }
+
+        /* --- CONSERVATION STYLES --- */
+        .conservacion-card {
+            background: linear-gradient(135deg, #1a2a3a 0%, #0a1520 100%);
+            border: 1px solid #2a4a6a;
+        }
+        .conservacion-card h3 { color: var(--frost); }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body { background: white; }
+            #sidebar, .header-bar, #landing-overlay, .no-print { display: none !important; }
+            .content-area { padding: 20px; }
+            .card { break-inside: avoid; border: 1px solid #ccc; }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-6 { grid-template-columns: 1fr; }
+            .calendar-grid { grid-template-columns: repeat(4, 1fr); }
+            .protocol-layout { flex-direction: column; }
+            .protocol-nav { width: 100%; height: auto; max-height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE PRESENTACIÓN -->
+    <div id="landing-overlay">
+        <div class="landing-content">
+            <div class="landing-icon">
+                🥔🏔️
+            </div>
+            <div class="landing-title">SPAT</div>
+            <p class="landing-subtitle">
+                SISTEMA DE PLANIFICACIÓN AGRÍCOLA DE TUBÉRCULOS ANDINOS
+            </p>
+            <p style="color:#6a5a4a; font-size:0.85em; margin-top:-15px;">
+                Protocolo PC-4.5 | Proyecto Cassandra | v1.0
+            </p>
+            
+            <p class="landing-desc">
+                Plataforma integral para la planificación, simulación y registro de producción 
+                de <strong>Papa Nativa, Oca, Melloco, Mashua, Arracacha y Jícama</strong> en la Sierra Ecuatoriana.
+                <br><br>
+                <span style="color: var(--accent);">Altitud: 2000-4500 msnm</span> · 
+                <span style="color: var(--accent-gold);">Seguridad Alimentaria</span> · 
+                <span style="color: var(--frost);">Conservación: Chuño, Tunta, Khaya</span>
+            </p>
+
+            <div class="landing-buttons">
+                <button class="btn-landing btn-primary" onclick="iniciarSistema('simulador')">
+                    <i class="fas fa-calculator"></i> Planificador
+                </button>
+                <button class="btn-landing btn-tertiary" onclick="iniciarSistema('calendario')">
+                    <i class="fas fa-calendar-alt"></i> Calendario
+                </button>
+                <button class="btn-landing btn-secondary" onclick="iniciarSistema('protocolo')">
+                    <i class="fas fa-book"></i> Protocolo (E-Book)
+                </button>
+            </div>
+            
+            <div class="landing-footer">
+                Papa · Oca · Melloco · Mashua · Arracacha · Jícama<br>
+                Compatible con todas las provincias de la Sierra Ecuatoriana
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+        <div class="nav-btn active" onclick="showSection('simulador')" title="Planificador de Producción">
+            <i class="fas fa-calculator"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('calendario')" title="Calendario Agrícola">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('cultivos')" title="Fichas de Tubérculos">
+            <i class="fas fa-carrot"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('conservacion')" title="Técnicas de Conservación">
+            <i class="fas fa-snowflake"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('registros')" title="Registros de Producción">
+            <i class="fas fa-table"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('nutricion')" title="Cálculo Nutricional">
+            <i class="fas fa-utensils"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('riesgos')" title="Gestión de Riesgos">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('protocolo')" title="Protocolo PC-4.5 (E-Book)">
+            <i class="fas fa-book"></i>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div id="main-container">
+        <div class="header-bar">
+            <div>
+                <span class="header-title">SPAT</span>
+                <span class="header-subtitle">Sistema de Planificación Agrícola de Tubérculos Andinos | PC-4.5</span>
+            </div>
+            <div>
+                <button class="btn-outline" onclick="exportarTodo()">
+                    <i class="fas fa-download"></i> Exportar
+                </button>
+                <button class="btn-outline" onclick="window.print()" style="margin-left:10px;">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <!-- Las secciones continúan en la siguiente parte -->
+<!-- SECCIÓN 1: SIMULADOR/PLANIFICADOR -->
+            <div id="simulador" class="section active">
+                <div class="card">
+                    <h3><i class="fas fa-sliders-h"></i> Configuración de la Chakra de Tubérculos</h3>
+                    <div class="grid-3">
+                        <div>
+                            <label>Provincia/Zona:</label>
+                            <select id="zona">
+                                <option value="chimborazo">Chimborazo (3000-4000m)</option>
+                                <option value="cotopaxi">Cotopaxi (2800-3800m)</option>
+                                <option value="tungurahua">Tungurahua (2600-3600m)</option>
+                                <option value="imbabura">Imbabura (2400-3400m)</option>
+                                <option value="pichincha">Pichincha (2600-3600m)</option>
+                                <option value="azuay">Azuay (2400-3400m)</option>
+                                <option value="bolivar">Bolívar (2600-3600m)</option>
+                                <option value="canar">Cañar (2600-3600m)</option>
+                                <option value="carchi">Carchi (2800-3600m)</option>
+                                <option value="loja">Loja (2200-3000m)</option>
+                                <option value="paramo">Páramo Alto (3800-4500m)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Altitud Específica (msnm):</label>
+                            <input type="number" id="altitud" value="3200" min="2000" max="4500">
+                        </div>
+                        <div>
+                            <label>Miembros de Familia:</label>
+                            <input type="number" id="familia" value="5" min="1" max="20">
+                        </div>
+                        <div>
+                            <label>Área Total Disponible (m²):</label>
+                            <input type="number" id="areaTotal" value="5000" min="100">
+                        </div>
+                        <div>
+                            <label>% Área para Tubérculos:</label>
+                            <input type="number" id="porcTuberculos" value="60" min="20" max="90">
+                        </div>
+                        <div>
+                            <label>Acceso a Riego:</label>
+                            <select id="riego">
+                                <option value="bueno">Bueno (Acequia permanente)</option>
+                                <option value="regular" selected>Regular (Temporal/Lluvia)</option>
+                                <option value="escaso">Escaso (Solo lluvia)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Tipo de Suelo:</label>
+                            <select id="suelo">
+                                <option value="volcanico">Volcánico Negro (Andisol)</option>
+                                <option value="franco" selected>Franco (Equilibrado)</option>
+                                <option value="arcilloso">Arcilloso (Pesado)</option>
+                                <option value="arenoso">Arenoso (Ligero)</option>
+                                <option value="paramo">Páramo Orgánico (Histosol)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Nivel de Experiencia:</label>
+                            <select id="experiencia">
+                                <option value="experto">Experto (Tradición familiar)</option>
+                                <option value="intermedio" selected>Intermedio</option>
+                                <option value="principiante">Principiante</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Riesgo de Heladas:</label>
+                            <select id="heladas">
+                                <option value="bajo">Bajo (0-5 heladas/año)</option>
+                                <option value="medio" selected>Medio (5-20 heladas/año)</option>
+                                <option value="alto">Alto (20-50 heladas/año)</option>
+                                <option value="extremo">Extremo (>50 heladas/año)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Integración Animal:</label>
+                            <select id="animales">
+                                <option value="cuyes">Solo Cuyes (10-30)</option>
+                                <option value="cuyes_gallinas" selected>Cuyes + Gallinas</option>
+                                <option value="completo">Cuyes + Gallinas + Ovejas</option>
+                                <option value="llamas">Con Llamas/Alpacas</option>
+                                <option value="ninguno">Sin animales</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Objetivo Principal:</label>
+                            <select id="objetivo">
+                                <option value="subsistencia" selected>Autoconsumo familiar</option>
+                                <option value="excedente">Autoconsumo + Excedente</option>
+                                <option value="semilla">Producción de semilla</option>
+                                <option value="conservacion">Procesamiento (Chuño/Tunta)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Variedades de Papa:</label>
+                            <select id="variedadesPapa">
+                                <option value="tradicional">Tradicionales (Chaucha, Uvilla)</option>
+                                <option value="mejoradas">Mejoradas (INIAP)</option>
+                                <option value="mixto" selected>Mixto (Ambas)</option>
+                                <option value="nativas">Solo Nativas (>10 var.)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="calcularPlanificacion()" style="margin-top:20px; width:100%;">
+                        <i class="fas fa-calculator"></i> CALCULAR PLANIFICACIÓN COMPLETA
+                    </button>
+                </div>
+
+                <!-- RESULTADOS -->
+                <div id="resultados-planificacion" class="card" style="display:none; border-left: 4px solid var(--accent);">
+                    <h3><i class="fas fa-chart-pie"></i> Plan de Producción Anual de Tubérculos</h3>
+                    
+                    <div class="grid-6" style="margin-bottom: 20px;">
+                        <div class="stat-card">
+                            <div class="stat-icon">🥔</div>
+                            <div class="stat-value" id="res-papa">0</div>
+                            <div class="stat-label">Kg Papa/Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🟠</div>
+                            <div class="stat-value" id="res-oca">0</div>
+                            <div class="stat-label">Kg Oca/Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔴</div>
+                            <div class="stat-value" id="res-melloco">0</div>
+                            <div class="stat-label">Kg Melloco/Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🟡</div>
+                            <div class="stat-value" id="res-mashua">0</div>
+                            <div class="stat-label">Kg Mashua/Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⚪</div>
+                            <div class="stat-value" id="res-arracacha">0</div>
+                            <div class="stat-label">Kg Arracacha/Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🟨</div>
+                            <div class="stat-value" id="res-jicama">0</div>
+                            <div class="stat-label">Kg Jícama/Año</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div>
+                            <h4 style="color: var(--accent-gold);">📐 Distribución de Área</h4>
+                            <table class="excel-table">
+                                <thead>
+                                    <tr><th>Tubérculo</th><th>Área (m²)</th><th>%</th><th>Semilla (kg)</th></tr>
+                                </thead>
+                                <tbody id="tabla-areas"></tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent-gold);">🍽️ Cobertura Calórica</h4>
+                            <div id="cobertura-calorica"></div>
+                            <div style="margin-top: 15px; height: 200px;">
+                                <canvas id="caloriasChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="margin-top: 20px;">
+                        <div style="padding: 15px; background: #0f0a05; border-radius: 8px;">
+                            <h4 style="color: var(--accent); margin-top: 0;">📋 Destino de la Producción</h4>
+                            <div id="destino-produccion"></div>
+                        </div>
+                        <div style="padding: 15px; background: #0f0a05; border-radius: 8px;">
+                            <h4 style="color: var(--frost); margin-top: 0;">❄️ Potencial de Conservación</h4>
+                            <div id="potencial-conservacion"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 15px; background: #0f0a05; border-radius: 8px;">
+                        <h4 style="color: var(--accent); margin-top: 0;">💡 Recomendaciones para tu Zona</h4>
+                        <div id="recomendaciones-zona"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: CALENDARIO AGRÍCOLA -->
+            <div id="calendario" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-calendar-alt"></i> Calendario Agrícola Andino de Tubérculos</h3>
+                    <p style="color: var(--text-muted);">Vista del año agrícola con siembras, cosechas, soleado y riesgo de heladas.</p>
+                    
+                    <div class="grid-3" style="margin-bottom: 20px;">
+                        <div>
+                            <label>Tubérculo a Visualizar:</label>
+                            <select id="cal-cultivo" onchange="renderCalendario()">
+                                <option value="todos">Todos los Tubérculos</option>
+                                <option value="papa">🥔 Papa</option>
+                                <option value="oca">🟠 Oca</option>
+                                <option value="melloco">🔴 Melloco</option>
+                                <option value="mashua">🟡 Mashua</option>
+                                <option value="arracacha">⚪ Arracacha</option>
+                                <option value="jicama">🟨 Jícama</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Altitud de Referencia:</label>
+                            <select id="cal-altitud" onchange="renderCalendario()">
+                                <option value="bajo">2000-2800 msnm (Templado)</option>
+                                <option value="medio" selected>2800-3400 msnm (Frío)</option>
+                                <option value="alto">3400-4000 msnm (Muy frío)</option>
+                                <option value="paramo">4000+ msnm (Páramo)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Fase Lunar Actual:</label>
+                            <div id="fase-lunar" style="padding: 10px; background: #1a1408; border-radius: 4px; text-align: center;">
+                                <!-- Se calcula dinámicamente -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="calendario-visual">
+                        <!-- Se renderiza dinámicamente -->
+                    </div>
+
+                    <div style="margin-top: 20px; display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div><span class="activity-dot dot-siembra" style="display:inline-block;"></span> Siembra</div>
+                        <div><span class="activity-dot dot-cosecha" style="display:inline-block;"></span> Cosecha</div>
+                        <div><span class="activity-dot dot-helada" style="display:inline-block;"></span> Riesgo Helada</div>
+                        <div><span class="activity-dot dot-proceso" style="display:inline-block;"></span> Procesamiento (Chuño/Soleado)</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-tasks"></i> Actividades del Mes Actual</h3>
+                    <div id="actividades-mes"></div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-moon"></i> Calendario Lunar para Siembra</h3>
+                    <div class="grid-2">
+                        <div>
+                            <h4 style="color: var(--accent-gold);">🌘 Luna Menguante (IDEAL para tubérculos)</h4>
+                            <p>Los tubérculos crecen hacia abajo. Sembrar en luna menguante favorece el desarrollo de raíces y tubérculos.</p>
+                            <ul>
+                                <li>Papa: Sembrar 3-5 días después de luna llena</li>
+                                <li>Oca, Melloco, Mashua: Igual que papa</li>
+                                <li>Arracacha: Luna menguante, preferir inicio</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--frost);">🌕 Luna Llena (Para cosechar)</h4>
+                            <p>Cosechar para almacenar durante luna llena. Los tubérculos tienen menos agua y conservan mejor.</p>
+                            <ul>
+                                <li>Cosecha para semilla: Luna llena</li>
+                                <li>Cosecha para chuño: Luna llena de junio-julio</li>
+                                <li>NO cosechar en luna nueva (más agua, pudre)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: FICHAS DE CULTIVOS -->
+            <div id="cultivos" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-carrot"></i> Fichas Técnicas de Tubérculos Andinos</h3>
+                    <p style="color: var(--text-muted);">Selecciona un tubérculo para ver su ficha técnica completa.</p>
+                    <div class="grid-6" style="margin-bottom: 20px;">
+                        <button class="badge-papa" style="padding:15px; border:none; cursor:pointer;" onclick="mostrarFicha('papa')">🥔 Papa</button>
+                        <button class="badge-oca" style="padding:15px; border:none; cursor:pointer;" onclick="mostrarFicha('oca')">🟠 Oca</button>
+                        <button class="badge-melloco" style="padding:15px; border:none; cursor:pointer;" onclick="mostrarFicha('melloco')">🔴 Melloco</button>
+                        <button class="badge-mashua" style="padding:15px; border:none; cursor:pointer;" onclick="mostrarFicha('mashua')">🟡 Mashua</button>
+                        <button class="badge-arracacha" style="padding:15px; border:none; cursor:pointer;" onclick="mostrarFicha('arracacha')">⚪ Arracacha</button>
+                        <button class="badge-jicama" style="padding:15px; border:none; cursor:pointer;" onclick="mostrarFicha('jicama')">🟨 Jícama</button>
+                    </div>
+                </div>
+
+                <div id="ficha-cultivo" class="card" style="display: none;">
+                    <!-- Se renderiza dinámicamente -->
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: TÉCNICAS DE CONSERVACIÓN -->
+            <div id="conservacion" class="section">
+                <div class="card conservacion-card">
+                    <h3><i class="fas fa-snowflake"></i> Técnicas de Conservación Andinas</h3>
+                    <p style="color: var(--text-muted);">Métodos ancestrales para conservar tubérculos por años.</p>
+                    
+                    <div class="grid-4" style="margin-top: 20px;">
+                        <div class="stat-card" style="border-left: 4px solid #87CEEB; cursor:pointer;" onclick="mostrarConservacion('chuno')">
+                            <div style="font-size: 2em;">🥶</div>
+                            <h4 style="color: var(--frost); margin: 10px 0;">CHUÑO</h4>
+                            <p style="font-size: 0.85em;">Papa deshidratada por helada<br>Duración: 10-15 años</p>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #E0E0E0; cursor:pointer;" onclick="mostrarConservacion('tunta')">
+                            <div style="font-size: 2em;">⚪</div>
+                            <h4 style="color: #E0E0E0; margin: 10px 0;">TUNTA/MORAYA</h4>
+                            <p style="font-size: 0.85em;">Chuño blanco lavado<br>Duración: 10+ años</p>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #FF6B35; cursor:pointer;" onclick="mostrarConservacion('soleado')">
+                            <div style="font-size: 2em;">☀️</div>
+                            <h4 style="color: #FF6B35; margin: 10px 0;">OCA SOLEADA</h4>
+                            <p style="font-size: 0.85em;">Endulzamiento al sol<br>Duración: 6-12 meses</p>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #9370DB; cursor:pointer;" onclick="mostrarConservacion('khaya')">
+                            <div style="font-size: 2em;">❄️</div>
+                            <h4 style="color: #9370DB; margin: 10px 0;">KHAYA</h4>
+                            <p style="font-size: 0.85em;">Oca/Mashua deshidratada<br>Duración: 5+ años</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="detalle-conservacion" class="card" style="display:none;">
+                    <!-- Se renderiza dinámicamente -->
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-calculator"></i> Calculadora de Conservación</h3>
+                    <div class="grid-3">
+                        <div>
+                            <label>Cantidad de Papa Fresca (kg):</label>
+                            <input type="number" id="cons-papa" value="100" min="1">
+                        </div>
+                        <div>
+                            <label>Tipo de Conservación:</label>
+                            <select id="cons-tipo">
+                                <option value="chuno">Chuño (Papa)</option>
+                                <option value="tunta">Tunta/Moraya (Papa)</option>
+                                <option value="khaya_oca">Khaya de Oca</option>
+                                <option value="khaya_mashua">Khaya de Mashua</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; align-items: flex-end;">
+                            <button onclick="calcularConservacion()" style="width:100%;">
+                                <i class="fas fa-calculator"></i> Calcular
+                            </button>
+                        </div>
+                    </div>
+                    <div id="resultado-conservacion" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 5: REGISTROS -->
+            <div id="registros" class="section">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap: wrap; gap:10px;">
+                        <h3 style="margin:0;"><i class="fas fa-table"></i> Registro de Producción de Tubérculos</h3>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn-outline" onclick="exportarCSV()">
+                                <i class="fas fa-file-csv"></i> CSV
+                            </button>
+                            <button class="btn-outline" onclick="exportarJSON()">
+                                <i class="fas fa-file-code"></i> JSON
+                            </button>
+                            <button class="btn-danger" onclick="limpiarRegistros()">
+                                <i class="fas fa-trash"></i> Limpiar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x:auto;">
+                        <table class="excel-table" id="tabla-registros">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Tubérculo</th>
+                                    <th>Actividad</th>
+                                    <th>Cantidad (kg)</th>
+                                    <th>Área (m²)</th>
+                                    <th>Parcela</th>
+                                    <th>Notas</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-registros"></tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="3">TOTALES</td>
+                                    <td id="sum-produccion">0 kg</td>
+                                    <td id="sum-area">0 m²</td>
+                                    <td colspan="3">-</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-warehouse"></i> Inventario de Semillas</h3>
+                    <div class="grid-6">
+                        <div class="stat-card">
+                            <div>🥔</div>
+                            <input type="number" id="inv-papa" value="0" style="text-align:center; font-size:1.5em; font-weight:bold; background:transparent; border:none; color:var(--accent-gold);" onchange="guardarInventario()">
+                            <div class="stat-label">kg Papa Semilla</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>🟠</div>
+                            <input type="number" id="inv-oca" value="0" style="text-align:center; font-size:1.5em; font-weight:bold; background:transparent; border:none; color:var(--accent-gold);" onchange="guardarInventario()">
+                            <div class="stat-label">kg Oca Semilla</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>🔴</div>
+                            <input type="number" id="inv-melloco" value="0" style="text-align:center; font-size:1.5em; font-weight:bold; background:transparent; border:none; color:var(--accent-gold);" onchange="guardarInventario()">
+                            <div class="stat-label">kg Melloco Sem.</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>🟡</div>
+                            <input type="number" id="inv-mashua" value="0" style="text-align:center; font-size:1.5em; font-weight:bold; background:transparent; border:none; color:var(--accent-gold);" onchange="guardarInventario()">
+                            <div class="stat-label">kg Mashua Sem.</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>⚪</div>
+                            <input type="number" id="inv-arracacha" value="0" style="text-align:center; font-size:1.5em; font-weight:bold; background:transparent; border:none; color:var(--accent-gold);" onchange="guardarInventario()">
+                            <div class="stat-label">kg Arracacha</div>
+                        </div>
+                        <div class="stat-card">
+                            <div>🥶</div>
+                            <input type="number" id="inv-chuno" value="0" style="text-align:center; font-size:1.5em; font-weight:bold; background:transparent; border:none; color:var(--frost);" onchange="guardarInventario()">
+                            <div class="stat-label">kg Chuño/Tunta</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-chart-bar"></i> Comparativa: Real vs Planificado</h3>
+                    <div style="height: 300px;">
+                        <canvas id="comparativaChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 6: NUTRICIÓN -->
+            <div id="nutricion" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-utensils"></i> Calculadora de Seguridad Alimentaria</h3>
+                    <div class="grid-3">
+                        <div>
+                            <label>Composición Familiar:</label>
+                            <div style="font-size: 0.85em; color: var(--text-muted);">
+                                <input type="number" id="nut-adultos" value="2" min="0" style="width:60px; display:inline;"> Adultos (trabajo agrícola)<br>
+                                <input type="number" id="nut-adolescentes" value="1" min="0" style="width:60px; display:inline;"> Adolescentes (10-17)<br>
+                                <input type="number" id="nut-ninos" value="1" min="0" style="width:60px; display:inline;"> Niños (5-10)<br>
+                                <input type="number" id="nut-pequenos" value="1" min="0" style="width:60px; display:inline;"> Pequeños (<5)
+                            </div>
+                        </div>
+                        <div>
+                            <label>Producción Disponible (kg/año):</label>
+                            <input type="number" id="nut-papa" placeholder="Papa" value="800">
+                            <input type="number" id="nut-oca" placeholder="Oca" value="200">
+                            <input type="number" id="nut-melloco" placeholder="Melloco" value="150">
+                            <input type="number" id="nut-otros" placeholder="Otros tubérculos" value="150">
+                        </div>
+                        <div>
+                            <label>Reservas de Conservación (kg):</label>
+                            <input type="number" id="nut-chuno" placeholder="Chuño/Tunta" value="50">
+                            <input type="number" id="nut-oca-soleada" placeholder="Oca Soleada" value="30">
+                            <button onclick="calcularNutricion()" style="width:100%; margin-top:10px;">
+                                <i class="fas fa-calculator"></i> Calcular Cobertura
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="resultado-nutricion" class="card" style="display:none;">
+                    <!-- Se renderiza dinámicamente -->
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-balance-scale"></i> Valor Nutricional Comparativo</h3>
+                    <table class="excel-table">
+                        <thead>
+                            <tr>
+                                <th>Tubérculo</th>
+                                <th>kcal/100g</th>
+                                <th>Proteína (g)</th>
+                                <th>Carbohidratos (g)</th>
+                                <th>Vitamina C (mg)</th>
+                                <th>Potasio (mg)</th>
+                                <th>Característica Especial</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>🥔 Papa</td><td>77</td><td>2.0</td><td>17.5</td><td>20</td><td>425</td><td>Base calórica principal</td></tr>
+                            <tr><td>🟠 Oca soleada</td><td>61</td><td>1.0</td><td>14.3</td><td>38</td><td>186</td><td>Alta vitamina C, dulce</td></tr>
+                            <tr><td>🔴 Melloco</td><td>62</td><td>1.1</td><td>14.3</td><td>12</td><td>268</td><td>Mucílago digestivo</td></tr>
+                            <tr><td>🟡 Mashua</td><td>52</td><td>1.5</td><td>11.5</td><td>77</td><td>340</td><td>Máxima vitamina C</td></tr>
+                            <tr><td>⚪ Arracacha</td><td>105</td><td>1.0</td><td>25.0</td><td>23</td><td>447</td><td>Mayor densidad calórica</td></tr>
+                            <tr><td>🟨 Jícama</td><td>54</td><td>0.4</td><td>12.0</td><td>8</td><td>180</td><td>Bajo IG, prebiótico (FOS)</td></tr>
+                            <tr style="background:#1a2a3a;"><td>🥶 Chuño</td><td>320</td><td>4.0</td><td>75.0</td><td>0</td><td>1100</td><td>Concentrado, larga duración</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 7: GESTIÓN DE RIESGOS -->
+            <div id="riesgos" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-shield-alt"></i> Gestión de Riesgos Climáticos</h3>
+                    
+                    <div class="grid-3">
+                        <div class="stat-card" style="border-left: 4px solid #2196F3; cursor:pointer;" onclick="mostrarProtocoloRiesgo('heladas')">
+                            <h4 style="color: #2196F3; margin: 0 0 10px 0;">❄️ HELADAS</h4>
+                            <p style="font-size: 0.85em;">Período crítico: Jun-Ago<br>Riesgo: MUY ALTO</p>
+                            <button class="btn-outline" style="margin-top:10px;">Ver Protocolo</button>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #FF9800; cursor:pointer;" onclick="mostrarProtocoloRiesgo('sequia')">
+                            <h4 style="color: #FF9800; margin: 0 0 10px 0;">🌵 SEQUÍA</h4>
+                            <p style="font-size: 0.85em;">Período crítico: Jul-Sep<br>Riesgo: ALTO</p>
+                            <button class="btn-outline" style="margin-top:10px;">Ver Protocolo</button>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #9C27B0; cursor:pointer;" onclick="mostrarProtocoloRiesgo('granizo')">
+                            <h4 style="color: #9C27B0; margin: 0 0 10px 0;">⛈️ GRANIZADA</h4>
+                            <p style="font-size: 0.85em;">Transiciones estacionales<br>Riesgo: MEDIO-ALTO</p>
+                            <button class="btn-outline" style="margin-top:10px;">Ver Protocolo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="protocolo-riesgo" class="card" style="display:none;">
+                    <!-- Se renderiza dinámicamente -->
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-bug"></i> Diagnóstico de Plagas y Enfermedades</h3>
+                    <div class="grid-2">
+                        <div>
+                            <label>Tubérculo Afectado:</label>
+                            <select id="plaga-cultivo">
+                                <option value="papa">🥔 Papa</option>
+                                <option value="oca">🟠 Oca</option>
+                                <option value="melloco">🔴 Melloco</option>
+                                <option value="mashua">🟡 Mashua</option>
+                                <option value="arracacha">⚪ Arracacha</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Síntoma Principal:</label>
+                            <select id="plaga-sintoma">
+                                <option value="hojas_manchas">Manchas en hojas</option>
+                                <option value="hojas_comidas">Hojas comidas/perforadas</option>
+                                <option value="marchitez">Marchitez general</option>
+                                <option value="tuberculo_galerias">Galerías en tubérculo</option>
+                                <option value="tuberculo_pudricion">Pudrición de tubérculo</option>
+                                <option value="tuberculo_verrugas">Verrugas/tumores en tubérculo</option>
+                                <option value="tallo_negro">Tallo negro desde base</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="diagnosticarPlaga()" style="margin-top: 15px; width:100%;">
+                        <i class="fas fa-search"></i> DIAGNOSTICAR
+                    </button>
+                    <div id="resultado-diagnostico" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 8: PROTOCOLO E-BOOK -->
+            <div id="protocolo" class="section">
+                <div class="protocol-layout">
+                    <div class="protocol-nav" id="proto-nav">
+                        <h4 style="color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+                            📖 ÍNDICE PC-4.5
+                        </h4>
+                        <a onclick="scrollToSection('intro')">1. Introducción</a>
+                        <a onclick="scrollToSection('tuberculos')">2. Los 6 Tubérculos Andinos</a>
+                        <a onclick="scrollToSection('chakra')">3. Sistema de Chakra</a>
+                        <a onclick="scrollToSection('calendario-sec')">4. Calendario Agrícola</a>
+                        <a onclick="scrollToSection('papa-det')">5. Cultivo de Papa</a>
+                        <a onclick="scrollToSection('oca-det')">6. Cultivo de Oca</a>
+                        <a onclick="scrollToSection('melloco-det')">7. Cultivo de Melloco</a>
+                        <a onclick="scrollToSection('mashua-det')">8. Cultivo de Mashua</a>
+                        <a onclick="scrollToSection('arracacha-det')">9. Zanahoria Blanca</a>
+                        <a onclick="scrollToSection('jicama-det')">10. Jícama Andina</a>
+                        <a onclick="scrollToSection('conservacion-sec')">11. Conservación (Chuño)</a>
+                        <a onclick="scrollToSection('plagas')">12. Plagas y Enfermedades</a>
+                        <a onclick="scrollToSection('heladas-sec')">13. Manejo de Heladas</a>
+                        <a onclick="scrollToSection('animales')">14. Integración Animal</a>
+                        <a onclick="scrollToSection('almacenamiento')">15. Almacenamiento</a>
+                        <a onclick="scrollToSection('recetas')">16. Recetas Básicas</a>
+                        <a onclick="scrollToSection('glosario')">17. Glosario Quechua</a>
+                    </div>
+                    <div class="protocol-content" id="proto-viewer">
+                        <!-- El contenido se carga desde el script -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+<!-- CONTENIDO DEL PROTOCOLO PC-4.5 (EMBEBIDO) -->
+    <script type="text/plain" id="protocolo-contenido">
+        <h1 id="intro">PC-4.5 TUBÉRCULOS ANDINOS - PROTOCOLO MAESTRO</h1>
+        <p><strong>Proyecto Cassandra - Manual de Resiliencia Alimentaria</strong></p>
+        
+        <div class="info-box">
+            <strong>Propósito:</strong> Este protocolo establece las técnicas para el cultivo exitoso de tubérculos andinos 
+            (papa, oca, melloco, mashua, arracacha y jícama) en la Sierra Ecuatoriana (2000-4500 msnm), garantizando 
+            la seguridad alimentaria familiar mediante producción propia y técnicas de conservación de larga duración.
+        </div>
+
+        <div class="frost-box">
+            <strong>❄️ Valor Estratégico:</strong> Los tubérculos andinos, especialmente cuando se procesan como chuño o tunta, 
+            pueden conservarse por 10-15 años, constituyendo la reserva alimentaria de emergencia más confiable de los Andes.
+        </div>
+
+        <h2 id="tuberculos">2. LOS SEIS TUBÉRCULOS ANDINOS</h2>
+        
+        <h3>2.1 PAPA NATIVA (Solanum tuberosum ssp. andigena)</h3>
+        <p><em>"Akshu" - La Madre de los Tubérculos</em></p>
+        <table>
+            <tr><th>Característica</th><th>Valor</th></tr>
+            <tr><td>Altitud óptima</td><td>2800-4000 msnm</td></tr>
+            <tr><td>Ciclo</td><td>150-210 días según variedad</td></tr>
+            <tr><td>Rendimiento</td><td>8,000-15,000 kg/ha</td></tr>
+            <tr><td>Calorías</td><td>77 kcal/100g</td></tr>
+            <tr><td>Tolerancia heladas</td><td>-2 a -4°C (variedades nativas)</td></tr>
+        </table>
+        <p><strong>Variedades ecuatorianas recomendadas:</strong></p>
+        <ul>
+            <li><strong>Chaucha:</strong> Precoz (4-5 meses), piel amarilla, excelente sabor</li>
+            <li><strong>Uvilla:</strong> Resistente a heladas, piel morada, versátil</li>
+            <li><strong>Leona negra:</strong> Muy resistente, larga conservación</li>
+            <li><strong>Puña:</strong> Para altitudes extremas (>3800m), ideal para chuño</li>
+            <li><strong>Yema de huevo:</strong> Interior amarillo intenso, alta vitamina A</li>
+        </ul>
+
+        <h3>2.2 OCA (Oxalis tuberosa)</h3>
+        <p><em>"Oqa" - El Segundo Tubérculo</em></p>
+        <table>
+            <tr><th>Característica</th><th>Valor</th></tr>
+            <tr><td>Altitud óptima</td><td>2800-4000 msnm</td></tr>
+            <tr><td>Ciclo</td><td>210-270 días (el más largo)</td></tr>
+            <tr><td>Rendimiento</td><td>5,000-10,000 kg/ha</td></tr>
+            <tr><td>Calorías</td><td>61 kcal/100g (soleada)</td></tr>
+            <tr><td>Vitamina C</td><td>38 mg/100g</td></tr>
+        </table>
+        <div class="warning-box">
+            <strong>⚠️ SOLEADO OBLIGATORIO:</strong> La oca recién cosechada es ácida. Debe exponerse al sol 
+            8-15 días para convertir ácido oxálico en azúcares. El soleado es ESENCIAL para buen sabor.
+        </div>
+
+        <h3>2.3 MELLOCO/ULLUCO (Ullucus tuberosus)</h3>
+        <p><em>"Ulluku" - El Tubérculo Mucilaginoso</em></p>
+        <table>
+            <tr><th>Característica</th><th>Valor</th></tr>
+            <tr><td>Altitud óptima</td><td>2500-3800 msnm</td></tr>
+            <tr><td>Ciclo</td><td>180-240 días</td></tr>
+            <tr><td>Rendimiento</td><td>4,000-8,000 kg/ha</td></tr>
+            <tr><td>Calorías</td><td>62 kcal/100g</td></tr>
+        </table>
+        <p><strong>Característica especial:</strong> Contiene mucílago que beneficia la digestión y es útil para 
+        problemas gastrointestinales. Tolera suelos más húmedos que otros tubérculos.</p>
+
+        <h3>2.4 MASHUA (Tropaeolum tuberosum)</h3>
+        <p><em>"Mashwa/Añu" - El Tubérculo Medicinal</em></p>
+        <table>
+            <tr><th>Característica</th><th>Valor</th></tr>
+            <tr><td>Altitud óptima</td><td>3000-4200 msnm</td></tr>
+            <tr><td>Ciclo</td><td>240-300 días (el más resistente)</td></tr>
+            <tr><td>Rendimiento</td><td>5,000-12,000 kg/ha</td></tr>
+            <tr><td>Vitamina C</td><td>77 mg/100g (¡el más alto!)</td></tr>
+            <tr><td>Tolerancia heladas</td><td>Hasta -5°C</td></tr>
+        </table>
+        <div class="info-box">
+            <strong>💊 Uso medicinal tradicional:</strong> La mashua se usa para problemas de próstata, 
+            riñones e infecciones urinarias. Tiene propiedades antibacterianas comprobadas. También se 
+            le atribuye efecto anafrodisíaco (reduce libido).
+        </div>
+        <div class="warning-box">
+            <strong>⚠️ IMPORTANTE:</strong> La mashua tiene sabor fuerte y picante cuando está cruda. 
+            Cocinar bien o procesar en khaya para mejorar sabor. Excelente para "limpiar" suelos con 
+            problemas de nematodos y enfermedades.
+        </div>
+
+        <h3>2.5 ZANAHORIA BLANCA/ARRACACHA (Arracacia xanthorrhiza)</h3>
+        <p><em>"Racacha" - La Raíz Más Nutritiva</em></p>
+        <table>
+            <tr><th>Característica</th><th>Valor</th></tr>
+            <tr><td>Altitud óptima</td><td>1800-3000 msnm</td></tr>
+            <tr><td>Ciclo</td><td>300-420 días (10-14 meses)</td></tr>
+            <tr><td>Rendimiento</td><td>8,000-15,000 kg/ha</td></tr>
+            <tr><td>Calorías</td><td>105 kcal/100g (la más alta)</td></tr>
+        </table>
+        <p><strong>Variedades:</strong> Blanca (más común), Amarilla (más dulce), Morada (decorativa).</p>
+        <p>Ideal para alimentación infantil por su alta digestibilidad y contenido de almidón.</p>
+
+        <h3>2.6 JÍCAMA ANDINA/YACÓN (Smallanthus sonchifolius)</h3>
+        <p><em>"Llaqón" - La Fruta de la Tierra</em></p>
+        <table>
+            <tr><th>Característica</th><th>Valor</th></tr>
+            <tr><td>Altitud óptima</td><td>1500-3000 msnm</td></tr>
+            <tr><td>Ciclo</td><td>240-300 días</td></tr>
+            <tr><td>Rendimiento</td><td>30,000-50,000 kg/ha (¡muy alto!)</td></tr>
+            <tr><td>Calorías</td><td>54 kcal/100g (muy bajo)</td></tr>
+        </table>
+        <div class="info-box">
+            <strong>🍬 Dulce sin calorías:</strong> La jícama contiene fructooligosacáridos (FOS), azúcares 
+            que no se absorben y actúan como prebióticos. Ideal para diabéticos. Se consume cruda como fruta.
+        </div>
+
+        <h2 id="chakra">3. SISTEMA DE CHAKRA ANDINA</h2>
+        <p>La <strong>chakra</strong> integra tubérculos, granos, animales y prácticas ancestrales en un 
+        sistema productivo holístico.</p>
+
+        <h3>Rotación Tradicional de Tubérculos (5-7 años):</h3>
+        <table>
+            <tr><th>Año</th><th>Cultivo</th><th>Razón</th></tr>
+            <tr><td>1</td><td>Papa (con abono)</td><td>Extrae mucho, requiere suelo rico</td></tr>
+            <tr><td>2</td><td>Oca + Melloco</td><td>Aprovechan residuos, menos exigentes</td></tr>
+            <tr><td>3</td><td>Mashua</td><td>Limpia suelo de nematodos y plagas</td></tr>
+            <tr><td>4</td><td>Granos (quinua/maíz)</td><td>Rompe ciclo de plagas de tubérculos</td></tr>
+            <tr><td>5</td><td>Leguminosas (chocho)</td><td>Fija nitrógeno, regenera suelo</td></tr>
+            <tr><td>6-7</td><td>Descanso (pastura)</td><td>Recuperación completa</td></tr>
+        </table>
+
+        <h2 id="calendario-sec">4. CALENDARIO AGRÍCOLA</h2>
+        <table>
+            <tr><th>Mes</th><th>Actividad Principal</th><th>Tubérculos</th></tr>
+            <tr><td>Sep-Oct</td><td>SIEMBRA con primeras lluvias</td><td>Papa, Oca, Melloco, Mashua</td></tr>
+            <tr><td>Nov-Dic</td><td>Emergencia, primer aporque</td><td>Todos</td></tr>
+            <tr><td>Ene-Feb</td><td>Segundo aporque, control plagas</td><td>Todos</td></tr>
+            <tr><td>Mar-Abr</td><td>Floración, maduración</td><td>Papa principalmente</td></tr>
+            <tr><td>May-Jun</td><td>COSECHA PRINCIPAL</td><td>Papa, inicio oca</td></tr>
+            <tr><td>Jul</td><td>Cosecha oca/melloco, PROCESAMIENTO CHUÑO</td><td>Todos</td></tr>
+            <tr><td>Ago</td><td>SOLEADO DE OCA, preparación suelo</td><td>Oca, preparar siguiente ciclo</td></tr>
+        </table>
+
+        <h2 id="papa-det">5. CULTIVO DETALLADO: PAPA</h2>
+        <h3>Siembra:</h3>
+        <ul>
+            <li><strong>Época:</strong> Septiembre-Noviembre (con lluvias)</li>
+            <li><strong>Semilla:</strong> Tubérculos 40-60g con 2-3 brotes</li>
+            <li><strong>Distancia:</strong> 80 cm entre surcos, 30 cm entre plantas</li>
+            <li><strong>Profundidad:</strong> 10-15 cm</li>
+            <li><strong>Densidad:</strong> ~40,000 plantas/ha</li>
+            <li><strong>Semilla necesaria:</strong> 1,500-2,000 kg/ha</li>
+        </ul>
+        <h3>Labores:</h3>
+        <ul>
+            <li><strong>Primer aporque:</strong> 30-40 días (plantas de 15-20 cm)</li>
+            <li><strong>Segundo aporque:</strong> 60-70 días (cubrir bien tubérculos)</li>
+            <li><strong>Riego:</strong> Crítico en floración si no hay lluvia</li>
+        </ul>
+
+        <h2 id="oca-det">6. CULTIVO DETALLADO: OCA</h2>
+        <p>Similar a papa pero ciclo más largo. Sembrar junto con papa o 2-3 semanas después.</p>
+        <h3>Proceso de Soleado (CRÍTICO):</h3>
+        <ol>
+            <li>Cosechar cuando follaje esté 70% seco</li>
+            <li>Seleccionar ocas sanas, sin daño</li>
+            <li>Extender en capa fina sobre paja</li>
+            <li>Ubicar en lugar soleado, protegido de lluvia</li>
+            <li>Voltear cada 2-3 días</li>
+            <li>Cubrir por las noches (evitar helada)</li>
+            <li>Duración: 8-15 días</li>
+            <li>Listo cuando: Sabor dulce, textura blanda</li>
+        </ol>
+
+        <h2 id="melloco-det">7. CULTIVO DETALLADO: MELLOCO</h2>
+        <p>El más tolerante a suelos húmedos. Ubicar en bordes de parcela o zonas con drenaje imperfecto.</p>
+
+        <h2 id="mashua-det">8. CULTIVO DETALLADO: MASHUA</h2>
+        <p>El más resistente a heladas y plagas. Ideal para parcelas con problemas sanitarios. 
+        Sembrar donde hubo enfermedades para "limpiar" el suelo.</p>
+
+        <h2 id="arracacha-det">9. CULTIVO DETALLADO: ARRACACHA</h2>
+        <p>Ciclo muy largo (10-14 meses). Sembrar con esquejes (hijuelos), no con raíz. 
+        Cosechar según necesidad, puede quedar en suelo hasta 18 meses.</p>
+
+        <h2 id="jicama-det">10. CULTIVO DETALLADO: JÍCAMA</h2>
+        <p>Propagar por esquejes de corona. Muy productiva. No almacena bien, consumir fresca 
+        en 2-3 meses o procesar (deshidratar, hacer jarabe).</p>
+
+        <h2 id="conservacion-sec">11. TÉCNICAS DE CONSERVACIÓN</h2>
+        
+        <h3>CHUÑO (Papa deshidratada por helada)</h3>
+        <div class="frost-box">
+            <strong>Duración: 10-15 AÑOS</strong> si está bien almacenado.
+        </div>
+        <h4>Proceso:</h4>
+        <ol>
+            <li><strong>Selección:</strong> Papas pequeñas o amargas, preferir noches de julio</li>
+            <li><strong>Exposición:</strong> Extender en capas finas en lugar abierto</li>
+            <li><strong>Congelación:</strong> Dejar 3-5 noches expuestas a helada (-5 a -10°C)</li>
+            <li><strong>Pisado:</strong> Pisar con los pies para exprimir agua</li>
+            <li><strong>Secado:</strong> Secar al sol 10-15 días</li>
+            <li><strong>Almacenamiento:</strong> Guardar completamente seco en lugar fresco</li>
+        </ol>
+        <p><strong>Rendimiento:</strong> 100 kg papa fresca → 20-25 kg chuño</p>
+
+        <h3>TUNTA/MORAYA (Chuño blanco)</h3>
+        <p>Proceso similar al chuño pero con lavado en agua corriente por 2-4 semanas. 
+        Resulta en producto blanco, sabor más suave, más apreciado.</p>
+
+        <h3>KHAYA (Oca/Mashua deshidratada)</h3>
+        <p>Mismo principio que chuño. Oca y mashua también pueden deshidratarse por helada.</p>
+
+        <h2 id="plagas">12. PLAGAS Y ENFERMEDADES</h2>
+        <table>
+            <tr><th>Problema</th><th>Síntoma</th><th>Control Orgánico</th></tr>
+            <tr><td>Gorgojo de los Andes</td><td>Galerías en tubérculo</td><td>Rotación 4+ años, zanjas trampa, Beauveria</td></tr>
+            <tr><td>Tizón tardío (Lancha)</td><td>Manchas negras en hojas</td><td>Caldo bordelés, variedades resistentes</td></tr>
+            <tr><td>Polilla</td><td>Galerías, daño en almacén</td><td>Muña/eucalipto en almacén, oscuridad</td></tr>
+            <tr><td>Pulguilla</td><td>Hoyos en hojas</td><td>Ceniza, riego, rotación</td></tr>
+            <tr><td>Rizoctonia</td><td>Cancros negros</td><td>Semilla sana, rotación</td></tr>
+        </table>
+
+        <h2 id="heladas-sec">13. MANEJO DE HELADAS</h2>
+        <h3>Predicción:</h3>
+        <ul>
+            <li>Cielo despejado + sin viento + humedad baja = ALERTA</li>
+            <li>Estrellas muy brillantes al atardecer = PELIGRO</li>
+            <li>Hora crítica: 4:00-6:00 AM</li>
+        </ul>
+        <h3>Protección:</h3>
+        <ul>
+            <li><strong>Aporque alto:</strong> Cubrir tubérculos con tierra</li>
+            <li><strong>Riego previo:</strong> Mojar suelo la tarde anterior</li>
+            <li><strong>Humo:</strong> Quemar paja húmeda desde 3 AM</li>
+            <li><strong>Coberturas:</strong> Paja o plástico sobre cultivos críticos</li>
+        </ul>
+
+        <h2 id="animales">14. INTEGRACIÓN ANIMAL</h2>
+        <h3>Cuyes (Cavia porcellus):</h3>
+        <ul>
+            <li>Alimentar con follaje de papa, hojas de melloco</li>
+            <li>Estiércol: Mejor abono para tubérculos (2-3 kg/m²)</li>
+            <li>NO dar hojas de mashua (tóxicas para cuyes)</li>
+        </ul>
+        <h3>Llamas/Alpacas:</h3>
+        <ul>
+            <li>Pastoreo en parcelas en descanso</li>
+            <li>Takia (estiércol): Excelente abono, aplicar seco</li>
+            <li>Transporte de cosecha</li>
+        </ul>
+
+        <h2 id="almacenamiento">15. ALMACENAMIENTO</h2>
+        <h3>Papa fresca:</h3>
+        <ul>
+            <li>Lugar oscuro, fresco (4-8°C), ventilado</li>
+            <li>Capas con muña o eucalipto entre medio</li>
+            <li>Revisar cada 2 semanas, eliminar dañadas</li>
+            <li>Duración: 4-6 meses</li>
+        </ul>
+        <h3>Semilla:</h3>
+        <ul>
+            <li>Verdear: Exponer a luz indirecta 2-3 semanas</li>
+            <li>Brotes verdes = protección contra plagas</li>
+            <li>Almacenar separada del consumo</li>
+        </ul>
+
+        <h2 id="recetas">16. RECETAS BÁSICAS</h2>
+        <h3>Locro de Papa:</h3>
+        <p>1 kg papa + 1 cebolla + 2 L agua + refrito. Hervir 30 min. Añadir queso y leche.</p>
+        <h3>Oca Soleada con Miel:</h3>
+        <p>Oca soleada hervida + miel de abeja. Postre tradicional.</p>
+        <h3>Chuño Phuti (reconstituido):</h3>
+        <p>Remojar chuño 12 horas. Hervir con queso, huevo, orégano.</p>
+
+        <h2 id="glosario">17. GLOSARIO QUECHUA</h2>
+        <table>
+            <tr><th>Término</th><th>Significado</th></tr>
+            <tr><td>Akshu/Papa</td><td>Papa</td></tr>
+            <tr><td>Oqa</td><td>Oca</td></tr>
+            <tr><td>Ulluku</td><td>Melloco</td></tr>
+            <tr><td>Añu/Mashwa</td><td>Mashua</td></tr>
+            <tr><td>Chuñu</td><td>Papa deshidratada por helada</td></tr>
+            <tr><td>Tunta/Muraya</td><td>Chuño blanco (lavado)</td></tr>
+            <tr><td>Khaya</td><td>Oca o mashua deshidratada</td></tr>
+            <tr><td>Wachu</td><td>Surco de siembra</td></tr>
+            <tr><td>Jallmay</td><td>Preparar la tierra</td></tr>
+            <tr><td>Tarpuy</td><td>Sembrar</td></tr>
+            <tr><td>Pallana</td><td>Cosechar</td></tr>
+            <tr><td>Waqaychay</td><td>Almacenar, guardar</td></tr>
+            <tr><td>Takia</td><td>Estiércol de llama/alpaca</td></tr>
+            <tr><td>Mink'a</td><td>Trabajo comunitario</td></tr>
+            <tr><td>Ayni</td><td>Reciprocidad, intercambio</td></tr>
+        </table>
+
+        <hr>
+        <p style="text-align: center; color: #666;">
+            <strong>PC-4.5 Tubérculos Andinos</strong><br>
+            Proyecto Cassandra - Manual de Resiliencia<br>
+            <br>
+            <em>"Jallmay, tarpuy, pallana, waqaychay"</em><br>
+            "Preparar, sembrar, cosechar, guardar"
+        </p>
+    </script>
+    <script>
+    // ==========================================
+    // SPAT v1.0 - SISTEMA DE PLANIFICACIÓN AGRÍCOLA DE TUBÉRCULOS ANDINOS
+    // Protocolo PC-4.5 | Proyecto Cassandra
+    // ==========================================
+
+    // ===== DATOS BASE =====
+
+    const ZONAS = {
+        chimborazo: { nombre: 'Chimborazo', altMin: 3000, altMax: 4000, factorProd: 1.0, heladas: 'alto', lluvia: 700, temp: 10 },
+        cotopaxi: { nombre: 'Cotopaxi', altMin: 2800, altMax: 3800, factorProd: 1.05, heladas: 'alto', lluvia: 800, temp: 11 },
+        tungurahua: { nombre: 'Tungurahua', altMin: 2600, altMax: 3600, factorProd: 1.0, heladas: 'medio', lluvia: 850, temp: 12 },
+        imbabura: { nombre: 'Imbabura', altMin: 2400, altMax: 3400, factorProd: 0.95, heladas: 'bajo', lluvia: 900, temp: 13 },
+        pichincha: { nombre: 'Pichincha', altMin: 2600, altMax: 3600, factorProd: 1.0, heladas: 'medio', lluvia: 1000, temp: 12 },
+        azuay: { nombre: 'Azuay', altMin: 2400, altMax: 3400, factorProd: 0.9, heladas: 'bajo', lluvia: 800, temp: 13 },
+        bolivar: { nombre: 'Bolívar', altMin: 2600, altMax: 3600, factorProd: 0.95, heladas: 'medio', lluvia: 750, temp: 12 },
+        canar: { nombre: 'Cañar', altMin: 2600, altMax: 3600, factorProd: 0.9, heladas: 'medio', lluvia: 750, temp: 12 },
+        carchi: { nombre: 'Carchi', altMin: 2800, altMax: 3600, factorProd: 1.1, heladas: 'medio', lluvia: 950, temp: 11 },
+        loja: { nombre: 'Loja', altMin: 2200, altMax: 3000, factorProd: 0.85, heladas: 'bajo', lluvia: 700, temp: 14 },
+        paramo: { nombre: 'Páramo Alto', altMin: 3800, altMax: 4500, factorProd: 0.6, heladas: 'extremo', lluvia: 1000, temp: 6 }
+    };
+
+    const TUBERCULOS = {
+        papa: {
+            nombre: 'Papa Nativa',
+            emoji: '🥔',
+            altMin: 2500, altMax: 4200,
+            rendimiento: 12000, // kg/ha
+            kcal: 77,
+            proteina: 2.0,
+            ciclo: 180,
+            toleranciaHelada: -4,
+            semillaPorHa: 1800, // kg
+            color: '#8b7355',
+            conservacion: ['chuno', 'tunta', 'almacen']
+        },
+        oca: {
+            nombre: 'Oca',
+            emoji: '🟠',
+            altMin: 2800, altMax: 4000,
+            rendimiento: 8000,
+            kcal: 61,
+            proteina: 1.0,
+            ciclo: 240,
+            toleranciaHelada: -3,
+            semillaPorHa: 1200,
+            color: '#ff6b35',
+            conservacion: ['soleado', 'khaya']
+        },
+        melloco: {
+            nombre: 'Melloco',
+            emoji: '🔴',
+            altMin: 2500, altMax: 3800,
+            rendimiento: 6000,
+            kcal: 62,
+            proteina: 1.1,
+            ciclo: 210,
+            toleranciaHelada: -2,
+            semillaPorHa: 800,
+            color: '#dc143c',
+            conservacion: ['almacen']
+        },
+        mashua: {
+            nombre: 'Mashua',
+            emoji: '🟡',
+            altMin: 3000, altMax: 4200,
+            rendimiento: 8000,
+            kcal: 52,
+            proteina: 1.5,
+            ciclo: 270,
+            toleranciaHelada: -5,
+            semillaPorHa: 1000,
+            color: '#ffd700',
+            conservacion: ['khaya', 'almacen']
+        },
+        arracacha: {
+            nombre: 'Arracacha',
+            emoji: '⚪',
+            altMin: 1800, altMax: 3000,
+            rendimiento: 10000,
+            kcal: 105,
+            proteina: 1.0,
+            ciclo: 360,
+            toleranciaHelada: -1,
+            semillaPorHa: 500, // esquejes
+            color: '#fffaf0',
+            conservacion: ['almacen']
+        },
+        jicama: {
+            nombre: 'Jícama',
+            emoji: '🟨',
+            altMin: 1500, altMax: 3000,
+            rendimiento: 40000,
+            kcal: 54,
+            proteina: 0.4,
+            ciclo: 270,
+            toleranciaHelada: 0,
+            semillaPorHa: 300, // esquejes
+            color: '#f5deb3',
+            conservacion: ['fresco']
+        }
+    };
+
+    const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+    // Calendario por tubérculo: 0=descanso, 1=siembra, 2=desarrollo, 3=aporque, 4=maduracion, 5=cosecha, 6=proceso
+    const CALENDARIO = {
+        papa:      [2, 3, 3, 4, 5, 5, 6, 0, 1, 1, 2, 2],
+        oca:       [2, 2, 3, 4, 4, 5, 5, 6, 1, 1, 2, 2],
+        melloco:   [2, 2, 3, 4, 4, 5, 5, 0, 1, 1, 2, 2],
+        mashua:    [2, 2, 3, 3, 4, 5, 5, 5, 1, 1, 2, 2],
+        arracacha: [2, 2, 2, 2, 2, 3, 4, 5, 5, 1, 1, 2],
+        jicama:    [2, 2, 3, 4, 4, 5, 5, 5, 1, 1, 2, 2]
+    };
+
+    // Riesgo de heladas por mes: 0=bajo, 1=medio, 2=alto
+    const HELADAS_RIESGO = [0, 0, 0, 0, 1, 2, 2, 2, 1, 0, 0, 0];
+
+    // Meses de procesamiento (chuño, soleado)
+    const PROCESAMIENTO = [0, 0, 0, 0, 0, 1, 2, 2, 0, 0, 0, 0]; // 1=inicio, 2=óptimo
+
+    // ===== VARIABLES GLOBALES =====
+    let registrosDB = JSON.parse(localStorage.getItem('spat_registros')) || [];
+    let inventarioDB = JSON.parse(localStorage.getItem('spat_inventario')) || {};
+    let chartCalorias = null;
+    let chartComparativa = null;
+
+    // ===== FUNCIONES DE NAVEGACIÓN =====
+
+    function iniciarSistema(destino) {
+        const overlay = document.getElementById('landing-overlay');
+        overlay.classList.add('hidden');
+        setTimeout(() => { overlay.style.display = 'none'; }, 500);
+        showSection(destino);
+    }
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        const btn = document.querySelector(`.nav-btn[onclick="showSection('${id}')"]`);
+        if (btn) btn.classList.add('active');
+        
+        // Renderizar contenido específico de cada sección
+        if (id === 'calendario') renderCalendario();
+        if (id === 'registros') renderRegistros();
+        if (id === 'protocolo') cargarProtocolo();
+    }
+
+    // ===== PLANIFICADOR PRINCIPAL =====
+
+    function calcularPlanificacion() {
+        const zona = ZONAS[document.getElementById('zona').value];
+        const altitud = parseInt(document.getElementById('altitud').value);
+        const familia = parseInt(document.getElementById('familia').value);
+        const areaTotal = parseInt(document.getElementById('areaTotal').value);
+        const porcTuberculos = parseInt(document.getElementById('porcTuberculos').value) / 100;
+        const riego = document.getElementById('riego').value;
+        const suelo = document.getElementById('suelo').value;
+        const experiencia = document.getElementById('experiencia').value;
+        const heladas = document.getElementById('heladas').value;
+        const objetivo = document.getElementById('objetivo').value;
+
+        const areaTuberculos = areaTotal * porcTuberculos;
+
+        // Factores de ajuste
+        let factorRiego = riego === 'bueno' ? 1.15 : (riego === 'regular' ? 1.0 : 0.75);
+        let factorExp = experiencia === 'experto' ? 1.2 : (experiencia === 'intermedio' ? 1.0 : 0.7);
+        let factorSuelo = suelo === 'volcanico' ? 1.25 : (suelo === 'franco' ? 1.0 : 0.8);
+        let factorHeladas = heladas === 'bajo' ? 1.0 : (heladas === 'medio' ? 0.9 : (heladas === 'alto' ? 0.8 : 0.65));
+
+        // Distribución de área según altitud
+        let distribucion = calcularDistribucion(altitud, areaTuberculos);
+
+        // Calcular producción
+        let produccion = {};
+        let totalKcal = 0;
+        let tablaHTML = '';
+        
+        Object.keys(distribucion).forEach(tuberculo => {
+            const t = TUBERCULOS[tuberculo];
+            const area = distribucion[tuberculo];
+            const rendBase = t.rendimiento / 10000; // kg por m²
+            const prod = area * rendBase * zona.factorProd * factorRiego * factorExp * factorSuelo * factorHeladas;
+            produccion[tuberculo] = Math.round(prod);
+            
+            totalKcal += prod * (t.kcal / 100) * 10; // kcal totales
+            
+            const porcArea = ((area / areaTuberculos) * 100).toFixed(1);
+            const semillaNecesaria = Math.round((area / 10000) * t.semillaPorHa);
+            
+            tablaHTML += `<tr>
+                <td><span class="cultivo-badge" style="background:${t.color}; color:${t.color === '#ffd700' || t.color === '#fffaf0' || t.color === '#f5deb3' ? '#333' : '#fff'};">${t.emoji} ${t.nombre}</span></td>
+                <td>${Math.round(area)} m²</td>
+                <td>${porcArea}%</td>
+                <td>${semillaNecesaria} kg</td>
+            </tr>`;
+        });
+
+        // Mostrar resultados
+        document.getElementById('res-papa').innerText = produccion.papa || 0;
+        document.getElementById('res-oca').innerText = produccion.oca || 0;
+        document.getElementById('res-melloco').innerText = produccion.melloco || 0;
+        document.getElementById('res-mashua').innerText = produccion.mashua || 0;
+        document.getElementById('res-arracacha').innerText = produccion.arracacha || 0;
+        document.getElementById('res-jicama').innerText = produccion.jicama || 0;
+
+        document.getElementById('tabla-areas').innerHTML = tablaHTML;
+
+        // Cobertura calórica
+        const reqKcalDia = familia * 2200; // kcal/día promedio trabajo agrícola
+        const reqKcalAnio = reqKcalDia * 365;
+        const coberturaKcal = Math.min(100, (totalKcal / reqKcalAnio) * 100);
+        
+        let estadoCalorico, colorEstado;
+        if (coberturaKcal >= 80) {
+            estadoCalorico = '✅ EXCELENTE - Autosuficiencia lograda';
+            colorEstado = 'var(--success)';
+        } else if (coberturaKcal >= 60) {
+            estadoCalorico = '✅ BUENO - Complementar con granos';
+            colorEstado = 'var(--success)';
+        } else if (coberturaKcal >= 40) {
+            estadoCalorico = '⚠️ INSUFICIENTE - Ampliar área';
+            colorEstado = 'var(--warning)';
+        } else {
+            estadoCalorico = '🚨 CRÍTICO - Necesita más tierra o intensificar';
+            colorEstado = 'var(--danger)';
+        }
+
+        document.getElementById('cobertura-calorica').innerHTML = `
+            <div class="stat-card" style="border-left: 4px solid ${colorEstado};">
+                <div class="stat-value" style="color: ${colorEstado};">${coberturaKcal.toFixed(0)}%</div>
+                <div class="stat-label">Cobertura Calórica</div>
+                <p style="font-size: 0.9em; margin-top: 10px;">${estadoCalorico}</p>
+            </div>
+            <p style="margin-top:10px; font-size:0.85em;">
+                <strong>Producción:</strong> ${(totalKcal/1000000).toFixed(2)} millones kcal/año<br>
+                <strong>Necesidad:</strong> ${(reqKcalAnio/1000000).toFixed(2)} millones kcal/año
+            </p>
+        `;
+
+        // Gráfica de calorías
+        renderGraficaCalorias(coberturaKcal);
+
+        // Destino de producción
+        const totalProd = Object.values(produccion).reduce((a, b) => a + b, 0);
+        const paraConsumo = Math.round(totalProd * 0.60);
+        const paraSemilla = Math.round(totalProd * 0.25);
+        const paraProceso = Math.round(totalProd * 0.10);
+        const paraReserva = Math.round(totalProd * 0.05);
+
+        document.getElementById('destino-produccion').innerHTML = `
+            <table class="excel-table">
+                <tr><td>🍽️ Consumo directo (60%)</td><td><strong>${paraConsumo} kg</strong></td></tr>
+                <tr><td>🌱 Semilla próximo ciclo (25%)</td><td><strong>${paraSemilla} kg</strong></td></tr>
+                <tr><td>❄️ Procesamiento chuño/tunta (10%)</td><td><strong>${paraProceso} kg</strong></td></tr>
+                <tr><td>🚨 Reserva emergencia (5%)</td><td><strong>${paraReserva} kg</strong></td></tr>
+                <tr class="total-row"><td>TOTAL PRODUCCIÓN</td><td>${totalProd} kg</td></tr>
+            </table>
+        `;
+
+        // Potencial de conservación
+        const chuñoPotencial = Math.round(paraProceso * 0.22); // 22% rendimiento chuño
+        const añosReserva = Math.round((chuñoPotencial * 320) / (reqKcalDia * 30)); // meses de reserva
+
+        document.getElementById('potencial-conservacion').innerHTML = `
+            <table class="excel-table">
+                <tr><td>Papa para chuño</td><td>${paraProceso} kg</td></tr>
+                <tr><td>Chuño resultante</td><td><strong>${chuñoPotencial} kg</strong></td></tr>
+                <tr><td>Equivalente papa fresca</td><td>${chuñoPotencial * 5} kg</td></tr>
+                <tr><td>Duración almacenamiento</td><td>10-15 años</td></tr>
+                <tr style="background:#1a2a3a;"><td>Meses de reserva</td><td><strong>${añosReserva} meses</strong></td></tr>
+            </table>
+            <p style="margin-top:10px; font-size:0.85em; color:var(--frost);">
+                ❄️ El chuño es tu seguro de vida. Procesar cada julio.
+            </p>
+        `;
+
+        // Recomendaciones
+        let recomendaciones = generarRecomendaciones(zona, altitud, heladas, riego, coberturaKcal, objetivo);
+        document.getElementById('recomendaciones-zona').innerHTML = recomendaciones;
+
+        document.getElementById('resultados-planificacion').style.display = 'block';
+    }
+
+    function calcularDistribucion(altitud, areaTotal) {
+        let dist = {};
+        
+        if (altitud >= 4000) {
+            // Páramo extremo: Solo papa amarga y mashua
+            dist.papa = areaTotal * 0.50;
+            dist.mashua = areaTotal * 0.35;
+            dist.oca = areaTotal * 0.15;
+        } else if (altitud >= 3600) {
+            // Páramo alto: Papa, oca, mashua
+            dist.papa = areaTotal * 0.45;
+            dist.oca = areaTotal * 0.25;
+            dist.mashua = areaTotal * 0.20;
+            dist.melloco = areaTotal * 0.10;
+        } else if (altitud >= 3200) {
+            // Altura óptima para tubérculos
+            dist.papa = areaTotal * 0.45;
+            dist.oca = areaTotal * 0.20;
+            dist.melloco = areaTotal * 0.15;
+            dist.mashua = areaTotal * 0.10;
+            dist.arracacha = areaTotal * 0.10;
+        } else if (altitud >= 2800) {
+            // Frío moderado: Todos los tubérculos
+            dist.papa = areaTotal * 0.40;
+            dist.oca = areaTotal * 0.15;
+            dist.melloco = areaTotal * 0.15;
+            dist.arracacha = areaTotal * 0.15;
+            dist.mashua = areaTotal * 0.08;
+            dist.jicama = areaTotal * 0.07;
+        } else if (altitud >= 2400) {
+            // Templado: Arracacha y jícama destacan
+            dist.papa = areaTotal * 0.35;
+            dist.arracacha = areaTotal * 0.25;
+            dist.jicama = areaTotal * 0.15;
+            dist.melloco = areaTotal * 0.12;
+            dist.oca = areaTotal * 0.08;
+            dist.mashua = areaTotal * 0.05;
+        } else {
+            // Bajo (límite inferior): Arracacha y jícama predominan
+            dist.arracacha = areaTotal * 0.35;
+            dist.jicama = areaTotal * 0.30;
+            dist.papa = areaTotal * 0.25;
+            dist.melloco = areaTotal * 0.10;
+        }
+        
+        return dist;
+    }
+
+    function generarRecomendaciones(zona, altitud, heladas, riego, cobertura, objetivo) {
+        let html = `<p><strong>📍 Zona:</strong> ${zona.nombre} | <strong>Altitud:</strong> ${altitud} msnm</p>`;
+        
+        // Recomendaciones por altitud
+        if (altitud >= 3800) {
+            html += `<p style="color:var(--frost);">🏔️ <strong>Altitud extrema:</strong> Prioriza variedades de papa amarga (puña) para chuño y mashua. Son los más resistentes a heladas.</p>`;
+        } else if (altitud >= 3400) {
+            html += `<p style="color:var(--accent);">🥔 <strong>Zona óptima para papa nativa:</strong> Chaucha, uvilla, leona negra. Incluye oca para diversificar.</p>`;
+        } else if (altitud < 2600) {
+            html += `<p style="color:var(--accent-gold);">⚪ <strong>Zona templada:</strong> Aprovecha para arracacha (alta densidad calórica) y jícama (muy productiva).</p>`;
+        }
+
+        // Recomendaciones por heladas
+        if (heladas === 'extremo' || heladas === 'alto') {
+            html += `<p style="color:var(--frost);">❄️ <strong>Alto riesgo de heladas:</strong> Implementar protección (humo, riego, coberturas). Ver sección de Riesgos. Priorizar mashua y variedades resistentes.</p>`;
+        }
+
+        // Recomendaciones por riego
+        if (riego === 'escaso') {
+            html += `<p style="color:#FF9800;">💧 <strong>Agua limitada:</strong> Prioriza oca y mashua (tolerantes). Implementar mulch y cosecha de agua. La papa necesita riego en floración.</p>`;
+        }
+
+        // Recomendaciones por cobertura
+        if (cobertura < 60) {
+            html += `<p style="color:var(--danger);">⚠️ <strong>Cobertura insuficiente:</strong> Considera ampliar área, mejorar rendimientos con abono, o complementar con granos andinos (quinua, chocho).</p>`;
+        }
+
+        // Por objetivo
+        if (objetivo === 'conservacion') {
+            html += `<p style="color:var(--frost);">❄️ <strong>Enfoque en conservación:</strong> Destina 20-30% de papa a chuño en julio. Incluye más mashua para khaya.</p>`;
+        } else if (objetivo === 'semilla') {
+            html += `<p style="color:var(--accent);">🌱 <strong>Producción de semilla:</strong> Selecciona las mejores plantas durante crecimiento. Marca con estacas. Cosecha aparte.</p>`;
+        }
+
+        // Integración con granos
+        html += `<p style="color:var(--text-muted);">🔗 <strong>Complementar con:</strong> Quinua/cañihua (proteína), chocho (fija nitrógeno en rotación), maíz (calorías adicionales). Ver PC-4.6.</p>`;
+
+        return html;
+    }
+
+    function renderGraficaCalorias(cobertura) {
+        const ctx = document.getElementById('caloriasChart').getContext('2d');
+        if (chartCalorias) chartCalorias.destroy();
+        
+        chartCalorias = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Calorías Cubiertas', 'Calorías Faltantes'],
+                datasets: [{
+                    data: [cobertura, 100 - cobertura],
+                    backgroundColor: [
+                        cobertura >= 60 ? '#28a745' : (cobertura >= 40 ? '#ffc107' : '#dc3545'),
+                        '#333'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+
+    // ===== CALENDARIO AGRÍCOLA =====
+
+    function renderCalendario() {
+        const cultivo = document.getElementById('cal-cultivo').value;
+        const altitudRef = document.getElementById('cal-altitud').value;
+        
+        // Calcular fase lunar actual
+        calcularFaseLunar();
+        
+        let html = '<div class="calendar-grid">';
+        
+        MESES.forEach((mes, i) => {
+            const helada = HELADAS_RIESGO[i];
+            const proceso = PROCESAMIENTO[i];
+            let actividades = [];
+            
+            if (cultivo === 'todos') {
+                Object.keys(CALENDARIO).forEach(t => {
+                    if (CALENDARIO[t][i] === 1) actividades.push({tipo: 'siembra', cultivo: t});
+                    if (CALENDARIO[t][i] === 5) actividades.push({tipo: 'cosecha', cultivo: t});
+                });
+            } else {
+                if (CALENDARIO[cultivo][i] === 1) actividades.push({tipo: 'siembra', cultivo: cultivo});
+                if (CALENDARIO[cultivo][i] === 5) actividades.push({tipo: 'cosecha', cultivo: cultivo});
+            }
+            
+            const mesActual = new Date().getMonth();
+            const esActual = i === mesActual;
+            
+            html += `<div class="calendar-month ${esActual ? 'active' : ''}">
+                <div class="month-name">${mes}</div>
+                <div class="calendar-activity">
+                    ${actividades.map(a => `<span class="activity-dot dot-${a.tipo}" title="${TUBERCULOS[a.cultivo]?.nombre || a.cultivo}: ${a.tipo}"></span>`).join('')}
+                    ${helada > 0 ? `<span class="activity-dot dot-helada" title="Riesgo helada: ${helada === 2 ? 'ALTO' : 'MEDIO'}"></span>` : ''}
+                    ${proceso > 0 ? `<span class="activity-dot dot-proceso" title="Procesamiento: ${proceso === 2 ? 'ÓPTIMO' : 'Posible'}"></span>` : ''}
+                </div>
+                <div style="font-size:0.65em; color:#666; margin-top:5px;">
+                    ${getActividadTexto(i, cultivo)}
+                </div>
+            </div>`;
+        });
+        
+        html += '</div>';
+        document.getElementById('calendario-visual').innerHTML = html;
+        
+        renderActividadesMes();
+    }
+
+    function getActividadTexto(mes, cultivo) {
+        const fases = ['Descanso', 'SIEMBRA', 'Desarrollo', 'Aporque', 'Maduración', 'COSECHA', 'Proceso'];
+        
+        if (cultivo === 'todos') {
+            const actividades = [];
+            Object.keys(CALENDARIO).forEach(t => {
+                const fase = CALENDARIO[t][mes];
+                if (fase === 1 || fase === 5 || fase === 6) {
+                    actividades.push(`${TUBERCULOS[t].emoji}${fases[fase].substring(0,3)}`);
+                }
+            });
+            return actividades.slice(0, 3).join(' ') || '-';
+        } else {
+            const fase = CALENDARIO[cultivo][mes];
+            return fases[fase] || '-';
+        }
+    }
+
+    function calcularFaseLunar() {
+        // Cálculo simplificado de fase lunar
+        const ahora = new Date();
+        const lunarCiclo = 29.53; // días
+        const lunaLlena = new Date(2024, 0, 25); // Referencia: luna llena conocida
+        const dias = (ahora - lunaLlena) / (1000 * 60 * 60 * 24);
+        const fase = ((dias % lunarCiclo) + lunarCiclo) % lunarCiclo;
+        
+        let faseTexto, emoji, recomendacion;
+        if (fase < 1.85) {
+            emoji = '🌑'; faseTexto = 'Luna Nueva';
+            recomendacion = 'NO sembrar. Preparar terreno.';
+        } else if (fase < 7.38) {
+            emoji = '🌒'; faseTexto = 'Cuarto Creciente';
+            recomendacion = 'Sembrar cultivos de hoja/fruto.';
+        } else if (fase < 14.77) {
+            emoji = '🌕'; faseTexto = 'Luna Llena';
+            recomendacion = 'Cosechar para almacenar. NO podar.';
+        } else if (fase < 22.15) {
+            emoji = '🌘'; faseTexto = 'Cuarto Menguante';
+            recomendacion = '✅ IDEAL para sembrar TUBÉRCULOS';
+        } else {
+            emoji = '🌑'; faseTexto = 'Luna Nueva';
+            recomendacion = 'NO sembrar. Preparar terreno.';
+        }
+        
+        document.getElementById('fase-lunar').innerHTML = `
+            <div style="font-size: 2em;">${emoji}</div>
+            <div style="font-weight: bold;">${faseTexto}</div>
+            <div style="font-size: 0.8em; color: ${faseTexto.includes('Menguante') ? 'var(--success)' : 'var(--text-muted)'};">
+                ${recomendacion}
+            </div>
+        `;
+    }
+
+    function renderActividadesMes() {
+        const mesActual = new Date().getMonth();
+        const nombreMes = MESES[mesActual];
+        
+        let html = `<h4 style="color: var(--accent-gold);">📅 ${nombreMes} - Actividades Recomendadas</h4>`;
+        html += '<ul style="list-style: none; padding-left: 0;">';
+        
+        Object.keys(CALENDARIO).forEach(tuberculo => {
+            const fase = CALENDARIO[tuberculo][mesActual];
+            const t = TUBERCULOS[tuberculo];
+            
+            switch(fase) {
+                case 1:
+                    html += `<li style="margin-bottom:8px;">${t.emoji} <strong>${t.nombre}:</strong> 🌱 SIEMBRA - Luna menguante, suelo húmedo, profundidad 10-15cm</li>`;
+                    break;
+                case 2:
+                    html += `<li style="margin-bottom:8px;">${t.emoji} <strong>${t.nombre}:</strong> Desarrollo - Vigilar emergencia, control malezas</li>`;
+                    break;
+                case 3:
+                    html += `<li style="margin-bottom:8px;">${t.emoji} <strong>${t.nombre}:</strong> Aporque - Cubrir base, formar camellón alto</li>`;
+                    break;
+                case 4:
+                    html += `<li style="margin-bottom:8px;">${t.emoji} <strong>${t.nombre}:</strong> Maduración - Reducir riego, observar señas</li>`;
+                    break;
+                case 5:
+                    html += `<li style="margin-bottom:8px;">${t.emoji} <strong>${t.nombre}:</strong> 🥔 COSECHA - Luna llena, día seco, orear 2-3 horas</li>`;
+                    break;
+                case 6:
+                    html += `<li style="margin-bottom:8px;">${t.emoji} <strong>${t.nombre}:</strong> ❄️ PROCESAMIENTO - Chuño (papa), Soleado (oca)</li>`;
+                    break;
+            }
+        });
+        
+        // Alertas especiales
+        if (HELADAS_RIESGO[mesActual] === 2) {
+            html += `<li style="margin-bottom:8px; padding: 10px; background: rgba(33,150,243,0.1); border-radius: 4px;">
+                <span style="color: var(--frost);">❄️ <strong>ALERTA HELADAS:</strong> Riesgo ALTO. Preparar humo, riego, coberturas. Vigilar noches despejadas.</span>
+            </li>`;
+        }
+        
+        if (PROCESAMIENTO[mesActual] === 2) {
+            html += `<li style="margin-bottom:8px; padding: 10px; background: rgba(156,39,176,0.1); border-radius: 4px;">
+                <span style="color: #9C27B0;">🥶 <strong>ÉPOCA ÓPTIMA CHUÑO:</strong> Aprovechar heladas nocturnas para procesar papa. Ver sección Conservación.</span>
+            </li>`;
+        }
+        
+        html += '</ul>';
+        document.getElementById('actividades-mes').innerHTML = html;
+    }
+
+    // ===== FICHAS DE CULTIVOS =====
+
+    function mostrarFicha(tuberculo) {
+        const t = TUBERCULOS[tuberculo];
+        
+        let html = `
+            <h3 style="background: ${t.color}; color: ${t.color === '#ffd700' || t.color === '#fffaf0' || t.color === '#f5deb3' ? '#333' : '#fff'}; padding: 15px; border-radius: 8px;">
+                ${t.emoji} FICHA TÉCNICA: ${t.nombre.toUpperCase()}
+            </h3>
+            
+            <div class="grid-2" style="margin-top: 20px;">
+                <div>
+                    <h4>📊 Parámetros de Cultivo</h4>
+                    <table class="excel-table">
+                        <tr><td>Altitud óptima</td><td>${t.altMin} - ${t.altMax} msnm</td></tr>
+                        <tr><td>Ciclo de cultivo</td><td>${t.ciclo} días</td></tr>
+                        <tr><td>Rendimiento esperado</td><td>${(t.rendimiento/1000).toFixed(0)} ton/ha</td></tr>
+                        <tr><td>Semilla necesaria</td><td>${t.semillaPorHa} kg/ha</td></tr>
+                        <tr><td>Tolerancia heladas</td><td>Hasta ${t.toleranciaHelada}°C</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <h4>🍽️ Valor Nutricional (100g)</h4>
+                    <table class="excel-table">
+                        <tr><td>Calorías</td><td>${t.kcal} kcal</td></tr>
+                        <tr><td>Proteína</td><td>${t.proteina} g</td></tr>
+                        <tr><td>Conservación</td><td>${t.conservacion.join(', ')}</td></tr>
+                    </table>
+                    <h4 style="margin-top:15px;">📅 Calendario</h4>
+                    <table class="excel-table">
+                        <tr><td>Siembra</td><td>${getSiembraMeses(tuberculo)}</td></tr>
+                        <tr><td>Cosecha</td><td>${getCosechaMeses(tuberculo)}</td></tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <h4>🌱 Guía de Siembra</h4>
+                ${getGuiaSiembra(tuberculo)}
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <h4>⚠️ Problemas Comunes</h4>
+                ${getProblemasComunes(tuberculo)}
+            </div>
+            
+            <button class="btn-outline" onclick="irAProtocolo('${tuberculo}')" style="margin-top: 15px;">
+                <i class="fas fa-book"></i> Ver en Protocolo Completo
+            </button>
+        `;
+        
+        document.getElementById('ficha-cultivo').innerHTML = html;
+        document.getElementById('ficha-cultivo').style.display = 'block';
+    }
+
+    function getSiembraMeses(tuberculo) {
+        return CALENDARIO[tuberculo].map((fase, i) => fase === 1 ? MESES[i] : null).filter(m => m).join(', ') || 'N/A';
+    }
+
+    function getCosechaMeses(tuberculo) {
+        return CALENDARIO[tuberculo].map((fase, i) => fase === 5 ? MESES[i] : null).filter(m => m).join(', ') || 'N/A';
+    }
+
+    function getGuiaSiembra(tuberculo) {
+        const guias = {
+            papa: `<ul>
+                <li><strong>Semilla:</strong> Tubérculos de 40-60g con 2-3 brotes verdes</li>
+                <li><strong>Distancia:</strong> 80 cm entre surcos, 30 cm entre plantas</li>
+                <li><strong>Profundidad:</strong> 10-15 cm</li>
+                <li><strong>Abono:</strong> 10 ton/ha estiércol + compost en el hoyo</li>
+                <li><strong>Aporques:</strong> Dos aporques (30 y 60 días)</li>
+            </ul>`,
+            oca: `<ul>
+                <li><strong>Semilla:</strong> Tubérculos de 30-50g, pueden tener brotes</li>
+                <li><strong>Distancia:</strong> 70 cm entre surcos, 30 cm entre plantas</li>
+                <li><strong>Profundidad:</strong> 8-12 cm</li>
+                <li><strong>Particularidad:</strong> Tuberiza con días cortos (desde marzo)</li>
+                <li><strong>Post-cosecha:</strong> SOLEAR 8-15 días antes de consumir</li>
+            </ul>`,
+            melloco: `<ul>
+                <li><strong>Semilla:</strong> Tubérculos pequeños de 20-40g</li>
+                <li><strong>Distancia:</strong> 60 cm entre surcos, 25 cm entre plantas</li>
+                <li><strong>Profundidad:</strong> 8-10 cm</li>
+                <li><strong>Particularidad:</strong> Tolera suelos más húmedos</li>
+                <li><strong>Uso:</strong> Mucílago beneficia digestión</li>
+            </ul>`,
+            mashua: `<ul>
+                <li><strong>Semilla:</strong> Tubérculos de 30-50g con brotes</li>
+                <li><strong>Distancia:</strong> 80 cm entre surcos, 35 cm entre plantas</li>
+                <li><strong>Profundidad:</strong> 10-12 cm</li>
+                <li><strong>Particularidad:</strong> El más resistente. "Limpia" el suelo</li>
+                <li><strong>Uso:</strong> Medicinal (próstata, riñones)</li>
+            </ul>`,
+            arracacha: `<ul>
+                <li><strong>Propagación:</strong> Esquejes/hijuelos, NO la raíz</li>
+                <li><strong>Distancia:</strong> 80-100 cm entre surcos, 40 cm entre plantas</li>
+                <li><strong>Ciclo:</strong> 10-14 meses (el más largo)</li>
+                <li><strong>Particularidad:</strong> Puede quedarse en suelo hasta 18 meses</li>
+                <li><strong>Cosecha:</strong> Según necesidad, no toda a la vez</li>
+            </ul>`,
+            jicama: `<ul>
+                <li><strong>Propagación:</strong> Esquejes de corona con yemas</li>
+                <li><strong>Distancia:</strong> 80 cm entre surcos, 50 cm entre plantas</li>
+                <li><strong>Particularidad:</strong> Muy productiva (30-50 ton/ha)</li>
+                <li><strong>Consumo:</strong> Cruda como fruta, dulce natural</li>
+                <li><strong>Almacenamiento:</strong> NO dura mucho, consumir en 2-3 meses</li>
+            </ul>`
+        };
+        return guias[tuberculo] || '<p>Ver protocolo completo.</p>';
+    }
+
+    function getProblemasComunes(tuberculo) {
+        const problemas = {
+            papa: `<ul>
+                <li><strong>Gorgojo de los Andes:</strong> Galerías en tubérculo. Rotación 4+ años, zanjas trampa.</li>
+                <li><strong>Tizón tardío (Lancha):</strong> Manchas negras, destrucción rápida. Caldo bordelés, variedades resistentes.</li>
+                <li><strong>Polilla:</strong> Daño en almacén. Muña/eucalipto, oscuridad total.</li>
+            </ul>`,
+            oca: `<ul>
+                <li><strong>Menos plagas que papa:</strong> Relativamente resistente</li>
+                <li><strong>Pudrición por humedad:</strong> Buen drenaje, no sobrerregar</li>
+                <li><strong>Ácido sin solear:</strong> SIEMPRE solear antes de consumir</li>
+            </ul>`,
+            melloco: `<ul>
+                <li><strong>Roya:</strong> Manchas anaranjadas. Caldo bordelés.</li>
+                <li><strong>Antracnosis:</strong> Manchas oscuras. Rotación, semilla sana.</li>
+                <li><strong>Tolerante:</strong> En general pocos problemas sanitarios</li>
+            </ul>`,
+            mashua: `<ul>
+                <li><strong>Muy resistente:</strong> Casi no tiene plagas ni enfermedades</li>
+                <li><strong>Sabor fuerte:</strong> Cocinar bien, o procesar en khaya</li>
+                <li><strong>Efecto medicinal:</strong> Cuidado con consumo excesivo</li>
+            </ul>`,
+            arracacha: `<ul>
+                <li><strong>Pudrición de corona:</strong> No enterrar demasiado el esqueje</li>
+                <li><strong>Nematodos:</strong> Rotación con mashua previa</li>
+                <li><strong>Ciclo largo:</strong> Requiere paciencia (10-14 meses)</li>
+            </ul>`,
+            jicama: `<ul>
+                <li><strong>Heladas:</strong> Muy sensible, proteger o cosechar antes</li>
+                <li><strong>No almacena:</strong> Consumir fresca, no dura</li>
+                <li><strong>Babosas:</strong> Trampas de cerveza, ceniza alrededor</li>
+            </ul>`
+        };
+        return problemas[tuberculo] || '<p>Ver protocolo completo.</p>';
+    }
+    // ===== CONSERVACIÓN =====
+
+    function mostrarConservacion(tipo) {
+        const conservaciones = {
+            chuno: {
+                titulo: '🥶 CHUÑO - Papa Deshidratada por Helada',
+                duracion: '10-15 AÑOS',
+                color: '#87CEEB',
+                contenido: `
+                    <div class="frost-box">
+                        <strong>El chuño es la reserva de emergencia más confiable de los Andes.</strong>
+                        100 kg de papa fresca = 20-25 kg de chuño = 500 kg equivalente en valor calórico almacenable por décadas.
+                    </div>
+                    
+                    <h4>📋 Proceso Paso a Paso:</h4>
+                    <table class="excel-table">
+                        <tr><th>Paso</th><th>Acción</th><th>Duración</th><th>Detalles</th></tr>
+                        <tr><td>1</td><td>Selección</td><td>1 día</td><td>Papas pequeñas (3-5 cm) o amargas. Descartar dañadas.</td></tr>
+                        <tr><td>2</td><td>Extensión</td><td>-</td><td>Capa fina sobre paja en lugar abierto, plano, sin sombra.</td></tr>
+                        <tr><td>3</td><td>Congelación</td><td>3-5 noches</td><td>Exponer a heladas (-5 a -10°C). Cubrir de día si hay sol fuerte.</td></tr>
+                        <tr><td>4</td><td>Pisado</td><td>1-2 horas</td><td>Pisar con pies descalzos para exprimir agua. Repetir después de cada noche.</td></tr>
+                        <tr><td>5</td><td>Secado</td><td>10-15 días</td><td>Secar completamente al sol. Voltear diariamente.</td></tr>
+                        <tr><td>6</td><td>Almacenamiento</td><td>10-15 años</td><td>Guardar completamente seco en costales, lugar fresco y seco.</td></tr>
+                    </table>
+                    
+                    <h4>🌡️ Condiciones Ideales:</h4>
+                    <ul>
+                        <li><strong>Época:</strong> Junio-Julio (máximas heladas)</li>
+                        <li><strong>Temperatura nocturna:</strong> -5°C a -10°C</li>
+                        <li><strong>Altitud mínima:</strong> 3,800 msnm para heladas confiables</li>
+                        <li><strong>Lugar:</strong> Planicie abierta, sin árboles, exposición total</li>
+                    </ul>
+                    
+                    <h4>✅ Indicadores de Buen Chuño:</h4>
+                    <ul>
+                        <li>Color gris oscuro uniforme</li>
+                        <li>Peso muy ligero (flota en agua inicialmente)</li>
+                        <li>Suena hueco al golpear</li>
+                        <li>Sin olor a podrido</li>
+                        <li>Completamente seco (cruje al partir)</li>
+                    </ul>
+                    
+                    <h4>🍳 Preparación para Consumo:</h4>
+                    <ol>
+                        <li>Remojar en agua 12-24 horas (cambiando agua 2-3 veces)</li>
+                        <li>Hervir hasta que esté suave (30-45 min)</li>
+                        <li>Usar en sopas, guisos, o como "chuño phuti" con queso y huevo</li>
+                    </ol>
+                `
+            },
+            tunta: {
+                titulo: '⚪ TUNTA/MORAYA - Chuño Blanco Lavado',
+                duracion: '10+ AÑOS',
+                color: '#E0E0E0',
+                contenido: `
+                    <div class="info-box">
+                        <strong>La tunta es chuño de calidad superior.</strong>
+                        El lavado en agua corriente elimina el sabor fuerte y produce un producto blanco, más suave y apreciado.
+                    </div>
+                    
+                    <h4>📋 Proceso (después de congelación inicial):</h4>
+                    <table class="excel-table">
+                        <tr><th>Paso</th><th>Acción</th><th>Duración</th><th>Detalles</th></tr>
+                        <tr><td>1-4</td><td>Igual que chuño</td><td>5-7 días</td><td>Congelar y pisar como chuño normal</td></tr>
+                        <tr><td>5</td><td>Inmersión en agua</td><td>2-4 semanas</td><td>Sumergir en agua corriente (río, acequia). Cambiar posición cada 2-3 días.</td></tr>
+                        <tr><td>6</td><td>Pelado</td><td>1 día</td><td>Frotar para quitar piel oscura. La papa queda blanca.</td></tr>
+                        <tr><td>7</td><td>Secado final</td><td>7-10 días</td><td>Secar al sol hasta completamente deshidratado.</td></tr>
+                    </table>
+                    
+                    <h4>⚠️ Requisitos Especiales:</h4>
+                    <ul>
+                        <li><strong>Agua corriente:</strong> Esencial para el lavado. Agua estancada pudre el producto.</li>
+                        <li><strong>Temperatura del agua:</strong> Fría (idealmente <10°C)</li>
+                        <li><strong>Protección:</strong> Usar mallas o canastas para evitar pérdida por corriente</li>
+                    </ul>
+                    
+                    <h4>🏆 Ventajas sobre Chuño Negro:</h4>
+                    <ul>
+                        <li>Sabor más suave y neutro</li>
+                        <li>Color blanco atractivo</li>
+                        <li>Mayor precio de mercado</li>
+                        <li>Más versátil en cocina</li>
+                    </ul>
+                `
+            },
+            soleado: {
+                titulo: '☀️ OCA SOLEADA - Endulzamiento Natural',
+                duracion: '6-12 MESES',
+                color: '#FF6B35',
+                contenido: `
+                    <div class="warning-box">
+                        <strong>⚠️ OBLIGATORIO:</strong> La oca recién cosechada contiene ácido oxálico que le da sabor ácido/amargo.
+                        El soleado convierte este ácido en azúcares, haciendo la oca dulce y agradable.
+                    </div>
+                    
+                    <h4>📋 Proceso de Soleado:</h4>
+                    <table class="excel-table">
+                        <tr><th>Paso</th><th>Acción</th><th>Duración</th><th>Detalles</th></tr>
+                        <tr><td>1</td><td>Selección</td><td>-</td><td>Ocas sanas, sin daño mecánico ni pudrición</td></tr>
+                        <tr><td>2</td><td>Preparación</td><td>-</td><td>NO lavar. Sacudir tierra suavemente.</td></tr>
+                        <tr><td>3</td><td>Extensión</td><td>-</td><td>Capa fina (una oca de alto) sobre paja, manta o costal</td></tr>
+                        <tr><td>4</td><td>Ubicación</td><td>-</td><td>Lugar soleado, protegido de lluvia, buena ventilación</td></tr>
+                        <tr><td>5</td><td>Volteo</td><td>Cada 2-3 días</td><td>Girar ocas para exposición uniforme</td></tr>
+                        <tr><td>6</td><td>Protección nocturna</td><td>Cada noche</td><td>Cubrir con manta para evitar helada (destruye el proceso)</td></tr>
+                        <tr><td>7</td><td>Prueba</td><td>8-15 días</td><td>Probar una: debe ser dulce, textura algo blanda</td></tr>
+                    </table>
+                    
+                    <h4>✅ Indicadores de Soleado Completo:</h4>
+                    <ul>
+                        <li>Sabor dulce (probar una)</li>
+                        <li>Textura ligeramente blanda pero no aguada</li>
+                        <li>Piel algo arrugada</li>
+                        <li>Pérdida de peso 15-20%</li>
+                        <li>Color más intenso</li>
+                    </ul>
+                    
+                    <h4>⚠️ Errores Comunes:</h4>
+                    <ul>
+                        <li><strong>Solear mojadas:</strong> Causa pudrición</li>
+                        <li><strong>Capas gruesas:</strong> Las de abajo no solean bien</li>
+                        <li><strong>No cubrir de noche:</strong> Helada arruina el proceso</li>
+                        <li><strong>Exceso de sol:</strong> Se deshidratan demasiado y quedan duras</li>
+                    </ul>
+                    
+                    <h4>🥗 Usos de la Oca Soleada:</h4>
+                    <ul>
+                        <li>Hervida como acompañamiento (dulce natural)</li>
+                        <li>Horneada con miel</li>
+                        <li>En sopas dulces</li>
+                        <li>Como postre tradicional</li>
+                    </ul>
+                `
+            },
+            khaya: {
+                titulo: '❄️ KHAYA - Oca/Mashua Deshidratada por Helada',
+                duracion: '5+ AÑOS',
+                color: '#9370DB',
+                contenido: `
+                    <div class="info-box">
+                        <strong>La khaya es el equivalente del chuño para oca y mashua.</strong>
+                        Mismo principio de deshidratación por helada, pero con estos tubérculos.
+                    </div>
+                    
+                    <h4>📋 Proceso (similar al chuño):</h4>
+                    <table class="excel-table">
+                        <tr><th>Paso</th><th>Acción</th><th>Duración</th></tr>
+                        <tr><td>1</td><td>Selección de oca o mashua</td><td>-</td></tr>
+                        <tr><td>2</td><td>Exposición a heladas nocturnas</td><td>3-5 noches</td></tr>
+                        <tr><td>3</td><td>Pisado suave (oca) o firme (mashua)</td><td>Cada mañana</td></tr>
+                        <tr><td>4</td><td>Secado al sol</td><td>10-15 días</td></tr>
+                        <tr><td>5</td><td>Almacenamiento seco</td><td>5+ años</td></tr>
+                    </table>
+                    
+                    <h4>🟠 Khaya de Oca:</h4>
+                    <ul>
+                        <li>No requiere soleado previo (el proceso elimina ácido)</li>
+                        <li>Resultado dulce y concentrado</li>
+                        <li>Excelente para harinas</li>
+                    </ul>
+                    
+                    <h4>🟡 Khaya de Mashua:</h4>
+                    <ul>
+                        <li>El proceso suaviza el sabor fuerte</li>
+                        <li>Más fácil de consumir que mashua fresca</li>
+                        <li>Conserva propiedades medicinales</li>
+                    </ul>
+                    
+                    <h4>⚠️ Nota:</h4>
+                    <p>La khaya es menos común que el chuño pero igualmente valiosa como reserva alimentaria diversificada.</p>
+                `
+            }
+        };
+
+        const cons = conservaciones[tipo];
+        
+        document.getElementById('detalle-conservacion').innerHTML = `
+            <h3 style="color: ${cons.color};">${cons.titulo}</h3>
+            <p style="background: rgba(135,206,235,0.1); padding: 10px; border-radius: 4px; display: inline-block;">
+                <strong>⏱️ Duración de almacenamiento: ${cons.duracion}</strong>
+            </p>
+            ${cons.contenido}
+            <button class="btn-outline" onclick="document.getElementById('detalle-conservacion').style.display='none'" style="margin-top:15px;">
+                Cerrar
+            </button>
+        `;
+        document.getElementById('detalle-conservacion').style.display = 'block';
+    }
+
+    function calcularConservacion() {
+        const cantidad = parseFloat(document.getElementById('cons-papa').value) || 0;
+        const tipo = document.getElementById('cons-tipo').value;
+        
+        let resultado, rendimiento, duracion, equivalente;
+        
+        switch(tipo) {
+            case 'chuno':
+                rendimiento = 0.22; // 22% del peso fresco
+                duracion = '10-15 años';
+                resultado = cantidad * rendimiento;
+                equivalente = resultado * (320/77); // Por concentración calórica
+                break;
+            case 'tunta':
+                rendimiento = 0.18; // 18% (más pérdida por lavado)
+                duracion = '10+ años';
+                resultado = cantidad * rendimiento;
+                equivalente = resultado * (300/77);
+                break;
+            case 'khaya_oca':
+                rendimiento = 0.20;
+                duracion = '5+ años';
+                resultado = cantidad * rendimiento;
+                equivalente = resultado * 4;
+                break;
+            case 'khaya_mashua':
+                rendimiento = 0.18;
+                duracion = '5+ años';
+                resultado = cantidad * rendimiento;
+                equivalente = resultado * 4;
+                break;
+        }
+        
+        const tipoNombre = {
+            'chuno': 'Chuño',
+            'tunta': 'Tunta/Moraya',
+            'khaya_oca': 'Khaya de Oca',
+            'khaya_mashua': 'Khaya de Mashua'
+        };
+        
+        document.getElementById('resultado-conservacion').innerHTML = `
+            <div class="card" style="border-left: 4px solid var(--frost); margin-top: 0;">
+                <h4 style="color: var(--frost); margin-top: 0;">❄️ Resultado del Procesamiento</h4>
+                <table class="excel-table">
+                    <tr><td>Producto fresco inicial</td><td><strong>${cantidad} kg</strong></td></tr>
+                    <tr><td>Tipo de conservación</td><td>${tipoNombre[tipo]}</td></tr>
+                    <tr><td>Rendimiento</td><td>${(rendimiento * 100).toFixed(0)}%</td></tr>
+                    <tr style="background:#1a2a3a;"><td><strong>Producto final obtenido</strong></td><td><strong>${resultado.toFixed(1)} kg</strong></td></tr>
+                    <tr><td>Equivalente en fresco (valor calórico)</td><td>~${equivalente.toFixed(0)} kg</td></tr>
+                    <tr><td>Duración almacenamiento</td><td>${duracion}</td></tr>
+                </table>
+                <p style="margin-top: 10px; font-size: 0.9em; color: var(--text-muted);">
+                    💡 <strong>Nota:</strong> Estos valores son aproximados. El rendimiento real depende de la variedad, 
+                    humedad inicial, y condiciones de procesamiento.
+                </p>
+            </div>
+        `;
+    }
+
+    // ===== REGISTROS =====
+
+    function renderRegistros() {
+        const tbody = document.getElementById('body-registros');
+        
+        // Fila de nuevo registro
+        tbody.innerHTML = `<tr style="background:#1a1408;">
+            <td><input type="date" id="new-fecha"></td>
+            <td>
+                <select id="new-cultivo">
+                    <option value="papa">🥔 Papa</option>
+                    <option value="oca">🟠 Oca</option>
+                    <option value="melloco">🔴 Melloco</option>
+                    <option value="mashua">🟡 Mashua</option>
+                    <option value="arracacha">⚪ Arracacha</option>
+                    <option value="jicama">🟨 Jícama</option>
+                </select>
+            </td>
+            <td>
+                <select id="new-actividad">
+                    <option value="siembra">🌱 Siembra</option>
+                    <option value="aporque">⛏️ Aporque</option>
+                    <option value="riego">💧 Riego</option>
+                    <option value="deshierbe">🌿 Deshierbe</option>
+                    <option value="fumigacion">🧴 Fumigación</option>
+                    <option value="cosecha">🥔 Cosecha</option>
+                    <option value="soleado">☀️ Soleado</option>
+                    <option value="chuno">❄️ Proc. Chuño</option>
+                    <option value="almacenamiento">📦 Almacenamiento</option>
+                </select>
+            </td>
+            <td><input type="number" id="new-cantidad" placeholder="0" step="0.1"></td>
+            <td><input type="number" id="new-area" placeholder="0"></td>
+            <td><input type="text" id="new-parcela" placeholder="A, B, C..."></td>
+            <td><input type="text" id="new-notas" placeholder="Observaciones"></td>
+            <td><button onclick="agregarRegistro()" style="padding:5px 10px;">+</button></td>
+        </tr>`;
+        
+        // Mostrar registros existentes
+        let sumaProd = 0;
+        let sumaArea = 0;
+        
+        registrosDB.sort((a, b) => new Date(b.fecha) - new Date(a.fecha)).forEach((r, index) => {
+            const t = TUBERCULOS[r.cultivo];
+            if (r.actividad === 'cosecha') sumaProd += parseFloat(r.cantidad) || 0;
+            if (r.actividad === 'siembra') sumaArea += parseFloat(r.area) || 0;
+            
+            tbody.innerHTML += `<tr>
+                <td>${r.fecha}</td>
+                <td><span class="cultivo-badge" style="background:${t ? t.color : '#666'}; color:${(t && (t.color === '#ffd700' || t.color === '#fffaf0' || t.color === '#f5deb3')) ? '#333' : '#fff'};">
+                    ${t ? t.emoji : '🥔'} ${t ? t.nombre : r.cultivo}
+                </span></td>
+                <td>${r.actividad}</td>
+                <td>${r.cantidad || '-'}</td>
+                <td>${r.area || '-'}</td>
+                <td>${r.parcela || '-'}</td>
+                <td>${r.notas || '-'}</td>
+                <td><i class="fas fa-trash" style="cursor:pointer; color:#666;" onclick="eliminarRegistro(${index})"></i></td>
+            </tr>`;
+        });
+        
+        document.getElementById('sum-produccion').innerText = `${sumaProd.toFixed(1)} kg`;
+        document.getElementById('sum-area').innerText = `${sumaArea} m²`;
+        
+        // Fecha por defecto
+        document.getElementById('new-fecha').valueAsDate = new Date();
+        
+        // Cargar inventario
+        cargarInventario();
+        
+        // Actualizar gráfica
+        renderGraficaComparativa();
+    }
+
+    function agregarRegistro() {
+        const fecha = document.getElementById('new-fecha').value;
+        if (!fecha) { alert('Seleccione una fecha'); return; }
+        
+        registrosDB.push({
+            fecha: fecha,
+            cultivo: document.getElementById('new-cultivo').value,
+            actividad: document.getElementById('new-actividad').value,
+            cantidad: document.getElementById('new-cantidad').value,
+            area: document.getElementById('new-area').value,
+            parcela: document.getElementById('new-parcela').value,
+            notas: document.getElementById('new-notas').value,
+            timestamp: Date.now()
+        });
+        
+        localStorage.setItem('spat_registros', JSON.stringify(registrosDB));
+        renderRegistros();
+        
+        // Limpiar campos
+        document.getElementById('new-cantidad').value = '';
+        document.getElementById('new-area').value = '';
+        document.getElementById('new-notas').value = '';
+    }
+
+    function eliminarRegistro(index) {
+        if (confirm('¿Eliminar este registro?')) {
+            registrosDB.splice(index, 1);
+            localStorage.setItem('spat_registros', JSON.stringify(registrosDB));
+            renderRegistros();
+        }
+    }
+
+    function limpiarRegistros() {
+        if (confirm('¿Eliminar TODOS los registros? Esta acción no se puede deshacer.')) {
+            registrosDB = [];
+            localStorage.removeItem('spat_registros');
+            renderRegistros();
+        }
+    }
+
+    function guardarInventario() {
+        inventarioDB = {
+            papa: document.getElementById('inv-papa').value || 0,
+            oca: document.getElementById('inv-oca').value || 0,
+            melloco: document.getElementById('inv-melloco').value || 0,
+            mashua: document.getElementById('inv-mashua').value || 0,
+            arracacha: document.getElementById('inv-arracacha').value || 0,
+            chuno: document.getElementById('inv-chuno').value || 0
+        };
+        localStorage.setItem('spat_inventario', JSON.stringify(inventarioDB));
+    }
+
+    function cargarInventario() {
+        if (inventarioDB.papa) document.getElementById('inv-papa').value = inventarioDB.papa;
+        if (inventarioDB.oca) document.getElementById('inv-oca').value = inventarioDB.oca;
+        if (inventarioDB.melloco) document.getElementById('inv-melloco').value = inventarioDB.melloco;
+        if (inventarioDB.mashua) document.getElementById('inv-mashua').value = inventarioDB.mashua;
+        if (inventarioDB.arracacha) document.getElementById('inv-arracacha').value = inventarioDB.arracacha;
+        if (inventarioDB.chuno) document.getElementById('inv-chuno').value = inventarioDB.chuno;
+    }
+
+    function renderGraficaComparativa() {
+        const cosechasReales = {};
+        registrosDB.filter(r => r.actividad === 'cosecha').forEach(r => {
+            cosechasReales[r.cultivo] = (cosechasReales[r.cultivo] || 0) + (parseFloat(r.cantidad) || 0);
+        });
+        
+        const ctx = document.getElementById('comparativaChart').getContext('2d');
+        if (chartComparativa) chartComparativa.destroy();
+        
+        const tuberculos = ['papa', 'oca', 'melloco', 'mashua', 'arracacha', 'jicama'];
+        const datosReales = tuberculos.map(t => cosechasReales[t] || 0);
+        
+        // Metas planificadas (tomar del resultado si existe)
+        const metasPlanificadas = tuberculos.map(t => {
+            const elem = document.getElementById(`res-${t}`);
+            return elem ? parseInt(elem.innerText) || 0 : 0;
+        });
+        
+        chartComparativa = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: tuberculos.map(t => TUBERCULOS[t].emoji + ' ' + TUBERCULOS[t].nombre),
+                datasets: [
+                    {
+                        label: 'Meta Planificada (kg)',
+                        data: metasPlanificadas,
+                        backgroundColor: 'rgba(205, 133, 63, 0.5)',
+                        borderColor: 'rgba(205, 133, 63, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Cosecha Real (kg)',
+                        data: datosReales,
+                        backgroundColor: 'rgba(40, 167, 69, 0.7)',
+                        borderColor: 'rgba(40, 167, 69, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, ticks: { color: '#888' } },
+                    x: { ticks: { color: '#888', font: { size: 10 } } }
+                },
+                plugins: {
+                    legend: { labels: { color: '#aaa' } }
+                }
+            }
+        });
+    }
+
+    // ===== EXPORTACIÓN =====
+
+    function exportarCSV() {
+        if (registrosDB.length === 0) {
+            alert('No hay registros para exportar');
+            return;
+        }
+        
+        let csv = 'Fecha,Tuberculo,Actividad,Cantidad_kg,Area_m2,Parcela,Notas\n';
+        registrosDB.forEach(r => {
+            csv += `${r.fecha},${r.cultivo},${r.actividad},${r.cantidad || ''},${r.area || ''},${r.parcela || ''},"${r.notas || ''}"\n`;
+        });
+        
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `SPAT_Registros_${new Date().toISOString().split('T')[0]}.csv`;
+        link.click();
+    }
+
+    function exportarJSON() {
+        if (registrosDB.length === 0) {
+            alert('No hay registros para exportar');
+            return;
+        }
+        
+        const datos = {
+            exportDate: new Date().toISOString(),
+            protocolo: 'PC-4.5 Tubérculos Andinos',
+            sistema: 'SPAT v1.0',
+            registros: registrosDB,
+            inventario: inventarioDB
+        };
+        
+        const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `SPAT_Datos_${new Date().toISOString().split('T')[0]}.json`;
+        link.click();
+    }
+
+    function exportarTodo() {
+        if (confirm('¿Exportar todos los datos en formato JSON?')) {
+            exportarJSON();
+        }
+    }
+
+    // ===== NUTRICIÓN =====
+
+    function calcularNutricion() {
+        const adultos = parseInt(document.getElementById('nut-adultos').value) || 0;
+        const adolescentes = parseInt(document.getElementById('nut-adolescentes').value) || 0;
+        const ninos = parseInt(document.getElementById('nut-ninos').value) || 0;
+        const pequenos = parseInt(document.getElementById('nut-pequenos').value) || 0;
+        
+        const papa = parseFloat(document.getElementById('nut-papa').value) || 0;
+        const oca = parseFloat(document.getElementById('nut-oca').value) || 0;
+        const melloco = parseFloat(document.getElementById('nut-melloco').value) || 0;
+        const otros = parseFloat(document.getElementById('nut-otros').value) || 0;
+        const chuno = parseFloat(document.getElementById('nut-chuno').value) || 0;
+        const ocaSoleada = parseFloat(document.getElementById('nut-oca-soleada').value) || 0;
+        
+        // Requerimientos calóricos anuales (trabajo agrícola)
+        const reqAdulto = 2800 * 365 / 1000; // Miles de kcal
+        const reqAdolescente = 2400 * 365 / 1000;
+        const reqNino = 1800 * 365 / 1000;
+        const reqPequeno = 1200 * 365 / 1000;
+        
+        const reqTotal = (adultos * reqAdulto) + (adolescentes * reqAdolescente) + 
+                         (ninos * reqNino) + (pequenos * reqPequeno);
+        
+        // Aporte calórico (miles de kcal)
+        const aportePapa = (papa * 77) / 100;
+        const aporteOca = (oca * 61) / 100;
+        const aporteMelloco = (melloco * 62) / 100;
+        const aporteOtros = (otros * 70) / 100; // Promedio
+        const aporteChuno = (chuno * 320) / 100;
+        const aporteOcaSol = (ocaSoleada * 61) / 100;
+        
+        const aporteTotal = aportePapa + aporteOca + aporteMelloco + aporteOtros + aporteChuno + aporteOcaSol;
+        const cobertura = (aporteTotal / reqTotal) * 100;
+        
+        let estado, color, recomendacion, icono;
+        if (cobertura >= 80) {
+            estado = 'EXCELENTE';
+            color = 'var(--success)';
+            icono = '✅';
+            recomendacion = 'Autosuficiencia calórica lograda con tubérculos. Complementar con proteínas (cuyes, granos).';
+        } else if (cobertura >= 60) {
+            estado = 'BUENO';
+            color = 'var(--success)';
+            icono = '✅';
+            recomendacion = 'Buena base calórica. Añadir granos andinos (quinua, maíz) para llegar al 80%.';
+        } else if (cobertura >= 40) {
+            estado = 'INSUFICIENTE';
+            color = 'var(--warning)';
+            icono = '⚠️';
+            recomendacion = 'Aumentar producción de papa. Procesar más chuño como reserva.';
+        } else {
+            estado = 'CRÍTICO';
+            color = 'var(--danger)';
+            icono = '🚨';
+            recomendacion = 'Producción muy baja. Ampliar área urgentemente o buscar fuentes adicionales.';
+        }
+        
+        // Meses de autonomía
+        const kcalDiarias = (adultos * 2800) + (adolescentes * 2400) + (ninos * 1800) + (pequenos * 1200);
+        const kcalTotales = aporteTotal * 1000;
+        const diasAutonomia = Math.round(kcalTotales / kcalDiarias);
+        const mesesAutonomia = Math.round(diasAutonomia / 30);
+        
+        // Meses adicionales por chuño
+        const mesesChuno = Math.round((chuno * 320 * 10) / (kcalDiarias * 30)); // *10 porque es muy concentrado
+        
+        document.getElementById('resultado-nutricion').innerHTML = `
+            <h3><i class="fas fa-chart-pie"></i> Análisis de Seguridad Alimentaria</h3>
+            
+            <div class="grid-2">
+                <div>
+                    <h4>📊 Desglose Calórico Anual</h4>
+                    <table class="excel-table">
+                        <tr><td>🥔 Papa (${papa} kg × 77 kcal)</td><td>${aportePapa.toFixed(0)} mil kcal</td></tr>
+                        <tr><td>🟠 Oca (${oca} kg × 61 kcal)</td><td>${aporteOca.toFixed(0)} mil kcal</td></tr>
+                        <tr><td>🔴 Melloco (${melloco} kg × 62 kcal)</td><td>${aporteMelloco.toFixed(0)} mil kcal</td></tr>
+                        <tr><td>🥔 Otros tubérculos</td><td>${aporteOtros.toFixed(0)} mil kcal</td></tr>
+                        <tr style="background:#1a2a3a;"><td>🥶 Chuño (${chuno} kg × 320 kcal)</td><td>${aporteChuno.toFixed(0)} mil kcal</td></tr>
+                        <tr><td>☀️ Oca soleada</td><td>${aporteOcaSol.toFixed(0)} mil kcal</td></tr>
+                        <tr class="total-row"><td><strong>TOTAL APORTE</strong></td><td><strong>${aporteTotal.toFixed(0)} mil kcal</strong></td></tr>
+                        <tr><td>Requerimiento familiar</td><td>${reqTotal.toFixed(0)} mil kcal</td></tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="stat-card" style="border-left: 4px solid ${color};">
+                        <div class="stat-value" style="color: ${color};">${cobertura.toFixed(0)}%</div>
+                        <div class="stat-label">Cobertura Calórica</div>
+                        <p style="font-size: 1.2em; margin-top: 10px;">${icono} ${estado}</p>
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background: #0f0a05; border-radius: 8px;">
+                        <h4 style="margin-top:0; color: var(--accent-gold);">⏱️ Autonomía Alimentaria</h4>
+                        <p><strong>Con tubérculos frescos:</strong> ${mesesAutonomia} meses</p>
+                        <p style="color: var(--frost);"><strong>Reserva de chuño adicional:</strong> +${mesesChuno} meses</p>
+                        <p><strong>Total autonomía:</strong> ${mesesAutonomia + mesesChuno} meses</p>
+                    </div>
+                    
+                    <div style="margin-top: 15px; padding: 15px; background: #0f0a05; border-radius: 8px;">
+                        <strong>💡 Recomendación:</strong><br>
+                        ${recomendacion}
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById('resultado-nutricion').style.display = 'block';
+    }
+
+    // ===== GESTIÓN DE RIESGOS =====
+
+    function mostrarProtocoloRiesgo(tipo) {
+        const protocolos = {
+            heladas: `
+                <h3 style="color: #2196F3;">❄️ PROTOCOLO CONTRA HELADAS</h3>
+                
+                <div class="frost-box">
+                    <strong>Las heladas son la amenaza #1 para los tubérculos andinos.</strong>
+                    Pueden destruir cultivos enteros en una sola noche. La prevención y detección temprana son críticas.
+                </div>
+                
+                <h4>🔮 Predicción (24-48 horas antes):</h4>
+                <table class="excel-table">
+                    <tr><th>Señal</th><th>Interpretación</th></tr>
+                    <tr><td>Cielo completamente despejado al atardecer</td><td>⚠️ Alta probabilidad</td></tr>
+                    <tr><td>Ausencia total de viento</td><td>⚠️ Alta probabilidad</td></tr>
+                    <tr><td>Estrellas muy brillantes y titilantes</td><td>⚠️ Helada casi segura</td></tr>
+                    <tr><td>Baja humedad relativa (aire seco)</td><td>⚠️ Riesgo aumentado</td></tr>
+                    <tr><td>Descenso rápido de temperatura después del ocaso</td><td>🚨 Helada inminente</td></tr>
+                    <tr><td>Nubes o neblina</td><td>✅ Protección natural</td></tr>
+                    <tr><td>Viento moderado</td><td>✅ Reduce riesgo</td></tr>
+                </table>
+                
+                <h4>🛡️ Métodos de Protección:</h4>
+                <table class="excel-table">
+                    <tr><th>Método</th><th>Efectividad</th><th>Cómo implementar</th></tr>
+                    <tr>
+                        <td>⛰️ Aporque alto</td>
+                        <td>MUY ALTA</td>
+                        <td>Cubrir máximo de tubérculos con tierra. Hacer ANTES de temporada de heladas.</td>
+                    </tr>
+                    <tr>
+                        <td>💧 Riego previo</td>
+                        <td>ALTA</td>
+                        <td>Mojar abundantemente el suelo la tarde anterior. El agua libera calor al enfriarse.</td>
+                    </tr>
+                    <tr>
+                        <td>🔥 Humo</td>
+                        <td>MEDIA-ALTA</td>
+                        <td>Quemar material húmedo (paja mojada) desde las 3 AM. Crear cortina de humo.</td>
+                    </tr>
+                    <tr>
+                        <td>🛡️ Coberturas</td>
+                        <td>ALTA</td>
+                        <td>Paja, plástico negro, o mantas sobre cultivos. Colocar antes del atardecer.</td>
+                    </tr>
+                    <tr>
+                        <td>🌲 Cortavientos</td>
+                        <td>PREVENTIVA</td>
+                        <td>Cercos de chilca, quinua, o arbustos. Rompen inversión térmica.</td>
+                    </tr>
+                </table>
+                
+                <h4>🥔 Tolerancia por Tubérculo:</h4>
+                <ul>
+                    <li>🟢 <strong>Mashua:</strong> Hasta -5°C (la más resistente)</li>
+                    <li>🟢 <strong>Papa nativa:</strong> Hasta -4°C (variedades de altura)</li>
+                    <li>🟢 <strong>Oca:</strong> Hasta -3°C</li>
+                    <li>🟡 <strong>Melloco:</strong> Hasta -2°C</li>
+                    <li>🔴 <strong>Arracacha:</strong> Hasta -1°C (sensible)</li>
+                    <li>🔴 <strong>Jícama:</strong> 0°C (muy sensible, cosechar antes)</li>
+                </ul>
+                
+                <h4>🚨 Después de una Helada:</h4>
+                <ol>
+                    <li>NO tocar plantas congeladas hasta que descongelen naturalmente</li>
+                    <li>Evaluar daño después de 24-48 horas</li>
+                    <li>Si solo hojas afectadas: la planta puede recuperarse</li>
+                    <li>Si tallos negros: cosechar tubérculos de emergencia</li>
+                    <li>Tubérculos congelados en suelo: cosechar y procesar como chuño inmediatamente</li>
+                </ol>
+            `,
+            sequia: `
+                <h3 style="color: #FF9800;">🌵 PROTOCOLO CONTRA SEQUÍA</h3>
+                
+                <h4>📅 Período Crítico:</h4>
+                <p>Julio-Septiembre (verano andino). También "veranillos" impredecibles en época de lluvias.</p>
+                
+                <h4>💧 Estrategias de Conservación de Agua:</h4>
+                <table class="excel-table">
+                    <tr><th>Estrategia</th><th>Reducción evaporación</th><th>Implementación</th></tr>
+                    <tr><td>Mulch/Cobertura de paja</td><td>40-60%</td><td>5-10 cm de paja entre surcos</td></tr>
+                    <tr><td>Riego por surcos (no aspersión)</td><td>30%</td><td>Regar surcos, no mojar follaje</td></tr>
+                    <tr><td>Riego nocturno/madrugada</td><td>25%</td><td>Regar entre 5-8 AM</td></tr>
+                    <tr><td>Aporque profundo</td><td>20%</td><td>Mayor volumen de tierra retiene agua</td></tr>
+                </table>
+                
+                <h4>🥔 Tolerancia por Tubérculo:</h4>
+                <ul>
+                    <li>🟢 <strong>Mashua:</strong> MUY tolerante (raíces profundas)</li>
+                    <li>🟢 <strong>Oca:</strong> Tolerante</li>
+                    <li>🟡 <strong>Papa:</strong> Moderada (crítico en floración)</li>
+                    <li>🟡 <strong>Melloco:</strong> Moderada</li>
+                    <li>🔴 <strong>Arracacha:</strong> Baja (ciclo largo, necesita humedad constante)</li>
+                    <li>🔴 <strong>Jícama:</strong> Baja (90% agua)</li>
+                </ul>
+                
+                <h4>🆘 Etapas Críticas (NO puede faltar agua):</h4>
+                <ul>
+                    <li><strong>Papa:</strong> Floración y formación de tubérculos (60-90 días)</li>
+                    <li><strong>Oca/Melloco:</strong> Tuberización (días cortos, marzo-abril)</li>
+                    <li><strong>Todos:</strong> Establecimiento (primeras 3 semanas)</li>
+                </ul>
+                
+                <h4>💡 Cosecha de Agua:</h4>
+                <ul>
+                    <li>Reservorios revestidos con plástico o arcilla</li>
+                    <li>Zanjas de infiltración en laderas</li>
+                    <li>Techos canalizados a tanques</li>
+                    <li>Atajados (pequeñas represas)</li>
+                </ul>
+            `,
+            granizo: `
+                <h3 style="color: #9C27B0;">⛈️ PROTOCOLO CONTRA GRANIZADA</h3>
+                
+                <h4>📅 Períodos de Mayor Riesgo:</h4>
+                <ul>
+                    <li>Transición seca→lluviosa (Septiembre-Octubre)</li>
+                    <li>Transición lluviosa→seca (Abril-Mayo)</li>
+                    <li>Tardes de días muy calurosos en época lluviosa</li>
+                </ul>
+                
+                <h4>⚠️ Señales de Alerta:</h4>
+                <ul>
+                    <li>Nubes muy oscuras con gran desarrollo vertical (cumulonimbos)</li>
+                    <li>Descenso brusco de temperatura</li>
+                    <li>Viento fuerte repentino</li>
+                    <li>Truenos y relámpagos intensos</li>
+                </ul>
+                
+                <h4>🛡️ Protección:</h4>
+                <table class="excel-table">
+                    <tr><th>Método</th><th>Efectividad</th><th>Aplicación</th></tr>
+                    <tr><td>Malla antigranizo</td><td>90%</td><td>Costosa, para áreas pequeñas críticas</td></tr>
+                    <tr><td>Coberturas de emergencia</td><td>Variable</td><td>Lonas, plásticos si hay tiempo</td></tr>
+                    <tr><td>Siembras escalonadas</td><td>ALTA</td><td>Diversifica riesgo en tiempo</td></tr>
+                    <tr><td>Parcelas dispersas</td><td>ALTA</td><td>Diversifica riesgo en espacio</td></tr>
+                </table>
+                
+                <h4>📋 Evaluación Post-Granizada:</h4>
+                <table class="excel-table">
+                    <tr><th>Nivel de daño</th><th>Descripción</th><th>Acción</th></tr>
+                    <tr><td>Leve (<30%)</td><td>Hojas perforadas, tallos intactos</td><td>Aplicar fertilizante foliar, esperar recuperación</td></tr>
+                    <tr><td>Moderado (30-60%)</td><td>Muchas hojas destruidas, algunos tallos dañados</td><td>Fertilizante + vigilar enfermedades</td></tr>
+                    <tr><td>Severo (>60%)</td><td>Mayoría de follaje destruido</td><td>Si hay tubérculos: cosecha de emergencia. Si no: resembrar si hay tiempo.</td></tr>
+                </table>
+                
+                <h4>🦠 Prevención de Enfermedades Post-Granizo:</h4>
+                <p>Las heridas abiertas son puerta de entrada para hongos y bacterias.</p>
+                <ul>
+                    <li>Aplicar caldo bordelés preventivo 24-48 horas después</li>
+                    <li>Evitar labores que causen más heridas</li>
+                    <li>Vigilar aparición de manchas o pudriciones</li>
+                </ul>
+            `
+        };
+        
+        document.getElementById('protocolo-riesgo').innerHTML = protocolos[tipo] || '<p>Protocolo no encontrado.</p>';
+        document.getElementById('protocolo-riesgo').style.display = 'block';
+    }
+
+    // ===== DIAGNÓSTICO DE PLAGAS =====
+
+    function diagnosticarPlaga() {
+        const cultivo = document.getElementById('plaga-cultivo').value;
+        const sintoma = document.getElementById('plaga-sintoma').value;
+        
+        const diagnosticos = {
+            papa: {
+                hojas_manchas: {
+                    nombre: 'Tizón Tardío (Phytophthora infestans)',
+                    gravedad: 'MUY ALTA',
+                    tratamiento: `
+                        <strong>🚨 Acción inmediata:</strong>
+                        <ol>
+                            <li>Arrancar y QUEMAR plantas afectadas (no compostar)</li>
+                            <li>Aplicar caldo bordelés a plantas sanas</li>
+                            <li>No regar por aspersión</li>
+                            <li>Si >30% afectado: cosecha de emergencia</li>
+                        </ol>
+                        <strong>Prevención:</strong> Variedades resistentes (INIAP-Fripapa), rotación, no sembrar cerca de tomate.
+                    `
+                },
+                hojas_comidas: {
+                    nombre: 'Pulguilla (Epitrix spp.) o Gusano',
+                    gravedad: 'MEDIA',
+                    tratamiento: `
+                        <strong>Control:</strong>
+                        <ul>
+                            <li>Pulguilla: Ceniza espolvoreada, extracto de ajo-ají, riego (no les gusta humedad)</li>
+                            <li>Gusano cortador: Revisar al atardecer, recolección manual, Bacillus thuringiensis</li>
+                        </ul>
+                    `
+                },
+                tuberculo_galerias: {
+                    nombre: 'Gorgojo de los Andes (Premnotrypes spp.)',
+                    gravedad: 'MUY ALTA',
+                    tratamiento: `
+                        <strong>🚨 Plaga más destructiva:</strong>
+                        <ul>
+                            <li>Rotación obligatoria: NO sembrar papa en mismo lugar por 4+ años</li>
+                            <li>Zanjas trampa alrededor del lote (30×30 cm, paredes lisas)</li>
+                            <li>Recolección de adultos al atardecer</li>
+                            <li>Beauveria bassiana al suelo antes de siembra</li>
+                            <li>Cosecha oportuna, no dejar tubérculos en suelo</li>
+                        </ul>
+                    `
+                },
+                tuberculo_pudricion: {
+                    nombre: 'Pudrición por Erwinia/Pectobacterium',
+                    gravedad: 'ALTA',
+                    tratamiento: `
+                        <ul>
+                            <li>Mejorar drenaje del suelo</li>
+                            <li>No sembrar semilla con pudrición</li>
+                            <li>Curar heridas de cosecha antes de almacenar</li>
+                            <li>Almacenar solo tubérculos sanos y secos</li>
+                        </ul>
+                    `
+                },
+                tuberculo_verrugas: {
+                    nombre: 'Verruga de la Papa (Synchytrium)',
+                    gravedad: 'MUY ALTA',
+                    tratamiento: `
+                        <strong>🚨 Enfermedad cuarentenaria:</strong>
+                        <ul>
+                            <li>NO mover suelo ni tubérculos fuera de la parcela</li>
+                            <li>Reportar a autoridades agrícolas</li>
+                            <li>Variedades resistentes obligatorias</li>
+                            <li>Cuarentena del lote por 7+ años</li>
+                        </ul>
+                    `
+                },
+                tallo_negro: {
+                    nombre: 'Pie Negro (Pectobacterium)',
+                    gravedad: 'ALTA',
+                    tratamiento: `
+                        <ul>
+                            <li>Usar semilla certificada sana</li>
+                            <li>No sembrar en suelos encharcados</li>
+                            <li>Eliminar plantas afectadas</li>
+                            <li>Desinfectar herramientas</li>
+                        </ul>
+                    `
+                },
+                marchitez: {
+                    nombre: 'Marchitez Bacteriana (Ralstonia)',
+                    gravedad: 'ALTA',
+                    tratamiento: `
+                        <ul>
+                            <li>No hay cura efectiva</li>
+                            <li>Eliminar plantas afectadas</li>
+                            <li>Rotación con no-solanáceas por 5+ años</li>
+                            <li>Semilla de zonas libres de la enfermedad</li>
+                        </ul>
+                    `
+                }
+            },
+            oca: {
+                hojas_manchas: { nombre: 'Roya', gravedad: 'MEDIA', tratamiento: 'Caldo bordelés, mejorar ventilación, eliminar hojas muy afectadas.' },
+                hojas_comidas: { nombre: 'Comedores de hoja', gravedad: 'BAJA', tratamiento: 'Extracto de ajo-ají, recolección manual.' },
+                tuberculo_pudricion: { nombre: 'Pudrición por exceso de humedad', gravedad: 'MEDIA', tratamiento: 'Mejorar drenaje, no sobrerregar, cosechar a tiempo.' },
+                marchitez: { nombre: 'Estrés hídrico o Fusarium', gravedad: 'MEDIA', tratamiento: 'Si es sequía: regar. Si persiste: probable hongo, rotar cultivos.' }
+            },
+            melloco: {
+                hojas_manchas: { nombre: 'Roya (Puccinia)', gravedad: 'MEDIA', tratamiento: 'Caldo bordelés, variedades resistentes, buena ventilación.' },
+                hojas_comidas: { nombre: 'Insectos masticadores', gravedad: 'BAJA', tratamiento: 'Ceniza, extracto de ajo.' },
+                tuberculo_pudricion: { nombre: 'Pudrición bacteriana', gravedad: 'MEDIA', tratamiento: 'Buen drenaje, semilla sana, no dañar tubérculos en cosecha.' },
+                marchitez: { nombre: 'Posible virus o Fusarium', gravedad: 'MEDIA', tratamiento: 'Eliminar plantas afectadas, usar semilla sana.' }
+            },
+            mashua: {
+                hojas_manchas: { nombre: 'Muy resistente - raro', gravedad: 'BAJA', tratamiento: 'La mashua tiene compuestos antimicrobianos naturales. Vigilar pero generalmente se recupera sola.' },
+                hojas_comidas: { nombre: 'Muy resistente - raro', gravedad: 'BAJA', tratamiento: 'Los isotiocianatos de la mashua repelen la mayoría de plagas.' },
+                marchitez: { nombre: 'Posible exceso de agua', gravedad: 'BAJA', tratamiento: 'Reducir riego, mejorar drenaje. La mashua es muy resistente.' }
+            },
+            arracacha: {
+                hojas_manchas: { nombre: 'Alternaria o Cercospora', gravedad: 'MEDIA', tratamiento: 'Caldo bordelés, eliminar hojas basales afectadas, mejorar circulación de aire.' },
+                tuberculo_pudricion: { nombre: 'Pudrición de corona', gravedad: 'ALTA', tratamiento: 'No enterrar demasiado el esqueje, buen drenaje, rotación con mashua.' },
+                tallo_negro: { nombre: 'Pudrición bacterial', gravedad: 'ALTA', tratamiento: 'Eliminar planta, no usar esquejes de plantas enfermas.' },
+                marchitez: { nombre: 'Nematodos o Fusarium', gravedad: 'ALTA', tratamiento: 'Rotar con mashua (la "limpia"), aplicar compost maduro.' }
+            }
+        };
+        
+        const diag = diagnosticos[cultivo]?.[sintoma];
+        
+        if (diag) {
+            document.getElementById('resultado-diagnostico').innerHTML = `
+                <div class="card" style="border-left: 4px solid ${diag.gravedad === 'MUY ALTA' ? 'var(--danger)' : (diag.gravedad === 'ALTA' ? 'var(--warning)' : 'var(--accent)')}; margin-top: 0;">
+                    <h4 style="color: ${diag.gravedad === 'MUY ALTA' ? 'var(--danger)' : (diag.gravedad === 'ALTA' ? 'var(--warning)' : 'var(--accent)')}; margin-top: 0;">
+                        🔍 Diagnóstico: ${diag.nombre}
+                    </h4>
+                    <p><strong>Gravedad:</strong> <span style="color: ${diag.gravedad === 'MUY ALTA' ? 'var(--danger)' : (diag.gravedad === 'ALTA' ? 'var(--warning)' : 'var(--success)')}">${diag.gravedad}</span></p>
+                    <div style="margin-top: 10px;">
+                        <strong>Tratamiento Recomendado:</strong>
+                        ${diag.tratamiento}
+                    </div>
+                    <button class="btn-outline" onclick="irAProtocolo('${cultivo}')" style="margin-top: 15px;">
+                        <i class="fas fa-book"></i> Ver más en Protocolo
+                    </button>
+                </div>
+            `;
+        } else {
+            document.getElementById('resultado-diagnostico').innerHTML = `
+                <div class="card" style="border-left: 4px solid var(--text-muted); margin-top: 0;">
+                    <p>No se encontró diagnóstico específico para esta combinación. 
+                    Consultar el protocolo completo o buscar asesoría técnica local.</p>
+                </div>
+            `;
+        }
+    }
+
+    // ===== PROTOCOLO E-BOOK =====
+
+    function cargarProtocolo() {
+        const contenido = document.getElementById('protocolo-contenido').textContent;
+        document.getElementById('proto-viewer').innerHTML = contenido;
+    }
+
+    function scrollToSection(id) {
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            element.style.backgroundColor = 'rgba(205, 133, 63, 0.3)';
+            setTimeout(() => { element.style.backgroundColor = 'transparent'; }, 2000);
+        }
+    }
+
+    function irAProtocolo(tuberculo) {
+        showSection('protocolo');
+        setTimeout(() => {
+            const mapeo = {
+                papa: 'papa-det',
+                oca: 'oca-det',
+                melloco: 'melloco-det',
+                mashua: 'mashua-det',
+                arracacha: 'arracacha-det',
+                jicama: 'jicama-det'
+            };
+            scrollToSection(mapeo[tuberculo] || 'tuberculos');
+        }, 100);
+    }
+
+    // ===== INICIALIZACIÓN =====
+
+    window.onload = function() {
+        // Cargar datos guardados
+        registrosDB = JSON.parse(localStorage.getItem('spat_registros')) || [];
+        inventarioDB = JSON.parse(localStorage.getItem('spat_inventario')) || {};
+        
+        // Cargar protocolo
+        cargarProtocolo();
+        
+        // Renderizar calendario
+        renderCalendario();
+        
+        // Renderizar registros
+        renderRegistros();
+        
+        // Calcular fase lunar
+        calcularFaseLunar();
+        
+        console.log('🥔 SPAT v1.0 - Sistema de Planificación Agrícola de Tubérculos');
+        console.log('📋 Protocolo PC-4.5 | Proyecto Cassandra');
+        console.log('✅ Sistema inicializado correctamente');
+    };
+    </script>
+
+</body>
+</html>

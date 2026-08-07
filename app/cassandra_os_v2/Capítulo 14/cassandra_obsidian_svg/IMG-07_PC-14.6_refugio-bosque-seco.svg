@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="bosq-seco" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#E8D49A"/>
+      <stop offset="1" stop-color="#C5A85E"/>
+    </linearGradient>
+    <pattern id="mineral-suelo" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#A89070"/>
+      <circle cx="5" cy="5" r="2" fill="#7E5109"/>
+      <circle cx="14" cy="14" r="1.5" fill="#5C3317"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">REFUGIO DE BOSQUE SECO CON SOMBRA Y VENTILACIÓN</text>
+  <text x="40" y="74" class="subtit">PC-14.6 · IMG-07 · 🔴 VITAL · corte transversal · sombra diurna · ventilación cruzada · perímetro contra incendio</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- escena principal -->
+  <rect x="40" y="100" width="780" height="540" fill="url(#bosq-seco)" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- sol fuerte -->
+  <g transform="translate(700,170)">
+    <circle r="30" fill="#F4D03F" stroke="#E67E22" stroke-width="2"/>
+    <g stroke="#E67E22" stroke-width="2.5">
+      <line x1="-48" y1="0" x2="-38" y2="0"/>
+      <line x1="48" y1="0" x2="38" y2="0"/>
+      <line x1="0" y1="-48" x2="0" y2="-38"/>
+      <line x1="-33" y1="-33" x2="-27" y2="-27"/>
+      <line x1="33" y1="-33" x2="27" y2="-27"/>
+    </g>
+    <text x="0" y="55" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">sol fuerte</text>
+  </g>
+
+  <!-- suelo -->
+  <rect x="40" y="540" width="780" height="100" fill="url(#mineral-suelo)" stroke="#5C3317" stroke-width="1"/>
+
+  <!-- árboles secos / arbustos del bioma -->
+  <g transform="translate(90,440)">
+    <line x1="0" y1="0" x2="0" y2="100" stroke="#5C3317" stroke-width="4"/>
+    <!-- ramas desnudas -->
+    <line x1="0" y1="20" x2="-20" y2="-10" stroke="#5C3317" stroke-width="2"/>
+    <line x1="0" y1="10" x2="22" y2="-15" stroke="#5C3317" stroke-width="2"/>
+    <line x1="-15" y1="0" x2="-25" y2="-25" stroke="#5C3317" stroke-width="1.5"/>
+    <line x1="18" y1="-10" x2="25" y2="-30" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- pocas hojas -->
+    <ellipse cx="-20" cy="-10" rx="6" ry="3" fill="#A8852E"/>
+    <ellipse cx="22" cy="-12" rx="6" ry="3" fill="#7E5109"/>
+  </g>
+  <g transform="translate(770,460)">
+    <line x1="0" y1="0" x2="0" y2="80" stroke="#5C3317" stroke-width="4"/>
+    <line x1="0" y1="15" x2="-18" y2="-5" stroke="#5C3317" stroke-width="2"/>
+    <line x1="0" y1="5" x2="18" y2="-15" stroke="#5C3317" stroke-width="2"/>
+    <ellipse cx="-18" cy="-5" rx="6" ry="3" fill="#A8852E"/>
+    <ellipse cx="18" cy="-12" rx="5" ry="3" fill="#7E5109"/>
+  </g>
+
+  <!-- REFUGIO (corte transversal) -->
+  <!-- soportes -->
+  <line x1="220" y1="500" x2="220" y2="540" stroke="#5C3317" stroke-width="5"/>
+  <line x1="580" y1="500" x2="580" y2="540" stroke="#5C3317" stroke-width="5"/>
+  <line x1="400" y1="350" x2="400" y2="540" stroke="#5C3317" stroke-width="4"/>
+
+  <!-- techo inclinado de ramas y hojas secas -->
+  <polygon points="200,510 400,350 600,510" fill="#7E5109" stroke="#5C3317" stroke-width="2"/>
+  <!-- capa de hojas secas -->
+  <path d="M210 505 Q300 425 400 360 Q500 425 590 505" fill="#B9985E" stroke="#7E5109" stroke-width="1.5"/>
+  <g stroke="#A8852E" stroke-width="0.6">
+    <line x1="250" y1="470" x2="252" y2="455"/>
+    <line x1="290" y1="445" x2="293" y2="430"/>
+    <line x1="330" y1="420" x2="333" y2="405"/>
+    <line x1="370" y1="390" x2="373" y2="375"/>
+    <line x1="430" y1="380" x2="433" y2="395"/>
+    <line x1="470" y1="405" x2="473" y2="420"/>
+    <line x1="510" y1="430" x2="513" y2="445"/>
+    <line x1="550" y1="460" x2="553" y2="475"/>
+  </g>
+
+  <!-- sombra proyectada -->
+  <ellipse cx="400" cy="538" rx="200" ry="8" fill="#3A2A1A" opacity="0.4"/>
+  <text x="400" y="565" class="ts" text-anchor="middle" font-weight="bold" fill="#2C3338">sombra proyectada</text>
+
+  <!-- LATERALES ABIERTOS (sin paredes) -->
+  <!-- ventilación cruzada: flechas -->
+  <g stroke="#5DADE2" stroke-width="2.5" fill="none">
+    <path d="M120 470 Q170 470 210 470"/>
+    <polygon points="210,470 202,466 202,474" fill="#5DADE2"/>
+    <path d="M120 500 Q170 500 210 500"/>
+    <polygon points="210,500 202,496 202,504" fill="#5DADE2"/>
+    <!-- saliendo del otro lado -->
+    <path d="M600 470 Q650 470 700 470"/>
+    <polygon points="700,470 692,466 692,474" fill="#5DADE2"/>
+    <path d="M600 500 Q650 500 700 500"/>
+    <polygon points="700,500 692,496 692,504" fill="#5DADE2"/>
+  </g>
+  <text x="120" y="455" class="ts" fill="#2874A6" font-weight="bold">viento →</text>
+  <text x="700" y="455" class="ts" fill="#2874A6" font-weight="bold">→ sale</text>
+
+  <!-- CAMA elevada ligera dentro -->
+  <g transform="translate(300,500)">
+    <line x1="0" y1="0" x2="0" y2="30" stroke="#5C3317" stroke-width="2.5"/>
+    <line x1="180" y1="0" x2="180" y2="30" stroke="#5C3317" stroke-width="2.5"/>
+    <rect x="-5" y="-8" width="190" height="10" fill="#A89070" stroke="#5C3317" stroke-width="1"/>
+    <!-- esterilla -->
+    <rect x="10" y="-14" width="160" height="8" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+    <text x="90" y="22" class="ts" text-anchor="middle" font-weight="bold">cama elevada</text>
+  </g>
+
+  <!-- recipiente agua a la sombra dentro -->
+  <g transform="translate(540,475)">
+    <path d="M0 0 L0 30 Q0 35 4 35 L20 35 Q24 35 24 30 L24 0 Z" fill="#5DADE2" stroke="#2874A6" stroke-width="1.5"/>
+    <rect x="-3" y="-6" width="30" height="8" fill="#8B6F47" stroke="#5C3317" stroke-width="1"/>
+    <text x="12" y="20" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold">H₂O</text>
+    <text x="12" y="52" class="ts" text-anchor="middle">agua en sombra</text>
+  </g>
+
+  <!-- FUEGO SEPARADO afuera (con perímetro despejado) -->
+  <g transform="translate(720,540)">
+    <!-- círculo despejado en mineral -->
+    <circle cx="0" cy="0" r="48" fill="#A89070" stroke="#B83227" stroke-width="2" stroke-dasharray="5,3"/>
+    <!-- fogón -->
+    <ellipse cx="0" cy="0" rx="14" ry="4" fill="#3A2A1A"/>
+    <polygon points="-8,0 8,0 6,-12 -6,-12" fill="#E67E22" stroke="#B83227" stroke-width="1"/>
+    <polygon points="-4,-6 4,-6 3,-18 -3,-18" fill="#F4D03F"/>
+    <text x="0" y="60" class="ts" text-anchor="middle" font-weight="bold">fuego separado</text>
+    <text x="0" y="72" class="ts" text-anchor="middle">perímetro ≥ 3 m</text>
+  </g>
+
+  <!-- HOJARASCA peligrosa (mostrar fuera del perímetro, lejos del refugio) -->
+  <g transform="translate(110,610)">
+    <ellipse cx="0" cy="0" rx="40" ry="6" fill="#7E5109" opacity="0.7"/>
+    <text x="0" y="20" class="ts" text-anchor="middle" font-weight="bold" fill="#B83227">hojarasca seca · NO cerca del fuego</text>
+  </g>
+
+  <!-- cotas -->
+  <line x1="220" y1="555" x2="580" y2="555" stroke="#B9770E" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="400" y="600" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">ancho refugio · espacio para grupo</text>
+  <line x1="195" y1="540" x2="195" y2="350" stroke="#B9770E" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="180" y="450" class="ts" font-weight="bold" fill="#B9770E" text-anchor="middle" transform="rotate(-90 180 450)">~1.7 m</text>
+
+  <!-- temperatura -->
+  <g transform="translate(60,330)">
+    <rect x="0" y="0" width="80" height="50" fill="#fff" stroke="#B83227" stroke-width="1.5"/>
+    <text x="40" y="20" class="ts" text-anchor="middle" font-weight="bold" fill="#B83227">FUERA</text>
+    <text x="40" y="38" font-size="16" text-anchor="middle" font-weight="bold" fill="#B83227">35°C</text>
+  </g>
+  <g transform="translate(310,420)">
+    <rect x="0" y="0" width="80" height="50" fill="#fff" stroke="#1E8449" stroke-width="1.5"/>
+    <text x="40" y="20" class="ts" text-anchor="middle" font-weight="bold" fill="#1E8449">DENTRO</text>
+    <text x="40" y="38" font-size="16" text-anchor="middle" font-weight="bold" fill="#1E8449">26°C</text>
+  </g>
+
+  <!-- panel derecho -->
+  <rect x="840" y="100" width="220" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="840" y="100" width="220" height="30" fill="#2C3338"/>
+  <text x="950" y="120" class="lbl" text-anchor="middle" font-size="12">EQUILIBRIO CRÍTICO</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="855" y="155" class="h">SOMBRA DIURNA</text>
+    <text x="855" y="172" class="ts">▸ Techo denso por encima</text>
+    <text x="855" y="186" class="ts">▸ Capa de hojas controladas</text>
+    <text x="855" y="200" class="ts">▸ Reduce 10°C interior</text>
+
+    <text x="855" y="230" class="h">VENTILACIÓN CRUZADA</text>
+    <text x="855" y="247" class="ts">▸ Laterales SIN paredes</text>
+    <text x="855" y="261" class="ts">▸ Aire pasa libremente</text>
+    <text x="855" y="275" class="ts">▸ Evita acumulación de calor</text>
+
+    <text x="855" y="305" class="h">CAMA AISLANTE</text>
+    <text x="855" y="322" class="ts">▸ Elevada del suelo caliente</text>
+    <text x="855" y="336" class="ts">▸ Ligera (paja, ramas finas)</text>
+    <text x="855" y="350" class="ts">▸ Bichos no acceden fácil</text>
+
+    <text x="855" y="380" class="h">PERÍMETRO FUEGO</text>
+    <text x="855" y="397" class="ts">▸ Suelo MINERAL despejado</text>
+    <text x="855" y="411" class="ts">▸ Radio ≥ 3 m sin hojarasca</text>
+    <text x="855" y="425" class="ts">▸ Agua/tierra de apagado</text>
+  </g>
+
+  <rect x="855" y="450" width="190" height="180" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="950" y="472" class="h" text-anchor="middle" fill="#B83227">ERROR EN BOSQUE SECO</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="865" y="495">✕ Cerrar laterales</text>
+    <text x="865" y="510" class="ts">  → horno interior (40°C+)</text>
+    <text x="865" y="530">✕ Cama en el suelo</text>
+    <text x="865" y="545" class="ts">  → ardor + escorpiones</text>
+    <text x="865" y="565">✕ Fuego sobre hojarasca</text>
+    <text x="865" y="580" class="ts">  → incendio forestal</text>
+    <text x="865" y="600">✕ Agua expuesta al sol</text>
+    <text x="865" y="614" class="ts">  → algas + temperatura alta</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">SOMBRA · VENTILACIÓN CRUZADA · PERÍMETRO CONTRA INCENDIO · CAMA AISLANTE · AGUA EN SOMBRA</text>
+</svg>

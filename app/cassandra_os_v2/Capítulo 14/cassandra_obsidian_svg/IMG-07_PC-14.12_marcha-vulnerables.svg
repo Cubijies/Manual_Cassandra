@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="sendero" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#A89070"/>
+      <stop offset="1" stop-color="#8B6F47"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">MARCHA CON NIÑOS, ANCIANOS Y HERIDOS</text>
+  <text x="40" y="74" class="subtit">PC-14.12 · IMG-07 · 🔴 VITAL · ritmo del más vulnerable · guía adelante · guardia atrás · nadie queda solo</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- panel ✓ formación correcta -->
+  <rect x="40" y="100" width="780" height="290" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="780" height="32" fill="#1E8449"/>
+  <text x="430" y="121" class="lbl" text-anchor="middle" font-size="13">✓ FORMACIÓN SEGURA</text>
+
+  <!-- sendero -->
+  <path d="M70 290 L790 290" stroke="url(#sendero)" stroke-width="50"/>
+  <line x1="70" y1="265" x2="790" y2="265" stroke="#5C3317" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="70" y1="315" x2="790" y2="315" stroke="#5C3317" stroke-width="1" stroke-dasharray="4,3"/>
+
+  <!-- GUÍA (izq) -->
+  <g transform="translate(110,290)">
+    <circle r="13" fill="#FBF7EA" stroke="#1E8449" stroke-width="2.5"/>
+    <line x1="0" y1="13" x2="0" y2="45" stroke="#1E8449" stroke-width="2.5"/>
+    <line x1="0" y1="25" x2="-16" y2="32" stroke="#1E8449" stroke-width="2"/>
+    <line x1="0" y1="25" x2="18" y2="20" stroke="#1E8449" stroke-width="2"/>
+    <line x1="0" y1="45" x2="-8" y2="65" stroke="#1E8449" stroke-width="2"/>
+    <line x1="0" y1="45" x2="8" y2="65" stroke="#1E8449" stroke-width="2"/>
+    <!-- bastón / vara explorando -->
+    <line x1="18" y1="20" x2="35" y2="50" stroke="#5C3317" stroke-width="2"/>
+    <text x="0" y="-25" class="t" text-anchor="middle" font-weight="bold" fill="#1E8449">GUÍA</text>
+    <text x="0" y="-10" class="ts" text-anchor="middle">marca ritmo + ruta</text>
+  </g>
+
+  <!-- ADULTO + NIÑO -->
+  <g transform="translate(220,290)">
+    <!-- adulto -->
+    <circle r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="11" x2="0" y2="40" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="22" x2="-14" y2="28" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="22" x2="14" y2="28" stroke="#2C3338" stroke-width="2"/>
+    <!-- mano del adulto al niño -->
+    <line x1="14" y1="28" x2="30" y2="36" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="40" x2="-7" y2="60" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="40" x2="7" y2="60" stroke="#2C3338" stroke-width="2"/>
+
+    <!-- niño -->
+    <g transform="translate(40,15)">
+      <circle r="8" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="8" x2="0" y2="25" stroke="#2C3338" stroke-width="1.8"/>
+      <line x1="0" y1="15" x2="-10" y2="21" stroke="#2C3338" stroke-width="1.8"/>
+      <line x1="0" y1="15" x2="10" y2="21" stroke="#2C3338" stroke-width="1.8"/>
+      <line x1="0" y1="25" x2="-5" y2="40" stroke="#2C3338" stroke-width="1.8"/>
+      <line x1="0" y1="25" x2="5" y2="40" stroke="#2C3338" stroke-width="1.8"/>
+      <!-- silbato colgado -->
+      <line x1="0" y1="8" x2="-3" y2="20" stroke="#5C3317" stroke-width="0.6"/>
+      <circle cx="-3" cy="20" r="2.5" fill="#F4D03F" stroke="#B9770E" stroke-width="0.6"/>
+    </g>
+    <text x="20" y="-25" class="t" text-anchor="middle" font-weight="bold">RESPONSABLE + NIÑO</text>
+    <text x="20" y="-10" class="ts" text-anchor="middle">silbato visible</text>
+  </g>
+
+  <!-- ANCIANO con bastón -->
+  <g transform="translate(370,290)">
+    <circle r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <path d="M-6 -3 Q-2 -8 0 -10 Q3 -8 8 -4" stroke="#5C6770" stroke-width="0.8" fill="none"/>
+    <line x1="0" y1="11" x2="-3" y2="45" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-3" y1="25" x2="-17" y2="34" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-3" y1="25" x2="14" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-3" y1="45" x2="-10" y2="65" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-3" y1="45" x2="6" y2="65" stroke="#2C3338" stroke-width="2"/>
+    <!-- bastón -->
+    <line x1="14" y1="30" x2="20" y2="68" stroke="#5C3317" stroke-width="2.5"/>
+    <text x="0" y="-25" class="t" text-anchor="middle" font-weight="bold">ANCIANO</text>
+    <text x="0" y="-10" class="ts" text-anchor="middle">centro · ritmo</text>
+  </g>
+
+  <!-- EMBARAZADA -->
+  <g transform="translate(490,290)">
+    <circle r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="11" x2="0" y2="48" stroke="#2C3338" stroke-width="2"/>
+    <ellipse cx="6" cy="28" rx="13" ry="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="22" x2="-14" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="22" x2="14" y2="32" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="48" x2="-7" y2="68" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="48" x2="7" y2="68" stroke="#2C3338" stroke-width="2"/>
+    <text x="0" y="-25" class="t" text-anchor="middle" font-weight="bold">EMBARAZADA</text>
+    <text x="0" y="-10" class="ts" text-anchor="middle">sin carga pesada</text>
+  </g>
+
+  <!-- HERIDO con apoyo -->
+  <g transform="translate(610,290)">
+    <!-- compañero de apoyo -->
+    <g transform="translate(-18,0)">
+      <circle r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="11" x2="0" y2="42" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="20" x2="20" y2="22" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="42" x2="-6" y2="60" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="42" x2="6" y2="60" stroke="#2C3338" stroke-width="2"/>
+    </g>
+    <!-- herido -->
+    <circle r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="11" x2="2" y2="44" stroke="#2C3338" stroke-width="2"/>
+    <!-- vendaje -->
+    <rect x="-12" y="18" width="10" height="8" fill="#B83227"/>
+    <line x1="2" y1="22" x2="-14" y2="22" stroke="#2C3338" stroke-width="2"/>
+    <line x1="2" y1="44" x2="-3" y2="64" stroke="#2C3338" stroke-width="2"/>
+    <line x1="2" y1="44" x2="8" y2="64" stroke="#2C3338" stroke-width="2"/>
+    <text x="-9" y="-25" class="t" text-anchor="middle" font-weight="bold">HERIDO + APOYO</text>
+    <text x="-9" y="-10" class="ts" text-anchor="middle">carga 0 · ritmo lento</text>
+  </g>
+
+  <!-- GUARDIA -->
+  <g transform="translate(740,290)">
+    <circle r="13" fill="#FBF7EA" stroke="#5C6770" stroke-width="2.5"/>
+    <line x1="0" y1="13" x2="0" y2="45" stroke="#5C6770" stroke-width="2.5"/>
+    <line x1="0" y1="25" x2="-18" y2="20" stroke="#5C6770" stroke-width="2"/>
+    <line x1="0" y1="25" x2="16" y2="32" stroke="#5C6770" stroke-width="2"/>
+    <line x1="0" y1="45" x2="-8" y2="65" stroke="#5C6770" stroke-width="2"/>
+    <line x1="0" y1="45" x2="8" y2="65" stroke="#5C6770" stroke-width="2"/>
+    <!-- mira hacia atrás -->
+    <circle cx="-5" cy="-3" r="2" fill="#5C6770"/>
+    <text x="0" y="-25" class="t" text-anchor="middle" font-weight="bold" fill="#5C6770">GUARDIA</text>
+    <text x="0" y="-10" class="ts" text-anchor="middle">cuenta + retaguardia</text>
+  </g>
+
+  <!-- dirección -->
+  <g transform="translate(70,380)">
+    <line x1="0" y1="0" x2="720" y2="0" stroke="#1E8449" stroke-width="1.5"/>
+    <polygon points="720,0 710,-5 710,5" fill="#1E8449"/>
+    <text x="360" y="-3" class="ts" text-anchor="middle" font-weight="bold" fill="#1E8449">→ AVANCE (ritmo del más vulnerable)</text>
+  </g>
+
+  <!-- panel ✕ formación rota -->
+  <rect x="40" y="410" width="500" height="230" fill="#FBEFEA" stroke="#B83227" stroke-width="2"/>
+  <rect x="40" y="410" width="500" height="32" fill="#B83227"/>
+  <text x="290" y="431" class="lbl" text-anchor="middle" font-size="13">✕ FORMACIÓN ROTA · VULNERABLE SOLO</text>
+
+  <!-- sendero -->
+  <path d="M60 555 L520 555" stroke="url(#sendero)" stroke-width="40"/>
+
+  <!-- grupo adelantado -->
+  <g transform="translate(80,555)">
+    <circle r="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="9" x2="0" y2="32" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="32" x2="-5" y2="48" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="32" x2="5" y2="48" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="18" x2="-10" y2="24" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="18" x2="10" y2="22" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <g transform="translate(110,560)">
+    <circle r="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="9" x2="0" y2="32" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="32" x2="-5" y2="48" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="32" x2="5" y2="48" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <g transform="translate(140,555)">
+    <circle r="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="9" x2="0" y2="32" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="32" x2="-5" y2="48" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="32" x2="5" y2="48" stroke="#2C3338" stroke-width="2"/>
+  </g>
+
+  <!-- gran espacio vacío -->
+  <line x1="160" y1="565" x2="420" y2="565" stroke="#B83227" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="290" y="585" class="t" text-anchor="middle" fill="#B83227" font-weight="bold">distancia &gt; 100 m</text>
+  <text x="290" y="600" class="ts" text-anchor="middle" fill="#B83227">grupo no oye al rezagado</text>
+
+  <!-- anciano solo -->
+  <g transform="translate(450,560)">
+    <circle r="11" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+    <line x1="0" y1="11" x2="-3" y2="45" stroke="#B83227" stroke-width="2"/>
+    <line x1="-3" y1="25" x2="-17" y2="34" stroke="#B83227" stroke-width="2"/>
+    <line x1="-3" y1="25" x2="14" y2="30" stroke="#B83227" stroke-width="2"/>
+    <line x1="-3" y1="45" x2="-10" y2="60" stroke="#B83227" stroke-width="2"/>
+    <line x1="-3" y1="45" x2="6" y2="60" stroke="#B83227" stroke-width="2"/>
+    <line x1="14" y1="30" x2="20" y2="62" stroke="#5C3317" stroke-width="2.5"/>
+    <text x="0" y="-15" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">ANCIANO SOLO</text>
+  </g>
+
+  <!-- panel derecho con reglas -->
+  <rect x="560" y="410" width="500" height="230" class="crema" stroke="#2C3338" stroke-width="2"/>
+  <rect x="560" y="410" width="500" height="32" fill="#2C3338"/>
+  <text x="810" y="431" class="lbl" text-anchor="middle" font-size="13">REGLAS DE LA MARCHA</text>
+
+  <g transform="translate(580,460)" font-size="12" fill="#2C3338">
+    <text x="0" y="0" class="h">RITMO Y PAUSAS</text>
+    <text x="0" y="18" class="ts">▸ Ritmo = del más vulnerable</text>
+    <text x="0" y="34" class="ts">▸ Pausa cada 45 min (5 min)</text>
+    <text x="0" y="50" class="ts">▸ Pausa larga al mediodía</text>
+    <text x="0" y="66" class="ts">▸ Hidratar en cada pausa</text>
+    <text x="0" y="82" class="ts">▸ Revisar pies + heridas</text>
+
+    <text x="240" y="0" class="h">COHESIÓN</text>
+    <text x="240" y="18" class="ts">▸ Vulnerables al CENTRO</text>
+    <text x="240" y="34" class="ts">▸ Guía adelante · Guardia atrás</text>
+    <text x="240" y="50" class="ts">▸ Conteo cada 15 min</text>
+    <text x="240" y="66" class="ts">▸ Sin ver al siguiente = ALTO</text>
+    <text x="240" y="82" font-weight="bold" fill="#B83227">▸ NADIE QUEDA SOLO</text>
+
+    <text x="0" y="115" class="h">CARGA</text>
+    <text x="0" y="133" class="ts">▸ Vulnerables: solo agua y silbato</text>
+    <text x="0" y="149" class="ts">▸ Adultos sanos redistribuyen</text>
+    <text x="0" y="165" class="ts">▸ Niño nunca lleva críticos</text>
+  </g>
+
+  <!-- banda inferior -->
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">RESPONSABLE ASIGNADO · RITMO DEL MÁS VULNERABLE · CARGA REDUCIDA · PAUSAS PROGRAMADAS · NADIE QUEDA SOLO</text>
+</svg>

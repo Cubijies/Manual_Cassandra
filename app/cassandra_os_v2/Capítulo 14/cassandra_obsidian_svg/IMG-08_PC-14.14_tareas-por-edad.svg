@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .edad{font-size:13px;font-weight:bold;fill:#FBF7EA}
+      .ok{font-size:10px;fill:#1E8449;font-weight:bold}
+      .no{font-size:10px;fill:#B83227;font-weight:bold}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">TAREAS POR EDAD EN EL CAMPAMENTO</text>
+  <text x="40" y="74" class="subtit">PC-14.14 · IMG-08 · 🔴 VITAL · Tarea útil y segura · Supervisión siempre</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ TABLA POR EDAD (izquierda, 6 filas) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="720" height="580" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+    <rect width="720" height="28" fill="#1E8449"/>
+    <text x="360" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ TAREAS SEGURAS Y ÚTILES</text>
+
+    <!-- encabezado columnas -->
+    <g transform="translate(0,28)">
+      <rect width="160" height="30" fill="#2C3338"/>
+      <text x="80" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">GRUPO</text>
+      <rect x="160" width="280" height="30" fill="#34495E"/>
+      <text x="300" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">PUEDE HACER</text>
+      <rect x="440" width="280" height="30" fill="#34495E"/>
+      <text x="580" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">SUPERVISIÓN</text>
+    </g>
+
+    <!-- fila 1: NIÑOS PEQUEÑOS (3-5) -->
+    <g transform="translate(0,58)">
+      <rect width="720" height="80" fill="#FBF7EA" stroke="#D9CFB4"/>
+      <rect width="160" height="80" fill="#F4D03F"/>
+      <!-- icono niño pequeño -->
+      <g transform="translate(80,30)">
+        <circle cx="0" cy="-10" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 0 L -12 25 L 12 25 L 10 0 Z" fill="#E67E22" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <text x="80" y="72" text-anchor="middle" font-size="11" font-weight="bold">3–5 años</text>
+      <!-- tareas -->
+      <g transform="translate(170,20)">
+        <text x="0" y="0" class="ok">▣ Silbato (avisar adultos)</text>
+        <text x="0" y="16" class="ok">▣ Ordenar recipientes vacíos</text>
+        <text x="0" y="32" class="ok">▣ Cuidar muñeca/objeto</text>
+        <text x="0" y="48" class="ok">▣ Cantar/distraer hermanitos</text>
+      </g>
+      <text x="450" y="40" class="no">— NUNCA solo</text>
+      <text x="450" y="58" font-size="10" fill="#2C3338">Adulto a la vista permanente</text>
+    </g>
+
+    <!-- fila 2: 6-8 -->
+    <g transform="translate(0,138)">
+      <rect width="720" height="80" fill="#FBF7EA" stroke="#D9CFB4"/>
+      <rect width="160" height="80" fill="#F1C40F"/>
+      <g transform="translate(80,30)">
+        <circle cx="0" cy="-12" r="11" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -12 -1 L -14 28 L 14 28 L 12 -1 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <text x="80" y="72" text-anchor="middle" font-size="11" font-weight="bold">6–8 años</text>
+      <g transform="translate(170,20)">
+        <text x="0" y="0" class="ok">▣ Recoger ramas pequeñas visibles</text>
+        <text x="0" y="16" class="ok">▣ Llevar recipientes con agua tratada</text>
+        <text x="0" y="32" class="ok">▣ Tender ropa cerca del refugio</text>
+        <text x="0" y="48" class="ok">▣ Contar inventario simple</text>
+      </g>
+      <text x="450" y="40" class="no">— Sin filo, sin fuego</text>
+      <text x="450" y="58" font-size="10" fill="#2C3338">Adulto a menos de 10 m</text>
+    </g>
+
+    <!-- fila 3: 9-12 -->
+    <g transform="translate(0,218)">
+      <rect width="720" height="80" fill="#FBF7EA" stroke="#D9CFB4"/>
+      <rect width="160" height="80" fill="#82E0AA"/>
+      <g transform="translate(80,30)">
+        <circle cx="0" cy="-14" r="12" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -14 -2 L -16 30 L 16 30 L 14 -2 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <text x="80" y="72" text-anchor="middle" font-size="11" font-weight="bold">9–12 años</text>
+      <g transform="translate(170,20)">
+        <text x="0" y="0" class="ok">▣ Cuidar/alimentar gallinas, cuyes</text>
+        <text x="0" y="16" class="ok">▣ Avivar fuego ya encendido (con adulto)</text>
+        <text x="0" y="32" class="ok">▣ Limpiar zona común con escoba</text>
+        <text x="0" y="48" class="ok">▣ Llevar registro escrito de tareas</text>
+      </g>
+      <text x="450" y="40" class="no">— Cuchillo solo enseñado</text>
+      <text x="450" y="58" font-size="10" fill="#2C3338">Adulto verifica al terminar</text>
+    </g>
+
+    <!-- fila 4: ADOLESCENTES -->
+    <g transform="translate(0,298)">
+      <rect width="720" height="80" fill="#FBF7EA" stroke="#D9CFB4"/>
+      <rect width="160" height="80" fill="#1E8449"/>
+      <g transform="translate(80,30)">
+        <circle cx="0" cy="-16" r="13" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -16 -3 L -18 32 L 18 32 L 16 -3 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <text x="80" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">ADOLESCENTES</text>
+      <g transform="translate(170,20)">
+        <text x="0" y="0" class="ok">▣ Tareas adultas supervisadas</text>
+        <text x="0" y="16" class="ok">▣ Filtrar y tratar agua (entrenado)</text>
+        <text x="0" y="32" class="ok">▣ Vigilancia diurna con adulto</text>
+        <text x="0" y="48" class="ok">▣ Enseñar a niños menores</text>
+      </g>
+      <text x="450" y="40" class="no">— Nunca cruzar río solo</text>
+      <text x="450" y="58" font-size="10" fill="#2C3338">Pareja siempre, nunca solo</text>
+    </g>
+
+    <!-- fila 5: ANCIANOS -->
+    <g transform="translate(0,378)">
+      <rect width="720" height="80" fill="#FBF7EA" stroke="#D9CFB4"/>
+      <rect width="160" height="80" fill="#A569BD"/>
+      <g transform="translate(80,30)">
+        <circle cx="0" cy="-15" r="12" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -8 -25 q 8 -2 16 0" fill="none" stroke="#FBF7EA" stroke-width="3"/>
+        <path d="M -14 -3 L -16 30 L 16 30 L 14 -3 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <text x="80" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">ANCIANOS</text>
+      <g transform="translate(170,20)">
+        <text x="0" y="0" class="ok">▣ Enseñar y narrar memoria</text>
+        <text x="0" y="16" class="ok">▣ Cuidar fuego, cocinar suave</text>
+        <text x="0" y="32" class="ok">▣ Cuidar niños pequeños</text>
+        <text x="0" y="48" class="ok">▣ Coser, atar, tejer, reparar</text>
+      </g>
+      <text x="450" y="40" font-size="10" fill="#2C3338">Tareas sentadas si dolor</text>
+      <text x="450" y="58" font-size="10" fill="#2C3338">Hidratar y abrigar primero</text>
+    </g>
+
+    <!-- fila 6: HERIDOS LEVES -->
+    <g transform="translate(0,458)">
+      <rect width="720" height="80" fill="#FBF7EA" stroke="#D9CFB4"/>
+      <rect width="160" height="80" fill="#5DADE2"/>
+      <g transform="translate(80,30)">
+        <circle cx="0" cy="-14" r="12" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -14 -2 L -16 30 L 16 30 L 14 -2 Z" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- vendaje -->
+        <line x1="-14" y1="10" x2="14" y2="10" stroke="#FBF7EA" stroke-width="6"/>
+        <line x1="-14" y1="10" x2="14" y2="10" stroke="#B83227" stroke-width="1" stroke-dasharray="2,2"/>
+      </g>
+      <text x="80" y="72" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">HERIDOS LEVES</text>
+      <g transform="translate(170,20)">
+        <text x="0" y="0" class="ok">▣ Inventario y registro</text>
+        <text x="0" y="16" class="ok">▣ Vigilancia desde refugio</text>
+        <text x="0" y="32" class="ok">▣ Cuidar niños, conversar</text>
+        <text x="0" y="48" class="ok">▣ Reparar pequeñas cosas</text>
+      </g>
+      <text x="450" y="40" font-size="10" fill="#2C3338">Recuperación primero</text>
+      <text x="450" y="58" font-size="10" fill="#2C3338">Revisar herida 2x día</text>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO TACHADOS ============ -->
+  <g transform="translate(780,110)">
+    <rect width="280" height="580" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+    <rect width="280" height="28" fill="#B83227"/>
+    <text x="140" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ NUNCA ASIGNAR A NIÑOS</text>
+
+    <!-- 4 escenas tachadas -->
+    <!-- 1: niño con machete -->
+    <g transform="translate(140,90)">
+      <rect x="-110" y="-30" width="220" height="100" fill="#FBF7EA" stroke="#B83227" stroke-width="1"/>
+      <!-- niño -->
+      <circle cx="-50" cy="-5" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+      <path d="M -60 5 L -62 35 L -38 35 L -40 5 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1"/>
+      <!-- machete -->
+      <line x1="-35" y1="10" x2="0" y2="-15" stroke="#7F8C8D" stroke-width="3"/>
+      <line x1="-37" y1="12" x2="-30" y2="18" stroke="#5C3317" stroke-width="3"/>
+      <!-- tachado -->
+      <line x1="-95" y1="-25" x2="95" y2="60" stroke="#B83227" stroke-width="4"/>
+      <line x1="95" y1="-25" x2="-95" y2="60" stroke="#B83227" stroke-width="4"/>
+      <text x="40" y="55" font-size="9" font-weight="bold" fill="#B83227">NO FILO</text>
+    </g>
+
+    <!-- 2: niño yendo solo por agua -->
+    <g transform="translate(140,210)">
+      <rect x="-110" y="-30" width="220" height="100" fill="#FBF7EA" stroke="#B83227" stroke-width="1"/>
+      <!-- niño con balde -->
+      <circle cx="-50" cy="-10" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+      <path d="M -60 0 L -62 30 L -38 30 L -40 0 Z" fill="#E67E22" stroke="#2C3338" stroke-width="1"/>
+      <rect x="-35" y="15" width="14" height="14" fill="#7F8C8D" stroke="#2C3338"/>
+      <!-- río al fondo -->
+      <path d="M 0 30 q 25 -8 50 0 t 50 0" fill="none" stroke="#5DADE2" stroke-width="4"/>
+      <!-- tachado -->
+      <line x1="-95" y1="-25" x2="95" y2="60" stroke="#B83227" stroke-width="4"/>
+      <line x1="95" y1="-25" x2="-95" y2="60" stroke="#B83227" stroke-width="4"/>
+      <text x="20" y="55" font-size="9" font-weight="bold" fill="#B83227">NO AGUA SOLO</text>
+    </g>
+
+    <!-- 3: niño y fuego -->
+    <g transform="translate(140,330)">
+      <rect x="-110" y="-30" width="220" height="100" fill="#FBF7EA" stroke="#B83227" stroke-width="1"/>
+      <circle cx="-50" cy="-10" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+      <path d="M -60 0 L -62 30 L -38 30 L -40 0 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1"/>
+      <!-- fuego -->
+      <polygon points="20,30 10,5 25,15 30,-5 40,15 50,5 40,30" fill="#E74C3C" stroke="#B83227" stroke-width="1"/>
+      <polygon points="22,28 18,15 28,20 32,5 38,20 45,12 38,28" fill="#F39C12"/>
+      <!-- tachado -->
+      <line x1="-95" y1="-25" x2="95" y2="60" stroke="#B83227" stroke-width="4"/>
+      <line x1="95" y1="-25" x2="-95" y2="60" stroke="#B83227" stroke-width="4"/>
+      <text x="35" y="55" font-size="9" font-weight="bold" fill="#B83227">NO FUEGO</text>
+    </g>
+
+    <!-- 4: adolescente cruzando río solo -->
+    <g transform="translate(140,450)">
+      <rect x="-110" y="-30" width="220" height="100" fill="#FBF7EA" stroke="#B83227" stroke-width="1"/>
+      <!-- río ancho -->
+      <rect x="-100" y="20" width="200" height="20" fill="#A9D8E8" stroke="#5DADE2"/>
+      <path d="M -100 25 q 20 -3 40 0 t 40 0 t 40 0 t 40 0" fill="none" stroke="#3498DB" stroke-width="1"/>
+      <!-- adolescente -->
+      <circle cx="0" cy="0" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+      <path d="M -10 10 L -12 35 L 12 35 L 10 10 Z" fill="#34495E" stroke="#2C3338" stroke-width="1"/>
+      <!-- tachado -->
+      <line x1="-95" y1="-25" x2="95" y2="60" stroke="#B83227" stroke-width="4"/>
+      <line x1="95" y1="-25" x2="-95" y2="60" stroke="#B83227" stroke-width="4"/>
+      <text x="20" y="55" font-size="9" font-weight="bold" fill="#B83227">NO CRUCE SOLO</text>
+    </g>
+
+    <!-- regla final -->
+    <rect x="10" y="525" width="260" height="40" fill="#F5C6C0" stroke="#B83227"/>
+    <text x="140" y="544" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">FUEGO · FILO · AGUA SOLO</text>
+    <text x="140" y="558" text-anchor="middle" font-size="10" fill="#B83227">SIEMPRE CON ADULTO ENTRENADO</text>
+  </g>
+</svg>

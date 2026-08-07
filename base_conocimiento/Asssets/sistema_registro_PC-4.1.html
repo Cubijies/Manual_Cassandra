@@ -1,0 +1,1743 @@
+<th>Tipo</th>
+                            <th>Fecha</th>
+                            <th>Cultivo</th>
+                            <th>Método</th>
+                            <th>Germinación</th>
+                            <th>Supervivencia</th>
+                            <th>KPI</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historial-body">
+                        <tr>
+                            <td colspan="9" style="text-align: center; color: #999;">No hay registros guardados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- EXPORTAR -->
+            <div id="exportar" class="section">
+                <h2>💾 Exportar e Importar Datos</h2>
+                
+                <div class="panel">
+                    <h3>📥 Exportar</h3>
+                    <div class="quick-actions">
+                        <button class="btn" onclick="exportarCSV('todos')">📄 CSV - Todos</button>
+                        <button class="btn" onclick="exportarCSV('reales')">📄 CSV - Solo Reales</button>
+                        <button class="btn" onclick="exportarJSON()">📋 JSON Completo</button>
+                        <button class="btn" onclick="exportarMarkdown()">📝 Markdown</button>
+                        <button class="btn" onclick="generarInforme()">📊 Informe HTML</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>📤 Importar</h3>
+                    <input type="file" id="import-file" accept=".json" style="margin: 10px 0;">
+                    <button class="btn btn-secondary" onclick="importarDatos()">📥 Importar JSON</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado global
+        let registrosReales = JSON.parse(localStorage.getItem('registros-reales-pc41') || '[]');
+        let registrosSimulados = JSON.parse(localStorage.getItem('registros-simulados-pc41') || '[]');
+
+        // Datos de cultivos para simulador
+        const datosCultivos = {
+            Tomate: { profundidad: "1.5-2.5cm", diasGerm: "5-8", emoji: "🍅" },
+            Pimiento: { profundidad: "1.5-2cm", diasGerm: "8-12", emoji: "🌶️" },
+            Lechuga: { profundidad: "0.5cm", diasGerm: "4-8", emoji: "🥬" },
+            Zanahoria: { profundidad: "0.5-1cm", diasGerm: "12-18", emoji: "🥕" },
+            Brócoli: { profundidad: "1.5-2cm", diasGerm: "5-10", emoji: "🥦" },
+            Frijol: { profundidad: "3-5cm", diasGerm: "6-10", emoji: "🫘" },
+            Maíz: { profundidad: "4-5cm", diasGerm: "5-12", emoji: "🌽" },
+            Calabaza: { profundidad: "4-6cm", diasGerm: "6-10", emoji: "🎃" },
+            Remolacha: { profundidad: "2cm", diasGerm: "7-14", emoji: "🟣" },
+            Espinaca: { profundidad: "1.5cm", diasGerm: "7-14", emoji: "🥬" }
+        };
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarDashboard();
+            actualizarHistorial();
+            actualizarComparacion();
+        });
+
+        // Cambiar sección
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (sectionId === 'comparacion') {
+                actualizarComparacion();
+            }
+        }
+
+        // Toggle método
+        function toggleMetodo() {
+            const metodo = document.getElementById('metodo').value;
+            document.getElementById('semillero-fields').style.display = metodo === 'Semillero' ? 'block' : 'none';
+            document.getElementById('directa-fields').style.display = metodo === 'Directa' ? 'block' : 'none';
+        }
+
+        // Calcular tasas en tiempo real
+        function calcularTasas() {
+            const metodo = document.getElementById('metodo').value;
+            
+            if (metodo === 'Semillero') {
+                const sembradas = parseInt(document.getElementById('sem-sembradas').value) || 0;
+                const germinadas = parseInt(document.getElementById('sem-germinadas').value) || 0;
+                const trasplantadas = parseInt(document.getElementById('plantas-trasp').value) || 0;
+                const establecidas = parseInt(document.getElementById('plantas-estab').value) || 0;
+
+                if (sembradas > 0 && germinadas > 0) {
+                    const tasaGerm = Math.round((germinadas / sembradas) * 100);
+                    document.getElementById('tasa-germ-display').style.display = 'block';
+                    document.getElementById('tasa-germ-valor').textContent = tasaGerm + '%';
+                    
+                    let evaluacion = '';
+                    if (tasaGerm >= 90) evaluacion = '✅ Excelente';
+                    else if (tasaGerm >= 75) evaluacion = '✅ Buena (cumple meta)';
+                    else if (tasaGerm >= 60) evaluacion = '⚠️ Aceptable';
+                    else evaluacion = '❌ Baja - revisar semillas';
+                    
+                    document.getElementById('tasa-germ-evaluacion').textContent = evaluacion;
+                }
+
+                if (trasplantadas > 0 && establecidas > 0) {
+                    const tasaSuperv = Math.round((establecidas / trasplantadas) * 100);
+                    document.getElementById('tasa-superv-display').style.display = 'block';
+                    document.getElementById('tasa-superv-valor').textContent = tasaSuperv + '%';
+                    
+                    let evaluacion = '';
+                    if (tasaSuperv >= 95) evaluacion = '✅ Excelente';
+                    else if (tasaSuperv >= 90) evaluacion = '✅ Buena (cumple meta)';
+                    else if (tasaSuperv >= 75) evaluacion = '⚠️ Aceptable';
+                    else evaluacion = '❌ Baja - revisar protocolo endurecimiento';
+                    
+                    document.getElementById('tasa-superv-evaluacion').textContent = evaluacion;
+                }
+            } else if (metodo === 'Directa') {
+                const sembradas = parseInt(document.getElementById('dir-sembradas').value) || 0;
+                const emergidas = parseInt(document.getElementById('dir-emergidas').value) || 0;
+
+                if (sembradas > 0 && emergidas > 0) {
+                    const tasaEmerg = Math.round((emergidas / sembradas) * 100);
+                    document.getElementById('tasa-emerg-display').style.display = 'block';
+                    document.getElementById('tasa-emerg-valor').textContent = tasaEmerg + '%';
+                    
+                    let evaluacion = '';
+                    if (tasaEmerg >= 80) evaluacion = '✅ Excelente';
+                    else if (tasaEmerg >= 70) evaluacion = '✅ Buena';
+                    else if (tasaEmerg >= 50) evaluacion = '⚠️ Aceptable';
+                    else evaluacion = '❌ Baja - revisar condiciones';
+                    
+                    document.getElementById('tasa-emerg-evaluacion').textContent = evaluacion;
+                }
+            }
+        }
+
+        // Guardar registro
+        document.getElementById('form-registro').addEventListener('submit', function(e) {
+            e.preventDefault();
+            guardarRegistro('real');
+        });
+
+        function guardarRegistro(tipo) {
+            const metodo = document.getElementById('metodo').value;
+            const registro = {
+                id: Date.now(),
+                fecha: new Date().toISOString(),
+                tipo: tipo,
+                cultivo: document.getElementById('cultivo').value,
+                variedad: document.getElementById('variedad').value,
+                bancal: document.getElementById('bancal').value,
+                metodo: metodo
+            };
+
+            if (metodo === 'Semillero') {
+                const sembradas = parseInt(document.getElementById('sem-sembradas').value) || 0;
+                const germinadas = parseInt(document.getElementById('sem-germinadas').value) || 0;
+                const trasplantadas = parseInt(document.getElementById('plantas-trasp').value) || 0;
+                const establecidas = parseInt(document.getElementById('plantas-estab').value) || 0;
+
+                registro.fechaSiembra = document.getElementById('fecha-siembra-sem').value;
+                registro.sembradas = sembradas;
+                registro.germinadas = germinadas;
+                registro.tasaGerminacion = sembradas > 0 ? Math.round((germinadas / sembradas) * 100) : 0;
+                registro.diasGerminacion = parseInt(document.getElementById('dias-germ').value) || 0;
+                registro.fechaTrasplante = document.getElementById('fecha-trasplante').value;
+                registro.trasplantadas = trasplantadas;
+                registro.establecidas = establecidas;
+                registro.tasaSupervivencia = trasplantadas > 0 ? Math.round((establecidas / trasplantadas) * 100) : 0;
+                registro.diasEstablecimiento = parseInt(document.getElementById('dias-estab').value) || 0;
+            } else if (metodo === 'Directa') {
+                const sembradas = parseInt(document.getElementById('dir-sembradas').value) || 0;
+                const emergidas = parseInt(document.getElementById('dir-emergidas').value) || 0;
+                const aclareo = parseInt(document.getElementById('plantas-aclareo').value) || 0;
+                const finales = parseInt(document.getElementById('plantas-finales').value) || 0;
+
+                registro.fechaSiembra = document.getElementById('fecha-siembra-dir').value;
+                registro.sembradas = sembradas;
+                registro.emergidas = emergidas;
+                registro.tasaEmergencia = sembradas > 0 ? Math.round((emergidas / sembradas) * 100) : 0;
+                registro.diasEmergencia = parseInt(document.getElementById('dias-emerg').value) || 0;
+                registro.plantasAclareo = aclareo;
+                registro.plantasFinales = finales;
+                registro.tasaSupervivencia = aclareo > 0 ? Math.round((finales / aclareo) * 100) : 0;
+            }
+
+            registro.problemas = document.getElementById('problemas').value;
+            registro.notas = document.getElementById('notas').value;
+
+            if (tipo === 'real') {
+                registrosReales.push(registro);
+                localStorage.setItem('registros-reales-pc41', JSON.stringify(registrosReales));
+                alert('✅ Registro REAL guardado exitosamente');
+            } else {
+                registrosSimulados.push(registro);
+                localStorage.setItem('registros-simulados-pc41', JSON.stringify(registrosSimulados));
+                alert('🎮 Simulación guardada exitosamente');
+            }
+
+            limpiarFormulario();
+            actualizarDashboard();
+            actualizarHistorial();
+            actualizarComparacion();
+            showSection('dashboard');
+        }
+
+        function guardarComoSimulacion() {
+            if (confirm('¿Guardar estos datos como simulación (práctica)?')) {
+                guardarRegistro('simulado');
+            }
+        }
+
+        // Limpiar formulario
+        function limpiarFormulario() {
+            document.getElementById('form-registro').reset();
+            toggleMetodo();
+            document.getElementById('tasa-germ-display').style.display = 'none';
+            document.getElementById('tasa-superv-display').style.display = 'none';
+            document.getElementById('tasa-emerg-display').style.display = 'none';
+        }
+
+        // Calcular KPI
+        function calcularKPI(r) {
+            const germ = r.tasaGerminacion || r.tasaEmergencia || 0;
+            const superv = r.tasaSupervivencia || 0;
+            const tiempoScore = r.diasEstablecimiento ? Math.max(0, 100 - (r.diasEstablecimiento * 5)) : 100;
+            return Math.round((germ * 0.4 + superv * 0.4 + tiempoScore * 0.2));
+        }
+
+        // Actualizar Dashboard
+        function actualizarDashboard() {
+            // KPIs de datos reales
+            if (registrosReales.length > 0) {
+                const registrosConGerm = registrosReales.filter(r => r.tasaGerminacion || r.tasaEmergencia);
+                const promGerm = registrosConGerm.length > 0 
+                    ? Math.round(registrosConGerm.reduce((sum, r) => sum + (r.tasaGerminacion || r.tasaEmergencia), 0) / registrosConGerm.length)
+                    : 0;
+                
+                const registrosConSuperv = registrosReales.filter(r => r.tasaSupervivencia);
+                const promSuperv = registrosConSuperv.length > 0
+                    ? Math.round(registrosConSuperv.reduce((sum, r) => sum + r.tasaSupervivencia, 0) / registrosConSuperv.length)
+                    : 0;
+
+                const registrosConTiempo = registrosReales.filter(r => r.diasEstablecimiento || r.diasEmergencia);
+                const promTiempo = registrosConTiempo.length > 0
+                    ? Math.round(registrosConTiempo.reduce((sum, r) => sum + (r.diasEstablecimiento || r.diasEmergencia), 0) / registrosConTiempo.length)
+                    : 0;
+
+                document.getElementById('kpi-germinacion').textContent = promGerm + '%';
+                document.getElementById('trend-germinacion').innerHTML = promGerm >= 75 
+                    ? '<span class="badge badge-info">Real</span> <span class="trend-up">✅ Meta cumplida</span>' 
+                    : '<span class="badge badge-info">Real</span> <span class="trend-down">⚠️ Por debajo de meta</span>';
+
+                document.getElementById('kpi-supervivencia').textContent = promSuperv + '%';
+                document.getElementById('trend-supervivencia').innerHTML = promSuperv >= 90
+                    ? '<span class="badge badge-info">Real</span> <span class="trend-up">✅ Meta cumplida</span>'
+                    : '<span class="badge badge-info">Real</span> <span class="trend-down">⚠️ Por debajo de meta</span>';
+
+                document.getElementById('kpi-tiempo').textContent = promTiempo + 'd';
+                document.getElementById('trend-tiempo').innerHTML = promTiempo <= 7
+                    ? '<span class="badge badge-info">Promedio</span> <span class="trend-up">✅ Meta cumplida</span>'
+                    : '<span class="badge badge-info">Promedio</span> <span class="trend-down">⚠️ Por encima de meta</span>';
+            }
+
+            document.getElementById('kpi-activos').textContent = registrosReales.length + registrosSimulados.length;
+            document.getElementById('badge-reales').textContent = registrosReales.length;
+            document.getElementById('badge-simulados').textContent = registrosSimulados.length;
+
+            // Actualizar tablas resumen
+            actualizarTablaResumen('reales', registrosReales, 'tbody-reales');
+            actualizarTablaResumen('simulados', registrosSimulados, 'tbody-simulados');
+            
+            generarAlertas();
+        }
+
+        function actualizarTablaResumen(tipo, registros, tbodyId) {
+            const tbody = document.getElementById(tbodyId);
+            
+            if (registros.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #999;">Sin registros ${tipo}</td></tr>`;
+                return;
+            }
+
+            const resumenPorCultivo = {};
+            registros.forEach(r => {
+                if (!resumenPorCultivo[r.cultivo]) {
+                    resumenPorCultivo[r.cultivo] = {
+                        germinaciones: [],
+                        supervivencias: []
+                    };
+                }
+                resumenPorCultivo[r.cultivo].germinaciones.push(r.tasaGerminacion || r.tasaEmergencia || 0);
+                resumenPorCultivo[r.cultivo].supervivencias.push(r.tasaSupervivencia || 0);
+            });
+
+            let html = '';
+            for (const [cultivo, datos] of Object.entries(resumenPorCultivo)) {
+                const promGerm = Math.round(datos.germinaciones.reduce((a,b) => a+b, 0) / datos.germinaciones.length);
+                const promSuperv = Math.round(datos.supervivencias.reduce((a,b) => a+b, 0) / datos.supervivencias.length);
+                const estado = promSuperv >= 90 ? '✅ Excelente' : promSuperv >= 75 ? '⚠️ Aceptable' : '❌ Revisar';
+                const emoji = datosCultivos[cultivo]?.emoji || '🌱';
+
+                html += `
+                    <tr>
+                        <td><strong>${emoji} ${cultivo}</strong></td>
+                        <td>${promGerm}%</td>
+                        <td>${promSuperv}%</td>
+                        <td>${estado}</td>
+                    </tr>
+                `;
+            }
+            tbody.innerHTML = html;
+        }
+
+        function generarAlertas() {
+            const alertasContainer = document.getElementById('alertas-container');
+            let alertas = [];
+
+            registrosReales.forEach(r => {
+                const germ = r.tasaGerminacion || r.tasaEmergencia || 0;
+                const superv = r.tasaSupervivencia || 0;
+
+                if (germ < 50) {
+                    alertas.push({
+                        tipo: 'danger',
+                        mensaje: `⚠️ <strong>${r.cultivo}</strong> (Real): Germinación muy baja (${germ}%). Revisar viabilidad de semillas.`
+                    });
+                }
+
+                if (superv < 70 && r.metodo === 'Semillero') {
+                    alertas.push({
+                        tipo: 'warning',
+                        mensaje: `⚠️ <strong>${r.cultivo}</strong> (Real): Supervivencia post-trasplante baja (${superv}%). Verificar protocolo de endurecimiento.`
+                    });
+                }
+            });
+
+            if (registrosSimulados.length > 0 && registrosReales.length === 0) {
+                alertas.push({
+                    tipo: 'info',
+                    mensaje: `💡 Tienes ${registrosSimulados.length} simulaciones pero ningún registro real. ¡Empieza a registrar tus cultivos reales!`
+                });
+            }
+
+            if (alertas.length === 0) {
+                alertasContainer.innerHTML = '<div class="alert alert-success">✅ Sin alertas. Todos los indicadores dentro de parámetros normales.</div>';
+            } else {
+                alertasContainer.innerHTML = alertas.map(a => 
+                    `<div class="alert alert-${a.tipo}">${a.mensaje}</div>`
+                ).join('');
+            }
+        }
+
+        // Actualizar historial
+        function actualizarHistorial() {
+            const tbody = document.getElementById('historial-body');
+            const todosRegistros = [
+                ...registrosReales.map(r => ({...r, tipoDisplay: 'Real'})),
+                ...registrosSimulados.map(r => ({...r, tipoDisplay: 'Simulado'}))
+            ].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+            
+            if (todosRegistros.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: #999;">No hay registros</td></tr>';
+                return;
+            }
+
+            let html = '';
+            todosRegistros.forEach(r => {
+                const germ = r.tasaGerminacion || r.tasaEmergencia || 0;
+                const superv = r.tasaSupervivencia || 0;
+                const kpi = calcularKPI(r);
+                const kpiColor = kpi >= 80 ? '#2ecc71' : kpi >= 60 ? '#f39c12' : '#e74c3c';
+                const tipoBadge = r.tipo === 'real' ? 'success' : 'warning';
+
+                html += `
+                    <tr>
+                        <td><span class="badge badge-${tipoBadge}">${r.tipoDisplay}</span></td>
+                        <td>${new Date(r.fecha).toLocaleDateString('es')}</td>
+                        <td><strong>${r.cultivo}</strong> ${r.variedad ? '(' + r.variedad + ')' : ''}</td>
+                        <td>${r.metodo}</td>
+                        <td>${germ}%</td>
+                        <td>${superv}%</td>
+                        <td style="color: ${kpiColor}; font-weight: bold;">${kpi}</td>
+                        <td>
+                            <button class="btn btn-small" onclick="verDetalle(${r.id}, '${r.tipo}')">👁️</button>
+                            <button class="btn btn-danger btn-small" onclick="eliminarRegistro(${r.id}, '${r.tipo}')">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function filtrarHistorial(filtro) {
+            const tbody = document.getElementById('historial-body');
+            let registrosFiltrados = [];
+            
+            if (filtro === 'todos') {
+                registrosFiltrados = [
+                    ...registrosReales.map(r => ({...r, tipoDisplay: 'Real'})),
+                    ...registrosSimulados.map(r => ({...r, tipoDisplay: 'Simulado'}))
+                ];
+            } else if (filtro === 'real') {
+                registrosFiltrados = registrosReales.map(r => ({...r, tipoDisplay: 'Real'}));
+            } else if (filtro === 'simulado') {
+                registrosFiltrados = registrosSimulados.map(r => ({...r, tipoDisplay: 'Simulado'}));
+            }
+
+            registrosFiltrados.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+
+            if (registrosFiltrados.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; color: #999;">No hay registros con ese filtro</td></tr>';
+                return;
+            }
+
+            let html = '';
+            registrosFiltrados.forEach(r => {
+                const germ = r.tasaGerminacion || r.tasaEmergencia || 0;
+                const superv = r.tasaSupervivencia || 0;
+                const kpi = calcularKPI(r);
+                const kpiColor = kpi >= 80 ? '#2ecc71' : kpi >= 60 ? '#f39c12' : '#e74c3c';
+                const tipoBadge = r.tipo === 'real' ? 'success' : 'warning';
+
+                html += `
+                    <tr>
+                        <td><span class="badge badge-${tipoBadge}">${r.tipoDisplay}</span></td>
+                        <td>${new Date(r.fecha).toLocaleDateString('es')}</td>
+                        <td><strong>${r.cultivo}</strong></td>
+                        <td>${r.metodo}</td>
+                        <td>${germ}%</td>
+                        <td>${superv}%</td>
+                        <td style="color: ${kpiColor}; font-weight: bold;">${kpi}</td>
+                        <td>
+                            <button class="btn btn-small" onclick="verDetalle(${r.id}, '${r.tipo}')">👁️</button>
+                            <button class="btn btn-danger btn-small" onclick="eliminarRegistro(${r.id}, '${r.tipo}')">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        // Ver detalle
+        function verDetalle(id, tipo) {
+            const registros = tipo === 'real' ? registrosReales : registrosSimulados;
+            const registro = registros.find(r => r.id === id);
+            if (!registro) return;
+
+            const germ = registro.tasaGerminacion || registro.tasaEmergencia || 0;
+            const superv = registro.tasaSupervivencia || 0;
+
+            alert(`
+📊 DETALLE DE REGISTRO ${tipo.toUpperCase()}
+
+Cultivo: ${registro.cultivo} ${registro.variedad ? '(' + registro.variedad + ')' : ''}
+Bancal: ${registro.bancal || 'N/A'}
+Método: ${registro.metodo}
+Fecha: ${new Date(registro.fecha).toLocaleDateString('es')}
+
+${registro.metodo === 'Semillero' ? `
+SEMILLERO:
+- Sembradas: ${registro.sembradas}
+- Germinadas: ${registro.germinadas}
+- Tasa: ${germ}%
+- Días: ${registro.diasGerminacion}
+
+TRASPLANTE:
+- Trasplantadas: ${registro.trasplantadas}
+- Establecidas: ${registro.establecidas}
+- Supervivencia: ${superv}%
+- Días: ${registro.diasEstablecimiento}
+` : `
+SIEMBRA DIRECTA:
+- Sembradas: ${registro.sembradas}
+- Emergidas: ${registro.emergidas}
+- Tasa emergencia: ${germ}%
+- Después aclareo: ${registro.plantasAclareo}
+- Finales: ${registro.plantasFinales}
+- Supervivencia: ${superv}%
+`}
+
+Problemas: ${registro.problemas || 'Ninguno'}
+Notas: ${registro.notas || 'Sin notas'}
+
+KPI: ${calcularKPI(registro)}/100
+            `);
+        }
+
+        // Eliminar registro
+        function eliminarRegistro(id, tipo) {
+            if (!confirm('¿Eliminar este registro?')) return;
+            
+            if (tipo === 'real') {
+                registrosReales = registrosReales.filter(r => r.id !== id);
+                localStorage.setItem('registros-reales-pc41', JSON.stringify(registrosReales));
+            } else {
+                registrosSimulados = registrosSimulados.filter(r => r.id !== id);
+                localStorage.setItem('registros-simulados-pc41', JSON.stringify(registrosSimulados));
+            }
+            
+            actualizarDashboard();
+            actualizarHistorial();
+            actualizarComparacion();
+        }
+
+        // Actualizar comparación
+        function actualizarComparacion() {
+            const realesCount = registrosReales.length;
+            const simCount = registrosSimulados.length;
+
+            document.getElementById('comp-reales-count').textContent = realesCount;
+            document.getElementById('comp-sim-count').textContent = simCount;
+
+            if (realesCount > 0) {
+                const promGermReal = Math.round(registrosReales.reduce((sum, r) => sum + (r.tasaGerminacion || r.tasaEmergencia || 0), 0) / realesCount);
+                const promSupervReal = Math.round(registrosReales.reduce((sum, r) => sum + (r.tasaSupervivencia || 0), 0) / realesCount);
+                
+                document.getElementById('comp-reales-germ').textContent = promGermReal + '%';
+                document.getElementById('comp-reales-superv').textContent = promSupervReal + '%';
+            }
+
+            if (simCount > 0) {
+                const promGermSim = Math.round(registrosSimulados.reduce((sum, r) => sum + (r.tasaGerminacion || r.tasaEmergencia || 0), 0) / simCount);
+                const promSupervSim = Math.round(registrosSimulados.reduce((sum, r) => sum + (r.tasaSupervivencia || 0), 0) / simCount);
+                
+                document.getElementById('comp-sim-germ').textContent = promGermSim + '%';
+                document.getElementById('comp-sim-superv').textContent = promSupervSim + '%';
+
+                if (realesCount > 0) {
+                    const promGermReal = parseInt(document.getElementById('comp-reales-germ').textContent);
+                    const promSupervReal = parseInt(document.getElementById('comp-reales-superv').textContent);
+                    
+                    const diffGerm = promGermReal - promGermSim;
+                    const diffSuperv = promSupervReal - promSupervSim;
+                    const precision = 100 - Math.abs(diffGerm + diffSuperv) / 2;
+
+                    document.getElementById('comp-diff-germ').innerHTML = diffGerm >= 0 
+                        ? `<span class="trend-up">+${diffGerm}%</span>`
+                        : `<span class="trend-down">${diffGerm}%</span>`;
+                    
+                    document.getElementById('comp-diff-superv').innerHTML = diffSuperv >= 0 
+                        ? `<span class="trend-up">+${diffSuperv}%</span>`
+                        : `<span class="trend-down">${diffSuperv}%</span>`;
+                    
+                    document.getElementById('comp-precision').textContent = Math.round(precision) + '%';
+                }
+            }
+
+            // Generar insights
+            generarInsights();
+        }
+
+        function generarInsights() {
+            const container = document.getElementById('insights-container');
+            
+            if (registrosReales.length === 0 || registrosSimulados.length === 0) {
+                container.innerHTML = '<p style="color: #999;">Necesitas datos reales y simulaciones para generar insights</p>';
+                return;
+            }
+
+            const promGermReal = Math.round(registrosReales.reduce((sum, r) => sum + (r.tasaGerminacion || r.tasaEmergencia || 0), 0) / registrosReales.length);
+            const promGermSim = Math.round(registrosSimulados.reduce((sum, r) => sum + (r.tasaGerminacion || r.tasaEmergencia || 0), 0) / registrosSimulados.length);
+            
+            let insights = [];
+
+            if (promGermReal > promGermSim + 10) {
+                insights.push('🎉 Tus resultados reales superan tus simulaciones en germinación. ¡Excelente trabajo en campo!');
+            } else if (promGermSim > promGermReal + 10) {
+                insights.push('📚 Tus simulaciones son más optimistas que la realidad. Ajusta expectativas o mejora técnicas.');
+            } else {
+                insights.push('✅ Tus simulaciones son precisas. Estás planificando correctamente.');
+            }
+
+            if (registrosReales.some(r => r.tasaSupervivencia >= 95)) {
+                insights.push('⭐ Has logrado supervivencias superiores al 95%. ¡Protocolo de endurecimiento funcionando perfectamente!');
+            }
+
+            if (registrosReales.some(r => (r.tasaGerminacion || r.tasaEmergencia) < 60)) {
+                insights.push('⚠️ Algunas germinaciones por debajo del 60%. Considera hacer test de viabilidad antes de sembrar.');
+            }
+
+            container.innerHTML = insights.map(i => `<div class="alert alert-info">${i}</div>`).join('');
+        }
+
+        // Funciones del simulador
+        function mostrarCalculadora() {
+            const content = document.getElementById('simulador-content');
+            content.innerHTML = `
+                <div class="panel">
+                    <h3>📏 Calculadora de Profundidad</h3>
+                    <div class="form-group">
+                        <label>Selecciona cultivo:</label>
+                        <select id="sim-cultivo-calc" onchange="calcularProfundidadSim()">
+                            <option value="">-- Seleccionar --</option>
+                            ${Object.keys(datosCultivos).map(c => `<option value="${c}">${datosCultivos[c].emoji} ${c}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div id="resultado-calc"></div>
+                </div>
+            `;
+        }
+
+        function calcularProfundidadSim() {
+            const cultivo = document.getElementById('sim-cultivo-calc').value;
+            if (!cultivo) return;
+
+            const datos = datosCultivos[cultivo];
+            document.getElementById('resultado-calc').innerHTML = `
+                <div class="info-card">
+                    <h4>${datos.emoji} ${cultivo}</h4>
+                    <div class="visual-diagram">
+Superficie del suelo
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+     ↓ ${datos.profundidad}
+     ● ← Semilla
+━━━━━━━━━━━━━━━━━━━━━━━━━━
+                    </div>
+                    <p><strong>Profundidad:</strong> ${datos.profundidad}</p>
+                    <p><strong>Días a germinación:</strong> ${datos.diasGerm}</p>
+                </div>
+            `;
+        }
+
+        function mostrarEndurecimiento() {
+            const content = document.getElementById('simulador-content');
+            content.innerHTML = `
+                <div class="panel">
+                    <h3>⏱️ Planificador de Endurecimiento</h3>
+                    <div class="form-group">
+                        <label>Fecha de inicio:</label>
+                        <input type="date" id="sim-fecha-inicio">
+                    </div>
+                    <button class="btn" onclick="generarCalendarioEndurecimiento()">📅 Generar Calendario</button>
+                    <div id="resultado-endurecimiento"></div>
+                </div>
+            `;
+            document.getElementById('sim-fecha-inicio').value = new Date().toISOString().split('T')[0];
+        }
+
+        function generarCalendarioEndurecimiento() {
+            const fechaInicio = document.getElementById('sim-fecha-inicio').value;
+            if (!fechaInicio) return;
+
+            const inicio = new Date(fechaInicio);
+            const fechaFinal = new Date(inicio);
+            fechaFinal.setDate(fechaFinal.getDate() + 14);
+
+            let html = '<div class="info-card"><h4>📋 Calendario de 14 Días</h4>';
+            
+            const fases = [
+                { dias: [1,2,3], actividad: 'Exterior 2h, sombra total' },
+                { dias: [4,5,6], actividad: 'Exterior 4h, 1h sol suave' },
+                { dias: [7,8,9], actividad: 'Exterior 6-8h, 2-3h sol directo' },
+                { dias: [10,11], actividad: 'Exterior todo el día' },
+                { dias: [12,13,14], actividad: 'Exterior 24h (si no hay heladas)' }
+            ];
+
+            fases.forEach(fase => {
+                fase.dias.forEach(dia => {
+                    const fecha = new Date(inicio);
+                    fecha.setDate(fecha.getDate() + dia - 1);
+                    html += `<p><strong>Día ${dia} (${fecha.toLocaleDateString('es')}):</strong> ${fase.actividad}</p>`;
+                });
+            });
+
+            html += `<div class="alert alert-success" style="margin-top: 15px;">
+                <strong>✅ Fecha de trasplante:</strong> ${fechaFinal.toLocaleDateString('es', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+            </div></div>`;
+
+            document.getElementById('resultado-endurecimiento').innerHTML = html;
+        }
+
+        function mostrarCalendario() {
+            const content = document.getElementById('simulador-content');
+            content.innerHTML = `
+                <div class="panel">
+                    <h3>📅 Calendario de Siembra</h3>
+                    <div class="dashboard-grid">
+                        <div class="form-group">
+                            <label>Cultivo:</label>
+                            <select id="sim-cultivo-cal">
+                                <option value="8">🍅 Tomate (8 semanas)</option>
+                                <option value="9">🌶️ Pimiento (9 semanas)</option>
+                                <option value="6.5">🥦 Brócoli (6.5 semanas)</option>
+                                <option value="4.5">🥬 Lechuga (4.5 semanas)</option>
+                                <option value="3.5">🎃 Calabaza (3.5 semanas)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha deseada de trasplante:</label>
+                            <input type="date" id="sim-fecha-trasplante">
+                        </div>
+                    </div>
+                    <button class="btn" onclick="calcularFechasSiembra()">📊 Calcular</button>
+                    <div id="resultado-calendario"></div>
+                </div>
+            `;
+        }
+
+        function calcularFechasSiembra() {
+            const semanas = parseFloat(document.getElementById('sim-cultivo-cal').value);
+            const fechaTrasplante = document.getElementById('sim-fecha-trasplante').value;
+            
+            if (!fechaTrasplante) return;
+
+            const fechaTras = new Date(fechaTrasplante);
+            const diasAntes = semanas * 7;
+            const fechaSiembra = new Date(fechaTras);
+            fechaSiembra.setDate(fechaSiembra.getDate() - diasAntes);
+
+            const fechaEndureci = new Date(fechaTras);
+            fechaEndureci.setDate(fechaEndureci.getDate() - 14);
+
+            document.getElementById('resultado-calendario').innerHTML = `
+                <div class="info-card">
+                    <h4>📊 Plan de Siembra</h4>
+                    <div class="alert alert-success">
+                        <p><strong>🌱 Siembra en semillero:</strong> ${fechaSiembra.toLocaleDateString('es', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                        <p><strong>⏱️ Inicio endurecimiento:</strong> ${fechaEndureci.toLocaleDateString('es')}</p>
+                        <p><strong>🔄 Trasplante:</strong> ${fechaTras.toLocaleDateString('es')}</p>
+                        <p><strong>⏰ Tiempo total:</strong> ${Math.round(diasAntes)} días</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function crearSimulacion() {
+            showSection('registro');
+            alert('💡 Usa el formulario de registro y al final pulsa "Guardar como Simulación" para crear un escenario de práctica.');
+        }
+
+        // Ver detalle KPI
+        function verDetalleKPI(tipo) {
+            if (registrosReales.length === 0) {
+                alert('No hay datos reales para mostrar detalles');
+                return;
+            }
+
+            let mensaje = '';
+            if (tipo === 'germinacion') {
+                const tasas = registrosReales.map(r => ({
+                    cultivo: r.cultivo,
+                    tasa: r.tasaGerminacion || r.tasaEmergencia || 0
+                })).sort((a, b) => b.tasa - a.tasa);
+
+                mensaje = '📊 DETALLE: GERMINACIÓN\n\n';
+                mensaje += 'Ranking por cultivo:\n\n';
+                tasas.forEach((t, i) => {
+                    mensaje += `${i+1}. ${t.cultivo}: ${t.tasa}%\n`;
+                });
+            } else if (tipo === 'supervivencia') {
+                const tasas = registrosReales.filter(r => r.tasaSupervivencia > 0).map(r => ({
+                    cultivo: r.cultivo,
+                    tasa: r.tasaSupervivencia
+                })).sort((a, b) => b.tasa - a.tasa);
+
+                mensaje = '📊 DETALLE: SUPERVIVENCIA\n\n';
+                mensaje += 'Ranking por cultivo:\n\n';
+                tasas.forEach((t, i) => {
+                    mensaje += `${i+1}. ${t.cultivo}: ${t.tasa}%\n`;
+                });
+            } else if (tipo === 'tiempo') {
+                const tiempos = registrosReales.filter(r => r.diasEstablecimiento || r.diasEmergencia).map(r => ({
+                    cultivo: r.cultivo,
+                    dias: r.diasEstablecimiento || r.diasEmergencia
+                })).sort((a, b) => a.dias - b.dias);
+
+                mensaje = '📊 DETALLE: TIEMPO DE ESTABLECIMIENTO\n\n';
+                mensaje += 'Ranking (más rápido primero):\n\n';
+                tiempos.forEach((t, i) => {
+                    mensaje += `${i+1}. ${t.cultivo}: ${t.dias} días\n`;
+                });
+            }
+
+            alert(mensaje);
+        }
+
+        // Limpiar datos
+        function limpiarDatos() {
+            if (!confirm('⚠️ ¿Eliminar TODOS los datos (reales y simulados)?')) return;
+            if (!confirm('Esta acción NO se puede deshacer. ¿Confirmar?')) return;
+
+            registrosReales = [];
+            registrosSimulados = [];
+            localStorage.setItem('registros-reales-pc41', JSON.stringify(registrosReales));
+            localStorage.setItem('registros-simulados-pc41', JSON.stringify(registrosSimulados));
+            
+            actualizarDashboard();
+            actualizarHistorial();
+            actualizarComparacion();
+            
+            alert('✅ Todos los datos han sido eliminados');
+        }
+
+        // Exportar funciones
+        function exportarCSV(tipo) {
+            let registros = tipo === 'todos' 
+                ? [...registrosReales, ...registrosSimulados]
+                : registrosReales;
+
+            if (registros.length === 0) {
+                alert('No hay datos para exportar');
+                return;
+            }
+
+            let csv = 'Tipo,Fecha,Cultivo,Variedad,Bancal,Método,Sembradas,Germinadas,Tasa Germinación,Trasplantadas,Establecidas,Tasa Supervivencia,Días,KPI\n';
+            
+            registros.forEach(r => {
+                const germ = r.tasaGerminacion || r.tasaEmergencia || 0;
+                const superv = r.tasaSupervivencia || 0;
+                const kpi = calcularKPI(r);
+                
+                csv += `${r.tipo},${new Date(r.fecha).toLocaleDateString('es')},${r.cultivo},${r.variedad || ''},${r.bancal || ''},${r.metodo},${r.sembradas || 0},${r.germinadas || r.emergidas || 0},${germ}%,${r.trasplantadas || r.plantasAclareo || 0},${r.establecidas || r.plantasFinales || 0},${superv}%,${r.diasEstablecimiento || r.diasEmergencia || 0},${kpi}\n`;
+            });
+
+            descargarArchivo('registros-pc41.csv', csv, 'text/csv');
+        }
+
+        function exportarJSON() {
+            const datos = {
+                reales: registrosReales,
+                simulados: registrosSimulados,
+                exportado: new Date().toISOString()
+            };
+            
+            const json = JSON.stringify(datos, null, 2);
+            descargarArchivo('registros-pc41.json', json, 'application/json');
+        }
+
+        function exportarMarkdown() {
+            let md = `# Registro PC-4.1 - Sistema Integrado\n\n`;
+            md += `Exportado: ${new Date().toLocaleDateString('es')}\n\n`;
+            
+            md += `## 📊 Resumen\n\n`;
+            md += `- **Registros reales:** ${registrosReales.length}\n`;
+            md += `- **Simulaciones:** ${registrosSimulados.length}\n`;
+            md += `- **Total:** ${registrosReales.length + registrosSimulados.length}\n\n`;
+
+            if (registrosReales.length > 0) {
+                md += `## 📋 Registros Reales\n\n`;
+                registrosReales.forEach((r, i) => {
+                    md += `### ${i+1}. ${r.cultivo}\n`;
+                    md += `- Fecha: ${new Date(r.fecha).toLocaleDateString('es')}\n`;
+                    md += `- Germinación: ${r.tasaGerminacion || r.tasaEmergencia || 0}%\n`;
+                    md += `- Supervivencia: ${r.tasaSupervivencia || 0}%\n`;
+                    md += `- KPI: ${calcularKPI(r)}/100\n\n`;
+                });
+            }
+
+            if (registrosSimulados.length > 0) {
+                md += `## 🎮 Simulaciones\n\n`;
+                registrosSimulados.forEach((r, i) => {
+                    md += `### ${i+1}. ${r.cultivo}\n`;
+                    md += `- Fecha: ${new Date(r.fecha).toLocaleDateString('es')}\n`;
+                    md += `- Germinación: ${r.tasaGerminacion || r.tasaEmergencia || 0}%\n`;
+                    md += `- Supervivencia: ${r.tasaSupervivencia || 0}%\n\n`;
+                });
+            }
+
+            descargarArchivo('registros-pc41.md', md, 'text/markdown');
+        }
+
+        function generarInforme() {
+            const todosRegistros = [...registrosReales, ...registrosSimulados];
+            if (todosRegistros.length === 0) {
+                alert('No hay datos para generar informe');
+                return;
+            }
+
+            const promGermReal = registrosReales.length > 0 
+                ? Math.round(registrosReales.reduce((sum, r) => sum + (r.tasaGerminacion || r.tasaEmergencia || 0), 0) / registrosReales.length)
+                : 0;
+            const promSupervReal = registrosReales.length > 0
+                ? Math.round(registrosReales.reduce((sum, r) => sum + (r.tasaSupervivencia || 0), 0) / registrosReales.length)
+                : 0;
+
+            let informe = `
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <meta charset="UTF-8">
+                    <title>Informe PC-4.1</title>
+                    <style>
+                        body { font-family: Arial; padding: 40px; }
+                        h1 { color: #2ecc71; }
+                        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+                        th { background: #2ecc71; color: white; }
+                        .kpi { background: #f0f9ff; padding: 20px; border-radius: 8px; margin: 10px 0; }
+                        .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.85em; font-weight: bold; }
+                        .badge-success { background: #2ecc71; color: white; }
+                        .badge-warning { background: #f39c12; color: white; }
+                    </style>
+                </head>
+                <body>
+                    <h1>📊 Informe Sistema PC-4.1 Integrado</h1>
+                    <p><strong>Fecha:</strong> ${new Date().toLocaleDateString('es')}</p>
+                    
+                    <div class="kpi">
+                        <h2>KPIs Principales (Datos Reales)</h2>
+                        <p><strong>Total registros reales:</strong> ${registrosReales.length}</p>
+                        <p><strong>Total simulaciones:</strong> ${registrosSimulados.length}</p>
+                        <p><strong>Germinación Promedio:</strong> ${promGermReal}% ${promGermReal >= 75 ? '✅' : '⚠️'}</p>
+                        <p><strong>Supervivencia Promedio:</strong> ${promSupervReal}% ${promSupervReal >= 90 ? '✅' : '⚠️'}</p>
+                    </div>
+
+                    <h2>Registros Completos</h2>
+                    <table>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Fecha</th>
+                            <th>Cultivo</th>
+                            <th>Método</th>
+                            <th>Germinación</th>
+                            <th>Supervivencia</th>
+                            <th>KPI</th>
+                        </tr>
+                        ${todosRegistros.map(r => `
+                            <tr>
+                                <td><span class="badge badge-${r.tipo === 'real' ? 'success' : 'warning'}">${r.tipo === 'real' ? 'REAL' : 'SIM'}</span></td>
+                                <td>${new Date(r.fecha).toLocaleDateString('es')}</td>
+                                <td>${r.cultivo}</td>
+                                <td>${r.metodo}</td>
+                                <td>${r.tasaGerminacion || r.tasaEmergencia || 0}%</td>
+                                <td>${r.tasaSupervivencia || 0}%</td>
+                                <td>${calcularKPI(r)}</td>
+                            </tr>
+                        `).join('')}
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([informe], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            window.open(url);
+        }
+
+        function importarDatos() {
+            const fileInput = document.getElementById('import-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Por favor selecciona un archivo');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const datos = JSON.parse(e.target.result);
+                    
+                    if (datos.reales && Array.isArray(datos.reales)) {
+                        registrosReales = datos.reales;
+                        localStorage.setItem('registros-reales-pc41', JSON.stringify(registrosReales));
+                    }
+                    
+                    if (datos.simulados && Array.isArray(datos.simulados)) {
+                        registrosSimulados = datos.simulados;
+                        localStorage.setItem('registros-simulados-pc41', JSON.stringify(registrosSimulados));
+                    }
+                    
+                    actualizarDashboard();
+                    actualizarHistorial();
+                    actualizarComparacion();
+                    
+                    alert(`✅ Importación exitosa:\n- ${registrosReales.length} registros reales\n- ${registrosSimulados.length} simulaciones`);
+                } catch (error) {
+                    alert('Error al leer el archivo: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function descargarArchivo(nombre, contenido, tipo) {
+            const blob = new Blob([contenido], { type: tipo });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = nombre;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Sistema PC-4.1 Integrado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            font-size: 1em;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: rgba(46, 204, 113, 0.1);
+        }
+
+        .tab.active {
+            background: white;
+            color: #2ecc71;
+            font-weight: bold;
+            border-bottom: 3px solid #2ecc71;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 4px solid #2ecc71;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .kpi-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2ecc71;
+            margin: 10px 0;
+        }
+
+        .kpi-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .kpi-trend {
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .trend-up {
+            color: #2ecc71;
+        }
+
+        .trend-down {
+            color: #e74c3c;
+        }
+
+        .split-view {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .panel {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .panel h3 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: #2ecc71;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2ecc71;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.85em;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-color: #28a745;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-color: #17a2b8;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-color: #ffc107;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-color: #dc3545;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .visual-diagram {
+            background: #f8f9fa;
+            padding: 15px;
+            border: 2px dashed #2ecc71;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+            font-size: 0.9em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71 0%, #27ae60 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .badge-success {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .badge-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .badge-info {
+            background: #3498db;
+            color: white;
+        }
+
+        .comparison-mode {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 1024px) {
+            .split-view {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Sistema Integrado PC-4.1</h1>
+            <p>Simulador + Registro Real + Dashboard con KPIs en Tiempo Real</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('dashboard')">📈 Dashboard</button>
+            <button class="tab" onclick="showSection('simulador')">🎮 Simulador</button>
+            <button class="tab" onclick="showSection('registro')">✍️ Registro Real</button>
+            <button class="tab" onclick="showSection('comparacion')">⚖️ Comparación</button>
+            <button class="tab" onclick="showSection('historial')">📋 Historial</button>
+            <button class="tab" onclick="showSection('exportar')">💾 Exportar</button>
+        </div>
+
+        <div class="content">
+            <!-- DASHBOARD -->
+            <div id="dashboard" class="section active">
+                <h2>📈 Dashboard Integrado</h2>
+                
+                <div class="alert alert-info">
+                    <strong>💡 Nuevo:</strong> Ahora puedes simular escenarios (modo práctica) y compararlos con tus datos reales.
+                    <button class="btn btn-secondary btn-small" onclick="showSection('simulador')" style="margin-left: 10px;">Ir al Simulador</button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="kpi-card" onclick="verDetalleKPI('germinacion')">
+                        <div class="kpi-label">Tasa de Germinación</div>
+                        <div class="kpi-value" id="kpi-germinacion">0%</div>
+                        <div class="kpi-trend" id="trend-germinacion">
+                            <span class="badge badge-info">Real</span> Meta: ≥75%
+                        </div>
+                    </div>
+                    <div class="kpi-card" onclick="verDetalleKPI('supervivencia')">
+                        <div class="kpi-label">Supervivencia Trasplante</div>
+                        <div class="kpi-value" id="kpi-supervivencia">0%</div>
+                        <div class="kpi-trend" id="trend-supervivencia">
+                            <span class="badge badge-info">Real</span> Meta: ≥90%
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Cultivos Activos</div>
+                        <div class="kpi-value" id="kpi-activos">0</div>
+                        <div class="kpi-trend" id="trend-activos">
+                            <span class="badge badge-success" id="badge-reales">0</span> Reales
+                            <span class="badge badge-warning" id="badge-simulados">0</span> Simulados
+                        </div>
+                    </div>
+                    <div class="kpi-card" onclick="verDetalleKPI('tiempo')">
+                        <div class="kpi-label">Tiempo Establecimiento</div>
+                        <div class="kpi-value" id="kpi-tiempo">0d</div>
+                        <div class="kpi-trend" id="trend-tiempo">
+                            <span class="badge badge-info">Promedio</span> Meta: ≤7 días
+                        </div>
+                    </div>
+                </div>
+
+                <div class="split-view">
+                    <div class="panel">
+                        <h3>📊 Datos Reales (Campo)</h3>
+                        <table id="resumen-reales">
+                            <thead>
+                                <tr>
+                                    <th>Cultivo</th>
+                                    <th>Germ.</th>
+                                    <th>Superv.</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-reales">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #999;">Sin registros reales</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button class="btn" onclick="showSection('registro')">➕ Añadir Registro Real</button>
+                    </div>
+
+                    <div class="panel">
+                        <h3>🎮 Simulaciones (Práctica)</h3>
+                        <table id="resumen-simulados">
+                            <thead>
+                                <tr>
+                                    <th>Cultivo</th>
+                                    <th>Germ.</th>
+                                    <th>Superv.</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-simulados">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #999;">Sin simulaciones</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <button class="btn btn-warning" onclick="showSection('simulador')">🎮 Crear Simulación</button>
+                    </div>
+                </div>
+
+                <div id="alertas-container"></div>
+            </div>
+
+            <!-- SIMULADOR -->
+            <div id="simulador" class="section">
+                <h2>🎮 Modo Simulador (Práctica)</h2>
+                
+                <div class="alert alert-warning">
+                    <strong>🎯 Modo Práctica:</strong> Usa este simulador para practicar cálculos y planificar antes de sembrar. Los datos no afectan tus estadísticas reales.
+                </div>
+
+                <div class="quick-actions">
+                    <button class="btn btn-secondary" onclick="mostrarCalculadora()">📏 Calculadora Profundidad</button>
+                    <button class="btn btn-secondary" onclick="mostrarEndurecimiento()">⏱️ Planificar Endurecimiento</button>
+                    <button class="btn btn-secondary" onclick="mostrarCalendario()">📅 Calendario de Siembra</button>
+                    <button class="btn btn-secondary" onclick="crearSimulacion()">🧪 Nueva Simulación</button>
+                </div>
+
+                <div id="simulador-content">
+                    <div class="info-card">
+                        <h3>🎯 ¿Qué puedes hacer aquí?</h3>
+                        <ul style="margin-left: 20px; line-height: 1.8;">
+                            <li><strong>Calcular profundidad:</strong> Determina la profundidad exacta según tu cultivo</li>
+                            <li><strong>Planificar endurecimiento:</strong> Genera calendario de 14 días</li>
+                            <li><strong>Calendario de siembra:</strong> Calcula cuándo sembrar según fecha de trasplante</li>
+                            <li><strong>Crear simulaciones:</strong> Practica con diferentes escenarios y compáralos con datos reales</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REGISTRO REAL -->
+            <div id="registro" class="section">
+                <h2>✍️ Registro de Datos Reales</h2>
+                
+                <div class="alert alert-success">
+                    <strong>📊 Datos Reales:</strong> Estos registros se guardan como datos reales de tu huerto y afectan tus KPIs y estadísticas.
+                </div>
+
+                <form id="form-registro">
+                    <div class="panel">
+                        <h3>📝 Información General</h3>
+                        <div class="dashboard-grid">
+                            <div class="form-group">
+                                <label>Cultivo *</label>
+                                <select id="cultivo" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Tomate">🍅 Tomate</option>
+                                    <option value="Pimiento">🌶️ Pimiento</option>
+                                    <option value="Lechuga">🥬 Lechuga</option>
+                                    <option value="Zanahoria">🥕 Zanahoria</option>
+                                    <option value="Brócoli">🥦 Brócoli</option>
+                                    <option value="Frijol">🫘 Frijol</option>
+                                    <option value="Maíz">🌽 Maíz</option>
+                                    <option value="Calabaza">🎃 Calabaza</option>
+                                    <option value="Remolacha">🟣 Remolacha</option>
+                                    <option value="Espinaca">🥬 Espinaca</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Variedad</label>
+                                <input type="text" id="variedad" placeholder="Ej: Marmande">
+                            </div>
+                            <div class="form-group">
+                                <label>ID Bancal</label>
+                                <input type="text" id="bancal" placeholder="Ej: B-N1">
+                            </div>
+                            <div class="form-group">
+                                <label>Método *</label>
+                                <select id="metodo" required onchange="toggleMetodo()">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="Semillero">Semillero + Trasplante</option>
+                                    <option value="Directa">Siembra Directa</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="semillero-fields" class="panel" style="display: none;">
+                        <h3>🌱 Datos de Semillero</h3>
+                        <div class="dashboard-grid">
+                            <div class="form-group">
+                                <label>Fecha Siembra</label>
+                                <input type="date" id="fecha-siembra-sem">
+                            </div>
+                            <div class="form-group">
+                                <label>Semillas Sembradas</label>
+                                <input type="number" id="sem-sembradas" min="0" oninput="calcularTasas()">
+                            </div>
+                            <div class="form-group">
+                                <label>Semillas Germinadas</label>
+                                <input type="number" id="sem-germinadas" min="0" oninput="calcularTasas()">
+                            </div>
+                            <div class="form-group">
+                                <label>Días a Germinación</label>
+                                <input type="number" id="dias-germ" min="0">
+                            </div>
+                        </div>
+                        <div id="tasa-germ-display" class="alert alert-info" style="display: none;">
+                            <strong>📊 Tasa de Germinación:</strong> <span id="tasa-germ-valor">0%</span>
+                            <span id="tasa-germ-evaluacion"></span>
+                        </div>
+
+                        <h3>🔄 Trasplante</h3>
+                        <div class="dashboard-grid">
+                            <div class="form-group">
+                                <label>Fecha Trasplante</label>
+                                <input type="date" id="fecha-trasplante">
+                            </div>
+                            <div class="form-group">
+                                <label>Plántulas Trasplantadas</label>
+                                <input type="number" id="plantas-trasp" min="0" oninput="calcularTasas()">
+                            </div>
+                            <div class="form-group">
+                                <label>Plantas Establecidas (día 30)</label>
+                                <input type="number" id="plantas-estab" min="0" oninput="calcularTasas()">
+                            </div>
+                            <div class="form-group">
+                                <label>Días a Establecimiento</label>
+                                <input type="number" id="dias-estab" min="0" max="30">
+                            </div>
+                        </div>
+                        <div id="tasa-superv-display" class="alert alert-info" style="display: none;">
+                            <strong>📊 Tasa de Supervivencia:</strong> <span id="tasa-superv-valor">0%</span>
+                            <span id="tasa-superv-evaluacion"></span>
+                        </div>
+                    </div>
+
+                    <div id="directa-fields" class="panel" style="display: none;">
+                        <h3>🌾 Datos de Siembra Directa</h3>
+                        <div class="dashboard-grid">
+                            <div class="form-group">
+                                <label>Fecha Siembra</label>
+                                <input type="date" id="fecha-siembra-dir">
+                            </div>
+                            <div class="form-group">
+                                <label>Semillas Sembradas</label>
+                                <input type="number" id="dir-sembradas" min="0" oninput="calcularTasas()">
+                            </div>
+                            <div class="form-group">
+                                <label>Plántulas Emergidas</label>
+                                <input type="number" id="dir-emergidas" min="0" oninput="calcularTasas()">
+                            </div>
+                            <div class="form-group">
+                                <label>Días a Emergencia</label>
+                                <input type="number" id="dias-emerg" min="0">
+                            </div>
+                        </div>
+                        <div id="tasa-emerg-display" class="alert alert-info" style="display: none;">
+                            <strong>📊 Tasa de Emergencia:</strong> <span id="tasa-emerg-valor">0%</span>
+                            <span id="tasa-emerg-evaluacion"></span>
+                        </div>
+
+                        <div class="dashboard-grid" style="margin-top: 15px;">
+                            <div class="form-group">
+                                <label>Plantas Después Aclareo</label>
+                                <input type="number" id="plantas-aclareo" min="0" oninput="calcularTasas()">
+                            </div>
+                            <div class="form-group">
+                                <label>Plantas Finales (día 30)</label>
+                                <input type="number" id="plantas-finales" min="0" oninput="calcularTasas()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>📊 Observaciones</h3>
+                        <div class="form-group">
+                            <label>Problemas Encontrados</label>
+                            <input type="text" id="problemas" placeholder="Ej: Damping off en 3 plántulas, gusano cortador">
+                        </div>
+                        <div class="form-group">
+                            <label>Notas Adicionales</label>
+                            <textarea id="notas" rows="3" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 8px;"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button type="submit" class="btn">💾 Guardar Registro Real</button>
+                        <button type="button" class="btn btn-secondary" onclick="limpiarFormulario()">🔄 Limpiar</button>
+                        <button type="button" class="btn btn-warning" onclick="guardarComoSimulacion()">🎮 Guardar como Simulación</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- COMPARACIÓN -->
+            <div id="comparacion" class="section">
+                <h2>⚖️ Comparación: Real vs Simulado</h2>
+                
+                <div class="comparison-mode">
+                    Compara tus datos reales con simulaciones para evaluar precisión de planificación
+                </div>
+
+                <div class="panel">
+                    <h3>📊 Resumen Comparativo</h3>
+                    <div id="comparacion-resumen" class="dashboard-grid">
+                        <div class="info-card">
+                            <h4>Datos Reales</h4>
+                            <p><strong>Registros:</strong> <span id="comp-reales-count">0</span></p>
+                            <p><strong>Germ. Promedio:</strong> <span id="comp-reales-germ">0%</span></p>
+                            <p><strong>Superv. Promedio:</strong> <span id="comp-reales-superv">0%</span></p>
+                        </div>
+                        <div class="info-card">
+                            <h4>Simulaciones</h4>
+                            <p><strong>Registros:</strong> <span id="comp-sim-count">0</span></p>
+                            <p><strong>Germ. Promedio:</strong> <span id="comp-sim-germ">0%</span></p>
+                            <p><strong>Superv. Promedio:</strong> <span id="comp-sim-superv">0%</span></p>
+                        </div>
+                        <div class="info-card">
+                            <h4>Diferencia</h4>
+                            <p><strong>Germinación:</strong> <span id="comp-diff-germ">-</span></p>
+                            <p><strong>Supervivencia:</strong> <span id="comp-diff-superv">-</span></p>
+                            <p><strong>Precisión:</strong> <span id="comp-precision">-</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>📈 Comparación por Cultivo</h3>
+                    <table id="tabla-comparacion">
+                        <thead>
+                            <tr>
+                                <th>Cultivo</th>
+                                <th>Real Germ.</th>
+                                <th>Sim. Germ.</th>
+                                <th>Diferencia</th>
+                                <th>Real Superv.</th>
+                                <th>Sim. Superv.</th>
+                                <th>Diferencia</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-comparacion">
+                            <tr>
+                                <td colspan="7" style="text-align: center; color: #999;">Necesitas datos reales y simulaciones para comparar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel">
+                    <h3>💡 Insights</h3>
+                    <div id="insights-container"></div>
+                </div>
+            </div>
+
+            <!-- HISTORIAL -->
+            <div id="historial" class="section">
+                <h2>📋 Historial Completo</h2>
+                
+                <div class="quick-actions">
+                    <button class="btn btn-secondary" onclick="filtrarHistorial('todos')">Todos</button>
+                    <button class="btn btn-secondary" onclick="filtrarHistorial('real')">Solo Reales</button>
+                    <button class="btn btn-secondary" onclick="filtrarHistorial('simulado')">Solo Simulados</button>
+                    <button class="btn btn-danger" onclick="limpiarDatos()">🗑️ Limpiar Todos</button>
+                </div>
+                
+                <table id="historial-tabla">
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Fecha

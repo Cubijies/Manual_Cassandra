@@ -1,0 +1,18 @@
+﻿> flowchart TD
+>     A[Encuentro con planta] --> B{¿Es conocida con certeza local?}
+>     B -->|Sí| C[Verificar parte comestible y estado]
+>     B -->|No| D[Identificación por rasgos múltiples]
+>     D --> E{¿Hay señales de peligro?}
+>     E -->|Sí| F[Rechazar y registrar como peligrosa/dudosa]
+>     E -->|No| G{¿Existe necesidad real y no hay alternativa?}
+>     G -->|No| H[No ingerir; observar y registrar]
+>     G -->|Sí| I[Prueba de comestibilidad por partes separadas]
+>     C --> J{¿Requiere procesamiento?}
+>     I --> J
+>     J -->|Sí| K[Lavar, pelar, remojar, hervir, descartar agua, cocinar]
+>     J -->|No| L[Consumo pequeño y observación]
+>     K --> L
+>     L --> M{¿Síntomas?}
+>     M -->|Sí| N[Suspender, hidratar, registrar, no repetir]
+>     M -->|No| O[Registrar como recurso útil con límites]
+>

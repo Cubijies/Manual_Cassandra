@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Riego Eficiente - Protocolo PC-2.4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f0f0f0;
+            border-bottom: 3px solid #43cea2;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            border-right: 1px solid #ddd;
+        }
+        
+        .tab:last-child {
+            border-right: none;
+        }
+        
+        .tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #43cea2;
+            border-bottom: 3px solid #43cea2;
+            margin-bottom: -3px;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #43cea2;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(67, 206, 162, 0.3);
+        }
+        
+        .results {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .result-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #43cea2;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .result-item h3 {
+            color: #43cea2;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .comparison-table th {
+            background: #43cea2;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .chart-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+        
+        .emoji {
+            font-size: 2em;
+            margin-right: 10px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h4 {
+            color: #43cea2;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #43cea2, #185a9d);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Simulador de Riego Eficiente</h1>
+            <p>Protocolo PC-2.4 - Técnicas de Alta Eficiencia (Baja Tecnología)</p>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('calculator')">📊 Calculadora</div>
+            <div class="tab" onclick="showTab('comparison')">⚖️ Comparación</div>
+            <div class="tab" onclick="showTab('planner')">📅 Planificador</div>
+            <div class="tab" onclick="showTab('guide ')">📚 Guía Rápida</div>
+</div>
+    <div class="content">
+        <!-- CALCULADORA -->
+        <div id="calculator" class="tab-content active">
+            <h2>💧 Calculadora de Necesidades de Agua</h2>
+            
+            <div class="info-box">
+                <strong>ℹ️ Instrucciones:</strong> Complete los datos de su huerto para calcular las necesidades de agua según diferentes métodos de riego.
+            </div>
+            
+            <div class="form-group">
+                <label>🌡️ Clima de su región:</label>
+                <select id="clima" onchange="calculateWater()">
+                    <option value="">Seleccione...</option>
+                    <option value="frio">Frío (< 15°C promedio)</option>
+                    <option value="templado">Templado (15-25°C)</option>
+                    <option value="calido">Cálido (25-35°C)</option>
+                    <option value="muy-calido">Muy Cálido (> 35°C)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>📏 Área de cultivo (m²):</label>
+                <input type="number" id="area" placeholder="Ej: 50" min="1" onchange="calculateWater()">
+            </div>
+            
+            <div class="form-group">
+                <label>🌱 Tipo de cultivo principal:</label>
+                <select id="cultivo" onchange="calculateWater()">
+                    <option value="">Seleccione...</option>
+                    <option value="hoja">Hoja verde (lechugas, acelgas, espinacas)</option>
+                    <option value="fruto">Fruto (tomates, pimientos, berenjenas)</option>
+                    <option value="raiz">Raíz (papas, zanahorias, rábanos)</option>
+                    <option value="calabaza">Calabazas y melones</option>
+                    <option value="legumbre">Legumbres (frijoles, arvejas)</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>⏱️ Duración de la temporada (semanas):</label>
+                <input type="number" id="duracion" placeholder="Ej: 16" min="1" max="52" onchange="calculateWater()">
+            </div>
+            
+            <div class="form-group">
+                <label>💧 Método de riego a evaluar:</label>
+                <select id="metodo" onchange="calculateWater()">
+                    <option value="">Seleccione...</option>
+                    <option value="manual">Riego Manual sin mulch</option>
+                    <option value="manual-mulch">Riego Manual + Mulch</option>
+                    <option value="tubos">Tubos de Infiltración</option>
+                    <option value="tubos-mulch">Tubos + Mulch</option>
+                    <option value="ollas">Ollas de Riego</option>
+                    <option value="ollas-mulch">Ollas + Mulch (máxima eficiencia)</option>
+                </select>
+            </div>
+            
+            <button class="btn" onclick="calculateWater()">🔍 Calcular Necesidades</button>
+            
+            <div id="calculatorResults"></div>
+        </div>
+        
+        <!-- COMPARACIÓN -->
+        <div id="comparison" class="tab-content">
+            <h2>⚖️ Comparación de Métodos</h2>
+            
+            <div class="info-box">
+                <strong>ℹ️ Compare:</strong> Vea la diferencia entre todos los métodos de riego para su situación específica.
+            </div>
+            
+            <div class="form-group">
+                <label>🌱 Número de plantas a comparar:</label>
+                <input type="number" id="comp-plantas" placeholder="Ej: 20" min="1" value="20">
+            </div>
+            
+            <div class="form-group">
+                <label>🌡️ Temperatura promedio (°C):</label>
+                <input type="number" id="comp-temp" placeholder="Ej: 30" min="0" max="50" value="30">
+            </div>
+            
+            <div class="form-group">
+                <label>📅 Período de evaluación (semanas):</label>
+                <input type="number" id="comp-semanas" placeholder="Ej: 4" min="1" max="52" value="4">
+            </div>
+            
+            <button class="btn" onclick="compareMetodos()">📊 Generar Comparación</button>
+            
+            <div id="comparisonResults"></div>
+        </div>
+        
+        <!-- PLANIFICADOR -->
+        <div id="planner" class="tab-content">
+            <h2>📅 Planificador de Temporada</h2>
+            
+            <div class="warning-box">
+                <strong>⚠️ Importante:</strong> Planifique con anticipación para asegurar que tiene suficiente agua almacenada.
+            </div>
+            
+            <div class="form-group">
+                <label>💧 Agua disponible actualmente (litros):</label>
+                <input type="number" id="plan-agua-disponible" placeholder="Ej: 800" min="0">
+            </div>
+            
+            <div class="form-group">
+                <label>🌱 Cultivos planeados:</label>
+                <div id="cultivos-lista">
+                    <div class="cultivo-item" style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <input type="text" placeholder="Nombre del cultivo (ej: Tomates)" style="width: 40%; margin-right: 10px;">
+                        <input type="number" placeholder="Cantidad" style="width: 20%; margin-right: 10px;" min="1">
+                        <select style="width: 35%;">
+                            <option value="manual">Manual</option>
+                            <option value="tubos">Tubos</option>
+                            <option value="ollas">Ollas</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn" style="padding: 10px 20px; font-size: 14px;" onclick="addCultivo()">➕ Agregar Cultivo</button>
+            </div>
+            
+            <div class="form-group">
+                <label>⏱️ Duración de temporada (semanas):</label>
+                <input type="number" id="plan-duracion" placeholder="Ej: 16" min="1" max="52">
+            </div>
+            
+            <button class="btn" onclick="planSeason()">🎯 Generar Plan</button>
+            
+            <div id="plannerResults"></div>
+        </div>
+        
+        <!-- GUÍA RÁPIDA -->
+        <div id="guide" class="tab-content">
+            <h2>📚 Guía Rápida de Uso</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>🎯 1. Calculadora</h4>
+                    <p>Use esta herramienta para calcular cuánta agua necesitará su huerto según el método de riego elegido.</p>
+                </div>
+                
+                <div class="card">
+                    <h4>⚖️ 2. Comparación</h4>
+                    <p>Compare todos los métodos lado a lado para ver cuál es más eficiente en su situación.</p>
+                </div>
+                
+                <div class="card">
+                    <h4>📅 3. Planificador</h4>
+                    <p>Planifique toda su temporada y verifique si tiene suficiente agua almacenada.</p>
+                </div>
+            </div>
+            
+            <div class="success-box" style="margin-top: 30px;">
+                <h3>✅ Eficiencia de Métodos</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Método</th>
+                        <th>Eficiencia</th>
+                        <th>Mejor para</th>
+                    </tr>
+                    <tr>
+                        <td>🚿 Manual sin mulch</td>
+                        <td>30-40%</td>
+                        <td>Emergencias, cultivos temporales</td>
+                    </tr>
+                    <tr>
+                        <td>🚿🍂 Manual + Mulch</td>
+                        <td>50-60%</td>
+                        <td>Cuando no hay materiales para sistemas mejores</td>
+                    </tr>
+                    <tr>
+                        <td>🔧 Tubos</td>
+                        <td>60-70%</td>
+                        <td>Plantas grandes individuales</td>
+                    </tr>
+                    <tr>
+                        <td>🔧🍂 Tubos + Mulch</td>
+                        <td>70-80%</td>
+                        <td>Balance entre facilidad y eficiencia</td>
+                    </tr>
+                    <tr>
+                        <td>🏺 Ollas</td>
+                        <td>90-95%</td>
+                        <td>Cultivos permanentes, máxima eficiencia</td>
+                    </tr>
+                    <tr>
+                        <td>🏺🍂 Ollas + Mulch</td>
+                        <td>95-98%</td>
+                        <td>Sistema perfecto, crisis severa</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="info-box" style="margin-top: 30px;">
+                <h3>💡 Recomendaciones Clave</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Crisis severa de agua:</strong> Use SOLO ollas + mulch</li>
+                    <li><strong>Recursos limitados:</strong> Tubos + mulch es buen balance</li>
+                    <li><strong>Semilleros:</strong> Riego manual es suficiente</li>
+                    <li><strong>Siempre:</strong> El mulch NO es opcional, multiplica eficiencia</li>
+                    <li><strong>Registre:</strong> Documente consumos reales para mejorar</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Datos base de consumo de agua (L/m²/semana)
+    const consumoBase = {
+        'frio': {
+            'hoja': 3, 'fruto': 5, 'raiz': 4, 'calabaza': 6, 'legumbre': 4
+        },
+        'templado': {
+            'hoja': 5, 'fruto': 8, 'raiz': 6, 'calabaza': 10, 'legumbre': 6
+        },
+        'calido': {
+            'hoja': 8, 'fruto': 12, 'raiz': 9, 'calabaza': 15, 'legumbre': 9
+        },
+        'muy-calido': {
+            'hoja': 12, 'fruto': 18, 'raiz': 13, 'calabaza': 22, 'legumbre': 13
+        }
+    };
+    
+    // Factores de eficiencia por método
+    const eficiencia = {
+        'manual': 0.35,
+        'manual-mulch': 0.55,
+        'tubos': 0.65,
+        'tubos-mulch': 0.75,
+        'ollas': 0.92,
+        'ollas-mulch': 0.97
+    };
+    
+    function showTab(tabName) {
+        // Ocultar todos los contenidos
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        // Desactivar todas las pestañas
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        
+        // Mostrar contenido seleccionado
+        document.getElementById(tabName).classList.add('active');
+        
+        // Activar pestaña seleccionada
+        event.target.classList.add('active');
+    }
+    
+    function calculateWater() {
+        const clima = document.getElementById('clima').value;
+        const area = parseFloat(document.getElementById('area').value);
+        const cultivo = document.getElementById('cultivo').value;
+        const duracion = parseInt(document.getElementById('duracion').value);
+        const metodo = document.getElementById('metodo').value;
+        
+        if (!clima || !area || !cultivo || !duracion || !metodo) {
+            return;
+        }
+        
+        const consumoPorM2Semana = consumoBase[clima][cultivo];
+        const factorEficiencia = eficiencia[metodo];
+        
+        // Cálculos
+        const aguaNecesariaSemanal = (consumoPorM2Semana * area) / factorEficiencia;
+        const aguaTotalTemporada = aguaNecesariaSemanal * duracion;
+        const aguaConMargen = aguaTotalTemporada * 1.25; // 25% margen de seguridad
+        
+        // Comparación con método menos eficiente
+        const aguaManualSinMulch = (consumoPorM2Semana * area * duracion) / eficiencia['manual'];
+        const ahorroVsManual = ((aguaManualSinMulch - aguaTotalTemporada) / aguaManualSinMulch * 100).toFixed(0);
+        
+        // Mostrar resultados
+        const resultsDiv = document.getElementById('calculatorResults');
+        resultsDiv.innerHTML = `
+            <div class="results">
+                <h3>📊 Resultados del Cálculo</h3>
+                
+                <div class="result-item">
+                    <h3>💧 Necesidades Semanales</h3>
+                    <p style="font-size: 2em; color: #43cea2; font-weight: bold;">${aguaNecesariaSemanal.toFixed(1)} litros/semana</p>
+                    <p>Para ${area} m² con ${getNombreCultivo(cultivo)} en clima ${getNombreClima(clima)}</p>
+                </div>
+                
+                <div class="result-item">
+                    <h3>📅 Total para Temporada Completa</h3>
+                    <p style="font-size: 1.8em; color: #185a9d; font-weight: bold;">${aguaTotalTemporada.toFixed(0)} litros</p>
+                    <p>Durante ${duracion} semanas</p>
+                </div>
+                
+                <div class="result-item">
+                    <h3>🎯 Agua Recomendada a Almacenar</h3>
+                    <p style="font-size: 2em; color: #28a745; font-weight: bold;">${aguaConMargen.toFixed(0)} litros</p>
+                    <p>Incluye 25% de margen de seguridad</p>
+                    <div class="info-box" style="margin-top: 15px;">
+                        <strong>💡 Equivalente a:</strong> ${Math.ceil(aguaConMargen / 200)} barriles de 200L
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <h3>📈 Eficiencia del Método Seleccionado</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${factorEficiencia * 100}%">
+                            ${(factorEficiencia * 100).toFixed(0)}%
+                        </div>
+                    </div>
+                    <p style="margin-top: 15px;"><strong>${getNombreMetodo(metodo)}</strong></p>
+                    <div class="success-box" style="margin-top: 15px;">
+                        <strong>✅ Ahorro vs Riego Manual:</strong> ${ahorroVsManual}% menos agua
+                        <br><strong>💰 Litros ahorrados:</strong> ${(aguaManualSinMulch - aguaTotalTemporada).toFixed(0)} L
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    function compareMetodos() {
+        const plantas = parseInt(document.getElementById('comp-plantas').value);
+        const temp = parseFloat(document.getElementById('comp-temp').value);
+        const semanas = parseInt(document.getElementById('comp-semanas').value);
+        
+        if (!plantas || !temp || !semanas) {
+            alert('Por favor complete todos los campos');
+            return;
+        }
+        
+        // Estimar consumo base según temperatura
+        let consumoBasePorPlantaDia;
+        if (temp < 15) consumoBasePorPlantaDia = 0.3;
+        else if (temp < 25) consumoBasePorPlantaDia = 0.5;
+        else if (temp < 35) consumoBasePorPlantaDia = 0.8;
+        else consumoBasePorPlantaDia = 1.2;
+        
+        const resultados = [];
+        const metodos = ['manual', 'manual-mulch', 'tubos', 'tubos-mulch', 'ollas', 'ollas-mulch'];
+        
+        metodos.forEach(metodo => {
+            const aguaDiaria = (consumoBasePorPlantaDia * plantas) / eficiencia[metodo];
+            const aguaSemanal = aguaDiaria * 7;
+            const aguaTotal = aguaSemanal * semanas;
+            const tiempoDiario = metodo.includes('manual') ? (metodo.includes('mulch') ? 8 : 15) :
+                               metodo.includes('tubos') ? 5 : 3;
+            
+            resultados.push({
+                metodo: metodo,
+                aguaTotal: aguaTotal,
+                aguaSemanal: aguaSemanal,
+                tiempoTotal: tiempoDiario * 7 * semanas,
+                efic: eficiencia[metodo]
+            });
+        });
+        
+        // Ordenar por eficiencia
+        resultados.sort((a, b) => b.efic - a.efic);
+        
+        const resultsDiv = document.getElementById('comparisonResults');
+        resultsDiv.innerHTML = `
+            <div class="results">
+                <h3>📊 Comparación Completa de Métodos</h3>
+                
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Ranking</th>
+                            <th>Método</th>
+                            <th>Agua Total (${semanas} sem)</th>
+                            <th>Agua/Semana</th>
+                            <th>Tiempo Total</th>
+                            <th>Eficiencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${resultados.map((r, index) => `
+                            <tr style="${index === 0 ? 'background: #d4edda; font-weight: bold;' : ''}">
+                                <td>${index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : index + 1}</td>
+                                <td>${getNombreMetodo(r.metodo)}</td>
+                                <td>${r.aguaTotal.toFixed(0)} L</td>
+                                <td>${r.aguaSemanal.toFixed(1)} L</td>
+                                <td>${r.tiempoTotal} min</td>
+                                <td>
+                                    <div class="progress-bar" style="height: 20px;">
+                                        <div class="progress-fill" style="width: ${r.efic * 100}%; font-size: 0.8em;">
+                                            ${(r.efic * 100).toFixed(0)}%
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+                
+                <div class="success-box" style="margin-top: 30px;">
+                    <h3>✅ Recomendación para su situación:</h3>
+                    <p style="font-size: 1.2em; margin-top: 10px;">
+                        <strong>Método óptimo:</strong> ${getNombreMetodo(resultados[0].metodo)}
+                    </p>
+                    <p><strong>Ahorro vs método menos eficiente:</strong> 
+                        ${((resultados[resultados.length-1].aguaTotal - resultados[0].aguaTotal) / resultados[resultados.length-1].aguaTotal * 100).toFixed(0)}%
+                        (${(resultados[resultados.length-1].aguaTotal - resultados[0].aguaTotal).toFixed(0)} litros)
+                    </p>
+                </div>
+            </div>
+        `;
+    }
+    
+    function planSeason() {
+        const aguaDisponible = parseFloat(document.getElementById('plan-agua-disponible').value);
+        const duracion = parseInt(document.getElementById('plan-duracion').value);
+        
+        if (!aguaDisponible || !duracion) {
+            alert('Por favor complete todos los campos');
+            return;
+        }
+        
+        // Simulación simple con valores promedio
+        const consumoSemanalEstimado = aguaDisponible / duracion;
+        const aguaSuficiente = consumoSemanalEstimado >= 50; // 50L/semana es mínimo razonable
+        
+        const resultsDiv = document.getElementById('plannerResults');
+        resultsDiv.innerHTML = `
+            <div class="results">
+                <h3>📅 Plan de Temporada</h3>
+                
+                <div class="result-item">
+                    <h3>💧 Disponibilidad de Agua</h3>
+                    <p style="font-size: 2em; color: ${aguaSuficiente ? '#28a745' : '#dc3545'}; font-weight: bold;">
+                        ${aguaDisponible} litros disponibles
+                    </p>
+                    <p>Para ${duracion} semanas de cultivo</p>
+                </div>
+                
+                <div class="result-item">
+                    <h3>📊 Consumo Semanal Disponible</h3>
+                    <p style="font-size: 1.8em; font-weight: bold;">${consumoSemanalEstimado.toFixed(1)} L/semana</p>
+                    <div class="${aguaSuficiente ? 'success-box' : 'warning-box'}" style="margin-top: 15px;">
+                        ${aguaSuficiente ? 
+                            '<strong>✅ Agua suficiente</strong> para un huerto de tamaño moderado con métodos eficientes.' :
+                            '<strong>⚠️ Agua limitada</strong> - Requiere máxima eficiencia (ollas + mulch) y priorización de cultivos.'
+                        }
+                    </div>
+                </div>
+                
+                <div class="result-item">
+                    <h3>🎯 Recomendaciones Estratégicas</h3>
+                    ${aguaSuficiente ? `
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li>✅ Puede cultivar variedad de cultivos</li>
+                            <li>✅ Use ollas + mulch para máxima eficiencia</li>
+                            <li>✅ Reserve 25% como margen de seguridad</li>
+                            <li>✅ Priorice cultivos de alto valor nutricional</li>
+                        </ul>
+                    ` : `
+                        <ul style="margin-left: 20px; line-height: 2;">
+                            <li>🚨 CRISIS DE AGUA - Máxima priorización necesaria</li>
+                            <li>🏺 Use EXCLUSIVAMENTE ollas + mulch denso</li>
+                            <li>🥔 Solo cultivos calóricos: papas, calabazas, frijoles</li>
+                            <li>❌ Elimine cultivos de lujo (lechugas, tomates)</li>
+                            <li>📉 Reduzca área de cultivo a lo esencial</li>
+                        </ul>
+                    `}
+                </div>
+                
+                <div class="result-item">
+                    <h3>📈 Proyección de Temporada</h3>
+                    <div class="chart-container">
+                        <p><strong>Agua disponible:</strong></p>
+                        <div class="progress-bar" style="height: 40px; font-size: 1.2em;">
+                            <div class="progress-fill" style="width: 100%;">
+                                ${aguaDisponible} L (100%)
+                            </div>
+                        </div>
+                        
+                        <p style="margin-top: 20px;"><strong>Consumo proyectado (semana 8 de ${duracion}):</strong></p>
+                        <div class="progress-bar" style="height: 40px; font-size: 1.2em;">
+                            <div class="progress-fill" style="width: ${(8/duracion) * 100}%; background: #ffc107;">
+                                ${(consumoSemanalEstimado * 8).toFixed(0)} L (${((8/duracion) * 100).toFixed(0)}%)
+                            </div>
+                        </div>
+                        
+                        <p style="margin-top: 20px;"><strong>Agua restante estimada:</strong></p>
+                        <div class="progress-bar" style="height: 40px; font-size: 1.2em;">
+                            <div class="progress-fill" style="width: ${((duracion-8)/duracion) * 100}%; background: #28a745;">
+                                ${(aguaDisponible - (consumoSemanalEstimado * 8)).toFixed(0)} L restantes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    
+    function addCultivo() {
+        const lista = document.getElementById('cultivos-lista');
+        const nuevoItem = document.createElement('div');
+        nuevoItem.className = 'cultivo-item';
+        nuevoItem.style.cssText = 'margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px;';
+        nuevoItem.innerHTML = `
+            <input type="text" placeholder="Nombre del cultivo" style="width: 40%; margin-right: 10px;">
+            <input type="number" placeholder="Cantidad" style="width: 20%; margin-right: 10px;" min="1">
+            <select style="width: 35%;">
+                <option value="manual">Manual</option>
+                <option value="tubos">Tubos</option>
+                <option value="ollas">Ollas</option>
+            </select>
+        `;
+        lista.appendChild(nuevoItem);
+    }
+    
+    function getNombreCultivo(codigo) {
+        const nombres = {
+            'hoja': 'cultivos de hoja',
+            'fruto': 'cultivos de fruto',
+            'raiz': 'cultivos de raíz',
+            'calabaza': 'calabazas/melones',
+            'legumbre': 'legumbres'
+        };
+        return nombres[codigo] || codigo;
+    }
+    
+    function getNombreClima(codigo) {
+        const nombres = {
+            'frio': 'frío',
+            'templado': 'templado',
+            'calido': 'cálido',
+            'muy-calido': 'muy cálido'
+        };
+        return nombres[codigo] || codigo;
+    }
+    
+    function getNombreMetodo(codigo) {
+        const nombres = {
+            'manual': '🚿 Riego Manual',
+            'manual-mulch': '🚿🍂 Manual + Mulch',
+            'tubos': '🔧 Tubos de Infiltración',
+            'tubos-mulch': '🔧🍂 Tubos + Mulch',
+            'ollas': '🏺 Ollas de Riego',
+            'ollas-mulch': '🏺🍂 Ollas + Mulch'
+        };
+        return nombres[codigo] || codigo;
+    }
+</script>
+</body>
+</html>

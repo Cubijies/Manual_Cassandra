@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Acolchado Orgánico - NTA-1.4.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* BANNER DE LLAMADA A LA ACCIÓN */
+        .cta-banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '🌱';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .cta-banner h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .cta-banner p {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .cta-banner .highlight {
+            background: rgba(255,255,255,0.3);
+            padding: 5px 15px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .cta-download {
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: white;
+            color: #f5576c;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .content {
+            padding: 40px;
+        }
+
+        .simulator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .panel {
+            background: #f5f5f5;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .panel h3 {
+            color: #2E7D32;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* SELECTORES */
+        .selector-group {
+            margin-bottom: 20px;
+        }
+
+        .selector-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .selector-group select,
+        .selector-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .selector-group select:focus,
+        .selector-group input:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        }
+
+        /* VISUALIZACIÓN */
+        .visualization {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .soil-layer {
+            width: 100%;
+            height: 60px;
+            margin: 5px 0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .soil-layer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            50%, 100% { left: 100%; }
+        }
+
+        /* ALERTAS */
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffeaa7;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        /* MÉTRICAS */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .metric-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+
+        .metric-card .label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* BOTONES */
+        .btn {
+            padding: 12px 30px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: #2196F3;
+        }
+
+        .btn-secondary:hover {
+            background: #0b7dda;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .simulator-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-banner h1 {
+                font-size: 1.8em;
+            }
+
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* PROGRESO */
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            padding: 10px;
+            margin: 10px 0;
+            border-left: 3px solid #4CAF50;
+            padding-left: 15px;
+        }
+
+        .timeline-item.active {
+            background: #e8f5e9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- BANNER CTA -->
+        <div class="cta-banner">
+            <h1>🌱 Simulador de Acolchado Orgánico</h1>
+            <p>⚠️ <strong>IMPORTANTE:</strong> Este simulador es una herramienta de aprendizaje complementaria</p>
+            <p>
+                <span class="highlight">📖 Lee el protocolo completo</span>
+                <span class="highlight">🎓 Comprende la teoría</span>
+                <span class="highlight">🔬 Practica en tu huerto</span>
+            </p>
+            <p style="margin-top: 15px; font-size: 1em;">
+                El conocimiento profundo del documento NTA-1.4.1 es esencial para la supervivencia agrícola.<br>
+                Este simulador te ayuda a visualizar, pero la sabiduría viene de la experiencia real.
+            </p>
+            <button class="cta-download" onclick="alert('Descarga el documento NTA-1.4.1 completo y estúdialo detalladamente. Tu autosuficiencia depende de ello.')">
+                📥 Descargar Protocolo Completo NTA-1.4.1
+            </button>
+        </div>
+
+        <!-- HEADER -->
+        <header>
+            <h2>🔬 Simulador Interactivo</h2>
+            <p>Experimenta con diferentes configuraciones de acolchado y observa los resultados</p>
+        </header>
+
+        <!-- CONTENIDO -->
+        <div class="content">
+            <div class="simulator-container">
+                <!-- PANEL DE CONTROL -->
+                <div class="panel">
+                    <h3>🎛️ Configuración del Acolchado</h3>
+                    
+                    <div class="selector-group">
+                        <label for="material">Tipo de Material:</label>
+                        <select id="material" onchange="updateSimulation()">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="paja">Paja de cereal</option>
+                            <option value="heno">HENO (con semillas) ⚠️</option>
+                            <option value="cesped_fresco">Recortes césped FRESCOS</option>
+                            <option value="cesped_seco">Recortes césped SECOS</option>
+                            <option value="virutas_frescas">Virutas madera FRESCAS ⚠️</option>
+                            <option value="virutas_envejecidas">Virutas envejecidas (1+ año)</option>
+                            <option value="hojas_secas">Hojas secas trituradas</option>
+                            <option value="compost">Compost maduro</option>
+                            <option value="estiercol">Estiércol compostado</option>
+                            <option value="carton">Cartón</option>
+                        </select>
+                    </div>
+
+                    <div class="selector-group">
+                        <label for="grosor">Grosor de la capa (cm):</label>
+                        <input type="range" id="grosor" min="0" max="30" value="10" oninput="updateSimulation()">
+                        <span id="grosor-value" style="font-weight: bold; color: #4CAF50;">10 cm</span>
+                    </div>
+
+                    <div class="selector-group">
+                        <label for="collar">¿Collar de seguridad? (3-5 cm):</label>
+                        <select id="collar" onchange="updateSimulation()">
+                            <option value="si">✅ Sí, mantiene collar</option>
+                            <option value="no">❌ No, acolchado toca el tallo</option>
+                        </select>
+                    </div>
+
+                    <div class="selector-group">
+                        <label for="clima">Condiciones climáticas:</label>
+                        <select id="clima" onchange="updateSimulation()">
+                            <option value="seco">☀️ Seco y soleado</option>
+                            <option value="humedo">🌧️ Húmedo y lluvioso</option>
+                            <option value="ventoso">💨 Ventoso</option>
+                            <option value="frio">❄️ Frío</option>
+                        </select>
+                    </div>
+
+                    <div class="selector-group">
+                        <label for="semanas">Tiempo transcurrido (semanas):</label>
+                        <input type="range" id="semanas" min="1" max="12" value="1" oninput="updateSimulation()">
+                        <span id="semanas-value" style="font-weight: bold; color: #4CAF50;">1 semana</span>
+                    </div>
+
+                    <button class="btn" onclick="resetSimulation()">🔄 Reiniciar</button>
+                    <button class="btn btn-secondary" onclick="exportResults()">📊 Exportar Resultados</button>
+                </div>
+
+                <!-- PANEL DE VISUALIZACIÓN -->
+                <div class="panel">
+                    <h3>👁️ Visualización del Sistema</h3>
+                    <div class="visualization" id="visualization">
+                        <p style="text-align: center; color: #999; margin-top: 150px;">
+                            Selecciona un material para comenzar la simulación
+                        </p>
+                    </div>
+
+                    <div class="timeline" id="timeline" style="display: none;">
+                        <h4>📅 Línea de Tiempo</h4>
+                        <div id="timeline-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULTADOS Y ALERTAS -->
+            <div id="results" style="margin-top: 30px;"></div>
+
+            <!-- MÉTRICAS -->
+            <div class="metrics" id="metrics" style="display: none;">
+                <div class="metric-card">
+                    <div class="label">🎯 Efectividad</div>
+                    <div class="value" id="efectividad">-</div>
+                </div>
+                <div class="metric-card">
+                    <div class="label">🐛 Riesgo de Plagas</div>
+                    <div class="value" id="riesgo-plagas">-</div>
+                </div>
+                <div class="metric-card">
+                    <div class="label">💧 Retención de Agua</div>
+                    <div class="value" id="retencion-agua">-</div>
+                </div>
+                <div class="metric-card">
+                    <div class="label">🌱 Salud del Suelo</div>
+                    <div class="value" id="salud-suelo">-</div>
+                </div>
+            </div>
+
+            <!-- BARRA DE PROGRESO DE SALUD -->
+            <div id="health-bar" style="display: none; margin-top: 30px;">
+                <h3>📊 Salud General del Sistema</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="health-progress" style="width: 0%;">0%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de materiales
+        const materiales = {
+            paja: {
+                nombre: 'Paja de cereal',
+                cn: 60,
+                riesgo_babosas: 'alto',
+                riesgo_nitrogeno: 'medio',
+                color: '#f4d03f',
+                grosor_optimo: [10, 15],
+                seguro: true
+            },
+            heno: {
+                nombre: 'HENO (con semillas)',
+                cn: 50,
+                riesgo_babosas: 'alto',
+                riesgo_nitrogeno: 'medio',
+                riesgo_malezas: 'extremo',
+                color: '#a9ac7e',
+                grosor_optimo: [0, 0],
+                seguro: false
+            },
+            cesped_fresco: {
+                nombre: 'Recortes césped FRESCOS',
+                cn: 20,
+                riesgo_babosas: 'extremo',
+                riesgo_anaerobico: 'alto',
+                color: '#7cb342',
+                grosor_optimo: [2, 3],
+                seguro: false
+            },
+            cesped_seco: {
+                nombre: 'Recortes césped SECOS',
+                cn: 20,
+                riesgo_babosas: 'medio',
+                color: '#aed581',
+                grosor_optimo: [5, 8],
+                seguro: true
+            },
+            virutas_frescas: {
+                nombre: 'Virutas madera FRESCAS',
+                cn: 400,
+                riesgo_nitrogeno: 'extremo',
+                color: '#bcaaa4',
+                grosor_optimo: [0, 0],
+                seguro: false
+            },
+            virutas_envejecidas: {
+                nombre: 'Virutas envejecidas',
+                cn: 80,
+                riesgo_nitrogeno: 'bajo',
+                color: '#8d6e63',
+                grosor_optimo: [5, 10],
+                seguro: true
+            },
+            hojas_secas: {
+                nombre: 'Hojas secas trituradas',
+                cn: 60,
+                riesgo_babosas: 'bajo',
+                color: '#d4a574',
+                grosor_optimo: [8, 12],
+                seguro: true
+            },
+            compost: {
+                nombre: 'Compost maduro',
+                cn: 12,
+                riesgo_babosas: 'bajo',
+                color: '#5d4037',
+                grosor_optimo: [3, 8],
+                seguro: true,
+                ideal: true
+            },
+            estiercol: {
+                nombre: 'Estiércol compostado',
+                cn: 18,
+                riesgo_babosas: 'bajo',
+                color: '#4e342e',
+                grosor_optimo: [2, 5],
+                seguro: true
+            },
+            carton: {
+                nombre: 'Cartón',
+                cn: 170,
+                riesgo_nitrogeno: 'alto',
+                color: '#a1887f',
+                grosor_optimo: [0.5, 1],
+                seguro: false
+            }
+        };
+
+        function updateSimulation() {
+            const material = document.getElementById('material').value;
+            const grosor = parseInt(document.getElementById('grosor').value);
+            const collar = document.getElementById('collar').value;
+            const clima = document.getElementById('clima').value;
+            const semanas = parseInt(document.getElementById('semanas').value);
+
+            // Actualizar displays
+            document.getElementById('grosor-value').textContent = grosor + ' cm';
+            document.getElementById('semanas-value').textContent = semanas + ' semana' + (semanas > 1 ? 's' : '');
+
+            if (!material) return;
+
+            const mat = materiales[material];
+            const visualization = document.getElementById('visualization');
+            const results = document.getElementById('results');
+            
+            // Mostrar métricas y barra de salud
+            document.getElementById('metrics').style.display = 'grid';
+            document.getElementById('health-bar').style.display = 'block';
+            document.getElementById('timeline').style.display = 'block';
+
+            // VISUALIZACIÓN DE CAPAS
+            let visualHTML = '<h4 style="margin-bottom: 15px;">Estructura del Acolchado:</h4>';
+            
+            // Capa de acolchado
+            visualHTML += `<div class="soil-layer" style="background: ${mat.color}; height: ${Math.min(grosor * 3, 150)}px;">
+                ${mat.nombre} - ${grosor} cm (C:N = ${mat.cn}:1)
+            </div>`;
+            
+            // Collar de seguridad (o no)
+            if (collar === 'si') {
+                visualHTML += `<div class="soil-layer" style="background: #d7ccc8; height: 40px;">
+                    ✅ Collar de seguridad (3-5 cm suelo desnudo)
+                </div>`;
+            } else {
+                visualHTML += `<div class="soil-layer" style="background: #ff6b6b; height: 40px;">
+                    ❌ Sin collar - Acolchado toca el tallo
+                </div>`;
+            }
+            
+            // Suelo
+            visualHTML += `<div class="soil-layer" style="background: #6d4c41; height: 60px;">
+                🌍 SUELO
+            </div>`;
+
+            visualization.innerHTML = visualHTML;
+
+            // ANÁLISIS Y ALERTAS
+            let alertsHTML = '';
+            let warnings = [];
+            let score = 100;
+
+            // Evaluar grosor
+            if (grosor < mat.grosor_optimo[0]) {
+                warnings.push(`⚠️ Grosor INSUFICIENTE. Mínimo recomendado: ${mat.grosor_optimo[0]} cm`);
+                score -= 20;
+            } else if (grosor > mat.grosor_optimo[1] && mat.grosor_optimo[1] > 0) {
+                warnings.push(`⚠️ Grosor EXCESIVO. Máximo recomendado: ${mat.grosor_optimo[1]} cm`);
+                score -= 15;
+            }
+
+            // Evaluar material
+            if (!mat.seguro) {
+                warnings.push(`🔴 MATERIAL PELIGROSO: ${mat.nombre} NO debe usarse directamente`);
+                score -= 40;
+            }
+
+            // Evaluar collar
+            if (collar === 'no' && (mat.riesgo_babosas === 'alto' || mat.riesgo_babosas === 'extremo')) {
+                warnings.push(`🐌 PELIGRO CRÍTICO: Sin collar de seguridad, las babosas atacarán las plántulas`);
+                score -= 30;
+            }
+
+            // Evaluar bloqueo de nitrógeno
+            if (mat.cn > 80 && !material.includes('envejecidas')) {
+                const semanasCriticas = Math.floor((mat.cn - 80) / 30);
+                if (semanas <= semanasCriticas) {
+                    warnings.push(`⚠️ BLOQUEO DE NITRÓGENO ACTIVO (Semana ${semanas}/${semanasCriticas}). Las plantas mostrarán hojas amarillas.`);
+                    score -= 25;
+                }
+            }
+
+            // Evaluar riesgo anaeróbico
+            if (mat.riesgo_anaerobico === 'alto' && grosor > 5 && clima === 'humedo') {
+                warnings.push(`💀 RIESGO ANAERÓBICO: Capa gruesa de material húmedo + clima lluvioso = putrefacción`);
+                score -= 35;
+            }
+
+            // Evaluar malezas
+            if (mat.riesgo_malezas === 'extremo') {
+                const plantas = semanas * 200; // 200 hierbas por semana
+                warnings.push(`🌿 INVASIÓN DE MALEZAS: Aproximadamente ${plantas} plantas de hierba han germinado`);
+                score -= 50;
+            }
+
+            // Generar alertas
+            if (warnings.length === 0) {
+                alertsHTML = `<div class="alert alert-success">
+                    ✅ CONFIGURACIÓN ÓPTIMA: Este sistema de acolchado es seguro y efectivo
+                </div>`;
+            } else {
+                warnings.forEach(w => {
+                    const tipo = w.includes('CRÍTICO') || w.includes('PELIGRO') || w.includes('💀') ? 'danger' : 'warning';
+                    alertsHTML += `<div class="alert alert-${tipo}">${w}</div>`;
+                });
+            }
+
+            // Recomendaciones
+            let recomendaciones = '<div class="panel" style="margin-top: 20px;"><h3>💡 Recomendaciones</h3>';
+            
+            if (!mat.seguro) {
+                if (material === 'heno') {
+                    recomendaciones += '<p>✅ SOLARIZAR durante 3-4 semanas bajo plástico transparente</p>';
+                    recomendaciones += '<p>✅ O compostar durante 6 meses antes de usar</p>';
+                } else if (material === 'virutas_frescas') {
+                    recomendaciones += '<p>✅ Envejecer durante 12 meses antes de usar</p>';
+                    recomendaciones += '<p>✅ O aplicar solo en CAMINOS, nunca en cultivos</p>';
+                    recomendaciones += '<p>✅ O añadir CAPA DE NITRÓGENO (estiércol) debajo</p>';
+                } else if (material === 'cesped_fresco') {
+                    recomendaciones += '<p>✅ SECAR durante 1 día al sol antes de aplicar</p>';
+                    recomendaciones += '<p>✅ Aplicar en capas DELGADAS (máx 3 cm)</p>';
+                }
+            }
+
+            if (collar === 'no') {
+                recomendaciones += '<p>🔴 CREAR COLLAR DE SEGURIDAD inmediatamente (3-5 cm)</p>';
+            }
+
+            if (grosor > mat.grosor_optimo[1]) {
+                recomendaciones += '<p>⚠️ REDUCIR grosor a ' + mat.grosor_optimo[1] + ' cm</p>';
+            }
+
+            recomendaciones += '</div>';
+
+            results.innerHTML = alertsHTML + recomendaciones;
+
+            // MÉTRICAS
+            const efectividad = Math.max(0, score);
+            document.getElementById('efectividad').textContent = efectividad + '%';
+            document.getElementById('efectividad').style.color = efectividad > 70 ? '#4CAF50' : efectividad > 40 ? '#FF9800' : '#F44336';
+
+            const riesgoPlaga = collar === 'no' ? 'ALTO' : mat.riesgo_babosas === 'extremo' ? 'ALTO' : mat.riesgo_babosas === 'alto' ? 'MEDIO' : 'BAJO';
+            document.getElementById('riesgo-plagas').textContent = riesgoPlaga;
+            document.getElementById('riesgo-plagas').style.color = riesgoPlaga === 'BAJO' ? '#4CAF50' : riesgoPlaga === 'MEDIO' ? '#FF9800' : '#F44336';
+
+            const retencionAgua = grosor >= 8 ? 'ALTA' : grosor >= 5 ? 'MEDIA' : 'BAJA';
+            document.getElementById('retencion-agua').textContent = retencionAgua;
+
+            const saludSuelo = mat.ideal ? 'EXCELENTE' : mat.seguro && grosor >= mat.grosor_optimo[0] ? 'BUENA' : 'REGULAR';
+            document.getElementById('salud-suelo').textContent = saludSuelo;
+
+            // Barra de salud
+            document.getElementById('health-progress').style.width = efectividad + '%';
+            document.getElementById('health-progress').textContent = efectividad + '%';
+            document.getElementById('health-progress').style.background = 
+                efectividad > 70 ? 'linear-gradient(90deg, #4CAF50, #8BC34A)' : 
+                efectividad > 40 ? 'linear-gradient(90deg, #FF9800, #FFB74D)' : 
+                'linear-gradient(90deg, #F44336, #EF5350)';
+
+            // TIMELINE
+            generarTimeline(mat, semanas, collar);
+        }
+
+        function generarTimeline(mat, semanas, collar) {
+            const timelineContent = document.getElementById('timeline-content');
+            let timelineHTML = '';
+
+            const eventos = [];
+
+            // Eventos basados en el material
+            if (mat.riesgo_babosas === 'extremo' || mat.riesgo_babosas === 'alto') {
+                eventos.push({ semana: 1, texto: '🐌 Babosas comienzan a colonizar el acolchado', activo: semanas >= 1 });
+                if (collar === 'no') {
+                    eventos.push({ semana: 2, texto: '💀 ATAQUE: Babosas devoran plántulas durante la noche', activo: semanas >= 2 });
+                }
+            }
+
+            if (mat.cn > 80) {
+                const semanaBloqueo = Math.ceil((mat.cn - 80) / 40);
+                eventos.push({ semana: semanaBloqueo, texto: '⚠️ Bloqueo de nitrógeno: Hojas inferiores amarillean', activo: semanas >= semanaBloqueo });
+                eventos.push({ semana: semanaBloqueo + 3, texto: '📉 Crecimiento de plantas se detiene', activo: semanas >= semanaBloqueo + 3 });
+            }
+
+            if (mat.riesgo_anaerobico === 'alto') {
+                eventos.push({ semana: 1, texto: '🦠 Compactación inicial del material', activo: semanas >= 1 });
+                eventos.push({ semana: 2, texto: '💀 Condiciones anaeróbicas - Olor pútrido', activo: semanas >= 2 });
+            }
+
+            if (mat.riesgo_malezas === 'extremo') {
+                eventos.push({ semana: 2, texto: '🌱 Germinación masiva de semillas de heno', activo: semanas >= 2 });
+                eventos.push({ semana: 4, texto: '🌿 Cientos de hierbas invaden el huerto', activo: semanas >= 4 });
+            }
+
+            // Eventos positivos
+            if (mat.seguro) {
+                eventos.push({ semana: 2, texto: '🌱 Microorganismos benéficos colonizan', activo: semanas >= 2 });
+                eventos.push({ semana: 4, texto: '🪱 Primeras lombrices aparecen', activo: semanas >= 4 });
+                eventos.push({ semana: 8, texto: '✅ Sistema establecido y estable', activo: semanas >= 8 });
+            }
+
+            eventos.sort((a, b) => a.semana - b.semana);
+
+            eventos.forEach(evento => {
+                timelineHTML += `<div class="timeline-item ${evento.activo ? 'active' : ''}">
+                    <strong>Semana ${evento.semana}:</strong> ${evento.texto}
+                </div>`;
+            });
+
+            if (eventos.length === 0) {
+                timelineHTML = '<p style="color: #999;">No hay eventos significativos registrados</p>';
+            }
+
+            timelineContent.innerHTML = timelineHTML;
+        }
+
+        function resetSimulation() {
+            document.getElementById('material').value = '';
+            document.getElementById('grosor').value = 10;
+            document.getElementById('collar').value = 'si';
+            document.getElementById('clima').value = 'seco';
+            document.getElementById('semanas').value = 1;
+            
+            document.getElementById('visualization').innerHTML = `
+                <p style="text-align: center; color: #999; margin-top: 150px;">
+                    Selecciona un material para comenzar la simulación
+                </p>
+            `;
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('metrics').style.display = 'none';
+            document.getElementById('health-bar').style.display = 'none';
+            document.getElementById('timeline').style.display = 'none';
+        }
+
+        function exportResults() {
+            const material = document.getElementById('material').value;
+            if (!material) {
+                alert('⚠️ Primero configura una simulación antes de exportar');
+                return;
+            }
+
+            const mat = materiales[material];
+            const grosor = document.getElementById('grosor').value;
+            const collar = document.getElementById('collar').value;
+            const clima = document.getElementById('clima').value;
+            const semanas = document.getElementById('semanas').value;
+            const efectividad = document.getElementById('efectividad').textContent;
+
+            let reporte = `
+═══════════════════════════════════════════════════════════
+REPORTE DE SIMULACIÓN DE ACOLCHADO - NTA-1.4.1
+═══════════════════════════════════════════════════════════
+Fecha: ${new Date().toLocaleDateString()}
+
+CONFIGURACIÓN:
+──────────────────────────────────────────────────────────
+Material: ${mat.nombre}
+Relación C:N: ${mat.cn}:1
+Grosor aplicado: ${grosor} cm
+Grosor óptimo: ${mat.grosor_optimo[0]}-${mat.grosor_optimo[1]} cm
+Collar de seguridad: ${collar === 'si' ? 'SÍ ✅' : 'NO ❌'}
+Clima: ${clima}
+Tiempo transcurrido: ${semanas} semana(s)
+
+RESULTADOS:
+──────────────────────────────────────────────────────────
+Efectividad general: ${efectividad}
+Riesgo de plagas: ${document.getElementById('riesgo-plagas').textContent}
+Retención de agua: ${document.getElementById('retencion-agua').textContent}
+Salud del suelo: ${document.getElementById('salud-suelo').textContent}
+
+EVALUACIÓN:
+──────────────────────────────────────────────────────────
+${mat.seguro ? '✅ Material seguro para uso directo' : '❌ Material requiere procesamiento previo'}
+${collar === 'si' ? '✅ Collar de seguridad implementado correctamente' : '❌ URGENTE: Implementar collar de seguridad'}
+${grosor >= mat.grosor_optimo[0] && grosor <= mat.grosor_optimo[1] ? '✅ Grosor dentro del rango óptimo' : '⚠️ Ajustar grosor al rango recomendado'}
+
+RECOMENDACIONES:
+──────────────────────────────────────────────────────────
+📖 Consulte el documento completo NTA-1.4.1 para:
+   • Protocolos detallados de aplicación
+   • Estrategias de mitigación de riesgos
+   • Casos de estudio reales
+   • Errores fatales a evitar
+
+⚠️ ADVERTENCIA: Este es un simulador educativo. Los resultados
+   reales dependerán de múltiples factores de su contexto
+   específico. Siempre observe su sistema directamente.
+
+═══════════════════════════════════════════════════════════
+            `;
+
+            // Crear y descargar archivo
+            const blob = new Blob([reporte], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `reporte-acolchado-${new Date().getTime()}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            alert('📥 Reporte exportado exitosamente!\n\nRevisa tu carpeta de descargas.');
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animación de entrada
+            document.querySelector('.container').style.opacity = '0';
+            setTimeout(() => {
+                document.querySelector('.container').style.transition = 'opacity 1s';
+                document.querySelector('.container').style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

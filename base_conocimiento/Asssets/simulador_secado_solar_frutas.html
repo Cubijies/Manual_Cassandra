@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍎 Simulador: Deshidratación de Frutas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+        }
+        .header h1 { font-size: 2em; margin-bottom: 10px; }
+        .content { padding: 40px; }
+        .pantalla { display: none; }
+        .pantalla.activa { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .titulo-fase {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        .grupo {
+            margin-bottom: 20px;
+        }
+        .grupo label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .grupo select, .grupo input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        .grupo small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .alerta {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            gap: 10px;
+        }
+        .alerta-info { background: #d1ecf1; border: 2px solid #17a2b8; color: #0c5460; }
+        .alerta-warning { background: #fff3cd; border: 2px solid #ffc107; color: #856404; }
+        .alerta-danger { background: #f8d7da; border: 2px solid #dc3545; color: #721c24; }
+        .alerta-success { background: #d4edda; border: 2px solid #28a745; color: #155724; }
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-secondary { background: #6c757d; color: white; }
+        .botones {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .progreso {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .progreso-barra {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .tarjeta {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .tarjeta:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+        .tarjeta.seleccionada {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        .icono-tarjeta { font-size: 3em; margin-bottom: 10px; }
+        .lista-checks {
+            list-style: none;
+            padding: 0;
+        }
+        .lista-checks li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .resultado {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .resultado h3 { color: #667eea; margin-bottom: 20px; }
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .stat-label { font-weight: 600; }
+        .stat-value { color: #667eea; font-weight: 700; }
+        .calificacion {
+            text-align: center;
+            font-size: 3em;
+            font-weight: 700;
+            margin: 30px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        table th, table td {
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            text-align: left;
+        }
+        table th { background: #f8f9fa; font-weight: 600; }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal.oculto { display: none; }
+        .modal-contenido {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-titulo {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .content { padding: 20px; }
+            .botones { flex-direction: column; }
+            .btn { width: 100%; margin: 5px 0; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Modal Bienvenida -->
+<div class="modal" id="modalInicio">
+    <div class="modal-contenido">
+        <div class="modal-titulo">🍎 Bienvenido al Simulador</div>
+        <div class="alerta alerta-info">
+            <span style="font-size: 1.5em;">ℹ️</span>
+            <div><strong>Protocolo de Deshidratación sin Electricidad</strong><br>
+            Este simulador te guiará paso a paso por el proceso completo.</div>
+        </div>
+        <h3 style="color: #667eea; margin: 20px 0;">📖 Aprenderás:</h3>
+        <ul style="margin-left: 20px; line-height: 1.8;">
+            <li>Selección correcta de frutas</li>
+            <li>Técnicas de preparación</li>
+            <li>Secado solar eficiente</li>
+            <li>Control de calidad</li>
+            <li>Acondicionamiento seguro</li>
+        </ul>
+        <div class="alerta alerta-warning" style="margin-top: 20px;">
+            <span>⚠️</span>
+            <div>Cada decisión afecta el resultado final. ¡Toma tus elecciones con cuidado!</div>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="cerrarModal()">
+            🚀 Comenzar Simulación
+        </button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="header">
+        <h1>🍎 Simulador de Deshidratación de Frutas</h1>
+        <p>Protocolo sin Electricidad</p>
+    </div>
+    
+    <div class="content">
+        <div class="progreso">
+            <div class="progreso-barra" id="barra">Fase 1 de 6</div>
+        </div>
+
+        <!-- FASE 1 -->
+        <div class="pantalla activa" id="p1">
+            <div class="titulo-fase">🔍 FASE 1: Selección de Materia Prima</div>
+            <div class="alerta alerta-warning">
+                <span>⚠️</span>
+                <div><strong>CRÍTICO:</strong> La calidad de la fruta define todo.</div>
+            </div>
+            <div class="grupo">
+                <label>Tipo de fruta:</label>
+                <select id="tipoFruta">
+                    <option value="">Selecciona...</option>
+                    <option value="manzana">🍎 Manzanas</option>
+                    <option value="pera">🍐 Peras</option>
+                    <option value="mixto">🍎🍐 Mezcla</option>
+                </select>
+            </div>
+            <div class="grupo">
+                <label>Cantidad (kg):</label>
+                <input type="number" id="cantidad" value="10" min="1" max="100">
+            </div>
+            <div class="grupo">
+                <label>Variedad de Manzana:</label>
+                <select id="variedad">
+                    <option value="granny">Granny Smith ✅</option>
+                    <option value="reineta">Reineta ✅</option>
+                    <option value="fuji">Fuji ✅</option>
+                    <option value="red">Red Delicious ❌</option>
+                </select>
+            </div>
+            <div class="grupo">
+                <label>Estado de la fruta:</label>
+                <select id="estado">
+                    <option value="excelente">Excelente</option>
+                    <option value="bueno">Bueno</option>
+                    <option value="regular">Regular</option>
+                    <option value="malo">Malo (moho)</option>
+                </select>
+            </div>
+            <div class="botones">
+                <button class="btn btn-secondary" disabled>← Anterior</button>
+                <button class="btn btn-primary" onclick="siguiente(2)">Siguiente →</button>
+            </div>
+        </div>
+
+        <!-- FASE 2 -->
+        <div class="pantalla" id="p2">
+            <div class="titulo-fase">🧑‍🍳 FASE 2: Preparación</div>
+            <div class="alerta alerta-info">
+                <span>ℹ️</span>
+                <div>Preparación correcta previene oxidación.</div>
+            </div>
+            <div class="grupo">
+                <label>Grosor de corte (mm):</label>
+                <input type="number" id="grosor" value="5" min="2" max="10">
+                <small>✅ Ideal: 4-6 mm</small>
+            </div>
+            <div class="grupo">
+                <label>Pre-tratamiento anti-oxidación:</label>
+                <select id="pretratamiento">
+                    <option value="acido">Ácido Ascórbico (Óptimo)</option>
+                    <option value="limon">Zumo de Limón</option>
+                    <option value="ninguno">Ninguno ❌</option>
+                </select>
+            </div>
+            <div class="grupo">
+                <label>Tiempo de remojo (min):</label>
+                <input type="number" id="remojo" value="12" min="0" max="30">
+                <small>✅ Recomendado: 10-15 min</small>
+            </div>
+            <div class="botones">
+                <button class="btn btn-secondary" onclick="anterior(1)">← Anterior</button>
+                <button class="btn btn-primary" onclick="siguiente(3)">Siguiente →</button>
+            </div>
+        </div>
+
+        <!-- FASE 3 -->
+        <div class="pantalla" id="p3">
+            <div class="titulo-fase">☀️ FASE 3: Secado Solar</div>
+            <div class="grupo">
+                <label>Tipo de secador:</label>
+                <div class="tarjetas">
+                    <div class="tarjeta" onclick="selTarjeta(this, 'caja')">
+                        <div class="icono-tarjeta">📦</div>
+                        <div><strong>Tipo Caja</strong></div>
+                        <small>Ideal</small>
+                    </div>
+                    <div class="tarjeta" onclick="selTarjeta(this, 'tienda')">
+                        <div class="icono-tarjeta">⛺</div>
+                        <div><strong>Tipo Tienda</strong></div>
+                        <small>Aceptable</small>
+                    </div>
+                    <div class="tarjeta" onclick="selTarjeta(this, 'directo')">
+                        <div class="icono-tarjeta">🌞</div>
+                        <div><strong>Directo al Sol</strong></div>
+                        <small>Último recurso</small>
+                    </div>
+                </div>
+            </div>
+            <div class="grupo">
+                <label>Condiciones climáticas:</label>
+                <select id="clima">
+                    <option value="soleado">☀️ Soleado (Ideal)</option>
+                    <option value="parcial">⛅ Parcialmente nublado</option>
+                    <option value="humedo">🌧️ Húmedo</option>
+                </select>
+            </div>
+            <div class="grupo">
+                <label>¿Rotarás las bandejas cada 2-3 horas?</label>
+                <select id="rotacion">
+                    <option value="si">Sí ✅</option>
+                    <option value="no">No</option>
+                </select>
+            </div>
+            <div class="botones">
+                <button class="btn btn-secondary" onclick="anterior(2)">← Anterior</button>
+                <button class="btn btn-primary" onclick="siguiente(4)">Siguiente →</button>
+            </div>
+        </div>
+
+        <!-- FASE 4 -->
+        <div class="pantalla" id="p4">
+            <div class="titulo-fase">🧪 FASE 4: Control de Calidad</div>
+            <div class="alerta alerta-warning">
+                <span>⚠️</span>
+                <div>Espera 5-10 minutos a que enfríe antes de evaluar.</div>
+            </div>
+            <h3 style="margin: 20px 0;">Checklist:</h3>
+            <ul class="lista-checks">
+                <li><input type="checkbox" id="c1"> ✅ Color claro, translúcida</li>
+                <li><input type="checkbox" id="c2"> ✅ Superficie seca</li>
+                <li><input type="checkbox" id="c3"> ✅ Flexibilidad como cuero</li>
+                <li><input type="checkbox" id="c4"> ✅ No exuda humedad</li>
+            </ul>
+            <div class="grupo" style="margin-top: 30px;">
+                <label>¿Pasó todas las pruebas?</label>
+                <select id="pruebas">
+                    <option value="si">Sí ✅</option>
+                    <option value="no">No ❌</option>
+                </select>
+            </div>
+            <div class="botones">
+                <button class="btn btn-secondary" onclick="anterior(3)">← Anterior</button>
+                <button class="btn btn-primary" onclick="siguiente(5)">Siguiente →</button>
+            </div>
+        </div>
+
+        <!-- FASE 5 -->
+        <div class="pantalla" id="p5">
+            <div class="titulo-fase">🏺 FASE 5: Acondicionamiento</div>
+            <div class="alerta alerta-danger">
+                <span>🔴</span>
+                <div><strong>CRÍTICO:</strong> El acondicionamiento NO es opcional.</div>
+            </div>
+            <div class="grupo">
+                <label>¿Realizarás acondicionamiento 7-10 días?</label>
+                <select id="acondicionamiento">
+                    <option value="si">Sí ✅</option>
+                    <option value="no">No (Alto riesgo) ❌</option>
+                </select>
+            </div>
+            <div class="grupo">
+                <label>Tipo de recipiente:</label>
+                <select id="recipiente">
+                    <option value="vidrio">Vidrio hermético ✅</option>
+                    <option value="plastico">Plástico rígido</option>
+                    <option value="bolsa">Bolsa ❌</option>
+                </select>
+            </div>
+            <div class="grupo">
+                <label>¿Observaste condensación?</label>
+                <select id="condensacion">
+                    <option value="no">No ✅</option>
+                    <option value="poca">Poca (días 1-3)</option>
+                    <option value="mucha">Mucha (después día 5) ⚠️</option>
+                </select>
+            </div>
+            <div class="botones">
+                <button class="btn btn-secondary" onclick="anterior(4)">← Anterior</button>
+                <button class="btn btn-primary" onclick="calcular()">Ver Resultados 📊</button>
+            </div>
+        </div>
+
+        <!-- RESULTADOS -->
+        <div class="pantalla" id="p6">
+            <div class="titulo-fase">📊 Resultados de tu Simulación</div>
+            <div id="resultados"></div>
+            <div class="botones">
+                <button class="btn btn-secondary" onclick="anterior(5)">← Volver</button>
+                <button class="btn btn-primary" onclick="reiniciar()">🔄 Nueva Simulación</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var secador = '';
+
+function cerrarModal() {
+    document.getElementById('modalInicio').classList.add('oculto');
+}
+
+function selTarjeta(elem, tipo) {
+    var tarjetas = document.querySelectorAll('.tarjeta');
+    for(var i=0; i<tarjetas.length; i++) {
+        tarjetas[i].classList.remove('seleccionada');
+    }
+    elem.classList.add('seleccionada');
+    secador = tipo;
+}
+
+function siguiente(n) {
+    var pantallas = document.querySelectorAll('.pantalla');
+    for(var i=0; i<pantallas.length; i++) {
+        pantallas[i].classList.remove('activa');
+    }
+    document.getElementById('p'+n).classList.add('activa');
+    actualizarBarra(n);
+    window.scrollTo(0,0);
+}
+
+function anterior(n) {
+    siguiente(n);
+}
+
+function actualizarBarra(n) {
+    var porcentaje = (n/6)*100;
+    var barra = document.getElementById('barra');
+    barra.style.width = porcentaje + '%';
+    barra.textContent = 'Fase ' + n + ' de 6';
+}
+
+function calcular() {
+    siguiente(6);
+    
+    var tipo = document.getElementById('tipoFruta').value;
+    var cant = parseFloat(document.getElementById('cantidad').value) || 0;
+    var variedad = document.getElementById('variedad').value;
+    var estado = document.getElementById('estado').value;
+    var grosor = parseFloat(document.getElementById('grosor').value) || 5;
+    var pretr = document.getElementById('pretratamiento').value;
+    var remojo = parseFloat(document.getElementById('remojo').value) || 0;
+    var clima = document.getElementById('clima').value;
+    var rot = document.getElementById('rotacion').value;
+    var pruebas = document.getElementById('pruebas').value;
+    var acond = document.getElementById('acondicionamiento').value;
+    var cond = document.getElementById('condensacion').value;
+    
+    var puntos = 100;
+    var probs = [];
+    var advs = [];
+    var exs = [];
+    
+    if(!tipo) { probs.push('No seleccionaste fruta'); puntos -= 20; }
+    if(cant === 0) { probs.push('No especificaste cantidad'); puntos -= 10; }
+    if(variedad === 'red' && (tipo === 'manzana' || tipo === 'mixto')) {
+        probs.push('Red Delicious no recomendada'); puntos -= 15;
+    }
+    if(estado === 'malo') {
+        probs.push('Fruta con moho → DESCARTE TOTAL'); puntos -= 30;
+    } else if(estado === 'excelente') {
+        exs.push('Fruta excelente seleccionada ✅');
+    }
+    
+    if(grosor < 4) { advs.push('Corte muy fino → riesgo quemado'); puntos -= 10; }
+    else if(grosor > 6) { advs.push('Corte muy grueso → secado lento'); puntos -= 10; }
+    else { exs.push('Grosor ideal (4-6mm) ✅'); }
+    
+    if(pretr === 'ninguno') {
+        probs.push('Sin pre-tratamiento → oxidación'); puntos -= 20;
+    } else if(pretr === 'acido') {
+        exs.push('Ácido ascórbico usado ✅');
+    } else {
+        exs.push('Zumo de limón usado ✅');
+    }
+    
+    if(remojo < 10) { advs.push('Remojo insuficiente'); puntos -= 5; }
+    else if(remojo >= 10 && remojo <= 15) { exs.push('Tiempo remojo correcto ✅'); }
+    
+    if(clima === 'humedo') { advs.push('Clima húmedo → alto riesgo'); puntos -= 15; }
+    else if(clima === 'soleado') { exs.push('Clima ideal ✅'); }
+    
+    if(!secador) { probs.push('No seleccionaste secador'); puntos -= 10; }
+    else if(secador === 'caja') { exs.push('Secador tipo caja ✅'); }
+    else if(secador === 'directo') { advs.push('Secado directo → contaminación'); puntos -= 10; }
+    
+    if(rot === 'no') { advs.push('Sin rotación → secado desigual'); puntos -= 10; }
+    else { exs.push('Rotación realizada ✅'); }
+    
+    if(pruebas === 'no') { probs.push('No pasó pruebas → volver a secar'); puntos -= 20; }
+    else { exs.push('Pruebas superadas ✅'); }
+    
+    if(acond === 'no') { probs.push('CRÍTICO: Sin acondicionamiento → MOHO'); puntos -= 30; }
+    else { exs.push('Acondicionamiento realizado ✅'); }
+    
+    if(cond === 'mucha') { probs.push('Mucha condensación → no está seca'); puntos -= 20; }
+    else if(cond === 'no') { exs.push('Sin condensación → estable ✅'); }
+    
+    puntos = Math.max(0, puntos);
+    
+    var ratio = 10;
+    var seca = cant / ratio;
+    if(estado === 'malo') seca = 0;
+    if(grosor < 4) seca *= 0.7;
+    if(clima === 'humedo') seca *= 0.8;
+    if(acond === 'no') seca *= 0.5;
+    seca = Math.max(0, seca).toFixed(2);
+    
+    var calif = '';
+    var color = '';
+    var duracion = '';
+    
+    if(puntos >= 90) {
+        calif = '🏆 EXCELENTE';
+        color = '#28a745';
+        duracion = '18 meses';
+    } else if(puntos >= 70) {
+        calif = '✅ BUENO';
+        color = '#17a2b8';
+        duracion = '12-15 meses';
+    } else if(puntos >= 50) {
+        calif = '⚠️ ACEPTABLE';
+        color = '#ffc107';
+        duracion = '6-10 meses';
+    } else {
+        calif = '❌ DEFICIENTE';
+        color = '#dc3545';
+        duracion = 'Alto riesgo';
+    }
+    
+    var html = '<div class="resultado">';
+    html += '<h3>Tu Calificación Final</h3>';
+    html += '<div class="calificacion" style="color:'+color+'">'+calif+'</div>';
+    html += '<div class="stat"><span class="stat-label">Puntuación:</span><span class="stat-value">'+puntos+'/100</span></div>';
+    html += '<div class="stat"><span class="stat-label">Fruta Fresca:</span><span class="stat-value">'+cant+' kg</span></div>';
+    html += '<div class="stat"><span class="stat-label">Fruta Seca:</span><span class="stat-value">'+seca+' kg</span></div>';
+    html += '<div class="stat"><span class="stat-label">Rendimiento:</span><span class="stat-value">'+ratio+':1</span></div>';
+    html += '<div class="stat"><span class="stat-label">Duración:</span><span class="stat-value">'+duracion+'</span></div>';
+    html += '</div>';
+    
+    if(exs.length > 0) {
+        html += '<div class="alerta alerta-success"><span>✅</span><div><strong>Éxitos:</strong><ul style="margin:10px 0 0 20px;">';
+        for(var i=0; i<exs.length; i++) html += '<li>'+exs[i]+'</li>';
+        html += '</ul></div></div>';
+    }
+    
+    if(advs.length > 0) {
+        html += '<div class="alerta alerta-warning"><span>⚠️</span><div><strong>Advertencias:</strong><ul style="margin:10px 0 0 20px;">';
+        for(var i=0; i<advs.length; i++) html += '<li>'+advs[i]+'</li>';
+        html += '</ul></div></div>';
+    }
+    
+    if(probs.length > 0) {
+        html += '<div class="alerta alerta-danger"><span>❌</span><div><strong>Problemas:</strong><ul style="margin:10px 0 0 20px;">';
+        for(var i=0; i<probs.length; i++) html += '<li>'+probs[i]+'</li>';
+        html += '</ul></div></div>';
+    }
+    
+    html += '<h3 style="color:#667eea;margin:30px 0 15px;">📋 Análisis por Fase</h3>';
+    html += '<table>';
+    html += '<tr><th>Fase</th><th>Estado</th><th>Impacto</th></tr>';
+    html += '<tr><td>🔍 Selección</td><td>'+(estado==='excelente'?'✅ Excelente':'⚠️ Mejorable')+'</td><td>'+(estado==='malo'?'No viable':'Base sólida')+'</td></tr>';
+    html += '<tr><td>🧑‍🍳 Preparación</td><td>'+((grosor>=4&&grosor<=6&&pretr!=='ninguno')?'✅ Correcto':'⚠️ Mejorable')+'</td><td>'+(pretr==='ninguno'?'Oxidación':'Protegido')+'</td></tr>';
+    html += '<tr><td>☀️ Secado</td><td>'+((clima==='soleado'&&rot==='si')?'✅ Óptimo':'⚠️ Subóptimo')+'</td><td>'+(clima==='humedo'?'Riesgo alto':'Secado efectivo')+'</td></tr>';
+    html += '<tr><td>🧪 Control</td><td>'+(pruebas==='si'?'✅ Aprobado':'❌ Falló')+'</td><td>'+(pruebas==='si'?'Punto exacto':'Más secado')+'</td></tr>';
+    html += '<tr><td>🏺 Acondicionamiento</td><td>'+(acond==='si'?'✅ Realizado':'❌ Omitido')+'</td><td>'+(acond==='no'?'🔴 ALTO RIESGO':(cond==='no'?'Seguro':'Más secado'))+'</td></tr>';
+    html += '</table>';
+    
+    if(puntos >= 90) {
+        html += '<div class="alerta alerta-success" style="margin-top:20px;"><span style="font-size:2em;">🎉</span><div>';
+        html += '<strong>¡FELICITACIONES!</strong><br>Has completado el proceso con excelencia. Tu fruta será estable, nutritiva y segura para 18 meses.</div></div>';
+    } else if(puntos >= 50) {
+        html += '<div class="alerta alerta-warning" style="margin-top:20px;"><span style="font-size:2em;">⚠️</span><div>';
+        html += '<strong>RESULTADO ACEPTABLE</strong><br>Tu producto es utilizable pero presenta áreas de mejora. Revisa las recomendaciones.</div></div>';
+    } else {
+        html += '<div class="alerta alerta-danger" style="margin-top:20px;"><span style="font-size:2em;">🔴</span><div>';
+        html += '<strong>RESULTADO DEFICIENTE</strong><br>Alto riesgo de deterioro. Es fundamental seguir el protocolo completo en tu próxima tanda.</div></div>';
+    }
+    
+    html += '<div class="alerta alerta-info" style="margin-top:20px;"><span>💡</span><div><strong>Recomendaciones:</strong><ul style="margin:10px 0 0 20px;">';
+    
+    if(puntos < 90) {
+        if(grosor < 4 || grosor > 6) html += '<li>Usa grosor 4-6 mm con mandolina</li>';
+        if(pretr === 'ninguno') html += '<li>SIEMPRE aplica baño ácido</li>';
+        if(acond === 'no') html += '<li>NUNCA omitas acondicionamiento 7-10 días</li>';
+        if(rot === 'no') html += '<li>Rota bandejas cada 2-3 horas</li>';
+        if(clima === 'humedo') html += '<li>Espera días más secos</li>';
+        if(estado !== 'excelente') html += '<li>Selecciona fruta excelente</li>';
+    } else {
+        html += '<li>¡Excelente trabajo! Mantén estos estándares</li>';
+        html += '<li>Considera aumentar cantidad procesada</li>';
+        html += '<li>Documenta tiempos para referencia</li>';
+    }
+    
+    html += '</ul></div></div>';
+    
+    document.getElementById('resultados').innerHTML = html;
+}
+
+function reiniciar() {
+    document.getElementById('tipoFruta').value = '';
+    document.getElementById('cantidad').value = '10';
+    document.getElementById('variedad').value = 'granny';
+    document.getElementById('estado').value = 'excelente';
+    document.getElementById('grosor').value = '5';
+    document.getElementById('pretratamiento').value = 'acido';
+    document.getElementById('remojo').value = '12';
+    document.getElementById('clima').value = 'soleado';
+    document.getElementById('rotacion').value = 'si';
+    document.getElementById('pruebas').value = 'si';
+    document.getElementById('acondicionamiento').value = 'si';
+    document.getElementById('recipiente').value = 'vidrio';
+    document.getElementById('condensacion').value = 'no';
+    
+    var checks = document.querySelectorAll('.lista-checks input[type="checkbox"]');
+    for(var i=0; i<checks.length; i++) {
+        checks[i].checked = false;
+    }
+    
+    var tarjetas = document.querySelectorAll('.tarjeta');
+    for(var i=0; i<tarjetas.length; i++) {
+        tarjetas[i].classList.remove('seleccionada');
+    }
+    secador = '';
+    
+    siguiente(1);
+    window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>

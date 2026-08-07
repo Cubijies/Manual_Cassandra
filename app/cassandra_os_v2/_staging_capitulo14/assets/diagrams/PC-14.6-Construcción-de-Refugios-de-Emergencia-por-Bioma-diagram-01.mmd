@@ -1,0 +1,23 @@
+﻿> flowchart TD
+>     A[Necesidad de refugio] --> B{¿Amenaza inmediata en sitio actual?}
+>     B -->|Sí| C[Mover corto a zona segura visible]
+>     B -->|No| D[Evaluar luz restante]
+>     C --> D
+>     D --> E{¿Menos de 2 horas de luz?}
+>     E -->|Sí| F[Refugio mínimo de una noche]
+>     E -->|No| G[Seleccionar sitio por drenaje, viento, agua, riesgos]
+>     G --> H[Recolectar materiales antes de construir]
+>     F --> I[Aislar cuerpo del suelo]
+>     H --> I
+>     I --> J[Construir techo o pantalla según bioma]
+>     J --> K[Orientar entrada y ventilación]
+>     K --> L{¿Lluvia, frío, insectos o ceniza?}
+>     L -->|Lluvia| M[Mejorar pendiente e impermeabilidad]
+>     L -->|Frío/viento| N[Bajar perfil, aislar, reflector si seguro]
+>     L -->|Insectos/humedad| O[Elevar cama y ventilar]
+>     L -->|Ceniza| P[Refuerzo de techo y protección respiratoria]
+>     M --> Q[Revisión nocturna y mejora al amanecer]
+>     N --> Q
+>     O --> Q
+>     P --> Q
+>

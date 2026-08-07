@@ -1,0 +1,1042 @@
+{
+  "_meta": {
+    "descripcion": "Mapeo nota_id → láminas SVG (ruta relativa desde la nota)",
+    "ruta_relativa_svg": "svg/",
+    "total_notas": 24,
+    "total_laminas": 164
+  },
+  "notas": {
+    "NPE-14.16.1": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_NPE-14.16.1_punto-base-busqueda.svg",
+        "titulo": "Punto base de búsqueda y sectores",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_NPE-14.16.1_rastros-humanos.svg",
+        "titulo": "Rastros humanos básicos",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_NPE-14.16.1_nino-perdido.svg",
+        "titulo": "Protocolo para niño perdido",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_NPE-14.16.1_reencuentro-medico.svg",
+        "titulo": "Reencuentro y control médico inicial",
+        "tipo": "ilustracion"
+      }
+    ],
+    "NPE-14.16.2": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_NPE-14.16.2_columna-comunitaria.svg",
+        "titulo": "Estructura de columna comunitaria",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_NPE-14.16.2_cruce-comunitario.svg",
+        "titulo": "Cruce comunitario de obstáculo",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_NPE-14.16.2_fragmentacion-columna.svg",
+        "titulo": "Fragmentación de columna y reagrupamiento",
+        "tipo": "comparacion"
+      }
+    ],
+    "NPE-14.16.3": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_NPE-14.16.3_distancia-sanitaria-cadaveres.svg",
+        "titulo": "Distancia sanitaria · cadáver · agua · campamento",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_NPE-14.16.3_registro-digno.svg",
+        "titulo": "Registro digno de identidad y pertenencias",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_NPE-14.16.3_cobertura-temporal.svg",
+        "titulo": "Cobertura temporal segura",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_NPE-14.16.3_cadaver-animal-agua.svg",
+        "titulo": "Manejo de cadáver animal cerca de fuente de agua",
+        "tipo": "ilustracion"
+      }
+    ],
+    "NPE-14.16.6": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_NPE-14.16.6_rueda-turnos-nocturnos.svg",
+        "titulo": "Rueda de turnos nocturnos",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_NPE-14.16.6_puesto-vigilancia.svg",
+        "titulo": "Puesto de vigilancia seguro",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_NPE-14.16.6_despertar-sin-panico.svg",
+        "titulo": "Despertar sin pánico",
+        "tipo": "comparacion"
+      }
+    ],
+    "NTA-14.16.4": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_NTA-14.16.4_zonificacion-animales.svg",
+        "titulo": "Zonificación sanitaria con animales",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_NTA-14.16.4_animal-carga.svg",
+        "titulo": "Animal de carga con distribución segura",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_NTA-14.16.4_corral-temporal.svg",
+        "titulo": "Corral temporal de baja tecnología",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_NTA-14.16.4_animal-enfermo.svg",
+        "titulo": "Señales de animal enfermo",
+        "tipo": "ilustracion"
+      }
+    ],
+    "NTA-14.16.5": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_NTA-14.16.5_seguridad-civil.svg",
+        "titulo": "Zonificación de seguridad civil",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_NTA-14.16.5_disciplina-luz-humo-ruido.svg",
+        "titulo": "Disciplina de luz, humo y ruido",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_NTA-14.16.5_punto-recepcion.svg",
+        "titulo": "Punto de recepción de desconocidos",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_NTA-14.16.5_ruta-repliegue.svg",
+        "titulo": "Ruta de repliegue familiar y comunitaria",
+        "tipo": "ilustracion"
+      }
+    ],
+    "NTA-14.16.8": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_NTA-14.16.8_privacidad-proteccion.svg",
+        "titulo": "Zonificación de privacidad y protección",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_NTA-14.16.8_cuidado-vulnerables.svg",
+        "titulo": "Cuidado seguro de niños y vulnerables",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_NTA-14.16.8_reglas-dignidad.svg",
+        "titulo": "Reglas comunitarias mínimas de dignidad",
+        "tipo": "checklist"
+      }
+    ],
+    "NTR-14.16.7": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_NTR-14.16.7_tablon-comunitario.svg",
+        "titulo": "Tablón comunitario de baja tecnología",
+        "tipo": "checklist"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_NTR-14.16.7_mapa-recursos-peligros.svg",
+        "titulo": "Mapa comunitario de recursos y peligros",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_NTR-14.16.7_control-rumores.svg",
+        "titulo": "Control de rumores verificados y no verificados",
+        "tipo": "checklist"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_NTR-14.16.7_bitacora-diaria.svg",
+        "titulo": "Bitácora diaria del asentamiento",
+        "tipo": "ilustracion"
+      }
+    ],
+    "PC-14.0": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.0_circulo-30min.svg",
+        "titulo": "Círculo operativo de los primeros 30 minutos",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.0_sitio-seguro-vs-mortal.svg",
+        "titulo": "Sitio seguro contra sitio mortal",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.0_marcas-crecida.svg",
+        "titulo": "Lectura de marcas de crecida y sitio seguro",
+        "tipo": "corte"
+      }
+    ],
+    "PC-14.1": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.1_rumbo-base-retorno.svg",
+        "titulo": "Sistema de rumbo base y punto de retorno",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.1_metodo-sombra-vara.svg",
+        "titulo": "Método de la sombra con vara",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.1_cruz-sur.svg",
+        "titulo": "Cruz del Sur y sur aproximado",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.1_brujula-flotante.svg",
+        "titulo": "Brújula improvisada flotante",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.1_decision-continuar-retornar.svg",
+        "titulo": "DECISIÓN VISUAL: CONTINUAR, RETORNAR O REFUGIARSE",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.1_referencias-fijas-vs-falsas.svg",
+        "titulo": "PÁRAMO CON NIEBLA: REFERENCIA SEGURA VS. REFERENCIA FALSA",
+        "tipo": "comparacion"
+      }
+    ],
+    "PC-14.10": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.10_arquitectura-comunicacion.svg",
+        "titulo": "Arquitectura de comunicación sin red",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.10_senal-sos-contraste.svg",
+        "titulo": "Señal tierra-aire SOS con contraste correcto",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.10_codigo-silbidos.svg",
+        "titulo": "Código de silbidos, golpes y señales manuales",
+        "tipo": "checklist"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.10_marcas-ruta.svg",
+        "titulo": "Código visual de marcas de ruta",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.10_decision-permanecer-mover.svg",
+        "titulo": "DECISIÓN PERMANECER O MOVERSE",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.10_humo-senal-vs-peligroso.svg",
+        "titulo": "HUMO DE SEÑAL CONTROLADO VERSUS HUMO PELIGROSO",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.10_mensaje-fisico-ruta.svg",
+        "titulo": "MENSAJE FÍSICO COMPLETO EN RUTA",
+        "tipo": "checklist"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.10_punto-reunion-seguro.svg",
+        "titulo": "Punto de reunión seguro",
+        "tipo": "comparacion"
+      }
+    ],
+    "PC-14.11": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.11_zonificacion-higienica.svg",
+        "titulo": "Zonificación higiénica del campamento",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.11_cadena-fecal-oral.svg",
+        "titulo": "Cadena fecal-oral y puntos de ruptura",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.11_letrina-bioma.svg",
+        "titulo": "Letrina de emergencia por bioma",
+        "tipo": "triptico"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.11_lavado-manos.svg",
+        "titulo": "Estación de lavado de manos de baja tecnología",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.11_control-mosquitos-criaderos.svg",
+        "titulo": "CONTROL DE MOSQUITOS POR ELIMINACIÓN DE CRIADEROS",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.11_inspeccion-pies-hongos.svg",
+        "titulo": "INSPECCIÓN DE PIES Y PREVENCIÓN DE HONGOS",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.11_manejo-basura-restos.svg",
+        "titulo": "MANEJO SEGURO DE BASURA Y RESTOS DE COMIDA",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.11_plagas-por-region.svg",
+        "titulo": "Plagas por región ecuatoriana",
+        "tipo": "matriz"
+      }
+    ],
+    "PC-14.12": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.12_mapa-corporal-alarma.svg",
+        "titulo": "Mapa corporal de señales de alarma",
+        "tipo": "checklist"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.12_hipotermia-vs-hipertermia.svg",
+        "titulo": "Hipotermia vs hipertermia",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.12_mal-altura.svg",
+        "titulo": "Mal de altura y decisión de descenso",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.12_deshidratacion-bioma.svg",
+        "titulo": "Deshidratación por bioma ecuatoriano",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.12_enfriamiento-corporal.svg",
+        "titulo": "ENFRIAMIENTO CORPORAL SIN HIELO",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.12_calentamiento-por-capas.svg",
+        "titulo": "CALENTAMIENTO CORPORAL POR CAPAS",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.12_marcha-vulnerables.svg",
+        "titulo": "MARCHA CON NIÑOS, ANCIANOS Y HERIDOS",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.12_checklist-estado-corporal.svg",
+        "titulo": "Checklist visual de estado corporal",
+        "tipo": "checklist"
+      }
+    ],
+    "PC-14.13": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.13_arquitectura-mental.svg",
+        "titulo": "Arquitectura mental de supervivencia",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.13_ciclo-panico.svg",
+        "titulo": "Ciclo del pánico y ruptura por rutina",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.13_calma-90seg.svg",
+        "titulo": "Protocolo de calma de 90 segundos",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.13_roles-grupo.svg",
+        "titulo": "Roles de grupo pequeño",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.13_conflicto-refugio.svg",
+        "titulo": "MANEJO DE CONFLICTO EN REFUGIO",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.13_ritual-cierre-dia.svg",
+        "titulo": "RITUAL DE CIERRE DEL DÍA",
+        "tipo": "checklist"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.13_senales-colapso-psicologico.svg",
+        "titulo": "SEÑALES DE COLAPSO PSICOLÓGICO",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.13_salud-mental-grupo.svg",
+        "titulo": "Checklist de salud mental del grupo",
+        "tipo": "ilustracion"
+      }
+    ],
+    "PC-14.14": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.14_prioridades-familiares.svg",
+        "titulo": "Mapa de prioridades familiares en crisis",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.14_marcha-familiar.svg",
+        "titulo": "Organización de marcha familiar",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.14_camilla-rustica.svg",
+        "titulo": "Camilla rústica y transporte de herido",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.14_ensenanza-infantil.svg",
+        "titulo": "Enseñanza infantil por tareas seguras",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.14_nutricion-vulnerables.svg",
+        "titulo": "NUTRICIÓN DE EMERGENCIA PARA VULNERABLES",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.14_red-cuidado-comunitario.svg",
+        "titulo": "RED DE CUIDADO COMUNITARIO",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.14_checklist-familiar-evacuacion.svg",
+        "titulo": "CHECKLIST FAMILIAR DE EVACUACIÓN",
+        "tipo": "checklist"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.14_tareas-por-edad.svg",
+        "titulo": "Tareas por edad en campamento",
+        "tipo": "checklist"
+      }
+    ],
+    "PC-14.15": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.15_mapa-escenarios-ecuador.svg",
+        "titulo": "Mapa maestro de escenarios ecuatorianos",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.15_matriz-decision.svg",
+        "titulo": "Matriz quedarse / moverse / dividir / replegarse",
+        "tipo": "matriz"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.15_perdido-selva.svg",
+        "titulo": "Perdido en selva amazónica · DETENER MARCAR ELEVAR AGUA",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.15_paramo-niebla.svg",
+        "titulo": "Páramo con niebla: refugio bajo y punto fijo",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.15_costa-tsunami-evacuacion.svg",
+        "titulo": "COSTA TRAS TSUNAMI: RUTA A ALTURA Y ZONA PROHIBIDA",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.15_ceniza-volcanica.svg",
+        "titulo": "CAÍDA DE CENIZA VOLCÁNICA: TECHO, AGUA Y RESPIRACIÓN",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.15_marcha-72h-secuencia.svg",
+        "titulo": "MARCHA DE EVACUACIÓN DE 72 HORAS",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.15_campamento-30dias.svg",
+        "titulo": "Campamento semipermanente de 30 días",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-09",
+        "archivo": "IMG-09_PC-14.15_prioridades-por-dia.svg",
+        "titulo": "PRIORIDADES POR DÍA: DÍA 0, DÍA 1, DÍA 3, DÍA 7, DÍA 30",
+        "tipo": "secuencia"
+      }
+    ],
+    "PC-14.2": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.2_arbol-fuente-hidrica.svg",
+        "titulo": "Árbol de decisión · fuente hídrica segura",
+        "tipo": "arbol"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.2_pozo-drenaje.svg",
+        "titulo": "Pozo de drenaje junto a fuente turbia",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.2_bolsa-transpiracion.svg",
+        "titulo": "Bolsa de transpiración vegetal",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.2_colector-solar.svg",
+        "titulo": "Colector solar de emergencia",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.2_captacion-lluvia-lona.svg",
+        "titulo": "SISTEMA DE CAPTACIÓN DE LLUVIA CON LONA Y PRIMERA ESCORRENTÍA",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.2_filtro-arena-carbon.svg",
+        "titulo": "FILTRO RÚSTICO DE ARENA, CARBÓN, GRAVA Y TELA",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.2_destilador-solar.svg",
+        "titulo": "DESTILADOR SOLAR PARA AGUA SALOBRE",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.2_cadena-contaminacion.svg",
+        "titulo": "Cadena de contaminación secundaria del agua tratada",
+        "tipo": "secuencia"
+      }
+    ],
+    "PC-14.3": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.3_triangulo-fuego.svg",
+        "titulo": "Triángulo del fuego aplicado a campo",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.3_arco-fuego-taladro.svg",
+        "titulo": "Arco de fuego con taladro, tabla y nido de yesca",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.3_percusion-lente.svg",
+        "titulo": "Percusión y lente solar · dos métodos una yesca",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.3_escalera-combustible.svg",
+        "titulo": "Escalera de combustible seco",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.3_fuego-bajo-lluvia.svg",
+        "titulo": "FUEGO BAJO LLUVIA CON PLATAFORMA ELEVADA",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.3_fuego-paramo-pantalla-viento.svg",
+        "titulo": "FUEGO DE PÁRAMO CON PANTALLA DE VIENTO",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.3_fogon-dakota-vs-reflector.svg",
+        "titulo": "FOGÓN DAKOTA Y FOGÓN REFLECTOR",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.3_carbon-vegetal.svg",
+        "titulo": "Producción de carbón vegetal en pozo pequeño",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-09",
+        "archivo": "IMG-09_PC-14.3_control-humo-ventilacion.svg",
+        "titulo": "CONTROL DE HUMO Y VENTILACIÓN SEGURA",
+        "tipo": "corte"
+      }
+    ],
+    "PC-14.4": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.4_matriz-energia.svg",
+        "titulo": "Matriz energía ganada vs gastada",
+        "tipo": "matriz"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.4_rastros-animales.svg",
+        "titulo": "Rastros animales básicos por sustrato",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.4_trampa-lazo.svg",
+        "titulo": "Anatomía de trampa de lazo segura y marcada",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.4_trampa-jaula.svg",
+        "titulo": "Trampa de jaula de supervivencia",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.4_nasa-pesca-embudo.svg",
+        "titulo": "NASA DE PESCA CON EMBUDO",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.4_lanza-pesca-refraccion.svg",
+        "titulo": "LANZA DE PESCA Y ERROR DE REFRACCIÓN",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.4_separacion-visceras.svg",
+        "titulo": "SEPARACIÓN DE VÍSCERAS Y CARNE SEGURA",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.4_procesamiento-pescado.svg",
+        "titulo": "Procesamiento limpio de pescado",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-09",
+        "archivo": "IMG-09_PC-14.4_ahumador-rustico.svg",
+        "titulo": "AHUMADOR RÚSTICO ELEVADO",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-10",
+        "archivo": "IMG-10_PC-14.4_animal-enfermo-carne-insegura.svg",
+        "titulo": "SEÑALES VISUALES DE ANIMAL ENFERMO O CARNE INSEGURA",
+        "tipo": "comparacion"
+      }
+    ],
+    "PC-14.5": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.5_arbol-planta-silvestre.svg",
+        "titulo": "Decisión antes de ingerir una planta silvestre",
+        "tipo": "arbol"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.5_rasgos-botanicos.svg",
+        "titulo": "Rasgos botánicos mínimos para identificación de campo",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.5_prueba-contacto.svg",
+        "titulo": "Prueba de contacto cutáneo y labial",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.5_plantas-peligrosas.svg",
+        "titulo": "Señales visuales de plantas peligrosas",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.5_recoleccion-sostenible-parche.svg",
+        "titulo": "RECOLECCIÓN SOSTENIBLE POR PARCHE VEGETAL",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.5_procesamiento-tuberculos.svg",
+        "titulo": "PROCESAMIENTO SEGURO DE TUBÉRCULOS Y RAÍCES",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.5_secado-plantas-medicinales.svg",
+        "titulo": "SECADO DE PLANTAS MEDICINALES EN SOMBRA VENTILADA",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.5_zonas-contaminadas.svg",
+        "titulo": "Zonas contaminadas donde NO recolectar",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-09",
+        "archivo": "IMG-09_PC-14.5_intoxicacion-vegetal.svg",
+        "titulo": "SÍNTOMAS DE INTOXICACIÓN VEGETAL Y ACCIÓN INMEDIATA",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-10",
+        "archivo": "IMG-10_PC-14.5_plantas-utiles-por-bioma.svg",
+        "titulo": "PLANTAS ÚTILES POR BIOMA ECUATORIANO: IDENTIFICAR ANTES DE USAR",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-11",
+        "archivo": "IMG-11_PC-14.5_fruto-conocido-vs-falso-parecido.svg",
+        "titulo": "DIFERENCIA ENTRE FRUTO CONOCIDO Y FALSO PARECIDO",
+        "tipo": "comparacion"
+      }
+    ],
+    "PC-14.6": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.6_sitio-seguro-vs-mortal.svg",
+        "titulo": "Sitio seguro vs sitio mortal · refugio",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.6_capas-aislamiento.svg",
+        "titulo": "Capas de aislamiento térmico del suelo",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.6_refugio-cobertizo.svg",
+        "titulo": "Refugio de una noche tipo cobertizo inclinado",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.6_plataforma-selva.svg",
+        "titulo": "Plataforma elevada de selva contra humedad e insectos",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.6_refugio-selva-ventilado.svg",
+        "titulo": "REFUGIO DE SELVA TROPICAL VENTILADO",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.6_refugio-paramo-bajo.svg",
+        "titulo": "REFUGIO DE PÁRAMO BAJO Y PROTEGIDO CONTRA VIENTO",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.6_refugio-bosque-seco.svg",
+        "titulo": "REFUGIO DE BOSQUE SECO CON SOMBRA Y VENTILACIÓN",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.6_refugio-costero.svg",
+        "titulo": "Refugio costero elevado fuera de marea",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-09",
+        "archivo": "IMG-09_PC-14.6_techo-contra-ceniza.svg",
+        "titulo": "TECHO CONTRA CENIZA VOLCÁNICA",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-10",
+        "archivo": "IMG-10_PC-14.6_zonificacion-campamento.svg",
+        "titulo": "ZONIFICACIÓN DE CAMPAMENTO SEMIPERMANENTE",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-11",
+        "archivo": "IMG-11_PC-14.6_diagnostico-fallas-refugio.svg",
+        "titulo": "DIAGNÓSTICO VISUAL DE FALLAS DE REFUGIO",
+        "tipo": "diagrama"
+      }
+    ],
+    "PC-14.7": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.7_arquitectura-kit.svg",
+        "titulo": "Arquitectura funcional del kit esencial",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.7_distribucion-peso-mochila.svg",
+        "titulo": "Distribución de peso en mochila de supervivencia",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.7_kit-72-horas.svg",
+        "titulo": "Kit de 72 horas organizado por módulos",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.7_kit-30-dias.svg",
+        "titulo": "Kit extendido de 30 días por capas",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.7_kit-regional-costa-sierra-amazonia.svg",
+        "titulo": "KIT REGIONAL COSTA, SIERRA Y AMAZONÍA",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.7_kit-por-rol-comunitario.svg",
+        "titulo": "KIT POR ROL COMUNITARIO",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.7_empaque-impermeable-capas.svg",
+        "titulo": "EMPAQUE IMPERMEABLE POR CAPAS",
+        "tipo": "corte"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.7_kit-gamma.svg",
+        "titulo": "Kit Gamma construido desde cero",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-09",
+        "archivo": "IMG-09_PC-14.7_inspeccion-semanal-kit.svg",
+        "titulo": "INSPECCIÓN SEMANAL DE FALLAS DEL KIT",
+        "tipo": "checklist"
+      },
+      {
+        "lote": "IMG-10",
+        "archivo": "IMG-10_PC-14.7_conservar-cachear-abandonar.svg",
+        "titulo": "TABLA VISUAL CONSERVAR, CAMBIAR, ABANDONAR",
+        "tipo": "matriz"
+      }
+    ],
+    "PC-14.8": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.8_arbol-reparar-abandonar.svg",
+        "titulo": "Árbol: reparar · reemplazar · abandonar",
+        "tipo": "arbol"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.8_fallas-materiales-bioma.svg",
+        "titulo": "Fallas de materiales por bioma",
+        "tipo": "triptico"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.8_reparacion-mango.svg",
+        "titulo": "Reparación de mango de machete",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.8_afilado-piedra.svg",
+        "titulo": "Afilado rústico con piedra natural",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.8_sellado-olla-contenedor.svg",
+        "titulo": "SELLADO DE OLLA DE BARRO Y CONTENEDOR",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.8_tarugos-cunas-remaches.svg",
+        "titulo": "FABRICACIÓN DE TARUGOS, CUÑAS Y REMACHES RÚSTICOS",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.8_ensambles-sin-tornillos.svg",
+        "titulo": "ENSAMBLES SIN TORNILLOS: AMARRE, TARUGO Y CUÑA",
+        "tipo": "diagrama"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.8_recuperacion-ruinas.svg",
+        "titulo": "Recuperación segura de materiales de ruinas",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-09",
+        "archivo": "IMG-09_PC-14.8_prueba-gradual-carga.svg",
+        "titulo": "PRUEBA GRADUAL DE CARGA Y FUNCIÓN",
+        "tipo": "secuencia"
+      },
+      {
+        "lote": "IMG-10",
+        "archivo": "IMG-10_PC-14.8_calendario-mantenimiento.svg",
+        "titulo": "CALENDARIO VISUAL DE MANTENIMIENTO PREVENTIVO",
+        "tipo": "checklist"
+      }
+    ],
+    "PC-14.9": [
+      {
+        "lote": "IMG-01",
+        "archivo": "IMG-01_PC-14.9_arbol-cruzar-obstaculo.svg",
+        "titulo": "Árbol de decisión antes de cruzar un obstáculo",
+        "tipo": "arbol"
+      },
+      {
+        "lote": "IMG-02",
+        "archivo": "IMG-02_PC-14.9_cruce-rio-vs-mortal.svg",
+        "titulo": "Cruce de río seguro vs cruce mortal",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-03",
+        "archivo": "IMG-03_PC-14.9_movimiento-manglar.svg",
+        "titulo": "Movimiento en manglar y lodo con vara de sondeo",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-04",
+        "archivo": "IMG-04_PC-14.9_mochila-cruce.svg",
+        "titulo": "Mochila preparada para cruce de agua o lodo",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-05",
+        "archivo": "IMG-05_PC-14.9_paramo-niebla-detencion.svg",
+        "titulo": "MARCHA EN PÁRAMO CON NIEBLA Y PUNTO DE DETENCIÓN",
+        "tipo": "mapa"
+      },
+      {
+        "lote": "IMG-06",
+        "archivo": "IMG-06_PC-14.9_pendientes-zigzag-vs-canal.svg",
+        "titulo": "ASCENSO Y DESCENSO DE PENDIENTES SIN EQUIPO TÉCNICO",
+        "tipo": "comparacion"
+      },
+      {
+        "lote": "IMG-07",
+        "archivo": "IMG-07_PC-14.9_terreno-inestable.svg",
+        "titulo": "SEÑALES VISUALES DE TERRENO INESTABLE",
+        "tipo": "ilustracion"
+      },
+      {
+        "lote": "IMG-08",
+        "archivo": "IMG-08_PC-14.9_ritmo-marcha.svg",
+        "titulo": "Ritmo de marcha por fatiga y terreno",
+        "tipo": "comparacion"
+      }
+    ]
+  }
+}

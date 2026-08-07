@@ -1,0 +1,822 @@
+﻿[
+    {
+        "title":  "IMG 01 NPE 14.16.1 punto base busqueda",
+        "file":  "assets/diagrams/IMG-01_NPE-14.16.1_punto-base-busqueda.svg",
+        "id":  "IMG-01_NPE-14.16.1_punto-base-busqueda"
+    },
+    {
+        "title":  "IMG 01 NPE 14.16.2 columna comunitaria",
+        "file":  "assets/diagrams/IMG-01_NPE-14.16.2_columna-comunitaria.svg",
+        "id":  "IMG-01_NPE-14.16.2_columna-comunitaria"
+    },
+    {
+        "title":  "IMG 01 NPE 14.16.3 distancia sanitaria cadaveres",
+        "file":  "assets/diagrams/IMG-01_NPE-14.16.3_distancia-sanitaria-cadaveres.svg",
+        "id":  "IMG-01_NPE-14.16.3_distancia-sanitaria-cadaveres"
+    },
+    {
+        "title":  "IMG 01 NPE 14.16.6 rueda turnos nocturnos",
+        "file":  "assets/diagrams/IMG-01_NPE-14.16.6_rueda-turnos-nocturnos.svg",
+        "id":  "IMG-01_NPE-14.16.6_rueda-turnos-nocturnos"
+    },
+    {
+        "title":  "IMG 01 NTA 14.16.4 zonificacion animales",
+        "file":  "assets/diagrams/IMG-01_NTA-14.16.4_zonificacion-animales.svg",
+        "id":  "IMG-01_NTA-14.16.4_zonificacion-animales"
+    },
+    {
+        "title":  "IMG 01 NTA 14.16.5 seguridad civil",
+        "file":  "assets/diagrams/IMG-01_NTA-14.16.5_seguridad-civil.svg",
+        "id":  "IMG-01_NTA-14.16.5_seguridad-civil"
+    },
+    {
+        "title":  "IMG 01 NTA 14.16.8 privacidad proteccion",
+        "file":  "assets/diagrams/IMG-01_NTA-14.16.8_privacidad-proteccion.svg",
+        "id":  "IMG-01_NTA-14.16.8_privacidad-proteccion"
+    },
+    {
+        "title":  "IMG 01 NTR 14.16.7 tablon comunitario",
+        "file":  "assets/diagrams/IMG-01_NTR-14.16.7_tablon-comunitario.svg",
+        "id":  "IMG-01_NTR-14.16.7_tablon-comunitario"
+    },
+    {
+        "title":  "IMG 01 PC 14.0 circulo 30min",
+        "file":  "assets/diagrams/IMG-01_PC-14.0_circulo-30min.svg",
+        "id":  "IMG-01_PC-14.0_circulo-30min"
+    },
+    {
+        "title":  "IMG 01 PC 14.1 rumbo base retorno",
+        "file":  "assets/diagrams/IMG-01_PC-14.1_rumbo-base-retorno.svg",
+        "id":  "IMG-01_PC-14.1_rumbo-base-retorno"
+    },
+    {
+        "title":  "IMG 01 PC 14.10 arquitectura comunicacion",
+        "file":  "assets/diagrams/IMG-01_PC-14.10_arquitectura-comunicacion.svg",
+        "id":  "IMG-01_PC-14.10_arquitectura-comunicacion"
+    },
+    {
+        "title":  "IMG 01 PC 14.11 zonificacion higienica",
+        "file":  "assets/diagrams/IMG-01_PC-14.11_zonificacion-higienica.svg",
+        "id":  "IMG-01_PC-14.11_zonificacion-higienica"
+    },
+    {
+        "title":  "IMG 01 PC 14.12 mapa corporal alarma",
+        "file":  "assets/diagrams/IMG-01_PC-14.12_mapa-corporal-alarma.svg",
+        "id":  "IMG-01_PC-14.12_mapa-corporal-alarma"
+    },
+    {
+        "title":  "IMG 01 PC 14.13 arquitectura mental",
+        "file":  "assets/diagrams/IMG-01_PC-14.13_arquitectura-mental.svg",
+        "id":  "IMG-01_PC-14.13_arquitectura-mental"
+    },
+    {
+        "title":  "IMG 01 PC 14.14 prioridades familiares",
+        "file":  "assets/diagrams/IMG-01_PC-14.14_prioridades-familiares.svg",
+        "id":  "IMG-01_PC-14.14_prioridades-familiares"
+    },
+    {
+        "title":  "IMG 01 PC 14.15 mapa escenarios ecuador",
+        "file":  "assets/diagrams/IMG-01_PC-14.15_mapa-escenarios-ecuador.svg",
+        "id":  "IMG-01_PC-14.15_mapa-escenarios-ecuador"
+    },
+    {
+        "title":  "IMG 01 PC 14.2 arbol fuente hidrica",
+        "file":  "assets/diagrams/IMG-01_PC-14.2_arbol-fuente-hidrica.svg",
+        "id":  "IMG-01_PC-14.2_arbol-fuente-hidrica"
+    },
+    {
+        "title":  "IMG 01 PC 14.3 triangulo fuego",
+        "file":  "assets/diagrams/IMG-01_PC-14.3_triangulo-fuego.svg",
+        "id":  "IMG-01_PC-14.3_triangulo-fuego"
+    },
+    {
+        "title":  "IMG 01 PC 14.4 matriz energia",
+        "file":  "assets/diagrams/IMG-01_PC-14.4_matriz-energia.svg",
+        "id":  "IMG-01_PC-14.4_matriz-energia"
+    },
+    {
+        "title":  "IMG 01 PC 14.5 arbol planta silvestre",
+        "file":  "assets/diagrams/IMG-01_PC-14.5_arbol-planta-silvestre.svg",
+        "id":  "IMG-01_PC-14.5_arbol-planta-silvestre"
+    },
+    {
+        "title":  "IMG 01 PC 14.6 sitio seguro vs mortal",
+        "file":  "assets/diagrams/IMG-01_PC-14.6_sitio-seguro-vs-mortal.svg",
+        "id":  "IMG-01_PC-14.6_sitio-seguro-vs-mortal"
+    },
+    {
+        "title":  "IMG 01 PC 14.7 arquitectura kit",
+        "file":  "assets/diagrams/IMG-01_PC-14.7_arquitectura-kit.svg",
+        "id":  "IMG-01_PC-14.7_arquitectura-kit"
+    },
+    {
+        "title":  "IMG 01 PC 14.8 arbol reparar abandonar",
+        "file":  "assets/diagrams/IMG-01_PC-14.8_arbol-reparar-abandonar.svg",
+        "id":  "IMG-01_PC-14.8_arbol-reparar-abandonar"
+    },
+    {
+        "title":  "IMG 01 PC 14.9 arbol cruzar obstaculo",
+        "file":  "assets/diagrams/IMG-01_PC-14.9_arbol-cruzar-obstaculo.svg",
+        "id":  "IMG-01_PC-14.9_arbol-cruzar-obstaculo"
+    },
+    {
+        "title":  "IMG 02 NPE 14.16.1 rastros humanos",
+        "file":  "assets/diagrams/IMG-02_NPE-14.16.1_rastros-humanos.svg",
+        "id":  "IMG-02_NPE-14.16.1_rastros-humanos"
+    },
+    {
+        "title":  "IMG 02 NPE 14.16.2 cruce comunitario",
+        "file":  "assets/diagrams/IMG-02_NPE-14.16.2_cruce-comunitario.svg",
+        "id":  "IMG-02_NPE-14.16.2_cruce-comunitario"
+    },
+    {
+        "title":  "IMG 02 NPE 14.16.3 registro digno",
+        "file":  "assets/diagrams/IMG-02_NPE-14.16.3_registro-digno.svg",
+        "id":  "IMG-02_NPE-14.16.3_registro-digno"
+    },
+    {
+        "title":  "IMG 02 NPE 14.16.6 puesto vigilancia",
+        "file":  "assets/diagrams/IMG-02_NPE-14.16.6_puesto-vigilancia.svg",
+        "id":  "IMG-02_NPE-14.16.6_puesto-vigilancia"
+    },
+    {
+        "title":  "IMG 02 NTA 14.16.4 animal carga",
+        "file":  "assets/diagrams/IMG-02_NTA-14.16.4_animal-carga.svg",
+        "id":  "IMG-02_NTA-14.16.4_animal-carga"
+    },
+    {
+        "title":  "IMG 02 NTA 14.16.5 disciplina luz humo ruido",
+        "file":  "assets/diagrams/IMG-02_NTA-14.16.5_disciplina-luz-humo-ruido.svg",
+        "id":  "IMG-02_NTA-14.16.5_disciplina-luz-humo-ruido"
+    },
+    {
+        "title":  "IMG 02 NTA 14.16.8 cuidado vulnerables",
+        "file":  "assets/diagrams/IMG-02_NTA-14.16.8_cuidado-vulnerables.svg",
+        "id":  "IMG-02_NTA-14.16.8_cuidado-vulnerables"
+    },
+    {
+        "title":  "IMG 02 NTR 14.16.7 mapa recursos peligros",
+        "file":  "assets/diagrams/IMG-02_NTR-14.16.7_mapa-recursos-peligros.svg",
+        "id":  "IMG-02_NTR-14.16.7_mapa-recursos-peligros"
+    },
+    {
+        "title":  "IMG 02 PC 14.0 sitio seguro vs mortal",
+        "file":  "assets/diagrams/IMG-02_PC-14.0_sitio-seguro-vs-mortal.svg",
+        "id":  "IMG-02_PC-14.0_sitio-seguro-vs-mortal"
+    },
+    {
+        "title":  "IMG 02 PC 14.1 metodo sombra vara",
+        "file":  "assets/diagrams/IMG-02_PC-14.1_metodo-sombra-vara.svg",
+        "id":  "IMG-02_PC-14.1_metodo-sombra-vara"
+    },
+    {
+        "title":  "IMG 02 PC 14.10 senal sos contraste",
+        "file":  "assets/diagrams/IMG-02_PC-14.10_senal-sos-contraste.svg",
+        "id":  "IMG-02_PC-14.10_senal-sos-contraste"
+    },
+    {
+        "title":  "IMG 02 PC 14.11 cadena fecal oral",
+        "file":  "assets/diagrams/IMG-02_PC-14.11_cadena-fecal-oral.svg",
+        "id":  "IMG-02_PC-14.11_cadena-fecal-oral"
+    },
+    {
+        "title":  "IMG 02 PC 14.12 hipotermia vs hipertermia",
+        "file":  "assets/diagrams/IMG-02_PC-14.12_hipotermia-vs-hipertermia.svg",
+        "id":  "IMG-02_PC-14.12_hipotermia-vs-hipertermia"
+    },
+    {
+        "title":  "IMG 02 PC 14.13 ciclo panico",
+        "file":  "assets/diagrams/IMG-02_PC-14.13_ciclo-panico.svg",
+        "id":  "IMG-02_PC-14.13_ciclo-panico"
+    },
+    {
+        "title":  "IMG 02 PC 14.14 marcha familiar",
+        "file":  "assets/diagrams/IMG-02_PC-14.14_marcha-familiar.svg",
+        "id":  "IMG-02_PC-14.14_marcha-familiar"
+    },
+    {
+        "title":  "IMG 02 PC 14.15 matriz decision",
+        "file":  "assets/diagrams/IMG-02_PC-14.15_matriz-decision.svg",
+        "id":  "IMG-02_PC-14.15_matriz-decision"
+    },
+    {
+        "title":  "IMG 02 PC 14.2 pozo drenaje",
+        "file":  "assets/diagrams/IMG-02_PC-14.2_pozo-drenaje.svg",
+        "id":  "IMG-02_PC-14.2_pozo-drenaje"
+    },
+    {
+        "title":  "IMG 02 PC 14.3 arco fuego taladro",
+        "file":  "assets/diagrams/IMG-02_PC-14.3_arco-fuego-taladro.svg",
+        "id":  "IMG-02_PC-14.3_arco-fuego-taladro"
+    },
+    {
+        "title":  "IMG 02 PC 14.4 rastros animales",
+        "file":  "assets/diagrams/IMG-02_PC-14.4_rastros-animales.svg",
+        "id":  "IMG-02_PC-14.4_rastros-animales"
+    },
+    {
+        "title":  "IMG 02 PC 14.5 rasgos botanicos",
+        "file":  "assets/diagrams/IMG-02_PC-14.5_rasgos-botanicos.svg",
+        "id":  "IMG-02_PC-14.5_rasgos-botanicos"
+    },
+    {
+        "title":  "IMG 02 PC 14.6 capas aislamiento",
+        "file":  "assets/diagrams/IMG-02_PC-14.6_capas-aislamiento.svg",
+        "id":  "IMG-02_PC-14.6_capas-aislamiento"
+    },
+    {
+        "title":  "IMG 02 PC 14.7 distribucion peso mochila",
+        "file":  "assets/diagrams/IMG-02_PC-14.7_distribucion-peso-mochila.svg",
+        "id":  "IMG-02_PC-14.7_distribucion-peso-mochila"
+    },
+    {
+        "title":  "IMG 02 PC 14.8 fallas materiales bioma",
+        "file":  "assets/diagrams/IMG-02_PC-14.8_fallas-materiales-bioma.svg",
+        "id":  "IMG-02_PC-14.8_fallas-materiales-bioma"
+    },
+    {
+        "title":  "IMG 02 PC 14.9 cruce rio vs mortal",
+        "file":  "assets/diagrams/IMG-02_PC-14.9_cruce-rio-vs-mortal.svg",
+        "id":  "IMG-02_PC-14.9_cruce-rio-vs-mortal"
+    },
+    {
+        "title":  "IMG 03 NPE 14.16.1 nino perdido",
+        "file":  "assets/diagrams/IMG-03_NPE-14.16.1_nino-perdido.svg",
+        "id":  "IMG-03_NPE-14.16.1_nino-perdido"
+    },
+    {
+        "title":  "IMG 03 NPE 14.16.2 fragmentacion columna",
+        "file":  "assets/diagrams/IMG-03_NPE-14.16.2_fragmentacion-columna.svg",
+        "id":  "IMG-03_NPE-14.16.2_fragmentacion-columna"
+    },
+    {
+        "title":  "IMG 03 NPE 14.16.3 cobertura temporal",
+        "file":  "assets/diagrams/IMG-03_NPE-14.16.3_cobertura-temporal.svg",
+        "id":  "IMG-03_NPE-14.16.3_cobertura-temporal"
+    },
+    {
+        "title":  "IMG 03 NPE 14.16.6 despertar sin panico",
+        "file":  "assets/diagrams/IMG-03_NPE-14.16.6_despertar-sin-panico.svg",
+        "id":  "IMG-03_NPE-14.16.6_despertar-sin-panico"
+    },
+    {
+        "title":  "IMG 03 NTA 14.16.4 corral temporal",
+        "file":  "assets/diagrams/IMG-03_NTA-14.16.4_corral-temporal.svg",
+        "id":  "IMG-03_NTA-14.16.4_corral-temporal"
+    },
+    {
+        "title":  "IMG 03 NTA 14.16.5 punto recepcion",
+        "file":  "assets/diagrams/IMG-03_NTA-14.16.5_punto-recepcion.svg",
+        "id":  "IMG-03_NTA-14.16.5_punto-recepcion"
+    },
+    {
+        "title":  "IMG 03 NTA 14.16.8 reglas dignidad",
+        "file":  "assets/diagrams/IMG-03_NTA-14.16.8_reglas-dignidad.svg",
+        "id":  "IMG-03_NTA-14.16.8_reglas-dignidad"
+    },
+    {
+        "title":  "IMG 03 NTR 14.16.7 control rumores",
+        "file":  "assets/diagrams/IMG-03_NTR-14.16.7_control-rumores.svg",
+        "id":  "IMG-03_NTR-14.16.7_control-rumores"
+    },
+    {
+        "title":  "IMG 03 PC 14.0 marcas crecida",
+        "file":  "assets/diagrams/IMG-03_PC-14.0_marcas-crecida.svg",
+        "id":  "IMG-03_PC-14.0_marcas-crecida"
+    },
+    {
+        "title":  "IMG 03 PC 14.1 cruz sur",
+        "file":  "assets/diagrams/IMG-03_PC-14.1_cruz-sur.svg",
+        "id":  "IMG-03_PC-14.1_cruz-sur"
+    },
+    {
+        "title":  "IMG 03 PC 14.10 codigo silbidos",
+        "file":  "assets/diagrams/IMG-03_PC-14.10_codigo-silbidos.svg",
+        "id":  "IMG-03_PC-14.10_codigo-silbidos"
+    },
+    {
+        "title":  "IMG 03 PC 14.11 letrina bioma",
+        "file":  "assets/diagrams/IMG-03_PC-14.11_letrina-bioma.svg",
+        "id":  "IMG-03_PC-14.11_letrina-bioma"
+    },
+    {
+        "title":  "IMG 03 PC 14.12 mal altura",
+        "file":  "assets/diagrams/IMG-03_PC-14.12_mal-altura.svg",
+        "id":  "IMG-03_PC-14.12_mal-altura"
+    },
+    {
+        "title":  "IMG 03 PC 14.13 calma 90seg",
+        "file":  "assets/diagrams/IMG-03_PC-14.13_calma-90seg.svg",
+        "id":  "IMG-03_PC-14.13_calma-90seg"
+    },
+    {
+        "title":  "IMG 03 PC 14.14 camilla rustica",
+        "file":  "assets/diagrams/IMG-03_PC-14.14_camilla-rustica.svg",
+        "id":  "IMG-03_PC-14.14_camilla-rustica"
+    },
+    {
+        "title":  "IMG 03 PC 14.15 perdido selva",
+        "file":  "assets/diagrams/IMG-03_PC-14.15_perdido-selva.svg",
+        "id":  "IMG-03_PC-14.15_perdido-selva"
+    },
+    {
+        "title":  "IMG 03 PC 14.2 bolsa transpiracion",
+        "file":  "assets/diagrams/IMG-03_PC-14.2_bolsa-transpiracion.svg",
+        "id":  "IMG-03_PC-14.2_bolsa-transpiracion"
+    },
+    {
+        "title":  "IMG 03 PC 14.3 percusion lente",
+        "file":  "assets/diagrams/IMG-03_PC-14.3_percusion-lente.svg",
+        "id":  "IMG-03_PC-14.3_percusion-lente"
+    },
+    {
+        "title":  "IMG 03 PC 14.4 trampa lazo",
+        "file":  "assets/diagrams/IMG-03_PC-14.4_trampa-lazo.svg",
+        "id":  "IMG-03_PC-14.4_trampa-lazo"
+    },
+    {
+        "title":  "IMG 03 PC 14.5 prueba contacto",
+        "file":  "assets/diagrams/IMG-03_PC-14.5_prueba-contacto.svg",
+        "id":  "IMG-03_PC-14.5_prueba-contacto"
+    },
+    {
+        "title":  "IMG 03 PC 14.6 refugio cobertizo",
+        "file":  "assets/diagrams/IMG-03_PC-14.6_refugio-cobertizo.svg",
+        "id":  "IMG-03_PC-14.6_refugio-cobertizo"
+    },
+    {
+        "title":  "IMG 03 PC 14.7 kit 72 horas",
+        "file":  "assets/diagrams/IMG-03_PC-14.7_kit-72-horas.svg",
+        "id":  "IMG-03_PC-14.7_kit-72-horas"
+    },
+    {
+        "title":  "IMG 03 PC 14.8 reparacion mango",
+        "file":  "assets/diagrams/IMG-03_PC-14.8_reparacion-mango.svg",
+        "id":  "IMG-03_PC-14.8_reparacion-mango"
+    },
+    {
+        "title":  "IMG 03 PC 14.9 movimiento manglar",
+        "file":  "assets/diagrams/IMG-03_PC-14.9_movimiento-manglar.svg",
+        "id":  "IMG-03_PC-14.9_movimiento-manglar"
+    },
+    {
+        "title":  "IMG 04 NPE 14.16.1 reencuentro medico",
+        "file":  "assets/diagrams/IMG-04_NPE-14.16.1_reencuentro-medico.svg",
+        "id":  "IMG-04_NPE-14.16.1_reencuentro-medico"
+    },
+    {
+        "title":  "IMG 04 NPE 14.16.3 cadaver animal agua",
+        "file":  "assets/diagrams/IMG-04_NPE-14.16.3_cadaver-animal-agua.svg",
+        "id":  "IMG-04_NPE-14.16.3_cadaver-animal-agua"
+    },
+    {
+        "title":  "IMG 04 NTA 14.16.4 animal enfermo",
+        "file":  "assets/diagrams/IMG-04_NTA-14.16.4_animal-enfermo.svg",
+        "id":  "IMG-04_NTA-14.16.4_animal-enfermo"
+    },
+    {
+        "title":  "IMG 04 NTA 14.16.5 ruta repliegue",
+        "file":  "assets/diagrams/IMG-04_NTA-14.16.5_ruta-repliegue.svg",
+        "id":  "IMG-04_NTA-14.16.5_ruta-repliegue"
+    },
+    {
+        "title":  "IMG 04 NTR 14.16.7 bitacora diaria",
+        "file":  "assets/diagrams/IMG-04_NTR-14.16.7_bitacora-diaria.svg",
+        "id":  "IMG-04_NTR-14.16.7_bitacora-diaria"
+    },
+    {
+        "title":  "IMG 04 PC 14.1 brujula flotante",
+        "file":  "assets/diagrams/IMG-04_PC-14.1_brujula-flotante.svg",
+        "id":  "IMG-04_PC-14.1_brujula-flotante"
+    },
+    {
+        "title":  "IMG 04 PC 14.10 marcas ruta",
+        "file":  "assets/diagrams/IMG-04_PC-14.10_marcas-ruta.svg",
+        "id":  "IMG-04_PC-14.10_marcas-ruta"
+    },
+    {
+        "title":  "IMG 04 PC 14.11 lavado manos",
+        "file":  "assets/diagrams/IMG-04_PC-14.11_lavado-manos.svg",
+        "id":  "IMG-04_PC-14.11_lavado-manos"
+    },
+    {
+        "title":  "IMG 04 PC 14.12 deshidratacion bioma",
+        "file":  "assets/diagrams/IMG-04_PC-14.12_deshidratacion-bioma.svg",
+        "id":  "IMG-04_PC-14.12_deshidratacion-bioma"
+    },
+    {
+        "title":  "IMG 04 PC 14.13 roles grupo",
+        "file":  "assets/diagrams/IMG-04_PC-14.13_roles-grupo.svg",
+        "id":  "IMG-04_PC-14.13_roles-grupo"
+    },
+    {
+        "title":  "IMG 04 PC 14.14 ensenanza infantil",
+        "file":  "assets/diagrams/IMG-04_PC-14.14_ensenanza-infantil.svg",
+        "id":  "IMG-04_PC-14.14_ensenanza-infantil"
+    },
+    {
+        "title":  "IMG 04 PC 14.15 paramo niebla",
+        "file":  "assets/diagrams/IMG-04_PC-14.15_paramo-niebla.svg",
+        "id":  "IMG-04_PC-14.15_paramo-niebla"
+    },
+    {
+        "title":  "IMG 04 PC 14.2 colector solar",
+        "file":  "assets/diagrams/IMG-04_PC-14.2_colector-solar.svg",
+        "id":  "IMG-04_PC-14.2_colector-solar"
+    },
+    {
+        "title":  "IMG 04 PC 14.3 escalera combustible",
+        "file":  "assets/diagrams/IMG-04_PC-14.3_escalera-combustible.svg",
+        "id":  "IMG-04_PC-14.3_escalera-combustible"
+    },
+    {
+        "title":  "IMG 04 PC 14.4 trampa jaula",
+        "file":  "assets/diagrams/IMG-04_PC-14.4_trampa-jaula.svg",
+        "id":  "IMG-04_PC-14.4_trampa-jaula"
+    },
+    {
+        "title":  "IMG 04 PC 14.5 plantas peligrosas",
+        "file":  "assets/diagrams/IMG-04_PC-14.5_plantas-peligrosas.svg",
+        "id":  "IMG-04_PC-14.5_plantas-peligrosas"
+    },
+    {
+        "title":  "IMG 04 PC 14.6 plataforma selva",
+        "file":  "assets/diagrams/IMG-04_PC-14.6_plataforma-selva.svg",
+        "id":  "IMG-04_PC-14.6_plataforma-selva"
+    },
+    {
+        "title":  "IMG 04 PC 14.7 kit 30 dias",
+        "file":  "assets/diagrams/IMG-04_PC-14.7_kit-30-dias.svg",
+        "id":  "IMG-04_PC-14.7_kit-30-dias"
+    },
+    {
+        "title":  "IMG 04 PC 14.8 afilado piedra",
+        "file":  "assets/diagrams/IMG-04_PC-14.8_afilado-piedra.svg",
+        "id":  "IMG-04_PC-14.8_afilado-piedra"
+    },
+    {
+        "title":  "IMG 04 PC 14.9 mochila cruce",
+        "file":  "assets/diagrams/IMG-04_PC-14.9_mochila-cruce.svg",
+        "id":  "IMG-04_PC-14.9_mochila-cruce"
+    },
+    {
+        "title":  "IMG 05 PC 14.1 decision continuar retornar",
+        "file":  "assets/diagrams/IMG-05_PC-14.1_decision-continuar-retornar.svg",
+        "id":  "IMG-05_PC-14.1_decision-continuar-retornar"
+    },
+    {
+        "title":  "IMG 05 PC 14.10 decision permanecer mover",
+        "file":  "assets/diagrams/IMG-05_PC-14.10_decision-permanecer-mover.svg",
+        "id":  "IMG-05_PC-14.10_decision-permanecer-mover"
+    },
+    {
+        "title":  "IMG 05 PC 14.11 control mosquitos criaderos",
+        "file":  "assets/diagrams/IMG-05_PC-14.11_control-mosquitos-criaderos.svg",
+        "id":  "IMG-05_PC-14.11_control-mosquitos-criaderos"
+    },
+    {
+        "title":  "IMG 05 PC 14.12 enfriamiento corporal",
+        "file":  "assets/diagrams/IMG-05_PC-14.12_enfriamiento-corporal.svg",
+        "id":  "IMG-05_PC-14.12_enfriamiento-corporal"
+    },
+    {
+        "title":  "IMG 05 PC 14.13 conflicto refugio",
+        "file":  "assets/diagrams/IMG-05_PC-14.13_conflicto-refugio.svg",
+        "id":  "IMG-05_PC-14.13_conflicto-refugio"
+    },
+    {
+        "title":  "IMG 05 PC 14.14 nutricion vulnerables",
+        "file":  "assets/diagrams/IMG-05_PC-14.14_nutricion-vulnerables.svg",
+        "id":  "IMG-05_PC-14.14_nutricion-vulnerables"
+    },
+    {
+        "title":  "IMG 05 PC 14.15 costa tsunami evacuacion",
+        "file":  "assets/diagrams/IMG-05_PC-14.15_costa-tsunami-evacuacion.svg",
+        "id":  "IMG-05_PC-14.15_costa-tsunami-evacuacion"
+    },
+    {
+        "title":  "IMG 05 PC 14.2 captacion lluvia lona",
+        "file":  "assets/diagrams/IMG-05_PC-14.2_captacion-lluvia-lona.svg",
+        "id":  "IMG-05_PC-14.2_captacion-lluvia-lona"
+    },
+    {
+        "title":  "IMG 05 PC 14.3 fuego bajo lluvia",
+        "file":  "assets/diagrams/IMG-05_PC-14.3_fuego-bajo-lluvia.svg",
+        "id":  "IMG-05_PC-14.3_fuego-bajo-lluvia"
+    },
+    {
+        "title":  "IMG 05 PC 14.4 nasa pesca embudo",
+        "file":  "assets/diagrams/IMG-05_PC-14.4_nasa-pesca-embudo.svg",
+        "id":  "IMG-05_PC-14.4_nasa-pesca-embudo"
+    },
+    {
+        "title":  "IMG 05 PC 14.5 recoleccion sostenible parche",
+        "file":  "assets/diagrams/IMG-05_PC-14.5_recoleccion-sostenible-parche.svg",
+        "id":  "IMG-05_PC-14.5_recoleccion-sostenible-parche"
+    },
+    {
+        "title":  "IMG 05 PC 14.6 refugio selva ventilado",
+        "file":  "assets/diagrams/IMG-05_PC-14.6_refugio-selva-ventilado.svg",
+        "id":  "IMG-05_PC-14.6_refugio-selva-ventilado"
+    },
+    {
+        "title":  "IMG 05 PC 14.7 kit regional costa sierra amazonia",
+        "file":  "assets/diagrams/IMG-05_PC-14.7_kit-regional-costa-sierra-amazonia.svg",
+        "id":  "IMG-05_PC-14.7_kit-regional-costa-sierra-amazonia"
+    },
+    {
+        "title":  "IMG 05 PC 14.8 sellado olla contenedor",
+        "file":  "assets/diagrams/IMG-05_PC-14.8_sellado-olla-contenedor.svg",
+        "id":  "IMG-05_PC-14.8_sellado-olla-contenedor"
+    },
+    {
+        "title":  "IMG 05 PC 14.9 paramo niebla detencion",
+        "file":  "assets/diagrams/IMG-05_PC-14.9_paramo-niebla-detencion.svg",
+        "id":  "IMG-05_PC-14.9_paramo-niebla-detencion"
+    },
+    {
+        "title":  "IMG 06 PC 14.1 referencias fijas vs falsas",
+        "file":  "assets/diagrams/IMG-06_PC-14.1_referencias-fijas-vs-falsas.svg",
+        "id":  "IMG-06_PC-14.1_referencias-fijas-vs-falsas"
+    },
+    {
+        "title":  "IMG 06 PC 14.10 humo senal vs peligroso",
+        "file":  "assets/diagrams/IMG-06_PC-14.10_humo-senal-vs-peligroso.svg",
+        "id":  "IMG-06_PC-14.10_humo-senal-vs-peligroso"
+    },
+    {
+        "title":  "IMG 06 PC 14.11 inspeccion pies hongos",
+        "file":  "assets/diagrams/IMG-06_PC-14.11_inspeccion-pies-hongos.svg",
+        "id":  "IMG-06_PC-14.11_inspeccion-pies-hongos"
+    },
+    {
+        "title":  "IMG 06 PC 14.12 calentamiento por capas",
+        "file":  "assets/diagrams/IMG-06_PC-14.12_calentamiento-por-capas.svg",
+        "id":  "IMG-06_PC-14.12_calentamiento-por-capas"
+    },
+    {
+        "title":  "IMG 06 PC 14.13 ritual cierre dia",
+        "file":  "assets/diagrams/IMG-06_PC-14.13_ritual-cierre-dia.svg",
+        "id":  "IMG-06_PC-14.13_ritual-cierre-dia"
+    },
+    {
+        "title":  "IMG 06 PC 14.14 red cuidado comunitario",
+        "file":  "assets/diagrams/IMG-06_PC-14.14_red-cuidado-comunitario.svg",
+        "id":  "IMG-06_PC-14.14_red-cuidado-comunitario"
+    },
+    {
+        "title":  "IMG 06 PC 14.15 ceniza volcanica",
+        "file":  "assets/diagrams/IMG-06_PC-14.15_ceniza-volcanica.svg",
+        "id":  "IMG-06_PC-14.15_ceniza-volcanica"
+    },
+    {
+        "title":  "IMG 06 PC 14.2 filtro arena carbon",
+        "file":  "assets/diagrams/IMG-06_PC-14.2_filtro-arena-carbon.svg",
+        "id":  "IMG-06_PC-14.2_filtro-arena-carbon"
+    },
+    {
+        "title":  "IMG 06 PC 14.3 fuego paramo pantalla viento",
+        "file":  "assets/diagrams/IMG-06_PC-14.3_fuego-paramo-pantalla-viento.svg",
+        "id":  "IMG-06_PC-14.3_fuego-paramo-pantalla-viento"
+    },
+    {
+        "title":  "IMG 06 PC 14.4 lanza pesca refraccion",
+        "file":  "assets/diagrams/IMG-06_PC-14.4_lanza-pesca-refraccion.svg",
+        "id":  "IMG-06_PC-14.4_lanza-pesca-refraccion"
+    },
+    {
+        "title":  "IMG 06 PC 14.5 procesamiento tuberculos",
+        "file":  "assets/diagrams/IMG-06_PC-14.5_procesamiento-tuberculos.svg",
+        "id":  "IMG-06_PC-14.5_procesamiento-tuberculos"
+    },
+    {
+        "title":  "IMG 06 PC 14.6 refugio paramo bajo",
+        "file":  "assets/diagrams/IMG-06_PC-14.6_refugio-paramo-bajo.svg",
+        "id":  "IMG-06_PC-14.6_refugio-paramo-bajo"
+    },
+    {
+        "title":  "IMG 06 PC 14.7 kit por rol comunitario",
+        "file":  "assets/diagrams/IMG-06_PC-14.7_kit-por-rol-comunitario.svg",
+        "id":  "IMG-06_PC-14.7_kit-por-rol-comunitario"
+    },
+    {
+        "title":  "IMG 06 PC 14.8 tarugos cunas remaches",
+        "file":  "assets/diagrams/IMG-06_PC-14.8_tarugos-cunas-remaches.svg",
+        "id":  "IMG-06_PC-14.8_tarugos-cunas-remaches"
+    },
+    {
+        "title":  "IMG 06 PC 14.9 pendientes zigzag vs canal",
+        "file":  "assets/diagrams/IMG-06_PC-14.9_pendientes-zigzag-vs-canal.svg",
+        "id":  "IMG-06_PC-14.9_pendientes-zigzag-vs-canal"
+    },
+    {
+        "title":  "IMG 07 PC 14.10 mensaje fisico ruta",
+        "file":  "assets/diagrams/IMG-07_PC-14.10_mensaje-fisico-ruta.svg",
+        "id":  "IMG-07_PC-14.10_mensaje-fisico-ruta"
+    },
+    {
+        "title":  "IMG 07 PC 14.11 manejo basura restos",
+        "file":  "assets/diagrams/IMG-07_PC-14.11_manejo-basura-restos.svg",
+        "id":  "IMG-07_PC-14.11_manejo-basura-restos"
+    },
+    {
+        "title":  "IMG 07 PC 14.12 marcha vulnerables",
+        "file":  "assets/diagrams/IMG-07_PC-14.12_marcha-vulnerables.svg",
+        "id":  "IMG-07_PC-14.12_marcha-vulnerables"
+    },
+    {
+        "title":  "IMG 07 PC 14.13 senales colapso psicologico",
+        "file":  "assets/diagrams/IMG-07_PC-14.13_senales-colapso-psicologico.svg",
+        "id":  "IMG-07_PC-14.13_senales-colapso-psicologico"
+    },
+    {
+        "title":  "IMG 07 PC 14.14 checklist familiar evacuacion",
+        "file":  "assets/diagrams/IMG-07_PC-14.14_checklist-familiar-evacuacion.svg",
+        "id":  "IMG-07_PC-14.14_checklist-familiar-evacuacion"
+    },
+    {
+        "title":  "IMG 07 PC 14.15 marcha 72h secuencia",
+        "file":  "assets/diagrams/IMG-07_PC-14.15_marcha-72h-secuencia.svg",
+        "id":  "IMG-07_PC-14.15_marcha-72h-secuencia"
+    },
+    {
+        "title":  "IMG 07 PC 14.2 destilador solar",
+        "file":  "assets/diagrams/IMG-07_PC-14.2_destilador-solar.svg",
+        "id":  "IMG-07_PC-14.2_destilador-solar"
+    },
+    {
+        "title":  "IMG 07 PC 14.3 fogon dakota vs reflector",
+        "file":  "assets/diagrams/IMG-07_PC-14.3_fogon-dakota-vs-reflector.svg",
+        "id":  "IMG-07_PC-14.3_fogon-dakota-vs-reflector"
+    },
+    {
+        "title":  "IMG 07 PC 14.4 separacion visceras",
+        "file":  "assets/diagrams/IMG-07_PC-14.4_separacion-visceras.svg",
+        "id":  "IMG-07_PC-14.4_separacion-visceras"
+    },
+    {
+        "title":  "IMG 07 PC 14.5 secado plantas medicinales",
+        "file":  "assets/diagrams/IMG-07_PC-14.5_secado-plantas-medicinales.svg",
+        "id":  "IMG-07_PC-14.5_secado-plantas-medicinales"
+    },
+    {
+        "title":  "IMG 07 PC 14.6 refugio bosque seco",
+        "file":  "assets/diagrams/IMG-07_PC-14.6_refugio-bosque-seco.svg",
+        "id":  "IMG-07_PC-14.6_refugio-bosque-seco"
+    },
+    {
+        "title":  "IMG 07 PC 14.7 empaque impermeable capas",
+        "file":  "assets/diagrams/IMG-07_PC-14.7_empaque-impermeable-capas.svg",
+        "id":  "IMG-07_PC-14.7_empaque-impermeable-capas"
+    },
+    {
+        "title":  "IMG 07 PC 14.8 ensambles sin tornillos",
+        "file":  "assets/diagrams/IMG-07_PC-14.8_ensambles-sin-tornillos.svg",
+        "id":  "IMG-07_PC-14.8_ensambles-sin-tornillos"
+    },
+    {
+        "title":  "IMG 07 PC 14.9 terreno inestable",
+        "file":  "assets/diagrams/IMG-07_PC-14.9_terreno-inestable.svg",
+        "id":  "IMG-07_PC-14.9_terreno-inestable"
+    },
+    {
+        "title":  "IMG 08 PC 14.10 punto reunion seguro",
+        "file":  "assets/diagrams/IMG-08_PC-14.10_punto-reunion-seguro.svg",
+        "id":  "IMG-08_PC-14.10_punto-reunion-seguro"
+    },
+    {
+        "title":  "IMG 08 PC 14.11 plagas por region",
+        "file":  "assets/diagrams/IMG-08_PC-14.11_plagas-por-region.svg",
+        "id":  "IMG-08_PC-14.11_plagas-por-region"
+    },
+    {
+        "title":  "IMG 08 PC 14.12 checklist estado corporal",
+        "file":  "assets/diagrams/IMG-08_PC-14.12_checklist-estado-corporal.svg",
+        "id":  "IMG-08_PC-14.12_checklist-estado-corporal"
+    },
+    {
+        "title":  "IMG 08 PC 14.13 salud mental grupo",
+        "file":  "assets/diagrams/IMG-08_PC-14.13_salud-mental-grupo.svg",
+        "id":  "IMG-08_PC-14.13_salud-mental-grupo"
+    },
+    {
+        "title":  "IMG 08 PC 14.14 tareas por edad",
+        "file":  "assets/diagrams/IMG-08_PC-14.14_tareas-por-edad.svg",
+        "id":  "IMG-08_PC-14.14_tareas-por-edad"
+    },
+    {
+        "title":  "IMG 08 PC 14.15 campamento 30dias",
+        "file":  "assets/diagrams/IMG-08_PC-14.15_campamento-30dias.svg",
+        "id":  "IMG-08_PC-14.15_campamento-30dias"
+    },
+    {
+        "title":  "IMG 08 PC 14.2 cadena contaminacion",
+        "file":  "assets/diagrams/IMG-08_PC-14.2_cadena-contaminacion.svg",
+        "id":  "IMG-08_PC-14.2_cadena-contaminacion"
+    },
+    {
+        "title":  "IMG 08 PC 14.3 carbon vegetal",
+        "file":  "assets/diagrams/IMG-08_PC-14.3_carbon-vegetal.svg",
+        "id":  "IMG-08_PC-14.3_carbon-vegetal"
+    },
+    {
+        "title":  "IMG 08 PC 14.4 procesamiento pescado",
+        "file":  "assets/diagrams/IMG-08_PC-14.4_procesamiento-pescado.svg",
+        "id":  "IMG-08_PC-14.4_procesamiento-pescado"
+    },
+    {
+        "title":  "IMG 08 PC 14.5 zonas contaminadas",
+        "file":  "assets/diagrams/IMG-08_PC-14.5_zonas-contaminadas.svg",
+        "id":  "IMG-08_PC-14.5_zonas-contaminadas"
+    },
+    {
+        "title":  "IMG 08 PC 14.6 refugio costero",
+        "file":  "assets/diagrams/IMG-08_PC-14.6_refugio-costero.svg",
+        "id":  "IMG-08_PC-14.6_refugio-costero"
+    },
+    {
+        "title":  "IMG 08 PC 14.7 kit gamma",
+        "file":  "assets/diagrams/IMG-08_PC-14.7_kit-gamma.svg",
+        "id":  "IMG-08_PC-14.7_kit-gamma"
+    },
+    {
+        "title":  "IMG 08 PC 14.8 recuperacion ruinas",
+        "file":  "assets/diagrams/IMG-08_PC-14.8_recuperacion-ruinas.svg",
+        "id":  "IMG-08_PC-14.8_recuperacion-ruinas"
+    },
+    {
+        "title":  "IMG 08 PC 14.9 ritmo marcha",
+        "file":  "assets/diagrams/IMG-08_PC-14.9_ritmo-marcha.svg",
+        "id":  "IMG-08_PC-14.9_ritmo-marcha"
+    },
+    {
+        "title":  "IMG 09 PC 14.15 prioridades por dia",
+        "file":  "assets/diagrams/IMG-09_PC-14.15_prioridades-por-dia.svg",
+        "id":  "IMG-09_PC-14.15_prioridades-por-dia"
+    },
+    {
+        "title":  "IMG 09 PC 14.3 control humo ventilacion",
+        "file":  "assets/diagrams/IMG-09_PC-14.3_control-humo-ventilacion.svg",
+        "id":  "IMG-09_PC-14.3_control-humo-ventilacion"
+    },
+    {
+        "title":  "IMG 09 PC 14.4 ahumador rustico",
+        "file":  "assets/diagrams/IMG-09_PC-14.4_ahumador-rustico.svg",
+        "id":  "IMG-09_PC-14.4_ahumador-rustico"
+    },
+    {
+        "title":  "IMG 09 PC 14.5 intoxicacion vegetal",
+        "file":  "assets/diagrams/IMG-09_PC-14.5_intoxicacion-vegetal.svg",
+        "id":  "IMG-09_PC-14.5_intoxicacion-vegetal"
+    },
+    {
+        "title":  "IMG 09 PC 14.6 techo contra ceniza",
+        "file":  "assets/diagrams/IMG-09_PC-14.6_techo-contra-ceniza.svg",
+        "id":  "IMG-09_PC-14.6_techo-contra-ceniza"
+    },
+    {
+        "title":  "IMG 09 PC 14.7 inspeccion semanal kit",
+        "file":  "assets/diagrams/IMG-09_PC-14.7_inspeccion-semanal-kit.svg",
+        "id":  "IMG-09_PC-14.7_inspeccion-semanal-kit"
+    },
+    {
+        "title":  "IMG 09 PC 14.8 prueba gradual carga",
+        "file":  "assets/diagrams/IMG-09_PC-14.8_prueba-gradual-carga.svg",
+        "id":  "IMG-09_PC-14.8_prueba-gradual-carga"
+    },
+    {
+        "title":  "IMG 10 PC 14.4 animal enfermo carne insegura",
+        "file":  "assets/diagrams/IMG-10_PC-14.4_animal-enfermo-carne-insegura.svg",
+        "id":  "IMG-10_PC-14.4_animal-enfermo-carne-insegura"
+    },
+    {
+        "title":  "IMG 10 PC 14.5 plantas utiles por bioma",
+        "file":  "assets/diagrams/IMG-10_PC-14.5_plantas-utiles-por-bioma.svg",
+        "id":  "IMG-10_PC-14.5_plantas-utiles-por-bioma"
+    },
+    {
+        "title":  "IMG 10 PC 14.6 zonificacion campamento",
+        "file":  "assets/diagrams/IMG-10_PC-14.6_zonificacion-campamento.svg",
+        "id":  "IMG-10_PC-14.6_zonificacion-campamento"
+    },
+    {
+        "title":  "IMG 10 PC 14.7 conservar cachear abandonar",
+        "file":  "assets/diagrams/IMG-10_PC-14.7_conservar-cachear-abandonar.svg",
+        "id":  "IMG-10_PC-14.7_conservar-cachear-abandonar"
+    },
+    {
+        "title":  "IMG 10 PC 14.8 calendario mantenimiento",
+        "file":  "assets/diagrams/IMG-10_PC-14.8_calendario-mantenimiento.svg",
+        "id":  "IMG-10_PC-14.8_calendario-mantenimiento"
+    },
+    {
+        "title":  "IMG 11 PC 14.5 fruto conocido vs falso parecido",
+        "file":  "assets/diagrams/IMG-11_PC-14.5_fruto-conocido-vs-falso-parecido.svg",
+        "id":  "IMG-11_PC-14.5_fruto-conocido-vs-falso-parecido"
+    },
+    {
+        "title":  "IMG 11 PC 14.6 diagnostico fallas refugio",
+        "file":  "assets/diagrams/IMG-11_PC-14.6_diagnostico-fallas-refugio.svg",
+        "id":  "IMG-11_PC-14.6_diagnostico-fallas-refugio"
+    }
+]

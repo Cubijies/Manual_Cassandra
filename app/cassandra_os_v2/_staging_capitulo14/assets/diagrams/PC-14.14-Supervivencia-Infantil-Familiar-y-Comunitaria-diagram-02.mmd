@@ -1,0 +1,12 @@
+﻿> flowchart TD
+>     A[Alarma en vulnerable] --> B[Detener actividad]
+>     B --> C[Asignar adulto responsable]
+>     C --> D{¿Respira, responde, está consciente?}
+>     D -->|No| E[Emergencia: vía aérea, protección, ayuda competente]
+>     D -->|Sí| F[Evaluar agua, temperatura, herida, miedo, alimento]
+>     F --> G{¿Puede moverse?}
+>     G -->|Sí| H[Reducir carga y marcha lenta]
+>     G -->|No| I[Refugio temporal o transporte rústico]
+>     H --> J[Registrar y revisar cada tramo]
+>     I --> J
+>

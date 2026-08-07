@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Ahumado - PC-6.5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+        
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .control-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        select, input[type="number"], input[type="range"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        input[type="range"] {
+            padding: 0;
+            height: 40px;
+        }
+        
+        .value-display {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 5px;
+        }
+        
+        .smoker-visual {
+            background: #2c3e50;
+            border-radius: 15px;
+            padding: 30px;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .smoker-body {
+            background: linear-gradient(to bottom, #34495e 0%, #2c3e50 100%);
+            border: 4px solid #1a252f;
+            border-radius: 10px;
+            height: 350px;
+            position: relative;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .smoker-lid {
+            background: linear-gradient(to bottom, #95a5a6 0%, #7f8c8d 100%);
+            height: 30px;
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            border: 3px solid #5f6c6d;
+        }
+        
+        .vent {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            width: 40px;
+            height: 10px;
+            background: #34495e;
+            border-radius: 5px;
+        }
+        
+        .meat {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 80px;
+            background: #8B4513;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+        
+        .smoke {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: smoke-rise 3s infinite;
+            opacity: 0;
+        }
+        
+        @keyframes smoke-rise {
+            0% {
+                bottom: 20px;
+                opacity: 0;
+                transform: translateX(-50%) scale(0.8);
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                bottom: 320px;
+                opacity: 0;
+                transform: translateX(-50%) scale(1.5);
+            }
+        }
+        
+        .fire {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ff6b00 0%, #ff0000 70%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 1s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 0.8; transform: translateX(-50%) scale(1); }
+            100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+        }
+        
+        .temperature-gauge {
+            position: absolute;
+            top: 50px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+        
+        .gauge-value {
+            font-size: 2em;
+            text-align: center;
+            margin-top: 5px;
+        }
+        
+        .status-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        
+        .status-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .status-value {
+            font-weight: bold;
+            padding: 6px 15px;
+            border-radius: 20px;
+            color: white;
+        }
+        
+        .status-safe { background: #28a745; }
+        .status-warning { background: #ffc107; color: #333 !important; }
+        .status-danger { background: #dc3545; }
+        
+        .button-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn-start {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-stop {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .btn-reset {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .log-panel {
+            max-height: 300px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .log-entry {
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            border-left: 4px solid #667eea;
+            background: white;
+        }
+        
+        .log-time {
+            font-weight: 600;
+            color: #667eea;
+            margin-right: 10px;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            border: 2px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            color: #856404;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .timer-display {
+            text-align: center;
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 Simulador de Ahumado PC-6.5</h1>
+            <p>Práctica Virtual para Dominar el Arte del Ahumado</p>
+        </div>
+        
+        <div class="main-content">
+            <!-- Panel de Controles -->
+            <div class="panel">
+                <h2>⚙️ Configuración del Ahumado</h2>
+                
+                <div class="control-group">
+                    <label for="smokingMethod">Método de Ahumado:</label>
+                    <select id="smokingMethod">
+                        <option value="cold">Ahumado en FRÍO (< 30°C)</option>
+                        <option value="hot">Ahumado en CALIENTE (65-120°C)</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="foodType">Tipo de Alimento:</label>
+                    <select id="foodType">
+                        <option value="bacon">Tocino/Panceta</option>
+                        <option value="salmon">Salmón</option>
+                        <option value="chicken">Pollo</option>
+                        <option value="ribs">Costillas de Cerdo</option>
+                        <option value="cheese">Queso</option>
+                        <option value="brisket">Brisket (Vacuno)</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="woodType">Tipo de Madera:</label>
+                    <select id="woodType">
+                        <option value="apple">Manzano (Suave, Afrutado)</option>
+                        <option value="cherry">Cerezo (Suave, Dulce)</option>
+                        <option value="oak">Roble (Medio, Clásico)</option>
+                        <option value="hickory">Hickory (Fuerte, Intenso)</option>
+                        <option value="alder">Aliso (Muy Suave, Delicado)</option>
+                        <option value="mesquite">Mezquite (Muy Fuerte)</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="outsideTemp">Temperatura Exterior: <span id="outsideTempValue">15°C</span></label>
+                    <input type="range" id="outsideTemp" min="0" max="35" value="15" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <label for="ventilation">Ventilación del Ahumador: <span id="ventilationValue">50%</span></label>
+                    <input type="range" id="ventilation" min="0" max="100" value="50" step="5">
+                </div>
+                
+                <div class="control-group">
+                    <label for="fuelAmount">Cantidad de Combustible: <span id="fuelValue">Medio</span></label>
+                    <input type="range" id="fuelAmount" min="1" max="10" value="5" step="1">
+                </div>
+                
+                <div class="control-group">
+                    <label for="targetTime">Tiempo Objetivo (horas):</label>
+                    <input type="number" id="targetTime" min="1" max="24" value="8" step="1">
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-start" id="startBtn">▶️ Iniciar</button>
+                    <button class="btn-stop" id="stopBtn" disabled>⏸️ Pausar</button>
+                    <button class="btn-reset" id="resetBtn">🔄 Reiniciar</button>
+                </div>
+            </div>
+            
+            <!-- Panel de Visualización -->
+            <div class="panel">
+                <h2>🔥 Visualización del Ahumador</h2>
+                
+                <div class="smoker-visual">
+                    <div class="smoker-body">
+                        <div class="smoker-lid">
+                            <div class="vent"></div>
+                        </div>
+                        <div class="temperature-gauge">
+                            <div>Temperatura</div>
+                            <div class="gauge-value" id="tempGauge">20°C</div>
+                        </div>
+                        <div class="meat" id="meatVisual"></div>
+                        <div class="smoke" id="smokeEffect"></div>
+                        <div class="fire" id="fireEffect"></div>
+                    </div>
+                </div>
+                
+                <div class="timer-display" id="timer">00:00:00</div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar" style="width: 0%">0%</div>
+                </div>
+            </div>
+            
+            <!-- Panel de Estado -->
+            <div class="panel">
+                <h2>📊 Estado del Proceso</h2>
+                
+                <div id="alertBox"></div>
+                
+                <div class="status-panel">
+                    <div class="status-item">
+                        <span class="status-label">Temperatura del Ahumador:</span>
+                        <span class="status-value" id="statusTemp">--</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Calidad del Humo:</span>
+                        <span class="status-value" id="statusSmoke">--</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Color del Alimento:</span>
+                        <span class="status-value" id="statusColor">--</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Seguridad Alimentaria:</span>
+                        <span class="status-value" id="statusSafety">--</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Calidad Final Estimada:</span>
+                        <span class="status-value" id="statusQuality">--</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel de Registro -->
+            <div class="panel">
+                <h2>📝 Registro de Eventos</h2>
+                <div class="log-panel" id="logPanel">
+                    <div class="log-entry">
+                        <span class="log-time">00:00:00</span>
+                        <span>Simulador listo. Configure los parámetros y presione "Iniciar".</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Estado del simulador
+        let simState = {
+            running: false,
+            paused: false,
+            elapsed: 0,
+            temperature: 20,
+            smokeQuality: 100,
+            colorProgress: 0,
+            internalTemp: 20,
+            qualityScore: 100,
+            safetyScore: 100,
+            warnings: [],
+            timer: null,
+            speedMultiplier: 60 // 1 segundo real = 1 minuto simulado
+        };
+        
+        // Referencias DOM
+        const elements = {
+            smokingMethod: document.getElementById('smokingMethod'),
+            foodType: document.getElementById('foodType'),
+            woodType: document.getElementById('woodType'),
+            outsideTemp: document.getElementById('outsideTemp'),
+            ventilation: document.getElementById('ventilation'),
+            fuelAmount: document.getElementById('fuelAmount'),
+            targetTime: document.getElementById('targetTime'),
+            startBtn: document.getElementById('startBtn'),
+            stopBtn: document.getElementById('stopBtn'),
+            resetBtn: document.getElementById('resetBtn'),
+            timer: document.getElementById('timer'),
+            tempGauge: document.getElementById('tempGauge'),
+            progressBar: document.getElementById('progressBar'),
+            alertBox: document.getElementById('alertBox'),
+            statusTemp: document.getElementById('statusTemp'),
+            statusSmoke: document.getElementById('statusSmoke'),
+            statusColor: document.getElementById('statusColor'),
+            statusSafety: document.getElementById('statusSafety'),
+            statusQuality: document.getElementById('statusQuality'),
+            logPanel: document.getElementById('logPanel'),
+            meatVisual: document.getElementById('meatVisual'),
+            smokeEffect: document.getElementById('smokeEffect'),
+            fireEffect: document.getElementById('fireEffect')
+        };
+        
+        // Datos de configuración
+        const foodData = {
+            bacon: { name: 'Tocino', minTemp: 20, maxTemp: 30, idealTime: 10, cured: true },
+            salmon: { name: 'Salmón', minTemp: 18, maxTemp: 27, idealTime: 10, cured: true },
+            chicken: { name: 'Pollo', minTemp: 90, maxTemp: 110, idealTime: 3, cured: false, safeTemp: 74 },
+            ribs: { name: 'Costillas', minTemp: 105, maxTemp: 115, idealTime: 6, cured: false, safeTemp: 90 },
+            cheese: { name: 'Queso', minTemp: 15, maxTemp: 20, idealTime: 3, cured: false },
+            brisket: { name: 'Brisket', minTemp: 105, maxTemp: 120, idealTime: 12, cured: false, safeTemp: 90 }
+        };
+        
+        const woodData = {
+            apple: { name: 'Manzano', intensity: 50, quality: 100 },
+            cherry: { name: 'Cerezo', intensity: 45, quality: 100 },
+            oak: { name: 'Roble', intensity: 70, quality: 95 },
+            hickory: { name: 'Hickory', intensity: 90, quality: 90 },
+            alder: { name: 'Aliso', intensity: 40, quality: 100 },
+            mesquite: { name: 'Mezquite', intensity: 100, quality: 85 }
+        };
+        
+        // Actualizar valores de controles
+        elements.outsideTemp.addEventListener('input', (e) => {
+            document.getElementById('outsideTempValue').textContent = e.target.value + '°C';
+        });
+        
+        elements.ventilation.addEventListener('input', (e) => {
+            document.getElementById('ventilationValue').textContent = e.target.value + '%';
+        });
+        
+        elements.fuelAmount.addEventListener('input', (e) => {
+            const value = parseInt(e.target.value);
+            const labels = ['Muy Bajo', 'Bajo', 'Bajo-Medio', 'Medio-Bajo', 'Medio', 
+                          'Medio-Alto', 'Alto-Medio', 'Alto', 'Muy Alto', 'Extremo'];
+            document.getElementById('fuelValue').textContent = labels[value - 1];
+        });
+        
+        // Botones de control
+        elements.startBtn.addEventListener('click', startSimulation);
+        elements.stopBtn.addEventListener('click', pauseSimulation);
+        elements.resetBtn.addEventListener('click', resetSimulation);
+        
+        function startSimulation() {
+            if (!simState.running) {
+                simState.running = true;
+                simState.paused = false;
+                elements.startBtn.disabled = true;
+                elements.stopBtn.disabled = false;
+                
+                // Deshabilitar controles durante simulación
+                elements.smokingMethod.disabled = true;
+                elements.foodType.disabled = true;
+                elements.woodType.disabled = true;
+                elements.targetTime.disabled = true;
+                
+                addLog('✅ Simulación iniciada');
+                
+                simState.timer = setInterval(updateSimulation, 1000);
+                
+                // Efectos visuales
+                elements.smokeEffect.style.opacity = '1';
+                elements.fireEffect.style.display = 'block';
+            } else if (simState.paused) {
+                simState.paused = false;
+                elements.stopBtn.textContent = '⏸️ Pausar';
+                addLog('▶️ Simulación reanudada');
+            }
+        }
+        
+        function pauseSimulation() {
+            if (simState.running && !simState.paused) {
+                simState.paused = true;
+                elements.stopBtn.textContent = '▶️ Continuar';
+                addLog('⏸️ Simulación pausada');
+            }
+        }
+        
+        function resetSimulation() {
+            clearInterval(simState.timer);
+            simState = {
+                running: false,
+                paused: false,
+                elapsed: 0,
+                temperature: 20,
+                smokeQuality: 100,
+                colorProgress: 0,
+                internalTemp: 20,
+                qualityScore: 100,
+                safetyScore: 100,
+                warnings: [],
+                timer: null,
+                speedMultiplier: 60
+            };
+            
+            elements.startBtn.disabled = false;
+            elements.stopBtn.disabled = true;
+            elements.stopBtn.textContent = '⏸️ Pausar';
+            
+            elements.smokingMethod.disabled = false;
+            elements.foodType.disabled = false;
+            elements.woodType.disabled = false;
+            elements.targetTime.disabled = false;
+            
+            elements.timer.textContent = '00:00:00';
+            elements.progressBar.style.width = '0%';
+            elements.progressBar.textContent = '0%';
+            elements.alertBox.innerHTML = '';
+            
+            elements.smokeEffect.style.opacity = '0';
+            elements.fireEffect.style.display = 'none';
+            elements.meatVisual.style.background = '#8B4513';
+            
+            elements.logPanel.innerHTML = `
+                <div class="log-entry">
+                    <span class="log-time">00:00:00</span>
+                    <span>Simulador reiniciado. Configure y presione "Iniciar".</span>
+                </div>
+            `;
+            
+            updateStatus();
+            addLog('🔄 Simulación reiniciada');
+        }
+        
+        function updateSimulation() {
+            if (simState.paused) return;
+            
+            simState.elapsed += 1;
+            const hours = Math.floor(simState.elapsed / 3600);
+            const minutes = Math.floor((simState.elapsed % 3600) / 60);
+            const seconds = simState.elapsed % 60;
+            
+            elements.timer.textContent = 
+                `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+            
+            // Calcular progreso
+            const targetSeconds = parseInt(elements.targetTime.value) * 3600;
+            const progress = Math.min((simState.elapsed / targetSeconds) * 100, 100);
+            elements.progressBar.style.width = progress + '%';
+            elements.progressBar.textContent = Math.round(progress) + '%';
+            
+            // Calcular temperatura
+            calculateTemperature();
+            
+            // Calcular temperatura interna (para ahumado en caliente)
+            calculateInternalTemp();
+            
+            // Evaluar calidad del humo
+            evaluateSmokeQuality();
+            
+            // Actualizar color del alimento
+            updateFoodColor();
+            
+            // Evaluar seguridad y calidad
+            evaluateSafety();
+            evaluateQuality();
+            
+            // Actualizar visualización
+            updateVisuals();
+            updateStatus();
+            
+            // Verificar alertas
+            checkAlerts();
+            
+            // Log cada hora simulada
+            if (simState.elapsed % 3600 === 0) {
+                addLog(`⏰ Hora ${hours}: Temp=${Math.round(simState.temperature)}°C, Humo=${Math.round(simState.smokeQuality)}%, Color=${Math.round(simState.colorProgress)}%`);
+            }
+            
+            // Finalizar si se alcanza el tiempo objetivo
+            if (progress >= 100) {
+                finishSimulation();
+            }
+        }
+        
+        function calculateTemperature() {
+            const method = elements.smokingMethod.value;
+            const outsideTemp = parseInt(elements.outsideTemp.value);
+            const ventilation = parseInt(elements.ventilation.value);
+            const fuel = parseInt(elements.fuelAmount.value);
+            
+            let baseTemp = outsideTemp;
+            
+            if (method === 'hot') {
+                // Ahumado en caliente
+                baseTemp += (fuel * 10);
+                baseTemp -= (ventilation * 0.2);
+            } else {
+                // Ahumado en frío
+                baseTemp += (fuel * 2);
+                baseTemp -= (ventilation * 0.1);
+            }
+            
+            // Suavizar cambios
+            simState.temperature += (baseTemp - simState.temperature) * 0.1;
+        }
+        
+        function calculateInternalTemp() {
+            const method = elements.smokingMethod.value;
+            
+            if (method === 'hot') {
+                const food = foodData[elements.foodType.value];
+                if (food.safeTemp) {
+                    // Temperatura interna sube gradualmente
+                    const targetTemp = food.safeTemp + 5;
+                    const rate = 0.002; // Velocidad de calentamiento
+                    simState.internalTemp += (targetTemp - simState.internalTemp) * rate;
+                }
+            }
+        }
+        
+        function evaluateSmokeQuality() {
+            const wood = woodData[elements.woodType.value];
+            const ventilation = parseInt(elements.ventilation.value);
+            const fuel = parseInt(elements.fuelAmount.value);
+            
+            let quality = wood.quality;
+            
+            // Ventilación muy baja = humo sucio
+            if (ventilation < 20) {
+                quality -= 30;
+            } else if (ventilation < 40) {
+                quality -= 10;
+            }
+            
+            // Combustible excesivo = humo sucio
+            if (fuel > 7) {
+                quality -= 20;
+            }
+            
+            simState.smokeQuality = Math.max(0, Math.min(100, quality));
+        }
+        
+        function updateFoodColor() {
+            const method = elements.smokingMethod.value;
+            const food = foodData[elements.foodType.value];
+            const targetTime = parseInt(elements.targetTime.value) * 3600;
+            const wood = woodData[elements.woodType.value];
+            
+            // Progreso del color basado en tiempo y calidad de humo
+            const timeProgress = (simState.elapsed / targetTime) * 100;
+            const smokeEffect = simState.smokeQuality / 100;
+            const woodEffect = wood.intensity / 100;
+            
+            simState.colorProgress = timeProgress * smokeEffect * woodEffect;
+            simState.colorProgress = Math.min(100, simState.colorProgress);
+            
+            // Actualizar color visual
+            const hue = 30 - (simState.colorProgress * 0.2); // De marrón claro a oscuro
+            const lightness = 40 - (simState.colorProgress * 0.15);
+            elements.meatVisual.style.background = `hsl(${hue}, 60%, ${lightness}%)`;
+        }
+        
+        function evaluateSafety() {
+            const method = elements.smokingMethod.value;
+            const food = foodData[elements.foodType.value];
+            let safety = 100;
+            
+            if (method === 'cold') {
+                // Ahumado en frío
+                if (simState.temperature > 30) {
+                    safety -= 50; // Zona de peligro
+                }
+                if (simState.temperature > 35) {
+                    safety -= 30; // Peligro extremo
+                }
+                if (!food.cured) {
+                    safety = 0; // FATAL: no curado
+                }
+            } else {
+                // Ahumado en caliente
+                if (food.safeTemp && simState.internalTemp < food.safeTemp) {
+                    safety = 50; // No alcanza temperatura segura
+                }
+            }
+            
+            simState.safetyScore = Math.max(0, safety);
+        }
+        
+        function evaluateQuality() {
+            const method = elements.smokingMethod.value;
+            const food = foodData[elements.foodType.value];
+            const wood = woodData[elements.woodType.value];
+            let quality = 100;
+            
+            // Temperatura fuera de rango
+            if (method === 'cold') {
+                if (simState.temperature < food.minTemp || simState.temperature > food.maxTemp) {
+                    quality -= 20;
+                }
+            } else {
+                if (simState.temperature < food.minTemp || simState.temperature > food.maxTemp) {
+                    quality -= 15;
+                }
+            }
+            
+            // Calidad del humo
+            quality -= (100 - simState.smokeQuality) * 0.3;
+            
+            // Compatibilidad madera-alimento
+            if (elements.foodType.value === 'cheese' && wood.intensity > 50) {
+                quality -= 30; // Madera muy fuerte para queso
+            }
+            
+            simState.qualityScore = Math.max(0, Math.min(100, quality));
+        }
+        
+        function updateVisuals() {
+            // Temperatura
+            elements.tempGauge.textContent = Math.round(simState.temperature) + '°C';
+            
+            // Color de la temperatura
+            let tempColor = '#28a745'; // Verde
+            if (simState.temperature > 30 && elements.smokingMethod.value === 'cold') {
+                tempColor = '#dc3545'; // Rojo
+            } else if (simState.temperature > 25 && elements.smokingMethod.value === 'cold') {
+                tempColor = '#ffc107'; // Amarillo
+            }
+            elements.tempGauge.style.color = tempColor;
+            
+            // Intensidad del humo visual
+            const smokeOpacity = (simState.smokeQuality / 100) * 0.6;
+            elements.smokeEffect.style.opacity = smokeOpacity;
+            
+            // Intensidad del fuego
+            if (elements.smokingMethod.value === 'hot') {
+                elements.fireEffect.style.display = 'block';
+            } else {
+                elements.fireEffect.style.display = 'none';
+            }
+        }
+        
+        function updateStatus() {
+            // Temperatura
+            const tempClass = simState.temperature > 30 && elements.smokingMethod.value === 'cold' ? 
+                'status-danger' : (simState.temperature > 25 && elements.smokingMethod.value === 'cold' ? 'status-warning' : 'status-safe');
+            elements.statusTemp.className = 'status-value ' + tempClass;
+            elements.statusTemp.textContent = Math.round(simState.temperature) + '°C';
+            
+            // Humo
+            const smokeClass = simState.smokeQuality < 50 ? 'status-danger' : (simState.smokeQuality < 75 ? 'status-warning' : 'status-safe');
+            const smokeText = simState.smokeQuality > 90 ? 'Excelente' : simState.smokeQuality > 75 ? 'Bueno' : simState.smokeQuality > 50 ? 'Regular' : 'Malo';
+            elements.statusSmoke.className = 'status-value ' + smokeClass;
+            elements.statusSmoke.textContent = smokeText;
+            
+            // Color
+            const colorText = simState.colorProgress > 80 ? 'Caoba Oscuro' : simState.colorProgress > 60 ? 'Caoba' : 
+                            simState.colorProgress > 40 ? 'Dorado Oscuro' : simState.colorProgress > 20 ? 'Dorado' : 'Claro';
+            elements.statusColor.className = 'status-value status-safe';
+            elements.statusColor.textContent = colorText;
+            
+            // Seguridad
+            const safetyClass = simState.safetyScore < 50 ? 'status-danger' : (simState.safetyScore < 75 ? 'status-warning' : 'status-safe');
+            const safetyText = simState.safetyScore > 90 ? 'Seguro' : simState.safetyScore > 70 ? 'Aceptable' : simState.safetyScore > 40 ? 'Riesgoso' : 'PELIGROSO';
+            elements.statusSafety.className = 'status-value ' + safetyClass;
+            elements.statusSafety.textContent = safetyText;
+            
+            // Calidad
+            const qualityClass = simState.qualityScore < 50 ? 'status-danger' : (simState.qualityScore < 75 ? 'status-warning' : 'status-safe');
+            const qualityText = Math.round(simState.qualityScore) + '/100';
+            elements.statusQuality.className = 'status-value ' + qualityClass;
+            elements.statusQuality.textContent = qualityText;
+        }
+        
+        function checkAlerts() {
+            elements.alertBox.innerHTML = '';
+            
+            const method = elements.smokingMethod.value;
+            const food = foodData[elements.foodType.value];
+            
+            // Alertas críticas
+            if (method === 'cold' && simState.temperature > 30) {
+                showAlert('danger', '🚨 PELIGRO: Temperatura > 30°C en ahumado en frío. Zona de peligro bacteriano. DETENER INMEDIATAMENTE.');
+            } else if (method === 'cold' && simState.temperature > 25) {
+                showAlert('warning', '⚠️ ADVERTENCIA: Temperatura acercándose a zona de peligro. Ajuste ventilación o detenga el proceso.');
+            }
+            
+            if (simState.smokeQuality < 50) {
+                showAlert('warning', '⚠️ Humo de baja calidad (combustión sucia). Ajuste ventilación y/o combustible.');
+            }
+            
+            if (method === 'cold' && !food.cured) {
+                showAlert('danger', '🚨 ERROR FATAL: No se debe ahumar en frío alimento sin curar previo. RIESGO DE BOTULISMO.');
+            }
+            
+            if (method === 'hot' && food.safeTemp && simState.internalTemp >= food.safeTemp) {
+                showAlert('success', '✅ Temperatura interna segura alcanzada (' + Math.round(simState.internalTemp) + '°C). El alimento está completamente cocido.');
+            }
+        }
+        
+        function showAlert(type, message) {
+            const alert = document.createElement('div');
+            alert.className = 'alert alert-' + type;
+            alert.textContent = message;
+            elements.alertBox.appendChild(alert);
+        }
+        
+        function addLog(message) {
+            const hours = Math.floor(simState.elapsed / 3600);
+            const minutes = Math.floor((simState.elapsed % 3600) / 60);
+            const seconds = simState.elapsed % 60;
+            const time = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+            
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML = `<span class="log-time">${time}</span><span>${message}</span>`;
+            elements.logPanel.insertBefore(entry, elements.logPanel.firstChild);
+            
+            // Limitar a 50 entradas
+            while (elements.logPanel.children.length > 50) {
+                elements.logPanel.removeChild(elements.logPanel.lastChild);
+            }
+        }
+        
+        function finishSimulation() {
+            clearInterval(simState.timer);
+            simState.running = false;
+            
+            elements.startBtn.disabled = false;
+            elements.stopBtn.disabled = true;
+            
+            addLog('🏁 Simulación finalizada');
+            
+            // Reporte final
+            const food = foodData[elements.foodType.value];
+            const wood = woodData[elements.woodType.value];
+            
+            let finalReport = '📊 REPORTE FINAL:\n\n';
+            finalReport += `Alimento: ${food.name}\n`;
+            finalReport += `Madera: ${wood.name}\n`;
+            finalReport += `Método: ${elements.smokingMethod.value === 'cold' ? 'Frío' : 'Caliente'}\n`;
+            finalReport += `Duración: ${elements.targetTime.value} horas\n`;
+            finalReport += `Temp. Promedio: ${Math.round(simState.temperature)}°C\n`;
+            finalReport += `Calidad del Humo: ${Math.round(simState.smokeQuality)}%\n`;
+            finalReport += `Progreso de Color: ${Math.round(simState.colorProgress)}%\n`;
+            finalReport += `SEGURIDAD: ${Math.round(simState.safetyScore)}%\n`;
+            finalReport += `CALIDAD FINAL: ${Math.round(simState.qualityScore)}%\n\n`;
+            
+            if (simState.safetyScore < 70) {
+                finalReport += '⚠️ PRODUCTO NO SEGURO PARA CONSUMO';
+            } else if (simState.qualityScore > 85) {
+                finalReport += '🏆 ¡EXCELENTE! Producto de alta calidad';
+            } else if (simState.qualityScore > 70) {
+                finalReport += '✅ BUENO. Producto aceptable con aspectos a mejorar';
+            } else {
+                finalReport += '⚠️ REGULAR. Producto con defectos significativos';
+            }
+            
+            showAlert('success', finalReport);
+        }
+        
+        function pad(num) {
+            return num.toString().padStart(2, '0');
+        }
+        
+        // Inicialización
+        updateStatus();
+    </script>
+</body>
+</html>
+</parameter>

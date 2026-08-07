@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:14px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="paramo6" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#C8D4D8"/>
+      <stop offset="1" stop-color="#8FA3A8"/>
+    </linearGradient>
+    <radialGradient id="nieb" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">PÁRAMO CON NIEBLA: REFERENCIA SEGURA vs REFERENCIA FALSA</text>
+  <text x="40" y="74" class="subtit">PC-14.1 · IMG-06 · 🔴 VITAL · la niebla transforma el terreno; sombras y manchas inducen al error</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- panel ✓ verde -->
+  <rect x="40" y="100" width="500" height="540" fill="url(#paramo6)" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="500" height="32" fill="#1E8449"/>
+  <text x="290" y="121" class="ttile" text-anchor="middle">✓ REFERENCIAS FIJAS</text>
+
+  <!-- pajonal -->
+  <g stroke="#8B6F47" stroke-width="0.5" fill="none">
+    <path d="M60 540 L62 525"/><path d="M80 545 L82 528"/><path d="M120 550 L122 530"/>
+    <path d="M160 555 L162 532"/><path d="M210 560 L212 535"/><path d="M270 562 L272 538"/>
+    <path d="M330 558 L332 535"/><path d="M390 555 L392 532"/><path d="M450 552 L452 530"/>
+    <path d="M500 548 L502 528"/>
+  </g>
+
+  <!-- niebla parcial -->
+  <ellipse cx="180" cy="350" rx="170" ry="50" fill="url(#nieb)" opacity="0.7"/>
+  <ellipse cx="400" cy="280" rx="140" ry="50" fill="url(#nieb)" opacity="0.6"/>
+  <ellipse cx="280" cy="450" rx="150" ry="40" fill="url(#nieb)" opacity="0.5"/>
+
+  <!-- ROCA grande (verde) -->
+  <g transform="translate(150,440)">
+    <path d="M-50 50 Q-60 -10 -15 -35 Q35 -50 60 -10 Q70 25 50 50 Z" fill="#5C6770" stroke="#1E8449" stroke-width="3"/>
+    <path d="M-30 25 Q-20 0 0 -15" stroke="#2C3338" stroke-width="1" fill="none" opacity="0.5"/>
+    <circle cx="0" cy="0" r="9" fill="#1E8449"/>
+    <text x="0" y="4" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+  <text x="150" y="380" class="t" text-anchor="middle" font-weight="bold" fill="#1E8449">ROCA</text>
+  <text x="150" y="394" class="ts" text-anchor="middle" fill="#1E8449">no cambia de forma</text>
+
+  <!-- CRESTA / línea de cerca (verde) -->
+  <g stroke="#5C3317" stroke-width="3">
+    <line x1="280" y1="220" x2="320" y2="218"/>
+    <line x1="320" y1="218" x2="360" y2="222"/>
+    <line x1="360" y1="222" x2="400" y2="216"/>
+    <line x1="400" y1="216" x2="440" y2="220"/>
+    <line x1="440" y1="220" x2="480" y2="215"/>
+  </g>
+  <!-- postes -->
+  <line x1="290" y1="220" x2="290" y2="240" stroke="#5C3317" stroke-width="2.5"/>
+  <line x1="350" y1="220" x2="350" y2="240" stroke="#5C3317" stroke-width="2.5"/>
+  <line x1="410" y1="218" x2="410" y2="240" stroke="#5C3317" stroke-width="2.5"/>
+  <line x1="470" y1="217" x2="470" y2="240" stroke="#5C3317" stroke-width="2.5"/>
+  <!-- marca verde cresta -->
+  <circle cx="380" cy="220" r="9" fill="#1E8449"/>
+  <text x="380" y="224" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  <text x="380" y="200" class="t" text-anchor="middle" font-weight="bold" fill="#1E8449">CRESTA / CERCA</text>
+  <text x="380" y="186" class="ts" text-anchor="middle" fill="#1E8449">línea continua, persiste</text>
+
+  <!-- persona con poncho observando -->
+  <g transform="translate(330,500)">
+    <circle r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- poncho triangular -->
+    <polygon points="-20,11 20,11 14,55 -14,55" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+    <line x1="0" y1="11" x2="0" y2="50" stroke="#5C3317" stroke-width="0.6"/>
+    <line x1="-14" y1="55" x2="-9" y2="80" stroke="#2C3338" stroke-width="2"/>
+    <line x1="14" y1="55" x2="9" y2="80" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <!-- mirada a la roca -->
+  <line x1="320" y1="498" x2="190" y2="445" stroke="#1E8449" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- panel derecho dentro del verde: lista -->
+  <rect x="55" y="140" width="200" height="160" fill="#FBF7EA" stroke="#1E8449" stroke-width="1.5" opacity="0.92"/>
+  <text x="155" y="160" class="h" text-anchor="middle" fill="#1E8449">REFERENCIA VÁLIDA SI:</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="65" y="185">✓ No cambia de forma</text>
+    <text x="65" y="202">✓ Visible desde 2 puntos</text>
+    <text x="65" y="219">✓ Reconocible al revés</text>
+    <text x="65" y="236">✓ Tiene tamaño relativo</text>
+    <text x="65" y="253">✓ Persiste si miras de nuevo</text>
+    <text x="65" y="270">✓ Roca · cresta · árbol</text>
+    <text x="65" y="287">  cerca · cumbre · sendero</text>
+  </g>
+
+  <!-- panel ✕ rojo -->
+  <rect x="560" y="100" width="500" height="540" fill="#D9D9D9" stroke="#B83227" stroke-width="2"/>
+  <rect x="560" y="100" width="500" height="32" fill="#B83227"/>
+  <text x="810" y="121" class="ttile" text-anchor="middle">✕ REFERENCIAS FALSAS (SEÑUELOS)</text>
+
+  <!-- niebla densa -->
+  <ellipse cx="700" cy="230" rx="180" ry="55" fill="#fff" opacity="0.85"/>
+  <ellipse cx="900" cy="320" rx="150" ry="50" fill="#fff" opacity="0.8"/>
+  <ellipse cx="650" cy="380" rx="160" ry="50" fill="#fff" opacity="0.7"/>
+  <ellipse cx="850" cy="450" rx="180" ry="55" fill="#fff" opacity="0.65"/>
+
+  <!-- sombra de nube (mancha móvil) -->
+  <g transform="translate(700,310)">
+    <ellipse cx="0" cy="0" rx="60" ry="22" fill="#5C6770" opacity="0.55"/>
+    <circle cx="40" cy="-20" r="12" fill="#B83227"/>
+    <text x="40" y="-16" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">✕</text>
+  </g>
+  <text x="700" y="270" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">SOMBRA DE NUBE</text>
+  <text x="700" y="284" class="ts" text-anchor="middle" fill="#B83227">se desplaza con el viento</text>
+
+  <!-- mancha de pajonal -->
+  <g transform="translate(880,420)">
+    <ellipse cx="0" cy="0" rx="40" ry="14" fill="#7E5109" opacity="0.7"/>
+    <circle cx="30" cy="-18" r="12" fill="#B83227"/>
+    <text x="30" y="-14" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">✕</text>
+  </g>
+  <text x="880" y="395" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">MANCHA DE PAJONAL</text>
+  <text x="880" y="409" class="ts" text-anchor="middle" fill="#B83227">idéntica a docenas más</text>
+
+  <!-- sombra difusa "persona/arbusto" -->
+  <ellipse cx="620" cy="450" rx="18" ry="48" fill="#5C6770" opacity="0.5"/>
+  <text x="620" y="510" class="ts" text-anchor="middle" font-style="italic" fill="#B83227">¿persona? ¿arbusto?</text>
+  <circle cx="620" cy="430" r="11" fill="#B83227"/>
+  <text x="620" y="434" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✕</text>
+
+  <!-- quebrada oculta -->
+  <path d="M560 555 Q700 545 820 575 Q940 600 1060 580 L1060 640 L560 640 Z" fill="#1A1A1A" stroke="#B83227" stroke-width="2"/>
+  <text x="810" y="610" font-size="12" fill="#fff" text-anchor="middle" font-weight="bold">QUEBRADA OCULTA POR LA NIEBLA</text>
+  <text x="810" y="625" class="ts" text-anchor="middle" fill="#D9D9D9">peligro latente bajo la línea de visión</text>
+
+  <!-- lista falsas -->
+  <rect x="575" y="140" width="200" height="140" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5" opacity="0.92"/>
+  <text x="675" y="160" class="h" text-anchor="middle" fill="#B83227">SEÑUELOS:</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="585" y="185">✕ Sombras de nube</text>
+    <text x="585" y="202">✕ Manchas de pajonal</text>
+    <text x="585" y="219">✕ Siluetas difusas</text>
+    <text x="585" y="236">✕ Ruidos sin fuente visible</text>
+    <text x="585" y="253">✕ «Algo igual al anterior»</text>
+    <text x="585" y="270">✕ Luz reflejada en niebla</text>
+  </g>
+
+  <!-- banda inferior -->
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">REFERENCIA FIJA · NO SEGUIR SOMBRAS · NIEBLA = DETENER SI NO HAY MARCA · EVITAR QUEBRADA</text>
+</svg>

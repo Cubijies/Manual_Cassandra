@@ -1,0 +1,2257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Diagnóstico de Suelo PC-1.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5016;
+            --secondary: #6b8e23;
+            --accent: #8b4513;
+            --light: #f5f5dc;
+            --dark: #1a1a1a;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --info: #2196f3;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        nav {
+            background: var(--dark);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav button {
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav button:hover {
+            background: var(--primary);
+        }
+
+        nav button.active {
+            background: var(--primary);
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .section {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            cursor: pointer;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-info {
+            background: var(--info);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+        }
+
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .kpi-card h4 {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .kpi-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .kpi-card .subtitle {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        .result-display {
+            background: #f9f9f9;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .result-display h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: var(--success);
+            color: #155724;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: var(--warning);
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-color: var(--danger);
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: var(--info);
+            color: #0c5460;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 25px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--success), var(--secondary));
+            height: 100%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .sample-list {
+            list-style: none;
+        }
+
+        .sample-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .sample-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .sample-info {
+            flex: 1;
+        }
+
+        .sample-actions button {
+            margin: 0 5px;
+            padding: 8px 15px;
+            font-size: 0.9em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        .badge-arena {
+            background: #ffd54f;
+            color: #333;
+        }
+
+        .badge-arcilla {
+            background: #8d6e63;
+            color: white;
+        }
+
+        .badge-franco {
+            background: #66bb6a;
+            color: white;
+        }
+
+        .badge-limo {
+            background: #42a5f5;
+            color: white;
+        }
+
+        .simulator {
+            background: #f0f0f0;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .slider-container {
+            margin: 20px 0;
+        }
+
+        .slider-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .slider-container input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+
+        .slider-value {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        .print-template {
+            background: white;
+            padding: 40px;
+            max-width: 800px;
+            margin: 20px auto;
+            border: 2px solid #333;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            nav, .btn, .sample-actions {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            nav {
+                flex-direction: column;
+            }
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: var(--info);
+            margin-left: 5px;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85em;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2em;
+            color: var(--primary);
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            border: 4px solid var(--primary);
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .export-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 Sistema de Diagnóstico de Suelo</h1>
+            <p>Protocolo PC-1.1 - Gestión Integral de Análisis Edafológico</p>
+        </header>
+
+        <nav id="mainNav">
+            <button onclick="showSection('dashboard')" class="active">📊 Dashboard</button>
+            <button onclick="showSection('nueva-muestra')">➕ Nueva Muestra</button>
+            <button onclick="showSection('muestras')">📋 Mis Muestras</button>
+            <button onclick="showSection('simulador')">🧪 Simulador</button>
+            <button onclick="showSection('exportar')">💾 Exportar</button>
+            <button onclick="showSection('plantillas')">📄 Plantillas</button>
+            <button onclick="showSection('ayuda')">❓ Ayuda</button>
+        </nav>
+
+        <!-- SECCIÓN: DASHBOARD -->
+        <div id="dashboard" class="section active">
+            <h2>📊 Dashboard General</h2>
+            
+            <div class="kpi-container" id="kpiContainer">
+                <div class="kpi-card">
+                    <h4>Total de Muestras</h4>
+                    <div class="value" id="kpiTotalMuestras">0</div>
+                    <div class="subtitle">Registradas</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Áreas Analizadas</h4>
+                    <div class="value" id="kpiAreasAnalizadas">0</div>
+                    <div class="subtitle">m² totales</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Salud Biológica</h4>
+                    <div class="value" id="kpiSaludBiologica">-</div>
+                    <div class="subtitle">Promedio</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>Tipo Dominante</h4>
+                    <div class="value" id="kpiTipoDominante">-</div>
+                    <div class="subtitle">Clasificación</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Distribución de Tipos de Suelo</h3>
+                    <canvas id="chartTiposSuelo"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Textura Promedio</h3>
+                    <canvas id="chartTextura"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Evolución Temporal</h3>
+                <canvas id="chartEvolucion"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Resumen de Salud del Suelo</h3>
+                <div id="resumenSalud"></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: NUEVA MUESTRA -->
+        <div id="nueva-muestra" class="section">
+            <h2>➕ Registrar Nueva Muestra</h2>
+            
+            <form id="formMuestra">
+                <!-- IDENTIFICACIÓN -->
+                <div class="card">
+                    <h3>📍 Identificación</h3>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Fecha de Muestreo *</label>
+                            <input type="date" id="fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Ubicación/Zona *</label>
+                            <input type="text" id="ubicacion" placeholder="ej: Zona A - Centro-Sur" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Operador</label>
+                            <input type="text" id="operador" placeholder="Nombre del responsable">
+                        </div>
+                        <div class="form-group">
+                            <label>Área (m²)</label>
+                            <input type="number" id="area" placeholder="300" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Condiciones Climáticas Recientes</label>
+                        <input type="text" id="climaReciente" placeholder="ej: Lluvia hace 3 días">
+                    </div>
+                </div>
+
+                <!-- FASE 1: OBSERVACIÓN PREVIA -->
+                <div class="card">
+                    <h3>👁️ Fase 1: Observación Previa</h3>
+                    
+                    <div class="form-group">
+                        <label>Vegetación Indicadora Dominante</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="vegetacion" value="xerofitas"> Pinos/Xerófitas (arenoso)</label>
+                            <label><input type="checkbox" name="vegetacion" value="trébol"> Diente león/Trébol (arcilloso)</label>
+                            <label><input type="checkbox" name="vegetacion" value="ortigas"> Ortigas/Diversidad (fértil)</label>
+                            <label><input type="checkbox" name="vegetacion" value="juncos"> Juncos/Espadañas (húmedo)</label>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Color del Suelo (Superficie)</label>
+                            <select id="colorSuperficie">
+                                <option value="">Seleccionar...</option>
+                                <option value="negro">Negro</option>
+                                <option value="marron-oscuro">Marrón Oscuro</option>
+                                <option value="marron-claro">Marrón Claro</option>
+                                <option value="gris">Gris</option>
+                                <option value="rojizo">Rojizo</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Color del Suelo (Profundidad)</label>
+                            <input type="text" id="colorProfundidad">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Drenaje Observado</label>
+                        <select id="drenajeObservado">
+                            <option value="">Seleccionar...</option>
+                            <option value="encharca">Se encharca tras lluvia</option>
+                            <option value="rapido">Drena en <1 hora</option>
+                            <option value="moderado">Drena en 1-6 horas</option>
+                            <option value="lento">Drena en >6 horas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- FASE 3: PRUEBAS TÁCTILES -->
+                <div class="card">
+                    <h3>✋ Fase 3: Pruebas Táctiles</h3>
+                    
+                    <div class="form-group">
+                        <label>Longitud de Cinta Formada (cm)
+                            <span class="tooltip">ℹ️
+                                <span class="tooltiptext">Mide cuántos cm forma la tierra húmeda antes de romperse</span>
+                            </span>
+                        </label>
+                        <input type="number" id="longitudCinta" placeholder="ej: 4" step="0.5" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Clasificación Táctil Preliminar</label>
+                        <select id="clasificacionTactil">
+                            <option value="">Seleccionar...</option>
+                            <option value="arenoso">Arenoso (no forma cinta)</option>
+                            <option value="franco-arenoso">Franco Arenoso (2-3 cm)</option>
+                            <option value="franco">Franco (3-5 cm)</option>
+                            <option value="franco-arcilloso">Franco Arcilloso (5-7 cm)</option>
+                            <option value="arcilloso">Arcilloso (>7 cm)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- FASE 4: PRUEBA DEL FRASCO -->
+                <div class="card">
+                    <h3>🧪 Fase 4: Prueba del Frasco (Mediciones)</h3>
+                    
+                    <div class="alert alert-info">
+                        💡 <strong>Importante:</strong> Mide cada capa desde el fondo del frasco en milímetros.
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="form-group">
+                            <label>Capa de Arena (mm) *</label>
+                            <input type="number" id="arenaAltura" placeholder="ej: 35" step="1" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hasta Limo (mm) *</label>
+                            <input type="number" id="limoAltura" placeholder="ej: 70" step="1" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Hasta Arcilla (mm) *</label>
+                            <input type="number" id="arcillaAltura" placeholder="ej: 90" step="1" min="0" required>
+                        </div>
+                    </div>
+
+                    <div id="resultadosCalculo" class="result-display" style="display:none;">
+                        <h4>📊 Resultados Calculados</h4>
+                        <div class="grid-3">
+                            <div>
+                                <strong>Arena:</strong> <span id="resArena">0</span>%
+                            </div>
+                            <div>
+                                <strong>Limo:</strong> <span id="resLimo">0</span>%
+                            </div>
+                            <div>
+                                <strong>Arcilla:</strong> <span id="resArcilla">0</span>%
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <strong>Clasificación Textural:</strong> <span id="resClasificacion" class="badge">-</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-info" onclick="calcularTextura()">🧮 Calcular Textura</button>
+                </div>
+
+                <!-- FASE 6: PRUEBAS COMPLEMENTARIAS -->
+                <div class="card">
+                    <h3>🔬 Fase 6: Pruebas Complementarias</h3>
+                    
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Penetración Fácil (cm)</label>
+                            <input type="number" id="penetracion" placeholder="ej: 28" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Tasa de Infiltración (cm/h)</label>
+                            <input type="number" id="infiltracion" placeholder="ej: 5" step="0.1" min="0">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Estructura del Terrón</label>
+                            <select id="estructura">
+                                <option value="">Seleccionar...</option>
+                                <option value="polvo">Polvo fino (pobre)</option>
+                                <option value="trozos">Trozos grandes (débil)</option>
+                                <option value="migajas">Migajas 2-10mm (excelente)</option>
+                                <option value="bloques">Bloques compactos</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Olor del Suelo</label>
+                            <select id="olor">
+                                <option value="">Seleccionar...</option>
+                                <option value="fresco">Fresco/terroso (sano)</option>
+                                <option value="dulce">Dulzón/moho (descomposición)</option>
+                                <option value="podrido">Podrido/sulfuroso (anaeróbico)</option>
+                                <option value="ninguno">Sin olor (muerto)</option>
+                                <option value="acido">Ácido</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Lombrices Encontradas (por 30×30×30 cm)</label>
+                        <input type="number" id="lombrices" placeholder="ej: 7" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Otros Organismos (escarabajos, arañas, etc.)</label>
+                        <input type="number" id="otrosOrganismos" placeholder="ej: 15" min="0">
+                    </div>
+                </div>
+
+                <!-- OBSERVACIONES ADICIONALES -->
+                <div class="card">
+                    <h3>📝 Observaciones y Notas</h3>
+                    <div class="form-group">
+                        <label>Observaciones Generales</label>
+                        <textarea id="observaciones" placeholder="Anota cualquier detalle relevante..."></textarea>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="submit" class="btn btn-success">💾 Guardar Muestra</button>
+                    <button type="reset" class="btn btn-secondary">🔄 Limpiar Formulario</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- SECCIÓN: MIS MUESTRAS -->
+        <div id="muestras" class="section">
+            <h2>📋 Mis Muestras Registradas</h2>
+            
+            <div style="margin: 20px 0;">
+                <input type="text" id="searchMuestras" placeholder="🔍 Buscar por ubicación, fecha, tipo..." style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px;">
+            </div>
+
+            <div id="listaMuestras" class="sample-list">
+                <div class="alert alert-info">
+                    No hay muestras registradas. ¡Comienza añadiendo una nueva muestra!
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: SIMULADOR -->
+        <div id="simulador" class="section">
+            <h2>🧪 Simulador de Escenarios</h2>
+            
+            <div class="simulator">
+                <h3>Ajusta las proporciones de textura</h3>
+                
+                <div class="slider-container">
+                    <label>Arena: <span class="slider-value" id="simArenaVal">33%</span></label>
+                    <input type="range" id="simArena" min="0" max="100" value="33" oninput="updateSimulator()">
+                </div>
+
+                <div class="slider-container">
+                    <label>Limo: <span class="slider-value" id="simLimoVal">33%</span></label>
+                    <input type="range" id="simLimo" min="0" max="100" value="33" oninput="updateSimulator()">
+                </div>
+
+                <div class="slider-container">
+                    <label>Arcilla: <span class="slider-value" id="simArcillaVal">34%</span></label>
+                    <input type="range" id="simArcilla" min="0" max="100" value="34" oninput="updateSimulator()">
+                </div>
+
+                <div class="alert alert-warning" id="simWarning" style="display:none;">
+                    ⚠️ La suma debe ser 100%. Ajustando automáticamente...
+                </div>
+
+                <div class="result-display">
+                    <h4>📊 Clasificación Resultante</h4>
+                    <div style="font-size: 1.5em; margin: 15px 0;" id="simClasificacion">-</div>
+                    <div id="simCaracteristicas"></div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Ventajas</h3>
+                        <ul id="simVentajas"></ul>
+                    </div>
+                    <div class="card">
+                        <h3>Desventajas</h3>
+                        <ul id="simDesventajas"></ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Cultivos Recomendados</h3>
+                    <div id="simCultivos"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Enmiendas Sugeridas</h3>
+                    <div id="simEnmiendas"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: EXPORTAR -->
+        <div id="exportar" class="section">
+            <h2>💾 Exportar Datos</h2>
+            
+            <div class="card">
+                <h3>Selecciona el formato de exportación</h3>
+                <div class="export-options">
+                    <button class="btn btn-success" onclick="exportarCSV()">📊 Exportar CSV</button>
+                    <button class="btn btn-info" onclick="exportarJSON()">📦 Exportar JSON</button>
+                    <button class="btn btn-warning" onclick="exportarMarkdown()">📝 Exportar Markdown (Obsidian)</button>
+                    <button class="btn btn-danger" onclick="exportarPDF()">📄 Exportar PDF</button>
+                </div>
+
+                <div class="alert alert-info">
+                    💡 <strong>Tip:</strong> 
+                    <ul style="margin-top: 10px;">
+                        <li><strong>CSV:</strong> Para análisis en hojas de cálculo</li>
+                        <li><strong>JSON:</strong> Para respaldo completo o importación</li>
+                        <li><strong>Markdown:</strong> Para integración con Obsidian</li>
+                        <li><strong>PDF:</strong> Para impresión o archivo físico</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Importar Datos</h3>
+                <div class="form-group">
+                    <label>Cargar archivo JSON</label>
+                    <input type="file" id="importFile" accept=".json" onchange="importarJSON(event)">
+                </div>
+                <div class="alert alert-warning">
+                    ⚠️ <strong>Advertencia:</strong> Importar datos sobrescribirá los datos actuales. Asegúrate de exportar primero.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Estadísticas del Sistema</h3>
+                <div id="estadisticasSistema"></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: PLANTILLAS -->
+        <div id="plantillas" class="section">
+            <h2>📄 Plantillas Imprimibles</h2>
+            
+            <div class="card">
+                <h3>Plantilla de Campo (Papel)</h3>
+                <button class="btn btn-primary" onclick="imprimirPlantilla()">🖨️ Imprimir Plantilla</button>
+                <button class="btn btn-secondary" onclick="descargarPlantillaObsidian()">📥 Descargar para Obsidian</button>
+            </div>
+
+            <div class="print-template" id="printTemplate">
+                <h2 style="text-align: center; border-bottom: 3px solid #000; padding-bottom: 10px;">
+                    ANÁLISIS DE SUELO - PROTOCOLO PC-1.1
+                </h2>
+                
+                <h3>IDENTIFICACIÓN</h3>
+                <table style="width: 100%; border: 1px solid #000;">
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Fecha:</strong> ___/___/______</td>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Ubicación/Zona:</strong> _____________________</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Operador:</strong> _____________________</td>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Área (m²):</strong> _____________________</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding: 10px; border: 1px solid #000;"><strong>Condiciones climáticas:</strong> _____________________</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 20px;">FASE 1: OBSERVACIÓN PREVIA</h3>
+                <table style="width: 100%; border: 1px solid #000;">
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;">
+                            <strong>Vegetación indicadora:</strong><br>
+                            ☐ Pinos/Xerófitas (arenoso)<br>
+                            ☐ Diente león/Trébol (arcilloso)<br>
+                            ☐ Ortigas/Diversidad (fértil)<br>
+                            ☐ Juncos/Espadañas (húmedo)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;">
+                            <strong>Color del suelo:</strong><br>
+                            Superficie: ☐ Negro ☐ Marrón oscuro ☐ Marrón claro ☐ Gris ☐ Rojizo<br>
+                            Profundidad: _____________________
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;">
+                            <strong>Drenaje observado:</strong><br>
+                            ☐ Se encharca ☐ Drena <1h ☐ Drena 1-6h ☐ Drena >6h
+                        </td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 20px;">FASE 3: PRUEBAS TÁCTILES</h3>
+                <table style="width: 100%; border: 1px solid #000;">
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;">
+                            <strong>Longitud de cinta:</strong> _____ cm<br><br>
+                            ☐ No forma cinta (arenoso)<br>
+                            ☐ 2-3 cm (franco arenoso)<br>
+                            ☐ 3-5 cm (franco)<br>
+                            ☐ 5-7 cm (franco arcilloso)<br>
+                            ☐ >7 cm (arcilloso)
+                        </td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 20px;">FASE 4: PRUEBA DEL FRASCO</h3>
+                <table style="width: 100%; border: 1px solid #000;">
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Arena (A):</strong> _____ mm</td>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>% Arena =</strong> _____ %</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Hasta Limo (A+B):</strong> _____ mm</td>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>% Limo =</strong> _____ %</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Hasta Arcilla (Total):</strong> _____ mm</td>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>% Arcilla =</strong> _____ %</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" style="padding: 10px; border: 1px solid #000;">
+                            <strong>CLASIFICACIÓN TEXTURAL:</strong> _____________________
+                        </td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 20px;">FASE 6: PRUEBAS COMPLEMENTARIAS</h3>
+                <table style="width: 100%; border: 1px solid #000;">
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Penetración:</strong> _____ cm</td>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Infiltración:</strong> _____ cm/h</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Estructura:</strong> _____________________</td>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Olor:</strong> _____________________</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Lombrices:</strong> _____ por 30cm³</td>
+                        <td style="padding: 10px; border: 1px solid #000;"><strong>Otros organismos:</strong> _____</td>
+                    </tr>
+                </table>
+
+                <h3 style="margin-top: 20px;">OBSERVACIONES</h3>
+                <div style="border: 1px solid #000; min-height: 100px; padding: 10px;">
+                    
+                </div>
+
+                <div style="margin-top: 30px; border-top: 2px solid #000; padding-top: 10px;">
+                    <strong>Fecha de elaboración:</strong> ___/___/______ 
+                    <strong style="margin-left: 50px;">Firma:</strong> _____________________
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN: AYUDA -->
+        <div id="ayuda" class="section">
+            <h2>❓ Ayuda y Guía de Uso</h2>
+            
+            <div class="card">
+                <h3>🚀 Inicio Rápido</h3>
+                <ol style="line-height: 1.8;">
+                    <li><strong>Registra una nueva muestra:</strong> Ve a "Nueva Muestra" y completa el formulario</li>
+                    <li><strong>Realiza las mediciones:</strong> Sigue el protocolo PC-1.1 en el campo</li>
+                    <li><strong>Calcula la textura:</strong> Ingresa las alturas de las capas y haz clic en "Calcular"</li>
+                    <li><strong>Guarda los datos:</strong> Haz clic en "Guardar Muestra"</li>
+                    <li><strong>Consulta el dashboard:</strong> Visualiza todas tus muestras y KPIs</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>📊 Interpretación de KPIs</h3>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Salud Biológica:</strong> Basada en lombrices encontradas
+                        <ul>
+                            <li>Excelente: >10 lombrices</li>
+                            <li>Buena: 5-10 lombrices</li>
+                            <li>Aceptable: 1-4 lombrices</li>
+                            <li>Problema: 0 lombrices</li>
+                        </ul>
+                    </li>
+                    <li><strong>Tipo Dominante:</strong> Clasificación más frecuente en tus muestras</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🧪 Uso del Simulador</h3>
+                <p>El simulador te permite explorar diferentes composiciones de suelo:</p>
+                <ul style="line-height: 1.8;">
+                    <li>Ajusta los sliders de Arena, Limo y Arcilla</li>
+                    <li>El sistema automáticamente normaliza a 100%</li>
+                    <li>Observa cómo cambian las características, ventajas y cultivos recomendados</li>
+                    <li>Útil para planificar enmiendas y mejoras</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>💾 Gestión de Datos</h3>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Almacenamiento:</strong> Los datos se guardan localmente en tu navegador</li>
+                    <li><strong>Exportación:</strong> Realiza copias de seguridad regularmente</li>
+                    <li><strong>Importación:</strong> Puedes restaurar datos desde un archivo JSON</li>
+                    <li><strong>Privacidad:</strong> Ningún dato sale de tu computadora</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🔗 Integración con Obsidian</h3>
+                <p>Para usar las plantillas en Obsidian:</p>
+                <ol style="line-height: 1.8;">
+                    <li>Ve a "Plantillas"</li>
+                    <li>Haz clic en "Descargar para Obsidian"</li>
+                    <li>Guarda el archivo .md en tu vault de Obsidian</li>
+                    <li>Usa la plantilla para registros de campo</li>
+                    <li>Exporta a Markdown para sincronizar datos</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h3>🐛 Solución de Problemas</h3>
+                <ul style="line-height: 1.8;">
+                    <li><strong>Los datos no se guardan:</strong> Verifica que tu navegador permita localStorage</li>
+                    <li><strong>No puedo exportar PDF:</strong> Usa la función de impresión del navegador</li>
+                    <li><strong>Los cálculos no funcionan:</strong> Verifica que hayas ingresado números válidos</li>
+                    <li><strong>Perdí mis datos:</strong> Restaura desde la última exportación JSON</li>
+                </ul>
+            </div>
+
+            <div class="alert alert-success">
+                <h4>📚 Recursos Adicionales</h4>
+                <p>Para más información sobre el protocolo PC-1.1, consulta:</p>
+                <ul style="margin-top: 10px;">
+                    <li>Manual completo del Protocolo PC-1.1</li>
+                    <li>Referencias bibliográficas citadas en el protocolo</li>
+                    <li>Comunidad de agricultura regenerativa</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>🌱 Sistema de Diagnóstico de Suelo - Protocolo PC-1.1</p>
+            <p>Desarrollado bajo principios de <strong>libertad y autosuficiencia</strong></p>
+            <p>Código abierto - Sin dependencias externas - 100% Offline</p>
+            <p style="margin-top: 10px; font-size: 0.9em; opacity: 0.8;">
+                v1.0.0 | Licencia: Dominio Público
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // ==========================================
+        // GESTIÓN DE DATOS Y ALMACENAMIENTO
+        // ==========================================
+
+        class SoilDatabase {
+            constructor() {
+                this.storageKey = 'soilSamplesDB';
+                this.samples = this.loadSamples();
+            }
+
+            loadSamples() {
+                const data = localStorage.getItem(this.storageKey);
+                return data ? JSON.parse(data) : [];
+            }
+
+            saveSamples() {
+                localStorage.setItem(this.storageKey, JSON.stringify(this.samples));
+            }
+
+            addSample(sample) {
+                sample.id = Date.now();
+                sample.timestamp = new Date().toISOString();
+                this.samples.push(sample);
+                this.saveSamples();
+                return sample.id;
+            }
+
+            getSample(id) {
+                return this.samples.find(s => s.id === id);
+            }
+
+            updateSample(id, data) {
+                const index = this.samples.findIndex(s => s.id === id);
+                if (index !== -1) {
+                    this.samples[index] = { ...this.samples[index], ...data };
+                    this.saveSamples();
+                    return true;
+                }
+                return false;
+            }
+
+            deleteSample(id) {
+                this.samples = this.samples.filter(s => s.id !== id);
+                this.saveSamples();
+            }
+
+            getAllSamples() {
+                return this.samples;
+            }
+
+            searchSamples(query) {
+                query = query.toLowerCase();
+                return this.samples.filter(s => 
+                    s.ubicacion.toLowerCase().includes(query) ||
+                    s.fecha.includes(query) ||
+                    (s.clasificacionFinal && s.clasificacionFinal.toLowerCase().includes(query))
+                );
+            }
+
+            getStatistics() {
+                const total = this.samples.length;
+                const areaTotal = this.samples.reduce((sum, s) => sum + (parseFloat(s.area) || 0), 0);
+                
+                // Clasificaciones
+                const tipos = {};
+                this.samples.forEach(s => {
+                    if (s.clasificacionFinal) {
+                        tipos[s.clasificacionFinal] = (tipos[s.clasificacionFinal] || 0) + 1;
+                    }
+                });
+
+                // Salud biológica promedio
+                const lombricesTotales = this.samples.reduce((sum, s) => sum + (parseInt(s.lombrices) || 0), 0);
+                const saludPromedio = total > 0 ? (lombricesTotales / total).toFixed(1) : 0;
+
+                // Tipo dominante
+                let tipoDominante = '-';
+                let maxCount = 0;
+                for (const [tipo, count] of Object.entries(tipos)) {
+                    if (count > maxCount) {
+                        maxCount = count;
+                        tipoDominante = tipo;
+                    }
+                }
+
+                return {
+                    total,
+                    areaTotal,
+                    tipos,
+                    saludPromedio,
+                    tipoDominante
+                };
+            }
+        }
+
+        const db = new SoilDatabase();
+
+        // ==========================================
+        // NAVEGACIÓN Y UI
+        // ==========================================
+
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Actualizar navegación
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Actualizar contenido específico
+            if (sectionId === 'dashboard') {
+                updateDashboard();
+            } else if (sectionId === 'muestras') {
+                renderSamplesList();
+            }
+        }
+
+        // ==========================================
+        // CÁLCULOS DE TEXTURA
+        // ==========================================
+
+        function calcularTextura() {
+            const arenaAltura = parseFloat(document.getElementById('arenaAltura').value);
+            const limoAltura = parseFloat(document.getElementById('limoAltura').value);
+            const arcillaAltura = parseFloat(document.getElementById('arcillaAltura').value);
+
+            if (!arenaAltura || !limoAltura || !arcillaAltura) {
+                alert('⚠️ Por favor ingresa todas las mediciones');
+                return;
+            }
+
+            // Calcular capas individuales
+            const capArena = arenaAltura;
+            const capLimo = limoAltura - arenaAltura;
+            const capArcilla = arcillaAltura - limoAltura;
+            const total = arcillaAltura;
+
+            // Calcular porcentajes
+            const pArena = ((capArena / total) * 100).toFixed(1);
+            const pLimo = ((capLimo / total) * 100).toFixed(1);
+            const pArcilla = ((capArcilla / total) * 100).toFixed(1);
+
+            // Clasificar
+            const clasificacion = clasificarTextura(parseFloat(pArena), parseFloat(pLimo), parseFloat(pArcilla));
+
+            // Mostrar resultados
+            document.getElementById('resArena').textContent = pArena;
+            document.getElementById('resLimo').textContent = pLimo;
+            document.getElementById('resArcilla').textContent = pArcilla;
+            document.getElementById('resClasificacion').textContent = clasificacion;
+            document.getElementById('resClasificacion').className = 'badge ' + getBadgeClass(clasificacion);
+            document.getElementById('resultadosCalculo').style.display = 'block';
+
+            // Guardar en campos ocultos para el formulario
+            document.getElementById('formMuestra').dataset.pArena = pArena;
+            document.getElementById('formMuestra').dataset.pLimo = pLimo;
+            document.getElementById('formMuestra').dataset.pArcilla = pArcilla;
+            document.getElementById('formMuestra').dataset.clasificacion = clasificacion;
+        }
+
+        function clasificarTextura(arena, limo, arcilla) {
+            if (arena > 85 && arcilla < 10) return 'Arena';
+            if (arena >= 70 && arena <= 85 && arcilla < 15) return 'Arena Franca';
+            if (arena >= 50 && arena <= 70 && arcilla < 20) return 'Franco Arenoso';
+            if (arena >= 20 && arena <= 50 && arcilla >= 20 && arcilla <= 35 && limo >= 30) return 'Franco';
+            if (limo > 50 && arcilla < 30) return 'Franco Limoso';
+            if (arena >= 20 && arena <= 45 && arcilla >= 27 && arcilla <= 40) return 'Franco Arcilloso';
+            if (arcilla > 40) return 'Arcilloso';
+            
+            // Clasificación por defecto si no encaja claramente
+            if (arcilla > 30) return 'Arcilloso';
+            if (arena > 50) return 'Franco Arenoso';
+            return 'Franco';
+        }
+
+        function getBadgeClass(clasificacion) {
+            if (clasificacion.includes('Arena')) return 'badge-arena';
+            if (clasificacion.includes('Arcilla')) return 'badge-arcilla';
+            if (clasificacion.includes('Limo')) return 'badge-limo';
+            return 'badge-franco';
+        }
+
+        // ==========================================
+        // GESTIÓN DE FORMULARIOS
+        // ==========================================
+
+        document.getElementById('formMuestra').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Recopilar datos
+            const formData = {
+                fecha: document.getElementById('fecha').value,
+                ubicacion: document.getElementById('ubicacion').value,
+                operador: document.getElementById('operador').value,
+                area: document.getElementById('area').value,
+                climaReciente: document.getElementById('climaReciente').value,
+                
+                // Fase 1
+                vegetacion: Array.from(document.querySelectorAll('input[name="vegetacion"]:checked')).map(cb => cb.value),
+                colorSuperficie: document.getElementById('colorSuperficie').value,
+                colorProfundidad: document.getElementById('colorProfundidad').value,
+                drenajeObservado: document.getElementById('drenajeObservado').value,
+                
+                // Fase 3
+                longitudCinta: document.getElementById('longitudCinta').value,
+                clasificacionTactil: document.getElementById('clasificacionTactil').value,
+                
+                // Fase 4
+                arenaAltura: document.getElementById('arenaAltura').value,
+                limoAltura: document.getElementById('limoAltura').value,
+                arcillaAltura: document.getElementById('arcillaAltura').value,
+                porcentajeArena: this.dataset.pArena,
+                porcentajeLimo: this.dataset.pLimo,
+                porcentajeArcilla: this.dataset.pArcilla,
+                clasificacionFinal: this.dataset.clasificacion,
+                
+                // Fase 6
+                penetracion: document.getElementById('penetracion').value,
+                infiltracion: document.getElementById('infiltracion').value,
+                estructura: document.getElementById('estructura').value,
+                olor: document.getElementById('olor').value,
+                lombrices: document.getElementById('lombrices').value,
+                otrosOrganismos: document.getElementById('otrosOrganismos').value,
+                
+                // Observaciones
+                observaciones: document.getElementById('observaciones').value
+            };
+
+            // Validar que se hayan calculado los porcentajes
+            if (!formData.clasificacionFinal) {
+                alert('⚠️ Por favor calcula la textura antes de guardar');
+                return;
+            }
+
+            // Guardar en la base de datos
+            const id = db.addSample(formData);
+
+            // Mostrar mensaje de éxito
+            alert('✅ ¡Muestra guardada exitosamente! ID: ' + id);
+
+            // Limpiar formulario
+            this.reset();
+            document.getElementById('resultadosCalculo').style.display = 'none';
+
+            // Ir a la vista de muestras
+            showSection('muestras');
+            renderSamplesList();
+        });
+
+        // ==========================================
+        // RENDERIZADO DE LISTA DE MUESTRAS
+        // ==========================================
+
+        function renderSamplesList() {
+            const container = document.getElementById('listaMuestras');
+            const samples = db.getAllSamples();
+
+            if (samples.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">No hay muestras registradas. ¡Comienza añadiendo una nueva muestra!</div>';
+                return;
+            }
+
+            container.innerHTML = samples.map(sample => `
+                <div class="sample-item">
+                    <div class="sample-info">
+                        <h4>${sample.ubicacion} <span class="badge ${getBadgeClass(sample.clasificacionFinal)}">${sample.clasificacionFinal}</span></h4>
+                        <p><strong>Fecha:</strong> ${formatDate(sample.fecha)} | 
+                           <strong>Arena:</strong> ${sample.porcentajeArena}% | 
+                           <strong>Limo:</strong> ${sample.porcentajeLimo}% | 
+                           <strong>Arcilla:</strong> ${sample.porcentajeArcilla}%</p>
+                        <p><strong>Lombrices:</strong> ${sample.lombrices || 'N/A'} | 
+                           <strong>Infiltración:</strong> ${sample.infiltracion || 'N/A'} cm/h</p>
+                    </div>
+                    <div class="sample-actions">
+                        <button class="btn btn-info" onclick="verDetalleMuestra(${sample.id})">👁️ Ver</button>
+                        <button class="btn btn-warning" onclick="editarMuestra(${sample.id})">✏️ Editar</button>
+                        <button class="btn btn-danger" onclick="eliminarMuestra(${sample.id})">🗑️ Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function verDetalleMuestra(id) {
+            const sample = db.getSample(id);
+            if (!sample) return;
+
+            const modal = `
+                <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; display: flex; align-items: center; justify-content: center;" onclick="this.remove()">
+                    <div style="background: white; padding: 30px; border-radius: 15px; max-width: 800px; max-height: 90vh; overflow-y: auto;" onclick="event.stopPropagation()">
+                        <h2>📋 Detalle de Muestra: ${sample.ubicacion}</h2>
+                        
+                        <div class="grid-2" style="margin: 20px 0;">
+                            <div><strong>Fecha:</strong> ${formatDate(sample.fecha)}</div>
+                            <div><strong>Operador:</strong> ${sample.operador || 'N/A'}</div>
+                            <div><strong>Área:</strong> ${sample.area || 'N/A'} m²</div>
+                            <div><strong>Clima reciente:</strong> ${sample.climaReciente || 'N/A'}</div>
+                        </div>
+
+                        <h3>🧪 Textura</h3>
+                        <div class="result-display">
+                            <div class="grid-3">
+                                <div><strong>Arena:</strong> ${sample.porcentajeArena}%</div>
+                                <div><strong>Limo:</strong> ${sample.porcentajeLimo}%</div>
+                                <div><strong>Arcilla:</strong> ${sample.porcentajeArcilla}%</div>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <strong>Clasificación:</strong> <span class="badge ${getBadgeClass(sample.clasificacionFinal)}">${sample.clasificacionFinal}</span>
+                            </div>
+                        </div>
+
+                        <h3>🔬 Pruebas Complementarias</h3>
+                        <div class="grid-2">
+                            <div><strong>Penetración:</strong> ${sample.penetracion || 'N/A'} cm</div>
+                            <div><strong>Infiltración:</strong> ${sample.infiltracion || 'N/A'} cm/h</div>
+                            <div><strong>Estructura:</strong> ${sample.estructura || 'N/A'}</div>
+                            <div><strong>Olor:</strong> ${sample.olor || 'N/A'}</div>
+                            <div><strong>Lombrices:</strong> ${sample.lombrices || 'N/A'}</div>
+                            <div><strong>Otros organismos:</strong> ${sample.otrosOrganismos || 'N/A'}</div>
+                        </div>
+
+                        ${sample.observaciones ? `
+                            <h3>📝 Observaciones</h3>
+                            <p>${sample.observaciones}</p>
+                        ` : ''}
+
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button class="btn btn-secondary" onclick="this.closest('div[style*=fixed]').remove()">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modal);
+        }
+
+        function eliminarMuestra(id) {
+            if (!confirm('¿Estás seguro de que quieres eliminar esta muestra?')) return;
+            
+            db.deleteSample(id);
+            renderSamplesList();
+            updateDashboard();
+            alert('✅ Muestra eliminada exitosamente');
+        }
+
+        // Búsqueda de muestras
+        document.getElementById('searchMuestras').addEventListener('input', function(e) {
+            const query = e.target.value;
+            const samples = query ? db.searchSamples(query) : db.getAllSamples();
+            
+            const container = document.getElementById('listaMuestras');
+            if (samples.length === 0) {
+                container.innerHTML = '<div class="alert alert-warning">No se encontraron muestras que coincidan con tu búsqueda.</div>';
+                return;
+            }
+
+            container.innerHTML = samples.map(sample => `
+                <div class="sample-item">
+                    <div class="sample-info">
+                        <h4>${sample.ubicacion} <span class="badge ${getBadgeClass(sample.clasificacionFinal)}">${sample.clasificacionFinal}</span></h4>
+                        <p><strong>Fecha:</strong> ${formatDate(sample.fecha)} | 
+                           <strong>Arena:</strong> ${sample.porcentajeArena}% | 
+                           <strong>Limo:</strong> ${sample.porcentajeLimo}% | 
+                           <strong>Arcilla:</strong> ${sample.porcentajeArcilla}%</p>
+                    </div>
+                    <div class="sample-actions">
+                        <button class="btn btn-info" onclick="verDetalleMuestra(${sample.id})">👁️ Ver</button>
+                        <button class="btn btn-danger" onclick="eliminarMuestra(${sample.id})">🗑️ Eliminar</button>
+                    </div>
+                </div>
+            `).join('');
+        });
+
+        // ==========================================
+        // DASHBOARD Y KPIS
+        // ==========================================
+
+        function updateDashboard() {
+            const stats = db.getStatistics();
+
+            // Actualizar KPIs
+            document.getElementById('kpiTotalMuestras').textContent = stats.total;
+            document.getElementById('kpiAreasAnalizadas').textContent = stats.areaTotal.toFixed(0);
+            document.getElementById('kpiSaludBiologica').textContent = stats.saludPromedio || '-';
+            document.getElementById('kpiTipoDominante').textContent = stats.tipoDominante;
+
+            // Actualizar gráficos
+            updateCharts(stats);
+
+            // Resumen de salud
+            updateHealthSummary(stats);
+        }
+
+        function updateCharts(stats) {
+            // Gráfico de tipos de suelo
+            const ctxTipos = document.getElementById('chartTiposSuelo');
+            if (ctxTipos) {
+                createPieChart(ctxTipos, stats.tipos);
+            }
+
+            // Gráfico de textura promedio
+            const samples = db.getAllSamples();
+            if (samples.length > 0) {
+                const avgArena = samples.reduce((sum, s) => sum + parseFloat(s.porcentajeArena || 0), 0) / samples.length;
+                const avgLimo = samples.reduce((sum, s) => sum + parseFloat(s.porcentajeLimo || 0), 0) / samples.length;
+                const avgArcilla = samples.reduce((sum, s) => sum + parseFloat(s.porcentajeArcilla || 0), 0) / samples.length;
+
+                const ctxTextura = document.getElementById('chartTextura');
+                if (ctxTextura) {
+                    createBarChart(ctxTextura, {
+                        'Arena': avgArena,
+                        'Limo': avgLimo,
+                        'Arcilla': avgArcilla
+                    });
+                }
+            }
+
+            // Gráfico de evolución
+            const ctxEvolucion = document.getElementById('chartEvolucion');
+            if (ctxEvolucion && samples.length > 0) {
+                createLineChart(ctxEvolucion, samples);
+            }
+        }
+
+        function createPieChart(canvas, data) {
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width = canvas.offsetWidth;
+            const height = canvas.height = 300;
+            ctx.clearRect(0, 0, width, height);
+
+            const total = Object.values(data).reduce((sum, val) => sum + val, 0);
+            if (total === 0) {
+                ctx.fillStyle = '#999';
+                ctx.font = '16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Sin datos', width / 2, height / 2);
+                return;
+            }
+
+            const colors = ['#2d5016', '#6b8e23', '#8b4513', '#ffd54f', '#42a5f5'];
+            let currentAngle = -Math.PI / 2;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const radius = Math.min(width, height) / 2 - 40;
+
+            let colorIndex = 0;
+            for (const [label, value] of Object.entries(data)) {
+                const sliceAngle = (value / total) * 2 * Math.PI;
+                
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+                ctx.lineTo(centerX, centerY);
+                ctx.fillStyle = colors[colorIndex % colors.length];
+                ctx.fill();
+
+                // Etiqueta
+                const midAngle = currentAngle + sliceAngle / 2;
+                const textX = centerX + (radius * 0.7) * Math.cos(midAngle);
+                const textY = centerY + (radius * 0.7) * Math.sin(midAngle);
+                
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${((value/total)*100).toFixed(0)}%`, textX, textY);
+
+                currentAngle += sliceAngle;
+                colorIndex++;
+            }
+
+            // Leyenda
+            let legendY = 20;
+            colorIndex = 0;
+            for (const [label, value] of Object.entries(data)) {
+                ctx.fillStyle = colors[colorIndex % colors.length];
+                ctx.fillRect(10, legendY, 20, 20);
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(`${label}: ${value}`, 35, legendY + 15);
+                
+                legendY += 25;
+                colorIndex++;
+            }
+        }
+
+        function createBarChart(canvas, data) {
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width = canvas.offsetWidth;
+            const height = canvas.height = 300;
+            ctx.clearRect(0, 0, width, height);
+
+            const maxValue = Math.max(...Object.values(data));
+            const barWidth = width / (Object.keys(data).length * 2);
+            const colors = ['#ffd54f', '#42a5f5', '#8d6e63'];
+
+            let x = barWidth;
+            let colorIndex = 0;
+
+            for (const [label, value] of Object.entries(data)) {
+                const barHeight = (value / maxValue) * (height - 60);
+                
+                ctx.fillStyle = colors[colorIndex % colors.length];
+                ctx.fillRect(x, height - barHeight - 30, barWidth, barHeight);
+
+                // Valor
+                ctx.fillStyle = '#333';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(`${value.toFixed(1)}%`, x + barWidth / 2, height - barHeight - 35);
+
+                // Etiqueta
+                ctx.fillText(label, x + barWidth / 2, height - 10);
+
+                x += barWidth * 2;
+                colorIndex++;
+            }
+        }
+
+        function createLineChart(canvas, samples) {
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width = canvas.offsetWidth;
+            const height = canvas.height = 300;
+            ctx.clearRect(0, 0, width, height);
+
+            if (samples.length === 0) {
+                ctx.fillStyle = '#999';
+                ctx.font = '16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Sin datos', width / 2, height / 2);
+                return;
+            }
+
+            // Ordenar por fecha
+            const sorted = [...samples].sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+
+            const maxLombrices = Math.max(...sorted.map(s => parseInt(s.lombrices) || 0), 10);
+            const stepX = (width - 60) / (sorted.length - 1 || 1);
+            const stepY = (height - 60) / maxLombrices;
+
+            // Línea de lombrices
+            ctx.beginPath();
+            ctx.strokeStyle = '#4caf50';
+            ctx.lineWidth = 3;
+
+            sorted.forEach((sample, index) => {
+                const x = 30 + index * stepX;
+                const y = height - 30 - (parseInt(sample.lombrices) || 0) * stepY;
+                
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+
+                // Punto
+                ctx.fillStyle = '#4caf50';
+                ctx.beginPath();
+                ctx.arc(x, y, 5, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+
+            ctx.stroke();
+
+            // Ejes
+            ctx.strokeStyle = '#ccc';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(30, height - 30);
+            ctx.lineTo(width - 30, height - 30);
+            ctx.moveTo(30, 30);
+            ctx.lineTo(30, height - 30);
+            ctx.stroke();
+
+            // Etiquetas
+            ctx.fillStyle = '#666';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            sorted.forEach((sample, index) => {
+                const x = 30 + index * stepX;
+                ctx.fillText(formatDate(sample.fecha), x, height - 10);
+            });
+
+            // Leyenda
+            ctx.fillStyle = '#4caf50';
+            ctx.fillRect(width - 150, 10, 20, 20);
+            ctx.fillStyle = '#333';
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'left';
+            ctx.fillText('Lombrices', width - 125, 25);
+        }
+
+        function updateHealthSummary(stats) {
+            const container = document.getElementById('resumenSalud');
+            const saludNum = parseFloat(stats.saludPromedio);
+
+            let nivel, color, mensaje, icono;
+            if (saludNum > 10) {
+                nivel = 'Excelente';
+                color = 'success';
+                mensaje = 'Tus suelos tienen una biodiversidad excepcional. ¡Sigue así!';
+                icono = '🌟';
+            } else if (saludNum >= 5) {
+                nivel = 'Buena';
+                color = 'success';
+                mensaje = 'Tus suelos están en buen estado. Mantén las prácticas actuales.';
+                icono = '✅';
+            } else if (saludNum >= 1) {
+                nivel = 'Aceptable';
+                color = 'warning';
+                mensaje = 'Hay margen de mejora. Considera añadir más materia orgánica.';
+                icono = '⚠️';
+            } else {
+                nivel = 'Necesita Atención';
+                color = 'danger';
+                mensaje = 'Tus suelos necesitan rehabilitación urgente. Revisa las recomendaciones.';
+                icono = '🚨';
+            }
+
+            container.innerHTML = `
+                <div class="alert alert-${color}">
+                    <h4>${icono} Nivel de Salud: ${nivel}</h4>
+                    <p>${mensaje}</p>
+                    <div style="margin-top: 15px;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${Math.min(saludNum * 8, 100)}%">
+                                ${saludNum} lombrices/muestra
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="card">
+                        <h4>📊 Distribución de Tipos</h4>
+                        <ul>
+                            ${Object.entries(stats.tipos).map(([tipo, count]) => 
+                                `<li><strong>${tipo}:</strong> ${count} muestras (${((count/stats.total)*100).toFixed(0)}%)</li>`
+                            ).join('')}
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h4>🎯 Recomendaciones Generales</h4>
+                        <ul>
+                            <li>Continúa monitoreando regularmente</li>
+                            <li>Exporta datos para análisis histórico</li>
+                            <li>Compara zonas para gestión diferenciada</li>
+                            <li>Documenta mejoras en el tiempo</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // SIMULADOR
+        // ==========================================
+
+        function updateSimulator() {
+            let arena = parseInt(document.getElementById('simArena').value);
+            let limo = parseInt(document.getElementById('simLimo').value);
+            let arcilla = parseInt(document.getElementById('simArcilla').value);
+
+            // Normalizar a 100%
+            const total = arena + limo + arcilla;
+            if (total !== 100) {
+                const factor = 100 / total;
+                arena = Math.round(arena * factor);
+                limo = Math.round(limo * factor);
+                arcilla = 100 - arena - limo; // Ajuste final para llegar exacto a 100
+                
+                document.getElementById('simArena').value = arena;
+                document.getElementById('simLimo').value = limo;
+                document.getElementById('simArcilla').value = arcilla;
+            }
+
+            // Actualizar valores mostrados
+            document.getElementById('simArenaVal').textContent = arena + '%';
+            document.getElementById('simLimoVal').textContent = limo + '%';
+            document.getElementById('simArcillaVal').textContent = arcilla + '%';
+
+            // Clasificar
+            const clasificacion = clasificarTextura(arena, limo, arcilla);
+            document.getElementById('simClasificacion').innerHTML = `<span class="badge ${getBadgeClass(clasificacion)}">${clasificacion}</span>`;
+
+            // Características según tipo
+            const caracteristicas = getSoilCharacteristics(clasificacion);
+            
+            document.getElementById('simVentajas').innerHTML = caracteristicas.ventajas.map(v => `<li>${v}</li>`).join('');
+            document.getElementById('simDesventajas').innerHTML = caracteristicas.desventajas.map(d => `<li>${d}</li>`).join('');
+            document.getElementById('simCultivos').innerHTML = `<p><strong>Ideales:</strong> ${caracteristicas.cultivos.join(', ')}</p>`;
+            document.getElementById('simEnmiendas').innerHTML = `<ul>${caracteristicas.enmiendas.map(e => `<li>${e}</li>`).join('')}</ul>`;
+        }
+
+        function getSoilCharacteristics(tipo) {
+            const data = {
+                'Arena': {
+                    ventajas: ['Excelente drenaje', 'Fácil de trabajar', 'Se calienta rápido', 'Buena aireación'],
+                    desventajas: ['Retención de agua pobre', 'Retención de nutrientes baja', 'Baja fertilidad natural'],
+                    cultivos: ['Zanahorias', 'Rábanos', 'Patatas', 'Ajo', 'Hierbas mediterráneas'],
+                    enmiendas: ['Compost maduro (30-50 kg/10m²)', 'Biocarbón (5-10 L/m²)', 'Mulch pesado (20 cm)']
+                },
+                'Franco': {
+                    ventajas: ['Equilibrio ideal', 'Buena retención', 'Fácil de trabajar', 'Alta fertilidad'],
+                    desventajas: ['Requiere mantenimiento', 'Vulnerable a compactación si mal manejado'],
+                    cultivos: ['Casi todos los cultivos prosperan', 'Tomates', 'Lechugas', 'Coles'],
+                    enmiendas: ['Compost equilibrado (20-30 kg/10m²)', 'Mulch estacional (10 cm)', 'Rotación de cultivos']
+                },
+                'Arcilloso': {
+                    ventajas: ['Excelente retención de agua', 'Alta fertilidad potencial', 'Rica en minerales'],
+                    desventajas: ['Drenaje pobre', 'Muy pesado', 'Se compacta fácilmente', 'Difícil de trabajar'],
+                    cultivos: ['Coles (brócoli, kale)', 'Alcachofas', 'Habas', 'Acelgas'],
+                    enmiendas: ['Materia orgánica gruesa (40-60 kg/10m²)', 'Yeso agrícola (10-20 kg/10m²)', 'Camas elevadas']
+                },
+                'Franco Arenoso': {
+                    ventajas: ['Buen drenaje', 'Relativamente fácil de trabajar', 'Se calienta moderadamente'],
+                    desventajas: ['Retención moderada-baja', 'Necesita enmiendas regulares'],
+                    cultivos: ['Raíces', 'Tubérculos', 'Melones', 'Calabazas'],
+                    enmiendas: ['Compost regular', 'Mulch estándar (10 cm)', 'Biocarbón ocasional']
+                },
+                'Franco Arcilloso': {
+                    ventajas: ['Buena retención', 'Fertilidad alta', 'Resistente a sequía'],
+                    desventajas: ['Puede compactarse', 'Requiere cuidado al trabajar'],
+                    cultivos: ['Coles', 'Tomates', 'Maíz', 'Cultivos de hoja'],
+                    enmiendas: ['Compost + paja', 'Mulch + camas elevadas ligeras', 'Evitar trabajo húmedo']
+                },
+                'Franco Limoso': {
+                    ventajas: ['Buena fertilidad', 'Textura agradable'],
+                    desventajas: ['Vulnerable a compactación por lluvia', 'Erosión fácil'],
+                    cultivos: ['Lechugas', 'Espinacas', 'Acelgas', 'Cultivos rápidos'],
+                    enmiendas: ['Mulch permanente (15-20 cm)', 'Cultivos de cobertura', 'Labranza cero']
+                },
+                'Arena Franca': {
+                    ventajas: ['Drenaje rápido', 'Fácil laboreo', 'Bajo riesgo de compactación'],
+                    desventajas: ['Retención limitada', 'Fertilidad baja-media'],
+                    cultivos: ['Raíces largas', 'Cultivos mediterráneos', 'Legumbres secas'],
+                    enmiendas: ['Compost abundante', 'Incorporar arcilla si disponible', 'Mulch denso']
+                }
+            };
+
+            return data[tipo] || {
+                ventajas: ['Características específicas por determinar'],
+                desventajas: ['Requiere análisis más detallado'],
+                cultivos: ['Consultar protocolo completo'],
+                enmiendas: ['Basarse en pruebas de campo']
+            };
+        }
+
+        // ==========================================
+        // EXPORTACIÓN
+        // ==========================================
+
+        function exportarCSV() {
+            const samples = db.getAllSamples();
+            if (samples.length === 0) {
+                alert('⚠️ No hay datos para exportar');
+                return;
+            }
+
+            const headers = [
+                'ID', 'Fecha', 'Ubicación', 'Operador', 'Área (m²)',
+                'Arena (%)', 'Limo (%)', 'Arcilla (%)', 'Clasificación',
+                'Penetración (cm)', 'Infiltración (cm/h)', 'Lombrices',
+                'Estructura', 'Olor', 'Observaciones'
+            ];
+
+            const rows = samples.map(s => [
+                s.id,
+                s.fecha,
+                s.ubicacion,
+                s.operador || '',
+                s.area || '',
+                s.porcentajeArena || '',
+                s.porcentajeLimo || '',
+                s.porcentajeArcilla || '',
+                s.clasificacionFinal || '',
+                s.penetracion || '',
+                s.infiltracion || '',
+                s.lombrices || '',
+                s.estructura || '',
+                s.olor || '',
+                (s.observaciones || '').replace(/\n/g, ' ')
+            ]);
+
+            const csv = [
+                headers.join(','),
+                ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+            ].join('\n');
+
+            downloadFile(csv, 'analisis-suelo-' + new Date().toISOString().split('T')[0] + '.csv', 'text/csv');
+            alert('✅ CSV exportado exitosamente');
+        }
+
+        function exportarJSON() {
+            const samples = db.getAllSamples();
+            if (samples.length === 0) {
+                alert('⚠️ No hay datos para exportar');
+                return;
+            }
+
+            const json = JSON.stringify({
+                version: '1.0.0',
+                exportDate: new Date().toISOString(),
+                totalSamples: samples.length,
+                samples: samples
+            }, null, 2);
+
+            downloadFile(json, 'analisis-suelo-backup-' + new Date().toISOString().split('T')[0] + '.json', 'application/json');
+            alert('✅ JSON exportado exitosamente');
+        }
+
+        function exportarMarkdown() {
+            const samples = db.getAllSamples();
+            if (samples.length === 0) {
+                alert('⚠️ No hay datos para exportar');
+                return;
+            }
+
+            let md = `# 🌱 Análisis de Suelo - Protocolo PC-1.1\n\n`;
+            md += `**Fecha de exportación:** ${new Date().toLocaleDateString()}\n`;
+            md += `**Total de muestras:** ${samples.length}\n\n`;
+            md += `---\n\n`;
+
+            samples.forEach((s, index) => {
+                md += `## ${index + 1}. ${s.ubicacion}\n\n`;
+                md += `**Fecha:** ${formatDate(s.fecha)}\n`;
+                md += `**Clasificación:** ${s.clasificacionFinal}\n\n`;
+                
+                md += `### Textura\n`;
+                md += `- **Arena:** ${s.porcentajeArena}%\n`;
+                md += `- **Limo:** ${s.porcentajeLimo}%\n`;
+                md += `- **Arcilla:** ${s.porcentajeArcilla}%\n\n`;
+                
+                md += `### Pruebas Complementarias\n`;
+                md += `- **Penetración:** ${s.penetracion || 'N/A'} cm\n`;
+                md += `- **Infiltración:** ${s.infiltracion || 'N/A'} cm/h\n`;
+                md += `- **Lombrices:** ${s.lombrices || 'N/A'}\n`;
+                md += `- **Estructura:** ${s.estructura || 'N/A'}\n`;
+                md += `- **Olor:** ${s.olor || 'N/A'}\n\n`;
+                
+                if (s.observaciones) {
+                    md += `### Observaciones\n${s.observaciones}\n\n`;
+                }
+                
+                md += `---\n\n`;
+            });
+
+            md += `## 📊 Estadísticas Generales\n\n`;
+            const stats = db.getStatistics();
+            md += `- **Área total analizada:** ${stats.areaTotal} m²\n`;
+            md += `- **Salud biológica promedio:** ${stats.saludPromedio} lombrices/muestra\n`;
+            md += `- **Tipo dominante:** ${stats.tipoDominante}\n\n`;
+            
+            md += `### Distribución de tipos\n`;
+            for (const [tipo, count] of Object.entries(stats.tipos)) {
+                md += `- **${tipo}:** ${count} muestras\n`;
+            }
+
+            md += `\n---\n\n`;
+            md += `*Generado por Sistema de Diagnóstico de Suelo PC-1.1*\n`;
+            md += `*https://github.com/tu-repo* (si aplica)\n`;
+
+            downloadFile(md, 'analisis-suelo-' + new Date().toISOString().split('T')[0] + '.md', 'text/markdown');
+            alert('✅ Markdown exportado exitosamente. Listo para Obsidian!');
+        }
+
+        function exportarPDF() {
+            alert('📄 Para exportar a PDF, usa la función de impresión de tu navegador:\n\n1. Ve a "Plantillas"\n2. Haz clic en "Imprimir Plantilla"\n3. Selecciona "Guardar como PDF" en las opciones de impresión');
+            
+            // Alternativamente, podríamos abrir una ventana con el contenido formateado
+            showSection('plantillas');
+        }
+
+        function importarJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (!data.samples || !Array.isArray(data.samples)) {
+                        alert('❌ Formato de archivo inválido');
+                        return;
+                    }
+
+                    if (!confirm(`¿Importar ${data.samples.length} muestras?\n\n⚠️ Esto sobrescribirá todos los datos actuales.`)) {
+                        return;
+                    }
+
+                    // Sobrescribir base de datos
+                    db.samples = data.samples;
+                    db.saveSamples();
+
+                    alert(`✅ ${data.samples.length} muestras importadas exitosamente`);
+                    updateDashboard();
+                    renderSamplesList();
+
+                } catch (error) {
+                    alert('❌ Error al importar archivo: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function downloadFile(content, filename, contentType) {
+            const blob = new Blob([content], { type: contentType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ==========================================
+        // PLANTILLAS
+        // ==========================================
+
+        function imprimirPlantilla() {
+            const printContent = document.getElementById('printTemplate').innerHTML;
+            const printWindow = window.open('', '', 'width=800,height=600');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Plantilla de Campo - PC-1.1</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+                        td { padding: 10px; border: 1px solid #000; }
+                        h2, h3 { margin-top: 20px; }
+                    </style>
+                </head>
+                <body>${printContent}</body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function descargarPlantillaObsidian() {
+            const template = `# Análisis de Suelo - Plantilla PC-1.1
+
+## Identificación
+- **Fecha:** 
+- **Ubicación/Zona:** 
+- **Operador:** 
+- **Área (m²):** 
+- **Condiciones climáticas:** 
+
+## Fase 1: Observación Previa
+
+### Vegetación indicadora
+- [ ] Pinos/Xerófitas (arenoso)
+- [ ] Diente león/Trébol (arcilloso)
+- [ ] Ortigas/Diversidad (fértil)
+- [ ] Juncos/Espadañas (húmedo)
+
+### Color del suelo
+- **Superficie:** 
+- **Profundidad:** 
+
+### Drenaje observado
+- [ ] Se encharca tras lluvia
+- [ ] Drena en <1 hora
+- [ ] Drena en 1-6 horas
+- [ ] Drena en >6 horas
+
+## Fase 3: Pruebas Táctiles
+
+- **Longitud de cinta:** ___ cm
+- **Clasificación táctil preliminar:** 
+
+## Fase 4: Prueba del Frasco
+
+### Mediciones (mm)
+- **Arena (A):** 
+- **Hasta Limo (A+B):** 
+- **Hasta Arcilla (Total):** 
+
+### Cálculos
+- **% Arena:** 
+- **% Limo:** 
+- **% Arcilla:** 
+
+**Clasificación textural:** 
+
+## Fase 6: Pruebas Complementarias
+
+- **Penetración:** ___ cm
+- **Infiltración:** ___ cm/h
+- **Estructura del terrón:** 
+- **Olor:** 
+- **Lombrices encontradas:** 
+- **Otros organismos:** 
+
+## Observaciones
+
+---
+
+## Tags
+#suelo #PC-1-1 #análisis-edafológico
+
+## Metadata
+- **Creado:** ${new Date().toISOString()}
+- **Protocolo:** PC-1.1`;
+
+            downloadFile(template, 'plantilla-analisis-suelo.md', 'text/markdown');
+            alert('✅ Plantilla descargada. Guárdala en tu vault de Obsidian.');
+        }
+
+        // ==========================================
+        // UTILIDADES
+        // ==========================================
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // ==========================================
+        // INICIALIZACIÓN
+        // ==========================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Establecer fecha actual en formulario
+            document.getElementById('fecha').valueAsDate = new Date();
+
+            // Actualizar dashboard inicial
+            updateDashboard();
+
+            // Inicializar simulador
+            updateSimulator();
+
+            // Estadísticas del sistema
+            updateSystemStats();
+        });
+
+        function updateSystemStats() {
+            const stats = db.getStatistics();
+            const storageSize = new Blob([localStorage.getItem(db.storageKey) || '']).size;
+            
+            document.getElementById('estadisticasSistema').innerHTML = `
+                <div class="grid-2">
+                    <div>
+                        <h4>📊 Uso de Almacenamiento</h4>
+                        <p><strong>Tamaño:</strong> ${(storageSize / 1024).toFixed(2)} KB</p>
+                        <p><strong>Muestras:</strong> ${stats.total}</p>
+                    </div>
+                    <div>
+                        <h4>📅 Última Actividad</h4>
+                        <p>${stats.total > 0 ? 'Datos almacenados localmente' : 'Sin datos aún'}</p>
+                        <p><strong>Navegador:</strong> ${navigator.userAgent.includes('Chrome') ? 'Chrome' : navigator.userAgent.includes('Firefox') ? 'Firefox' : 'Otro'}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Prevenir pérdida de datos
+        window.addEventListener('beforeunload', function(e) {
+            const samples = db.getAllSamples();
+            if (samples.length > 0) {
+                const confirmationMessage = '¿Seguro que quieres salir? Asegúrate de haber exportado tus datos.';
+                e.returnValue = confirmationMessage;
+                return confirmationMessage;
+            }
+        });
+    </script>
+</body>
+</html>

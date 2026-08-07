@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador NTA-0.3.1 - Huerto de Supervivencia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(211, 47, 47, 0.4);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .alert {
+            background: linear-gradient(135deg, #ff5722 0%, #f44336 100%);
+            border-left: 6px solid #c62828;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+        }
+
+        .alert h2 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert ul {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .alert li {
+            margin-bottom: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+        }
+
+        .card h3 {
+            color: #4fc3f7;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #4fc3f7;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0bec5;
+            font-weight: 600;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #455a64;
+            border-radius: 8px;
+            background: #37474f;
+            color: #e0e0e0;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #4fc3f7;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            background: linear-gradient(135deg, #1e3a4f 0%, #263f52 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .results h2 {
+            color: #ffd54f;
+            margin-bottom: 25px;
+            font-size: 2em;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #455a64 0%, #546e7a 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #607d8b;
+        }
+
+        .summary-card .value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #4fc3f7;
+            margin: 10px 0;
+        }
+
+        .summary-card .label {
+            color: #b0bec5;
+            font-size: 0.9em;
+        }
+
+        .crop-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #2c3e50;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .crop-table th {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        .crop-table td {
+            padding: 15px;
+            border-bottom: 1px solid #455a64;
+        }
+
+        .crop-table tr:hover {
+            background: #34495e;
+        }
+
+        .priority-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .priority-1 {
+            background: #d32f2f;
+            color: white;
+        }
+
+        .priority-2 {
+            background: #ff9800;
+            color: white;
+        }
+
+        .priority-3 {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #455a64;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #e65100;
+        }
+
+        .success {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #2e7d32;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌾 SIMULADOR NTA-0.3.1</h1>
+            <p>Planificador de Huerto de Supervivencia Post-Colapso</p>
+        </div>
+
+        <div class="alert">
+            <h2>⚠️ ADVERTENCIA CRÍTICA - LEE ANTES DE USAR</h2>
+            <ul>
+                <li><strong>🎯 ESTE SIMULADOR ESTÁ BASADO EN EL PROTOCOLO NTA-0.3.1</strong> - Un sistema de planificación agrícola diseñado para escenarios de colapso civilizatorio.</li>
+                <li><strong>🔴 NO ES UN JUEGO</strong> - Los datos y cálculos están diseñados para situaciones reales de supervivencia sin electricidad, refrigeración ni cadenas de suministro.</li>
+                <li><strong>📊 LOS RESULTADOS SON APROXIMADOS</strong> - La productividad real depende de: clima, suelo, experiencia, disponibilidad de agua, y cientos de variables más.</li>
+                <li><strong>⚡ PRIORIZA CALORÍAS SOBRE TODO</strong> - En supervivencia, un huerto "bonito" no alimenta. Solo los cultivos calóricos mantienen vivo.</li>
+                <li><strong>📖 CONSULTA EL PROTOCOLO COMPLETO</strong> - Este simulador es solo una herramienta. El documento NTA-0.3.1 completo contiene información detallada de cultivo, almacenamiento y procesamiento.</li>
+                <li><strong>🤝 COMPARTE EL CONOCIMIENTO</strong> - En un escenario post-colapso, la información agrícola es tan valiosa como el alimento mismo.</li>
+            </ul>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>👨‍👩‍👧‍👦 Composición Familiar</h3>
+                <div class="input-group">
+                    <label>Adultos (trabajo físico intenso - 3,500 kcal/día)</label>
+                    <input type="number" id="adultos-intenso" min="0" max="20" value="1">
+                </div>
+                <div class="input-group">
+                    <label>Adultos (trabajo moderado - 2,400 kcal/día)</label>
+                    <input type="number" id="adultos-moderado" min="0" max="20" value="1">
+                </div>
+                <div class="input-group">
+                    <label>Adolescentes (12-17 años - 2,200 kcal/día)</label>
+                    <input type="number" id="adolescentes" min="0" max="20" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Niños (6-12 años - 1,800 kcal/día)</label>
+                    <input type="number" id="ninos" min="0" max="20" value="0">
+                </div>
+                <div class="input-group">
+                    <label>Niños pequeños (2-5 años - 1,300 kcal/día)</label>
+                    <input type="number" id="pequenos" min="0" max="20" value="0">
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🗺️ Terreno Disponible</h3>
+                <div class="input-group">
+                    <label>Superficie Total (m²)</label>
+                    <input type="number" id="superficie" min="100" max="50000" value="2000" step="100">
+                </div>
+                <div class="input-group">
+                    <label>Clima</label>
+                    <select id="clima">
+                        <option value="templado">Templado (con heladas invernales)</option>
+                        <option value="calido">Cálido (sin heladas)</option>
+                        <option value="frio">Frío (temporada corta)</option>
+                        <option value="tropical">Tropical (calor constante)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Calidad del Suelo</label>
+                    <select id="suelo">
+                        <option value="bajo">Bajo (0.7x productividad)</option>
+                        <option value="medio" selected>Medio (1.0x productividad)</option>
+                        <option value="alto">Alto (1.3x productividad)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Experiencia en Agricultura</label>
+                    <select id="experiencia">
+                        <option value="ninguna">Ninguna (0.6x productividad)</option>
+                        <option value="basica" selected>Básica (0.8x productividad)</option>
+                        <option value="intermedia">Intermedia (1.0x productividad)</option>
+                        <option value="avanzada">Avanzada (1.2x productividad)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <button class="btn" onclick="calcular()">🔬 CALCULAR PLAN DE SUPERVIVENCIA</button>
+        </div>
+
+        <div id="resultados" class="results hidden">
+            <h2>📊 PLAN DE CULTIVO PERSONALIZADO</h2>
+            
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="label">Personas</div>
+                    <div class="value" id="total-personas">0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Calorías/Día</div>
+                    <div class="value" id="calorias-dia">0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Calorías/Año</div>
+                    <div class="value" id="calorias-ano">0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="label">Superficie Usada</div>
+                    <div class="value" id="superficie-usada">0 m²</div>
+                </div>
+            </div>
+
+            <div id="alerta-resultado"></div>
+
+            <h3 style="color: #4fc3f7; margin-top: 30px; margin-bottom: 15px;">🎯 Cobertura Calórica Anual</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" id="cobertura-bar">0%</div>
+            </div>
+
+            <h3 style="color: #4fc3f7; margin-top: 30px; margin-bottom: 15px;">🌾 Distribución de Cultivos</h3>
+            <table class="crop-table">
+                <thead>
+                    <tr>
+                        <th>Cultivo</th>
+                        <th>Grupo</th>
+                        <th>m²</th>
+                        <th>Producción (kg)</th>
+                        <th>Calorías/Año</th>
+                        <th>% Total</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-cultivos">
+                </tbody>
+            </table>
+
+            <h3 style="color: #4fc3f7; margin-top: 30px; margin-bottom: 15px;">📝 Recomendaciones Específicas</h3>
+            <div id="recomendaciones"></div>
+        </div>
+    </div>
+
+    <script>
+        const CULTIVOS = {
+            girasol: { nombre: '🌻 Girasol', kcal100g: 584, produccion: 250, grupo: 1, prioridad: 'MÁXIMA' },
+            maiz: { nombre: '🌽 Maíz', kcal100g: 365, produccion: 500, grupo: 1, prioridad: 'MÁXIMA' },
+            papa: { nombre: '🥔 Papa', kcal100g: 77, produccion: 3000, grupo: 1, prioridad: 'MÁXIMA' },
+            batata: { nombre: '🍠 Batata', kcal100g: 86, produccion: 2500, grupo: 1, prioridad: 'MÁXIMA' },
+            calabaza: { nombre: '🎃 Calabaza', kcal100g: 34, produccion: 3000, grupo: 1, prioridad: 'MÁXIMA', semillas: 559 },
+            frijol: { nombre: '🫘 Frijol', kcal100g: 340, produccion: 150, grupo: 2, prioridad: 'ALTA' },
+            lenteja: { nombre: '🫘 Lenteja', kcal100g: 352, produccion: 110, grupo: 2, prioridad: 'ALTA' },
+            ajo: { nombre: '🧄 Ajo', kcal100g: 149, produccion: 1200, grupo: 3, prioridad: 'NECESARIA' },
+            zanahoria: { nombre: '🥕 Zanahoria', kcal100g: 41, produccion: 1500, grupo: 3, prioridad: 'NECESARIA' }
+        };
+
+        function calcular() {
+            const adultosIntenso = parseInt(document.getElementById('adultos-intenso').value) || 0;
+            const adultosModerado = parseInt(document.getElementById('adultos-moderado').value) || 0;
+            const adolescentes = parseInt(document.getElementById('adolescentes').value) || 0;
+            const ninos = parseInt(document.getElementById('ninos').value) || 0;
+            const pequenos = parseInt(document.getElementById('pequenos').value) || 0;
+
+            const totalPersonas = adultosIntenso + adultosModerado + adolescentes + ninos + pequenos;
+            const caloriasDia = (adultosIntenso * 3500) + (adultosModerado * 2400) + 
+                                (adolescentes * 2200) + (ninos * 1800) + (pequenos * 1300);
+            const caloriasAno = caloriasDia * 365;
+
+            const superficieTotal = parseInt(document.getElementById('superficie').value) || 0;
+            const clima = document.getElementById('clima').value;
+            const suelo = document.getElementById('suelo').value;
+            const experiencia = document.getElementById('experiencia').value;
+
+            let multiplicadorSuelo = 1.0;
+            if (suelo === 'bajo') multiplicadorSuelo = 0.7;
+            if (suelo === 'alto') multiplicadorSuelo = 1.3;
+
+            let multiplicadorExp = 1.0;
+            if (experiencia === 'ninguna') multiplicadorExp = 0.6;
+            if (experiencia === 'basica') multiplicadorExp = 0.8;
+            if (experiencia === 'avanzada') multiplicadorExp = 1.2;
+
+            const multiplicadorFinal = multiplicadorSuelo * multiplicadorExp;
+
+            // Distribución de superficie según protocolo
+            let distribucion = {};
+            if (clima === 'calido' || clima === 'tropical') {
+                distribucion = {
+                    batata: 0.25,
+                    maiz: 0.20,
+                    girasol: 0.12,
+                    calabaza: 0.07,
+                    frijol: 0.13,
+                    lenteja: 0.07,
+                    ajo: 0.02,
+                    zanahoria: 0.04,
+                    otros: 0.10
+                };
+            } else if (clima === 'frio') {
+                distribucion = {
+                    papa: 0.30,
+                    maiz: 0.15,
+                    girasol: 0.10,
+                    calabaza: 0.08,
+                    frijol: 0.13,
+                    lenteja: 0.10,
+                    ajo: 0.03,
+                    zanahoria: 0.06,
+                    otros: 0.05
+                };
+            } else {
+                distribucion = {
+                    papa: 0.25,
+                    maiz: 0.20,
+                    girasol: 0.12,
+                    calabaza: 0.07,
+                    frijol: 0.13,
+                    lenteja: 0.07,
+                    ajo: 0.02,
+                    zanahoria: 0.04,
+                    otros: 0.10
+                };
+            }
+
+            const resultados = [];
+            let caloriasProducidas = 0;
+
+            for (let cultivo in distribucion) {
+                if (CULTIVOS[cultivo]) {
+                    const m2 = Math.round(superficieTotal * distribucion[cultivo]);
+                    const produccionBase = CULTIVOS[cultivo].produccion;
+                    const produccionKg = (m2 * (produccionBase / 100)) * multiplicadorFinal;
+                    let caloriasCultivo = (produccionKg * 1000) * (CULTIVOS[cultivo].kcal100g / 100);
+
+                    if (cultivo === 'calabaza') {
+                        const semillasKg = produccionKg * 0.015;
+                        const caloriasSemillas = (semillasKg * 1000) * (CULTIVOS[cultivo].semillas / 100);
+                        caloriasCultivo += caloriasSemillas;
+                    }
+
+                    caloriasProducidas += caloriasCultivo;
+
+                    resultados.push({
+                        nombre: CULTIVOS[cultivo].nombre,
+                        grupo: CULTIVOS[cultivo].grupo,
+                        prioridad: CULTIVOS[cultivo].prioridad,
+                        m2: m2,
+                        produccion: Math.round(produccionKg),
+                        calorias: Math.round(caloriasCultivo),
+                        porcentaje: 0
+                    });
+                }
+            }
+
+            resultados.forEach(r => {
+                r.porcentaje = ((r.calorias / caloriasProducidas) * 100).toFixed(1);
+            });
+
+            const cobertura = (caloriasProducidas / caloriasAno) * 100;
+
+            mostrarResultados(totalPersonas, caloriasDia, caloriasAno, superficieTotal, resultados, cobertura, clima);
+        }
+
+        function mostrarResultados(personas, caloriasDia, caloriasAno, superficie, cultivos, cobertura, clima) {
+            document.getElementById('resultados').classList.remove('hidden');
+            
+            document.getElementById('total-personas').textContent = personas;
+            document.getElementById('calorias-dia').textContent = caloriasDia.toLocaleString();
+            document.getElementById('calorias-ano').textContent = caloriasAno.toLocaleString();
+            document.getElementById('superficie-usada').textContent = superficie.toLocaleString() + ' m²';
+
+            const coberturaBar = document.getElementById('cobertura-bar');
+            const coberturaWidth = Math.min(cobertura, 100);
+            coberturaBar.style.width = coberturaWidth + '%';
+            coberturaBar.textContent = cobertura.toFixed(1) + '%';
+
+            if (cobertura < 50) {
+                coberturaBar.style.background = 'linear-gradient(90deg, #d32f2f 0%, #f44336 100%)';
+            } else if (cobertura < 70) {
+                coberturaBar.style.background = 'linear-gradient(90deg, #ff9800 0%, #ffc107 100%)';
+            } else {
+                coberturaBar.style.background = 'linear-gradient(90deg, #4caf50 0%, #8bc34a 100%)';
+            }
+
+            let alerta = '';
+            if (cobertura < 50) {
+                alerta = `<div class="warning"><strong>⚠️ ALERTA CRÍTICA:</strong> Tu plan solo cubre el ${cobertura.toFixed(1)}% de necesidades. Necesitas MÁS SUPERFICIE o complementar con caza/pesca/recolección.</div>`;
+            } else if (cobertura < 70) {
+                alerta = `<div class="warning"><strong>⚠️ ADVERTENCIA:</strong> Tu plan cubre el ${cobertura.toFixed(1)}% de necesidades. Es viable pero debes complementar con otras fuentes (huevos, caza, pesca).</div>`;
+            } else {
+                alerta = `<div class="success"><strong>✅ PLAN VIABLE:</strong> Tu plan cubre el ${cobertura.toFixed(1)}% de necesidades calóricas. Esto es suficiente para supervivencia básica.</div>`;
+            }
+            document.getElementById('alerta-resultado').innerHTML = alerta;
+
+            let tablaCultivos = '';
+            cultivos.forEach(c => {
+                const prioridadClass = c.grupo === 1 ? 'priority-1' : (c.grupo === 2 ? 'priority-2' : 'priority-3');
+                tablaCultivos += `
+                    <tr>
+                        <td>${c.nombre}</td>
+                        <td><span class="priority-badge ${prioridadClass}">Grupo ${c.grupo} - ${c.prioridad}</span></td>
+                        <td>${c.m2.toLocaleString()}</td>
+                        <td>${c.produccion.toLocaleString()}</td>
+                        <td>${c.calorias.toLocaleString()}</td>
+                        <td>${c.porcentaje}%</td>
+                    </tr>
+                `;
+            });
+            document.getElementById('tabla-cultivos').innerHTML = tablaCultivos;
+
+            let recomendaciones = '<ul style="line-height: 2; margin-left: 20px;">';
+            
+            if (clima === 'calido' || clima === 'tropical') {
+                recomendaciones += '<li>🔥 Tu clima es CÁLIDO: La batata es tu mejor opción (reemplaza papa).</li>';
+                recomendaciones += '<li>🌽 Siembra maíz en primavera y otoño (dos cosechas posibles).</li>';
+            } else if (clima === 'frio') {
+                recomendaciones += '<li>❄️ Tu clima es FRÍO: Prioriza papa y lentejas (toleran frío).</li>';
+                recomendaciones += '<li>⏰ Temporada corta: Usa variedades tempranas (70-90 días).</li>';
+            }
+
+            if (cobertura < 70) {
+                recomendaciones += '<li>🐔 CRÍTICO: Consigue 4-6 gallinas (300-400 huevos/año = 40,000-50,000 kcal).</li>';
+                recomendaciones += '<li>🎣 Establece rutina de pesca/caza 2-3 veces por semana.</li>';
+            }
+
+            recomendaciones += '<li>🏚️ Construye bodega subterránea ANTES de la cosecha (indispensable para papa).</li>';
+            recomendaciones += '<li>🌾 Guarda siempre 10-15% de tu cosecha como semilla para el próximo año.</li>';
+            recomendaciones += '<li>🔄 Rota cultivos: Maíz → Frijol → Maíz (mejora productividad 20-30%).</li>';
+            recomendaciones += '<li>💧 Sistema de riego: Prioriza construcción de canales o tanques de captación.</li>';
+            recomendaciones += '<li>📖 Consulta el protocolo NTA-0.3.1 completo para guías detalladas de cada cultivo.</li>';
+            recomendaciones += '</ul>';
+
+            document.getElementById('recomendaciones').innerHTML = recomendaciones;
+
+            document.getElementById('resultados').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

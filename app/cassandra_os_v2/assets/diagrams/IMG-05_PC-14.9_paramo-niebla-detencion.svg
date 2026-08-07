@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="paramo" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#C8D4D8"/>
+      <stop offset="1" stop-color="#8FA3A8"/>
+    </linearGradient>
+    <radialGradient id="neblina" cx="50%" cy="50%" r="60%">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">MARCHA EN PÁRAMO CON NIEBLA · PUNTO DE DETENCIÓN</text>
+  <text x="40" y="74" class="subtit">PC-14.9 · IMG-05 · 🔴 VITAL · si no ves retorno: detener · referencia fija · grupo compacto</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- panel ✓ -->
+  <rect x="40" y="100" width="540" height="540" fill="url(#paramo)" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="540" height="32" fill="#1E8449"/>
+  <text x="310" y="121" class="lbl" text-anchor="middle" font-size="13">✓ DETENCIÓN CORRECTA</text>
+
+  <!-- pajonal páramo -->
+  <g stroke="#8B6F47" stroke-width="0.6" fill="none">
+    <path d="M60 540 L62 525"/>
+    <path d="M70 545 L73 528"/>
+    <path d="M80 540 L82 522"/>
+    <path d="M95 548 L98 530"/>
+    <path d="M110 545 L113 525"/>
+    <path d="M130 550 L133 530"/>
+    <path d="M160 555 L162 532"/>
+    <path d="M200 558 L203 535"/>
+    <path d="M240 562 L243 538"/>
+    <path d="M280 558 L283 535"/>
+    <path d="M320 555 L323 532"/>
+    <path d="M360 550 L363 530"/>
+    <path d="M400 545 L403 525"/>
+    <path d="M450 542 L453 522"/>
+    <path d="M500 548 L503 530"/>
+    <path d="M540 545 L543 525"/>
+  </g>
+
+  <!-- neblina -->
+  <ellipse cx="200" cy="280" rx="180" ry="60" fill="url(#neblina)" opacity="0.85"/>
+  <ellipse cx="450" cy="350" rx="160" ry="55" fill="url(#neblina)" opacity="0.7"/>
+  <ellipse cx="100" cy="420" rx="120" ry="45" fill="url(#neblina)" opacity="0.6"/>
+  <ellipse cx="500" cy="450" rx="150" ry="55" fill="url(#neblina)" opacity="0.6"/>
+
+  <!-- ROCA grande (referencia fija) -->
+  <g transform="translate(280,430)">
+    <path d="M-60 60 Q-70 -10 -20 -40 Q40 -55 70 -10 Q80 30 60 60 Z" fill="#5C6770" stroke="#2C3338" stroke-width="2.5"/>
+    <path d="M-40 30 Q-30 0 0 -20" stroke="#2C3338" stroke-width="1" fill="none" opacity="0.5"/>
+    <path d="M20 -30 Q40 -20 50 0" stroke="#2C3338" stroke-width="1" fill="none" opacity="0.5"/>
+    <text x="0" y="20" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">ROCA</text>
+    <!-- marca pintada -->
+    <circle cx="0" cy="0" r="10" fill="#B83227" opacity="0.7"/>
+    <text x="0" y="4" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">★</text>
+  </g>
+  <text x="290" y="370" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">REFERENCIA FIJA</text>
+
+  <!-- ruta marcada con piedras (mojones) -->
+  <g>
+    <g transform="translate(220,510)">
+      <ellipse cx="0" cy="0" rx="14" ry="6" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-4" cy="-3" rx="6" ry="3" fill="#7E8A95"/>
+    </g>
+    <g transform="translate(180,540)">
+      <ellipse cx="0" cy="0" rx="13" ry="5" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-3" cy="-2" rx="5" ry="2.5" fill="#7E8A95"/>
+    </g>
+    <g transform="translate(140,570)">
+      <ellipse cx="0" cy="0" rx="14" ry="6" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-4" cy="-3" rx="6" ry="3" fill="#7E8A95"/>
+    </g>
+    <g transform="translate(100,600)">
+      <ellipse cx="0" cy="0" rx="12" ry="5" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-3" cy="-2" rx="5" ry="2.5" fill="#7E8A95"/>
+    </g>
+  </g>
+  <path d="M100 600 Q160 555 220 510" stroke="#1E8449" stroke-width="2" stroke-dasharray="4,3" fill="none" opacity="0.7"/>
+  <text x="130" y="625" class="ts" font-weight="bold" fill="#1E8449">ruta marcada</text>
+
+  <!-- GRUPO COMPACTO junto a la roca -->
+  <g transform="translate(330,500)">
+    <!-- persona 1 -->
+    <circle r="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="9" x2="0" y2="34" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="20" x2="-10" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="20" x2="10" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="34" x2="-6" y2="52" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="34" x2="6" y2="52" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <g transform="translate(360,505)">
+    <circle r="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="9" x2="0" y2="34" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="20" x2="-10" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="20" x2="10" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="34" x2="-6" y2="52" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="34" x2="6" y2="52" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <g transform="translate(310,520)">
+    <circle r="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="9" x2="0" y2="34" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="20" x2="-10" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="20" x2="10" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="34" x2="-6" y2="52" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="34" x2="6" y2="52" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <g transform="translate(385,525)">
+    <circle r="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="9" x2="0" y2="34" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="20" x2="-10" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="20" x2="10" y2="30" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="34" x2="-6" y2="52" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="34" x2="6" y2="52" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <!-- círculo grupo -->
+  <circle cx="350" cy="530" r="55" fill="none" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="3,3"/>
+  <text x="350" y="600" class="t" text-anchor="middle" font-weight="bold" fill="#1E8449">GRUPO COMPACTO</text>
+
+  <!-- refugio bajo sugerido -->
+  <g transform="translate(440,560)">
+    <polygon points="0,30 25,5 50,30" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="8" y="30" width="34" height="20" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="25" y="68" class="ts" text-anchor="middle">refugio bajo</text>
+  </g>
+
+  <!-- viento -->
+  <g stroke="#5C6770" stroke-width="1.5" fill="none" opacity="0.6">
+    <path d="M80 200 Q120 195 160 200"/>
+    <polygon points="160,200 154,196 154,204" fill="#5C6770"/>
+    <path d="M80 240 Q120 235 160 240"/>
+    <polygon points="160,240 154,236 154,244" fill="#5C6770"/>
+  </g>
+  <text x="60" y="180" class="ts" fill="#5C6770" font-weight="bold">viento frío</text>
+
+  <!-- panel ✕ rojo -->
+  <rect x="600" y="100" width="240" height="540" fill="#FBEFEA" stroke="#B83227" stroke-width="2"/>
+  <rect x="600" y="100" width="240" height="32" fill="#B83227"/>
+  <text x="720" y="121" class="lbl" text-anchor="middle" font-size="13">✕ EXTRAVÍO</text>
+
+  <!-- escena rojo: niebla densa, persona sola -->
+  <rect x="600" y="135" width="240" height="350" fill="#D9D9D9"/>
+  <ellipse cx="720" cy="220" rx="120" ry="35" fill="#fff" opacity="0.9"/>
+  <ellipse cx="700" cy="290" rx="110" ry="30" fill="#fff" opacity="0.85"/>
+  <ellipse cx="740" cy="360" rx="100" ry="28" fill="#fff" opacity="0.8"/>
+  <ellipse cx="700" cy="430" rx="120" ry="35" fill="#fff" opacity="0.7"/>
+
+  <!-- sombra difusa (señuelo) -->
+  <ellipse cx="780" cy="280" rx="22" ry="50" fill="#5C6770" opacity="0.5"/>
+  <text x="780" y="220" class="ts" text-anchor="middle" font-style="italic" fill="#5C6770">¿persona?</text>
+  <text x="780" y="234" class="ts" text-anchor="middle" font-style="italic" fill="#5C6770">¿arbusto?</text>
+
+  <!-- persona sola caminando hacia sombra -->
+  <g transform="translate(660,400)">
+    <circle r="10" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+    <line x1="0" y1="10" x2="0" y2="40" stroke="#B83227" stroke-width="2.5"/>
+    <line x1="0" y1="22" x2="14" y2="28" stroke="#B83227" stroke-width="2"/>
+    <line x1="0" y1="22" x2="-10" y2="34" stroke="#B83227" stroke-width="2"/>
+    <line x1="0" y1="40" x2="8" y2="60" stroke="#B83227" stroke-width="2"/>
+    <line x1="0" y1="40" x2="-6" y2="60" stroke="#B83227" stroke-width="2"/>
+  </g>
+  <!-- flecha hacia sombra -->
+  <path d="M680 405 Q720 360 760 290" stroke="#B83227" stroke-width="2" stroke-dasharray="3,2" fill="none"/>
+  <polygon points="760,290 765,300 755,295" fill="#B83227"/>
+
+  <rect x="615" y="500" width="210" height="130" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="720" y="522" class="h" text-anchor="middle" fill="#B83227">QUÉ FALLA</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="625" y="545">✕ Solo, sin grupo</text>
+    <text x="625" y="562">✕ Sin referencia fija</text>
+    <text x="625" y="579">✕ Sigue sombras difusas</text>
+    <text x="625" y="596">✕ Sin marcas de ruta</text>
+    <text x="625" y="613">✕ Sigue cuando ya no ve</text>
+  </g>
+
+  <!-- panel derecho -->
+  <rect x="860" y="100" width="200" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="860" y="100" width="200" height="30" fill="#2C3338"/>
+  <text x="960" y="120" class="lbl" text-anchor="middle" font-size="12">REGLAS PÁRAMO+NIEBLA</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="875" y="155" class="h">REGLA DEL RETORNO</text>
+    <text x="875" y="172" class="ts">Si NO ves la marca</text>
+    <text x="875" y="186" class="ts">anterior al avanzar 5 m</text>
+    <text x="875" y="200" class="ts" font-weight="bold" fill="#B83227">→ DETENER</text>
+
+    <text x="875" y="228" class="h">GRUPO</text>
+    <text x="875" y="245" class="ts">▸ Distancia ≤ brazo</text>
+    <text x="875" y="259" class="ts">▸ Conteo cada 2 minutos</text>
+    <text x="875" y="273" class="ts">▸ Cuerda guía si vis. baja</text>
+
+    <text x="875" y="301" class="h">REFERENCIA</text>
+    <text x="875" y="318" class="ts">▸ Roca, árbol, cumbre</text>
+    <text x="875" y="332" class="ts">▸ Pintada/marcada</text>
+    <text x="875" y="346" class="ts">▸ Visible desde 2 puntos</text>
+
+    <text x="875" y="374" class="h">PROTECCIÓN</text>
+    <text x="875" y="391" class="ts">▸ Refugio bajo: depresión</text>
+    <text x="875" y="405" class="ts">▸ Espalda al viento</text>
+    <text x="875" y="419" class="ts">▸ Capas térmicas secas</text>
+  </g>
+
+  <rect x="875" y="445" width="170" height="180" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="960" y="467" class="h" text-anchor="middle" fill="#B83227">HIPOTERMIA</text>
+  <text x="960" y="482" class="ts" text-anchor="middle" fill="#B83227">señales tempranas</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="885" y="505">▸ Escalofríos persistentes</text>
+    <text x="885" y="522">▸ Manos torpes</text>
+    <text x="885" y="539">▸ Habla pastosa</text>
+    <text x="885" y="556">▸ Confusión</text>
+    <text x="885" y="573">▸ Apatía</text>
+    <text x="885" y="595" font-weight="bold" fill="#B83227">→ REFUGIO YA</text>
+    <text x="885" y="611" font-weight="bold" fill="#B83227">→ NO seguir andando</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">REFERENCIA FIJA · GRUPO COMPACTO · SI NO VES EL RETORNO, DETENER · NO SEGUIR SOMBRAS · REFUGIO BAJO</text>
+</svg>

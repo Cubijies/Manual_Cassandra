@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338;letter-spacing:.5px}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.3px}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .verde{fill:#1E8449}
+      .ama{fill:#B9770E}
+      .rojo{fill:#B83227}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <pattern id="quebrada" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#5C3317"/>
+      <path d="M0 7 L14 7" stroke="#3A2210" stroke-width="1"/>
+    </pattern>
+    <pattern id="vege" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#D6E3C7"/>
+      <circle cx="6" cy="6" r="2.5" fill="#7CA86A"/>
+      <circle cx="16" cy="14" r="2" fill="#8FB97D"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">DECISIÓN VISUAL: CONTINUAR, RETORNAR O REFUGIARSE</text>
+  <text x="40" y="74" class="subtit">PC-14.1 · IMG-05 · 🔴 VITAL · tres rutas desde un punto de decisión marcado con piedras</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- mapa principal -->
+  <rect x="40" y="100" width="760" height="540" fill="url(#vege)" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- quebrada roja al sur -->
+  <path d="M40 540 L260 480 L420 540 L520 600 L420 640 L260 640 L40 640 Z" fill="url(#quebrada)" stroke="#2C3338" stroke-width="1"/>
+  <text x="200" y="620" class="t" fill="#fff" font-weight="bold">QUEBRADA OSCURA · NIEBLA</text>
+
+  <!-- campamento al norte -->
+  <g transform="translate(120,160)">
+    <polygon points="0,30 30,0 60,30" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="10" y="30" width="40" height="22" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="30" y="70" class="t" text-anchor="middle" font-weight="bold">CAMPAMENTO</text>
+    <circle cx="30" cy="-12" r="8" fill="#F4D03F" stroke="#B9770E" stroke-width="1"/>
+  </g>
+
+  <!-- punto de decisión -->
+  <g transform="translate(390,360)">
+    <circle r="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+    <circle cx="-7" cy="-3" r="4" fill="#8B6F47"/>
+    <circle cx="8" cy="-2" r="5" fill="#A89070"/>
+    <circle cx="-2" cy="8" r="4.5" fill="#7E5109"/>
+    <text y="40" class="h" text-anchor="middle">PUNTO DE DECISIÓN</text>
+    <text y="54" class="ts" text-anchor="middle">(piedras marcadas)</text>
+  </g>
+
+  <!-- Ruta 1 VERDE: retorno al campamento -->
+  <path d="M390 360 Q280 280 165 215" fill="none" stroke="#1E8449" stroke-width="6" stroke-dasharray="10,4"/>
+  <polygon points="170,210 158,218 168,222" fill="#1E8449"/>
+  <rect x="220" y="240" width="120" height="36" fill="#1E8449" stroke="#0E5C2E" stroke-width="1.5" rx="4"/>
+  <text x="280" y="256" class="lbl" text-anchor="middle">RUTA 1 · RETORNAR</text>
+  <text x="280" y="270" class="lbl" text-anchor="middle">marcas visibles</text>
+
+  <!-- Ruta 2 AMARILLA: avance corto a referencia -->
+  <path d="M390 360 Q540 320 660 280" fill="none" stroke="#B9770E" stroke-width="6" stroke-dasharray="10,4"/>
+  <polygon points="665,278 654,288 661,272" fill="#B9770E"/>
+  <g transform="translate(680,250)">
+    <polygon points="0,50 25,10 50,50" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="14" y="50" width="22" height="18" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="25" y="86" class="t" text-anchor="middle" font-weight="bold">REFUGIO</text>
+    <text x="25" y="98" class="t" text-anchor="middle">CERCANO</text>
+    <!-- sol alto -->
+    <circle cx="60" cy="-10" r="10" fill="#F4D03F" stroke="#B9770E" stroke-width="1.5"/>
+    <g stroke="#B9770E" stroke-width="1.5">
+      <line x1="60" y1="-25" x2="60" y2="-30"/>
+      <line x1="75" y1="-10" x2="80" y2="-10"/>
+      <line x1="71" y1="-21" x2="75" y2="-25"/>
+    </g>
+  </g>
+  <rect x="490" y="195" width="140" height="36" fill="#B9770E" stroke="#7E5109" stroke-width="1.5" rx="4"/>
+  <text x="560" y="211" class="lbl" text-anchor="middle">RUTA 2 · AVANCE CORTO</text>
+  <text x="560" y="225" class="lbl" text-anchor="middle">si hay luz y referencia</text>
+
+  <!-- Ruta 3 ROJA: a quebrada -->
+  <path d="M390 360 Q360 460 280 540" fill="none" stroke="#B83227" stroke-width="6" stroke-dasharray="10,4"/>
+  <line x1="320" y1="500" x2="350" y2="530" stroke="#B83227" stroke-width="5"/>
+  <line x1="350" y1="500" x2="320" y2="530" stroke="#B83227" stroke-width="5"/>
+  <rect x="430" y="450" width="160" height="36" fill="#B83227" stroke="#7A1F17" stroke-width="1.5" rx="4"/>
+  <text x="510" y="466" class="lbl" text-anchor="middle">RUTA 3 · NO CONTINUAR</text>
+  <text x="510" y="480" class="lbl" text-anchor="middle">quebrada · niebla · poca luz</text>
+
+  <!-- nube de lluvia en zona roja -->
+  <g transform="translate(560,470)">
+    <ellipse cx="0" cy="0" rx="34" ry="14" fill="#5C6770"/>
+    <ellipse cx="-18" cy="-6" rx="16" ry="11" fill="#5C6770"/>
+    <ellipse cx="16" cy="-6" rx="16" ry="11" fill="#5C6770"/>
+    <line x1="-15" y1="14" x2="-18" y2="26" stroke="#2874A6" stroke-width="1.5"/>
+    <line x1="0" y1="14" x2="-3" y2="26" stroke="#2874A6" stroke-width="1.5"/>
+    <line x1="15" y1="14" x2="12" y2="26" stroke="#2874A6" stroke-width="1.5"/>
+  </g>
+
+  <!-- persona cansada cerca del punto -->
+  <g transform="translate(400,420)">
+    <circle r="5" fill="#2C3338"/>
+    <line x1="0" y1="5" x2="0" y2="18" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="18" x2="-5" y2="28" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="18" x2="5" y2="28" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="9" x2="-7" y2="14" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="9" x2="7" y2="14" stroke="#2C3338" stroke-width="2"/>
+  </g>
+
+  <!-- sol bajo (oeste) -->
+  <g transform="translate(740,580)">
+    <circle r="14" fill="#E67E22" stroke="#B9770E" stroke-width="1.5"/>
+    <line x1="-22" y1="0" x2="-30" y2="0" stroke="#E67E22" stroke-width="2"/>
+    <line x1="22" y1="0" x2="30" y2="0" stroke="#E67E22" stroke-width="2"/>
+    <line x1="0" y1="22" x2="0" y2="30" stroke="#E67E22" stroke-width="2"/>
+    <text y="-22" class="ts" text-anchor="middle" fill="#7E5109">SOL BAJO</text>
+  </g>
+
+  <!-- rosa de los vientos -->
+  <g transform="translate(740,150)">
+    <circle r="24" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <polygon points="0,-20 6,0 0,20 -6,0" fill="#B83227" stroke="#2C3338" stroke-width="1"/>
+    <text y="-28" class="ts" text-anchor="middle" font-weight="bold">N</text>
+  </g>
+
+  <!-- panel derecho REGLAS -->
+  <rect x="820" y="100" width="240" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="820" y="100" width="240" height="30" fill="#2C3338"/>
+  <text x="940" y="120" class="lbl" text-anchor="middle" font-size="12">SEMÁFORO DE DECISIÓN</text>
+
+  <g transform="translate(840,150)">
+    <circle cx="14" cy="14" r="11" class="verde"/>
+    <text x="36" y="14" class="h">VERDE · retornar</text>
+    <text x="36" y="30" class="ts">Marcas visibles, energía baja,</text>
+    <text x="36" y="44" class="ts">objetivo no se acerca.</text>
+  </g>
+  <line x1="840" y1="200" x2="1040" y2="200" stroke="#D9CFB4"/>
+
+  <g transform="translate(840,215)">
+    <circle cx="14" cy="14" r="11" class="ama"/>
+    <text x="36" y="14" class="h">AMARILLO · avance corto</text>
+    <text x="36" y="30" class="ts">Referencia cercana visible,</text>
+    <text x="36" y="44" class="ts">sol alto, ruta marcada.</text>
+  </g>
+  <line x1="840" y1="265" x2="1040" y2="265" stroke="#D9CFB4"/>
+
+  <g transform="translate(840,280)">
+    <circle cx="14" cy="14" r="11" class="rojo"/>
+    <text x="36" y="14" class="h">ROJO · refugio / no entrar</text>
+    <text x="36" y="30" class="ts">Sol bajo, niebla, quebrada</text>
+    <text x="36" y="44" class="ts">oscura, cansancio severo.</text>
+  </g>
+  <line x1="840" y1="330" x2="1040" y2="330" stroke="#D9CFB4"/>
+
+  <text x="840" y="355" class="h">CRITERIOS DE PARO</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="840" y="375">▸ Si cae la luz → refugio</text>
+    <text x="840" y="392">▸ Si pierdes la referencia → alto</text>
+    <text x="840" y="409">▸ Si bajas más de lo que subes → retorno</text>
+    <text x="840" y="426">▸ Si dudas dos veces → no continuar</text>
+  </g>
+
+  <rect x="840" y="450" width="200" height="170" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="940" y="472" class="h" text-anchor="middle" fill="#B83227">REGLA DOCTRINAL</text>
+  <text x="940" y="495" class="t" text-anchor="middle">El objetivo que</text>
+  <text x="940" y="510" class="t" text-anchor="middle">“parece cerca”</text>
+  <text x="940" y="525" class="t" text-anchor="middle">a luz baja</text>
+  <text x="940" y="540" class="t" text-anchor="middle">casi siempre</text>
+  <text x="940" y="555" class="t" text-anchor="middle">está más lejos.</text>
+  <text x="940" y="585" class="ts" text-anchor="middle">La distancia engaña;</text>
+  <text x="940" y="600" class="ts" text-anchor="middle">la luz no miente.</text>
+
+  <!-- banda inferior -->
+  <rect x="40" y="650" width="1020" height="40" fill="#2C3338"/>
+  <text x="550" y="675" class="lbl" text-anchor="middle" font-size="12">RETORNAR · AVANCE CORTO · REFUGIO SI CAE LA LUZ · NO ENTRAR EN QUEBRADA</text>
+</svg>

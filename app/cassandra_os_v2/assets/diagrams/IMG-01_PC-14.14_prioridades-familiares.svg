@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .vul-lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+      .cui-lbl{font-size:9px;font-style:italic;fill:#1E8449}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">MAPA DE PRIORIDADES FAMILIARES EN CRISIS</text>
+  <text x="40" y="74" class="subtit">PC-14.14 · IMG-01 · 🔴 VITAL · Nadie vulnerable sin responsable · Ritmo del más vulnerable</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ ESCENA FAMILIAR ============ -->
+  <g transform="translate(40,110)">
+    <rect width="720" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="720" height="28" fill="#2C3338"/>
+    <text x="360" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">FAMILIA EN CAMPAMENTO DE EMERGENCIA · PRIORIDADES VISIBLES</text>
+
+    <rect y="28" width="720" height="552" fill="#E8DCB0"/>
+
+    <!-- elementos del fondo -->
+    <ellipse cx="100" cy="150" rx="40" ry="25" fill="#82E0AA" opacity="0.5"/>
+    <ellipse cx="620" cy="180" rx="50" ry="30" fill="#82E0AA" opacity="0.5"/>
+    <!-- refugio familiar -->
+    <g transform="translate(360,150)">
+      <polygon points="-80,40 80,40 0,-30" fill="#8B6F47" stroke="#2C3338" stroke-width="2"/>
+      <polygon points="-80,40 80,40 70,50 -70,50" fill="#6B5638" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="-30" x2="0" y2="40" stroke="#2C3338" stroke-width="1"/>
+      <!-- sombra de árbol al lado -->
+      <ellipse cx="-120" cy="50" rx="40" ry="14" fill="#5C3317" opacity="0.4"/>
+      <circle cx="-120" cy="30" r="22" fill="#1E5A2E"/>
+      <line x1="-120" y1="50" x2="-120" y2="65" stroke="#5C3317" stroke-width="3"/>
+    </g>
+
+    <!-- ===== TABLILLA CENTRAL DE ORDEN ===== -->
+    <g transform="translate(360,330)">
+      <rect x="-100" y="-80" width="200" height="160" fill="#FBF7EA" stroke="#2C3338" stroke-width="2.5"/>
+      <rect x="-100" y="-80" width="200" height="22" fill="#34495E"/>
+      <text x="0" y="-64" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">ORDEN DE PRIORIDADES</text>
+      
+      <g transform="translate(-90,-50)" font-size="11" font-weight="bold" fill="#2C3338">
+        <g transform="translate(0,0)">
+          <rect width="14" height="14" fill="#B83227"/>
+          <text x="6" y="11" text-anchor="middle" fill="#FBF7EA" font-size="10">1</text>
+          <text x="22" y="11">CONTAR</text>
+        </g>
+        <g transform="translate(0,22)">
+          <rect width="14" height="14" fill="#3498DB"/>
+          <text x="6" y="11" text-anchor="middle" fill="#FBF7EA" font-size="10">2</text>
+          <text x="22" y="11">AGUA</text>
+        </g>
+        <g transform="translate(0,44)">
+          <rect width="14" height="14" fill="#B9770E"/>
+          <text x="6" y="11" text-anchor="middle" fill="#FBF7EA" font-size="10">3</text>
+          <text x="22" y="11">ABRIGO · SOMBRA</text>
+        </g>
+        <g transform="translate(0,66)">
+          <rect width="14" height="14" fill="#1E8449"/>
+          <text x="6" y="11" text-anchor="middle" fill="#FBF7EA" font-size="10">4</text>
+          <text x="22" y="11">CUIDADOR ASIGNADO</text>
+        </g>
+        <g transform="translate(0,88)">
+          <rect width="14" height="14" fill="#A569BD"/>
+          <text x="6" y="11" text-anchor="middle" fill="#FBF7EA" font-size="10">5</text>
+          <text x="22" y="11">RUTA · REFUGIO</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== VULNERABLES + CUIDADORES ===== -->
+
+    <!-- 1. NIÑO con silbato (izquierda) -->
+    <g transform="translate(130,360)">
+      <!-- niño -->
+      <circle cx="0" cy="-15" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -10 -3 L -12 30 L 12 30 L 10 -3 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-7" cy="32" rx="9" ry="3" fill="#5C3317" stroke="#2C3338"/>
+      <ellipse cx="7" cy="32" rx="9" ry="3" fill="#5C3317" stroke="#2C3338"/>
+      <!-- silbato colgando -->
+      <line x1="0" y1="-3" x2="6" y2="7" stroke="#5C3317" stroke-width="0.8"/>
+      <circle cx="6" cy="9" r="4" fill="#F4D03F" stroke="#2C3338" stroke-width="1"/>
+      <!-- identificación (tarjeta) -->
+      <rect x="-10" y="0" width="20" height="10" fill="#FBF7EA" stroke="#2C3338" stroke-width="0.8"/>
+      <text x="0" y="8" text-anchor="middle" font-size="6" fill="#2C3338">NIÑO 7a</text>
+      <!-- etiqueta -->
+      <text x="0" y="58" text-anchor="middle" class="vul-lbl">NIÑO</text>
+      <text x="0" y="70" text-anchor="middle" font-size="9" fill="#5C6770">silbato · ID</text>
+      <!-- cuidador asignado al lado -->
+      <g transform="translate(40,-5)">
+        <circle r="8" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 6 L -12 35 L 12 35 L 10 6 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <!-- vínculo -->
+      <line x1="12" y1="0" x2="30" y2="0" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <text x="40" y="58" text-anchor="middle" class="cui-lbl">cuidador</text>
+    </g>
+
+    <!-- 2. ANCIANO con bastón -->
+    <g transform="translate(250,180)">
+      <circle cx="0" cy="-15" r="11" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- cabello blanco -->
+      <path d="M -10 -22 q 10 -2 20 0" fill="none" stroke="#FBF7EA" stroke-width="3"/>
+      <path d="M -11 -3 L -13 35 L 13 35 L 11 -3 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-7" cy="37" rx="9" ry="3" fill="#5C3317" stroke="#2C3338"/>
+      <ellipse cx="7" cy="37" rx="9" ry="3" fill="#5C3317" stroke="#2C3338"/>
+      <!-- bastón -->
+      <line x1="13" y1="0" x2="20" y2="35" stroke="#5C3317" stroke-width="2.5"/>
+      <circle cx="13" cy="0" r="2" fill="#5C3317"/>
+      <text x="0" y="60" text-anchor="middle" class="vul-lbl">ANCIANO</text>
+      <text x="0" y="72" text-anchor="middle" font-size="9" fill="#5C6770">bastón · ritmo lento</text>
+      <!-- cuidador -->
+      <g transform="translate(40,-5)">
+        <circle r="8" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 6 L -12 35 L 12 35 L 10 6 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <line x1="13" y1="0" x2="30" y2="0" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <text x="40" y="60" text-anchor="middle" class="cui-lbl">cuidador</text>
+    </g>
+
+    <!-- 3. EMBARAZADA en sombra -->
+    <g transform="translate(250,500)">
+      <!-- sombra -->
+      <ellipse cx="-15" cy="60" rx="50" ry="10" fill="#5C3317" opacity="0.3"/>
+      <!-- mujer sentada -->
+      <circle cx="0" cy="-15" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- cuerpo con barriga -->
+      <path d="M -12 -3 q 12 8 24 0 q 5 35 -12 40 L -16 40 Z" fill="#A569BD" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- piernas dobladas -->
+      <ellipse cx="0" cy="40" rx="20" ry="6" fill="#A569BD" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="0" y="60" text-anchor="middle" class="vul-lbl">EMBARAZADA</text>
+      <text x="0" y="72" text-anchor="middle" font-size="9" fill="#5C6770">sombra · agua extra</text>
+      <!-- cuidador -->
+      <g transform="translate(40,-5)">
+        <circle r="8" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 6 L -12 35 L 12 35 L 10 6 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <line x1="13" y1="0" x2="30" y2="0" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <text x="40" y="60" text-anchor="middle" class="cui-lbl">cuidador</text>
+    </g>
+
+    <!-- 4. HERIDO con vendaje -->
+    <g transform="translate(480,180)">
+      <circle cx="0" cy="-15" r="11" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- vendaje cabeza -->
+      <rect x="-12" y="-22" width="24" height="6" fill="#FBF7EA" stroke="#B83227" stroke-width="1"/>
+      <line x1="-10" y1="-19" x2="10" y2="-19" stroke="#B83227" stroke-width="0.5" stroke-dasharray="2,2"/>
+      <path d="M -12 -3 L -14 35 L 14 35 L 12 -3 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- vendaje brazo -->
+      <rect x="-20" y="3" width="8" height="10" fill="#FBF7EA" stroke="#B83227" stroke-width="1"/>
+      <ellipse cx="-7" cy="37" rx="9" ry="3" fill="#5C3317" stroke="#2C3338"/>
+      <ellipse cx="7" cy="37" rx="9" ry="3" fill="#5C3317" stroke="#2C3338"/>
+      <text x="0" y="58" text-anchor="middle" class="vul-lbl">HERIDO</text>
+      <text x="0" y="70" text-anchor="middle" font-size="9" fill="#5C6770">vendaje · vigilancia</text>
+      <!-- cuidador -->
+      <g transform="translate(40,-5)">
+        <circle r="8" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 6 L -12 35 L 12 35 L 10 6 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <line x1="13" y1="0" x2="30" y2="0" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <text x="40" y="60" text-anchor="middle" class="cui-lbl">cuidador</text>
+    </g>
+
+    <!-- 5. NIÑO PEQUEÑO con muñeca -->
+    <g transform="translate(560,500)">
+      <circle cx="0" cy="-12" r="9" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -9 -3 L -11 28 L 11 28 L 9 -3 Z" fill="#E67E22" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-6" cy="30" rx="8" ry="3" fill="#5C3317" stroke="#2C3338"/>
+      <ellipse cx="6" cy="30" rx="8" ry="3" fill="#5C3317" stroke="#2C3338"/>
+      <!-- muñeca en mano -->
+      <g transform="translate(-12,8)">
+        <circle r="3" fill="#F5DEB3" stroke="#2C3338" stroke-width="0.8"/>
+        <rect x="-3" y="2" width="6" height="6" fill="#B83227" stroke="#2C3338" stroke-width="0.8"/>
+      </g>
+      <text x="0" y="55" text-anchor="middle" class="vul-lbl">NIÑO 4a</text>
+      <text x="0" y="67" text-anchor="middle" font-size="9" fill="#5C6770">cerca · juego</text>
+      <g transform="translate(40,-5)">
+        <circle r="8" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 6 L -12 35 L 12 35 L 10 6 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <line x1="13" y1="0" x2="30" y2="0" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <text x="40" y="55" text-anchor="middle" class="cui-lbl">cuidador</text>
+    </g>
+
+    <!-- punto de reunión en esquina -->
+    <g transform="translate(610,340)">
+      <circle r="22" fill="none" stroke="#B83227" stroke-width="2.5" stroke-dasharray="4,3"/>
+      <text x="0" y="5" text-anchor="middle" font-size="16" font-weight="bold" fill="#B83227">O</text>
+      <text x="0" y="40" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">PUNTO DE</text>
+      <text x="0" y="52" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">REUNIÓN</text>
+    </g>
+  </g>
+
+  <!-- ============ REGLAS (derecha) ============ -->
+  <g transform="translate(780,110)">
+    <rect width="280" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="280" height="28" fill="#1E8449"/>
+    <text x="140" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">REGLAS FAMILIARES</text>
+
+    <g transform="translate(20,55)">
+      <g>
+        <circle cx="12" cy="12" r="12" fill="#B83227"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">IDENTIFICAR ANTES</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">¿quiénes son vulnerables?</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">niños, ancianos, embarazadas,</text>
+        <text x="30" y="46" font-size="9" fill="#5C6770">heridos, enfermos</text>
+      </g>
+      <g transform="translate(0,68)">
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">CUIDADOR ASIGNADO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">UNO específico por vulnerable</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">nunca "alguien se encarga"</text>
+      </g>
+      <g transform="translate(0,128)">
+        <circle cx="12" cy="12" r="12" fill="#3498DB"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">AGUA Y ABRIGO YA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Antes de planificar nada</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">cuerpo primero</text>
+      </g>
+      <g transform="translate(0,180)">
+        <circle cx="12" cy="12" r="12" fill="#B9770E"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">RITMO DEL MÁS LENTO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">El grupo NO supera</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">al más vulnerable</text>
+      </g>
+      <g transform="translate(0,232)">
+        <circle cx="12" cy="12" r="12" fill="#A569BD"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">PUNTO DE REUNIÓN</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Acordado · visible · sin agua</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">de marea ni cauce</text>
+      </g>
+      <g transform="translate(0,284)">
+        <circle cx="12" cy="12" r="12" fill="#34495E"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">ID + SILBATO POR NIÑO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Tarjeta con nombre,</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">edad y contacto</text>
+      </g>
+
+      <!-- cita -->
+      <g transform="translate(0,355)">
+        <rect x="-5" y="-12" width="250" height="170" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="120" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">★ DOCTRINA</text>
+        <line x1="0" y1="15" x2="240" y2="15" stroke="#1E8449" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">La familia en pánico</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-style="italic">corre. La familia</text>
+        <text x="0" y="62" font-size="10" fill="#2C3338" font-style="italic">organizada cuenta.</text>
+        <text x="0" y="86" font-size="10" fill="#1E8449" font-weight="bold">Cada vulnerable tiene</text>
+        <text x="0" y="100" font-size="10" fill="#1E8449" font-weight="bold">un nombre, un cuidador</text>
+        <text x="0" y="114" font-size="10" fill="#1E8449" font-weight="bold">y una tarea simple.</text>
+        <text x="0" y="138" font-size="10" fill="#B83227" font-weight="bold">El que se queda solo,</text>
+        <text x="0" y="152" font-size="10" fill="#B83227" font-weight="bold">se pierde.</text>
+      </g>
+    </g>
+  </g>
+</svg>

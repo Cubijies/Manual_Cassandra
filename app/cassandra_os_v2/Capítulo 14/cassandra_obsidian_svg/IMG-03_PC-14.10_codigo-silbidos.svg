@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CÓDIGO CASSANDRA · SILBIDOS · GOLPES · SEÑALES</text>
+  <text x="40" y="74" class="subtit">PC-14.10 · IMG-03 · 🔴 VITAL · Memorizar este código mínimo · Mismo significado para todos</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ SILBIDOS ============ -->
+  <g transform="translate(40,110)">
+    <rect width="350" height="580" fill="#F5F1DC" stroke="#F4D03F" stroke-width="2.5"/>
+    <rect width="350" height="32" fill="#B9770E"/>
+    <text x="175" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#FBF7EA">🎵 SILBIDOS</text>
+
+    <!-- silbato icono grande -->
+    <g transform="translate(175,75)">
+      <circle r="20" fill="#F4D03F" stroke="#2C3338" stroke-width="2.5"/>
+      <rect x="-6" y="-3" width="18" height="6" fill="#FBF7EA" stroke="#2C3338"/>
+    </g>
+
+    <!-- 4 patrones de silbido -->
+    <g transform="translate(20,120)">
+      <!-- 1 corto = ALTO -->
+      <g>
+        <rect width="310" height="65" fill="#FBF7EA" stroke="#B9770E" stroke-width="1.5"/>
+        <rect width="50" height="65" fill="#B9770E"/>
+        <text x="25" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="65" y="22" font-size="12" font-weight="bold" fill="#2C3338">1 CORTO ALTO</text>
+        <text x="65" y="38" font-size="10" fill="#5C6770" font-style="italic">"alto · presta atención"</text>
+        <!-- representación visual: línea corta alta -->
+        <g transform="translate(170,40)">
+          <line x1="0" y1="0" x2="20" y2="0" stroke="#B9770E" stroke-width="3"/>
+          <line x1="0" y1="0" x2="0" y2="-10" stroke="#B9770E" stroke-width="2"/>
+          <line x1="20" y1="0" x2="20" y2="-10" stroke="#B9770E" stroke-width="2"/>
+        </g>
+        <text x="180" y="58" text-anchor="middle" font-size="8" fill="#5C6770">▬</text>
+      </g>
+      <!-- 2 cortos = REUNIÓN -->
+      <g transform="translate(0,75)">
+        <rect width="310" height="65" fill="#FBF7EA" stroke="#1E8449" stroke-width="1.5"/>
+        <rect width="50" height="65" fill="#1E8449"/>
+        <text x="25" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="65" y="22" font-size="12" font-weight="bold" fill="#2C3338">2 CORTOS</text>
+        <text x="65" y="38" font-size="10" fill="#5C6770" font-style="italic">"reunión en punto base"</text>
+        <g transform="translate(150,40)">
+          <line x1="0" y1="0" x2="14" y2="0" stroke="#1E8449" stroke-width="3"/>
+          <line x1="0" y1="0" x2="0" y2="-10" stroke="#1E8449" stroke-width="2"/>
+          <line x1="14" y1="0" x2="14" y2="-10" stroke="#1E8449" stroke-width="2"/>
+          <line x1="22" y1="0" x2="36" y2="0" stroke="#1E8449" stroke-width="3"/>
+          <line x1="22" y1="0" x2="22" y2="-10" stroke="#1E8449" stroke-width="2"/>
+          <line x1="36" y1="0" x2="36" y2="-10" stroke="#1E8449" stroke-width="2"/>
+        </g>
+        <text x="170" y="58" text-anchor="middle" font-size="8" fill="#5C6770">▬ ▬</text>
+      </g>
+      <!-- 3 cortos = SOCORRO -->
+      <g transform="translate(0,150)">
+        <rect width="310" height="65" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+        <rect width="50" height="65" fill="#B83227"/>
+        <text x="25" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="65" y="22" font-size="12" font-weight="bold" fill="#B83227">3 CORTOS · SOS</text>
+        <text x="65" y="38" font-size="10" fill="#5C6770" font-style="italic">"SOCORRO · emergencia"</text>
+        <g transform="translate(140,40)">
+          <line x1="0" y1="0" x2="12" y2="0" stroke="#B83227" stroke-width="3"/>
+          <line x1="0" y1="0" x2="0" y2="-10" stroke="#B83227" stroke-width="2"/>
+          <line x1="12" y1="0" x2="12" y2="-10" stroke="#B83227" stroke-width="2"/>
+          <line x1="18" y1="0" x2="30" y2="0" stroke="#B83227" stroke-width="3"/>
+          <line x1="18" y1="0" x2="18" y2="-10" stroke="#B83227" stroke-width="2"/>
+          <line x1="30" y1="0" x2="30" y2="-10" stroke="#B83227" stroke-width="2"/>
+          <line x1="36" y1="0" x2="48" y2="0" stroke="#B83227" stroke-width="3"/>
+          <line x1="36" y1="0" x2="36" y2="-10" stroke="#B83227" stroke-width="2"/>
+          <line x1="48" y1="0" x2="48" y2="-10" stroke="#B83227" stroke-width="2"/>
+        </g>
+        <text x="170" y="58" text-anchor="middle" font-size="8" fill="#5C6770">▬ ▬ ▬</text>
+      </g>
+      <!-- 1 largo = UBICACIÓN -->
+      <g transform="translate(0,225)">
+        <rect width="310" height="65" fill="#FBF7EA" stroke="#2874A6" stroke-width="1.5"/>
+        <rect width="50" height="65" fill="#2874A6"/>
+        <text x="25" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">1L</text>
+        <text x="65" y="22" font-size="12" font-weight="bold" fill="#2C3338">1 LARGO</text>
+        <text x="65" y="38" font-size="10" fill="#5C6770" font-style="italic">"estoy aquí · ubicación"</text>
+        <g transform="translate(140,40)">
+          <line x1="0" y1="0" x2="60" y2="0" stroke="#2874A6" stroke-width="3"/>
+          <line x1="0" y1="0" x2="0" y2="-10" stroke="#2874A6" stroke-width="2"/>
+          <line x1="60" y1="0" x2="60" y2="-10" stroke="#2874A6" stroke-width="2"/>
+        </g>
+        <text x="170" y="58" text-anchor="middle" font-size="8" fill="#5C6770">▬▬▬▬▬</text>
+      </g>
+    </g>
+
+    <!-- regla -->
+    <g transform="translate(20,425)">
+      <rect width="310" height="125" fill="#FDF2E9" stroke="#B9770E" stroke-width="1.5"/>
+      <text x="155" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">REGLAS DEL SILBATO</text>
+      <text x="10" y="42" font-size="10" fill="#2C3338" font-weight="bold">▸ Patrón siempre el mismo</text>
+      <text x="10" y="58" font-size="10" fill="#2C3338" font-weight="bold">▸ Esperar 5 seg entre patrón</text>
+      <text x="10" y="74" font-size="10" fill="#2C3338" font-weight="bold">▸ Repetir si no hay respuesta</text>
+      <text x="10" y="92" font-size="10" fill="#B83227" font-weight="bold">▸ 3 silbidos = TODOS responden</text>
+      <text x="10" y="106" font-size="10" fill="#B83227" font-weight="bold">  con su patrón propio</text>
+      <text x="10" y="120" font-size="9" fill="#5C6770" font-style="italic">  (cada uno tiene seña personal)</text>
+    </g>
+  </g>
+
+  <!-- ============ GOLPES ============ -->
+  <g transform="translate(410,110)">
+    <rect width="280" height="580" fill="#F5F1DC" stroke="#5C3317" stroke-width="2.5"/>
+    <rect width="280" height="32" fill="#5C3317"/>
+    <text x="140" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#FBF7EA">🪵 GOLPES</text>
+
+    <!-- icono palo + tronco -->
+    <g transform="translate(140,75)">
+      <ellipse cx="0" cy="0" rx="30" ry="12" fill="#5C3317" stroke="#3D2817" stroke-width="2"/>
+      <line x1="-40" y1="-10" x2="15" y2="-5" stroke="#7E5109" stroke-width="3"/>
+      <!-- ondas de sonido -->
+      <path d="M 30 -5 q 8 -3 12 0" fill="none" stroke="#5C3317" stroke-width="1.5"/>
+      <path d="M 35 -12 q 12 -3 18 0" fill="none" stroke="#5C3317" stroke-width="1.5" opacity="0.7"/>
+    </g>
+
+    <g transform="translate(15,120)">
+      <g>
+        <rect width="250" height="55" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <rect width="40" height="55" fill="#1E8449"/>
+        <text x="20" y="33" text-anchor="middle" font-size="18" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="50" y="20" font-size="11" font-weight="bold" fill="#2C3338">1 GOLPE FUERTE</text>
+        <text x="50" y="36" font-size="9" fill="#5C6770">"recibido · entendido"</text>
+        <text x="50" y="48" font-size="9" fill="#5C6770" font-style="italic">respuesta corta</text>
+      </g>
+      <g transform="translate(0,65)">
+        <rect width="250" height="55" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <rect width="40" height="55" fill="#B9770E"/>
+        <text x="20" y="33" text-anchor="middle" font-size="18" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="50" y="20" font-size="11" font-weight="bold" fill="#2C3338">2 GOLPES</text>
+        <text x="50" y="36" font-size="9" fill="#5C6770">"acércate · necesito ayuda"</text>
+        <text x="50" y="48" font-size="9" fill="#5C6770" font-style="italic">no urgente</text>
+      </g>
+      <g transform="translate(0,130)">
+        <rect width="250" height="55" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+        <rect width="40" height="55" fill="#B83227"/>
+        <text x="20" y="33" text-anchor="middle" font-size="18" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="50" y="20" font-size="11" font-weight="bold" fill="#B83227">3 GOLPES</text>
+        <text x="50" y="36" font-size="9" fill="#5C6770">"SOCORRO inmediato"</text>
+        <text x="50" y="48" font-size="9" fill="#5C6770" font-style="italic">igual que 3 silbatos</text>
+      </g>
+      <g transform="translate(0,195)">
+        <rect width="250" height="55" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <rect width="40" height="55" fill="#2874A6"/>
+        <text x="20" y="33" text-anchor="middle" font-size="14" font-weight="bold" fill="#FBF7EA">RIT</text>
+        <text x="50" y="20" font-size="11" font-weight="bold" fill="#2C3338">RITMO LENTO REPETIDO</text>
+        <text x="50" y="36" font-size="9" fill="#5C6770">"todo está bien"</text>
+        <text x="50" y="48" font-size="9" fill="#5C6770" font-style="italic">cada 5 min · señal de vida</text>
+      </g>
+    </g>
+
+    <!-- cuándo usar golpes -->
+    <g transform="translate(15,400)">
+      <rect width="250" height="150" fill="#FDF2E9" stroke="#5C3317" stroke-width="1.5"/>
+      <text x="125" y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#5C3317">CUÁNDO USAR GOLPES</text>
+      <text x="10" y="42" font-size="10" fill="#1E8449" font-weight="bold">✓ Silbato roto/perdido</text>
+      <text x="10" y="58" font-size="10" fill="#1E8449" font-weight="bold">✓ Lluvia/viento fuerte</text>
+      <text x="10" y="74" font-size="10" fill="#1E8449" font-weight="bold">✓ Boca seca (sin saliva)</text>
+      <text x="10" y="90" font-size="10" fill="#1E8449" font-weight="bold">✓ Largas distancias</text>
+      <text x="10" y="108" font-size="9" fill="#5C6770" font-style="italic">→ Buscar tronco hueco</text>
+      <text x="10" y="120" font-size="9" fill="#5C6770" font-style="italic">  (suena más lejos)</text>
+      <text x="10" y="136" font-size="9" fill="#B83227" font-weight="bold">★ Ritmo firme · no errático</text>
+    </g>
+  </g>
+
+  <!-- ============ SEÑALES MANUALES ============ -->
+  <g transform="translate(710,110)">
+    <rect width="350" height="580" fill="#F5F1DC" stroke="#1E5A2E" stroke-width="2.5"/>
+    <rect width="350" height="32" fill="#1E5A2E"/>
+    <text x="175" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#FBF7EA">✋ SEÑALES MANUALES</text>
+
+    <g transform="translate(15,55)">
+      <!-- PUÑO ALTO = ALTO -->
+      <g>
+        <rect width="320" height="100" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <!-- figura -->
+        <g transform="translate(50,55)">
+          <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+          <path d="M -12 -13 L -14 25 L 14 25 L 12 -13 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+          <!-- brazo levantado con puño -->
+          <line x1="8" y1="-18" x2="20" y2="-45" stroke="#F5DEB3" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="20" cy="-45" r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        </g>
+        <text x="110" y="30" font-size="12" font-weight="bold" fill="#B83227">✊ PUÑO ALTO</text>
+        <text x="110" y="48" font-size="11" font-weight="bold" fill="#2C3338">"¡ALTO! · todos quietos"</text>
+        <text x="110" y="68" font-size="9" fill="#5C6770" font-style="italic">silencio inmediato</text>
+        <text x="110" y="82" font-size="9" fill="#5C6770" font-style="italic">posición estática</text>
+      </g>
+
+      <!-- MANO ABAJO = AGACHARSE -->
+      <g transform="translate(0,110)">
+        <rect width="320" height="100" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <g transform="translate(50,55)">
+          <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+          <path d="M -12 -13 L -14 25 L 14 25 L 12 -13 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+          <!-- brazo bajando con palma -->
+          <line x1="10" y1="-5" x2="25" y2="15" stroke="#F5DEB3" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="28" cy="18" rx="6" ry="4" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        </g>
+        <text x="110" y="30" font-size="12" font-weight="bold" fill="#B9770E">👇 MANO HACIA ABAJO</text>
+        <text x="110" y="48" font-size="11" font-weight="bold" fill="#2C3338">"agacharse / silencio"</text>
+        <text x="110" y="68" font-size="9" fill="#5C6770" font-style="italic">amenaza visible</text>
+        <text x="110" y="82" font-size="9" fill="#5C6770" font-style="italic">esperar instrucción</text>
+      </g>
+
+      <!-- BRAZO SEÑALANDO = MIRAR -->
+      <g transform="translate(0,220)">
+        <rect width="320" height="100" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <g transform="translate(50,55)">
+          <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+          <path d="M -12 -13 L -14 25 L 14 25 L 12 -13 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+          <!-- brazo horizontal señalando -->
+          <line x1="12" y1="-10" x2="35" y2="-12" stroke="#F5DEB3" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="38" cy="-12" r="3" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+          <line x1="38" y1="-12" x2="44" y2="-13" stroke="#2C3338" stroke-width="1"/>
+        </g>
+        <text x="110" y="30" font-size="12" font-weight="bold" fill="#2874A6">👉 BRAZO HORIZONTAL</text>
+        <text x="110" y="48" font-size="11" font-weight="bold" fill="#2C3338">"mirar / dirección"</text>
+        <text x="110" y="68" font-size="9" fill="#5C6770" font-style="italic">apunta hacia algo</text>
+        <text x="110" y="82" font-size="9" fill="#5C6770" font-style="italic">útil sin ruido</text>
+      </g>
+
+      <!-- X CON BRAZOS = PELIGRO -->
+      <g transform="translate(0,330)">
+        <rect width="320" height="100" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+        <g transform="translate(50,55)">
+          <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+          <path d="M -12 -13 L -14 25 L 14 25 L 12 -13 Z" fill="#7F2A22" stroke="#2C3338" stroke-width="1.5"/>
+          <!-- brazos cruzados arriba en X -->
+          <line x1="-8" y1="-18" x2="20" y2="-40" stroke="#F5DEB3" stroke-width="5" stroke-linecap="round"/>
+          <line x1="8" y1="-18" x2="-20" y2="-40" stroke="#F5DEB3" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <text x="110" y="30" font-size="12" font-weight="bold" fill="#B83227">✕ BRAZOS EN X</text>
+        <text x="110" y="48" font-size="11" font-weight="bold" fill="#2C3338">"PELIGRO · NO pasar"</text>
+        <text x="110" y="68" font-size="9" fill="#5C6770" font-style="italic">visible desde lejos</text>
+        <text x="110" y="82" font-size="9" fill="#5C6770" font-style="italic">orden no negociable</text>
+      </g>
+
+      <!-- regla -->
+      <g transform="translate(0,440)">
+        <rect width="320" height="80" fill="#D5F0DE" stroke="#1E5A2E" stroke-width="1.5"/>
+        <text x="160" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E5A2E">★ CUÁNDO USAR SEÑALES</text>
+        <text x="10" y="38" font-size="10" fill="#2C3338">▸ Silencio obligatorio (amenaza)</text>
+        <text x="10" y="52" font-size="10" fill="#2C3338">▸ Distancia visual sin oír</text>
+        <text x="10" y="66" font-size="10" fill="#2C3338">▸ Niños observan y aprenden</text>
+      </g>
+    </g>
+  </g>
+</svg>

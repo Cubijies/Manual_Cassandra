@@ -1,0 +1,170 @@
+[
+  {
+    "id": "INV-WATER",
+    "category": "agua",
+    "title": "Agua y potabilización",
+    "items": [
+      {
+        "id": "water-container",
+        "name": "Recipiente para hervir agua",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "cloth-filter",
+        "name": "Tela limpia para filtrado",
+        "unit": "unidad",
+        "minimum": 2,
+        "critical": true
+      },
+      {
+        "id": "chlorine",
+        "name": "Cloro / hipoclorito / pastillas",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "charcoal",
+        "name": "Carbón limpio para prefiltrado",
+        "unit": "bolsa",
+        "minimum": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
+    "id": "INV-SHELTER",
+    "category": "refugio",
+    "title": "Refugio y abrigo",
+    "items": [
+      {
+        "id": "tarp",
+        "name": "Lona / plástico grande",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "dry-blanket",
+        "name": "Manta seca",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "ground-insulation",
+        "name": "Aislante del suelo / esterilla",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "cordage",
+        "name": "Cuerda / cordino",
+        "unit": "m",
+        "minimum": 10,
+        "critical": false
+      }
+    ]
+  },
+  {
+    "id": "INV-FIRE",
+    "category": "fuego",
+    "title": "Fuego",
+    "items": [
+      {
+        "id": "ferro-rod",
+        "name": "Ferrocerio / encendedor / fósforos",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "dry-tinder",
+        "name": "Yesca seca protegida",
+        "unit": "paquete",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "fire-container",
+        "name": "Recipiente o lata para brasas",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": false
+      }
+    ]
+  },
+  {
+    "id": "INV-MEDICAL",
+    "category": "salud",
+    "title": "Botiquín mínimo",
+    "items": [
+      {
+        "id": "gloves",
+        "name": "Guantes",
+        "unit": "par",
+        "minimum": 2,
+        "critical": true
+      },
+      {
+        "id": "bandages",
+        "name": "Vendas / gasas",
+        "unit": "unidad",
+        "minimum": 4,
+        "critical": true
+      },
+      {
+        "id": "tourniquet",
+        "name": "Torniquete o material para improvisarlo",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "disinfectant",
+        "name": "Desinfectante",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      }
+    ]
+  },
+  {
+    "id": "INV-ORIENTATION",
+    "category": "orientacion",
+    "title": "Orientación y señalización",
+    "items": [
+      {
+        "id": "pencil",
+        "name": "Lápiz / carbón para marcar",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "notebook",
+        "name": "Cuaderno pequeño / papel",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": true
+      },
+      {
+        "id": "whistle",
+        "name": "Silbato",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": false
+      },
+      {
+        "id": "signal-cloth",
+        "name": "Tela visible para señalización",
+        "unit": "unidad",
+        "minimum": 1,
+        "critical": false
+      }
+    ]
+  }
+]

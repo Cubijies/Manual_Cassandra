@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .fuente-lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+      .accion-lbl{font-size:10px;font-weight:bold;fill:#FBF7EA}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">ÁRBOL DE DECISIÓN · FUENTE HÍDRICA SEGURA</text>
+  <text x="40" y="74" class="subtit">PC-14.2 · IMG-01 · 🔴 VITAL · Distinguir cuándo beber, tratar, filtrar, destilar o rechazar</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ FUENTES (izq) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="500" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="500" height="28" fill="#2C3338"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">5 FUENTES HÍDRICAS · ENTORNO ECUATORIANO</text>
+
+    <!-- 5 fuentes verticales -->
+    <!-- 1. LLUVIA LIMPIA -->
+    <g transform="translate(80,90)">
+      <circle r="38" fill="#D5F0DE" stroke="#1E8449" stroke-width="3"/>
+      <!-- nube -->
+      <ellipse cx="0" cy="-8" rx="22" ry="10" fill="#FBF7EA" stroke="#5C6770"/>
+      <!-- gotas -->
+      <line x1="-10" y1="0" x2="-12" y2="14" stroke="#5DADE2" stroke-width="2.5"/>
+      <line x1="0" y1="2" x2="-2" y2="16" stroke="#5DADE2" stroke-width="2.5"/>
+      <line x1="10" y1="0" x2="8" y2="14" stroke="#5DADE2" stroke-width="2.5"/>
+      <!-- lona captadora -->
+      <path d="M -25 22 L 25 22 L 18 30 L -18 30 Z" fill="#FBF7EA" stroke="#1E8449" stroke-width="1.5"/>
+      <text x="0" y="60" text-anchor="middle" class="fuente-lbl">LLUVIA LIMPIA</text>
+      <text x="0" y="73" text-anchor="middle" font-size="9" fill="#1E8449" font-style="italic">captada en lona</text>
+    </g>
+    <!-- flecha -->
+    <line x1="150" y1="120" x2="220" y2="120" stroke="#1E8449" stroke-width="3"/>
+    <polygon points="217,116 227,120 217,124" fill="#1E8449"/>
+    <text x="185" y="113" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">✓ DIRECTA</text>
+
+    <!-- 2. QUEBRADA CLARA -->
+    <g transform="translate(80,210)">
+      <circle r="38" fill="#D6EAF8" stroke="#2874A6" stroke-width="3"/>
+      <!-- corriente clara -->
+      <path d="M -25 0 q 15 -10 25 0 t 25 0" fill="none" stroke="#5DADE2" stroke-width="8"/>
+      <path d="M -25 5 q 15 -10 25 0 t 25 0" fill="none" stroke="#3498DB" stroke-width="2"/>
+      <!-- piedras -->
+      <circle cx="-15" cy="15" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+      <circle cx="10" cy="18" r="4" fill="#95A5A6" stroke="#2C3338"/>
+      <text x="0" y="60" text-anchor="middle" class="fuente-lbl">QUEBRADA CLARA</text>
+      <text x="0" y="73" text-anchor="middle" font-size="9" fill="#2874A6" font-style="italic">corriente, fría</text>
+    </g>
+    <line x1="150" y1="240" x2="220" y2="240" stroke="#B9770E" stroke-width="3"/>
+    <polygon points="217,236 227,240 217,244" fill="#B9770E"/>
+    <text x="185" y="233" text-anchor="middle" font-size="9" font-weight="bold" fill="#B9770E">FILTRAR + HERVIR</text>
+
+    <!-- 3. CHARCO TURBIO -->
+    <g transform="translate(80,335)">
+      <circle r="38" fill="#FCF3CF" stroke="#B9770E" stroke-width="3"/>
+      <ellipse cx="0" cy="3" rx="28" ry="14" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+      <!-- partículas -->
+      <circle cx="-10" cy="0" r="1.5" fill="#5C3317"/>
+      <circle cx="5" cy="-2" r="1.5" fill="#5C3317"/>
+      <circle cx="10" cy="3" r="1.5" fill="#5C3317"/>
+      <!-- biopeligro -->
+      <text x="20" y="-15" font-size="11" fill="#B83227">☠</text>
+      <text x="0" y="60" text-anchor="middle" class="fuente-lbl">CHARCO TURBIO</text>
+      <text x="0" y="73" text-anchor="middle" font-size="9" fill="#B9770E" font-style="italic">estancado, sedimento</text>
+    </g>
+    <line x1="150" y1="365" x2="220" y2="365" stroke="#E67E22" stroke-width="3"/>
+    <polygon points="217,361 227,365 217,369" fill="#E67E22"/>
+    <text x="185" y="358" text-anchor="middle" font-size="8" font-weight="bold" fill="#E67E22">DECANTAR+FILTR+HERVIR</text>
+
+    <!-- 4. AGUA SALOBRE MANGLAR -->
+    <g transform="translate(80,460)">
+      <circle r="38" fill="#F5C6C0" stroke="#B83227" stroke-width="3"/>
+      <!-- manglar -->
+      <line x1="-15" y1="10" x2="-15" y2="-15" stroke="#1E5A2E" stroke-width="3"/>
+      <line x1="0" y1="10" x2="0" y2="-15" stroke="#1E5A2E" stroke-width="3"/>
+      <line x1="15" y1="10" x2="15" y2="-15" stroke="#1E5A2E" stroke-width="3"/>
+      <!-- agua salada -->
+      <ellipse cx="0" cy="20" rx="28" ry="6" fill="#5DADE2" stroke="#2874A6"/>
+      <!-- símbolo sal -->
+      <text x="0" y="-20" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">SAL</text>
+      <text x="0" y="60" text-anchor="middle" class="fuente-lbl">AGUA SALOBRE</text>
+      <text x="0" y="73" text-anchor="middle" font-size="9" fill="#B83227" font-style="italic">manglar, costera</text>
+    </g>
+    <line x1="150" y1="490" x2="220" y2="490" stroke="#B83227" stroke-width="3"/>
+    <polygon points="217,486 227,490 217,494" fill="#B83227"/>
+    <text x="185" y="483" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">DESTILAR o NO BEBER</text>
+
+    <!-- 5. AGUA CON CENIZA VOLCÁNICA -->
+    <g transform="translate(80,580)">
+      <circle r="38" fill="#FDEAA7" stroke="#B9770E" stroke-width="3"/>
+      <!-- agua con polvo -->
+      <ellipse cx="0" cy="3" rx="28" ry="14" fill="#D5C8A0" stroke="#7E5109" stroke-width="2"/>
+      <!-- partículas ceniza -->
+      <circle cx="-10" cy="-2" r="1.5" fill="#5C6770"/>
+      <circle cx="5" cy="2" r="1.5" fill="#5C6770"/>
+      <circle cx="15" cy="-1" r="1.5" fill="#5C6770"/>
+      <circle cx="-15" cy="5" r="1.5" fill="#5C6770"/>
+      <!-- nube ceniza arriba -->
+      <ellipse cx="0" cy="-22" rx="18" ry="6" fill="#7F8C8D" opacity="0.7"/>
+      <text x="0" y="60" text-anchor="middle" class="fuente-lbl">CON CENIZA VOLCÁNICA</text>
+      <text x="0" y="73" text-anchor="middle" font-size="9" fill="#B9770E" font-style="italic">post-erupción</text>
+    </g>
+    <line x1="150" y1="610" x2="220" y2="610" stroke="#B9770E" stroke-width="3"/>
+    <polygon points="217,606 227,610 217,614" fill="#B9770E"/>
+    <text x="185" y="603" text-anchor="middle" font-size="8" font-weight="bold" fill="#B9770E">FILTRAR CENIZA + HERVIR</text>
+  </g>
+
+  <!-- ============ ACCIONES (derecha) ============ -->
+  <g transform="translate(560,110)">
+    <rect width="500" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="500" height="28" fill="#2C3338"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">5 ACCIONES POSIBLES</text>
+
+    <!-- 5 acciones verticales -->
+    <!-- 1 -->
+    <g transform="translate(30,60)">
+      <rect width="440" height="80" fill="#D5F0DE" stroke="#1E8449" stroke-width="2"/>
+      <rect width="80" height="80" fill="#1E8449"/>
+      <text x="40" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">1</text>
+      <text x="40" y="58" text-anchor="middle" font-size="9" fill="#FBF7EA">VERDE</text>
+      <!-- icono -->
+      <g transform="translate(110,40)">
+        <ellipse rx="14" ry="6" fill="#A9D8E8" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">✓</text>
+      </g>
+      <text x="150" y="32" font-size="12" font-weight="bold" fill="#2C3338">CAPTAR Y PROTEGER</text>
+      <text x="150" y="50" font-size="10" fill="#5C6770">Lluvia limpia · directa al recipiente</text>
+      <text x="150" y="64" font-size="10" fill="#5C6770">tapar contra polvo e insectos</text>
+    </g>
+
+    <!-- 2 -->
+    <g transform="translate(30,150)">
+      <rect width="440" height="80" fill="#FCF3CF" stroke="#B9770E" stroke-width="2"/>
+      <rect width="80" height="80" fill="#B9770E"/>
+      <text x="40" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">2</text>
+      <text x="40" y="58" text-anchor="middle" font-size="9" fill="#FBF7EA">AMARILLO</text>
+      <g transform="translate(110,40)">
+        <!-- filtro + olla -->
+        <path d="M -8 -10 L 8 -10 L 5 5 L -5 5 Z" fill="#FBF7EA" stroke="#B9770E" stroke-width="1.5"/>
+        <line x1="-3" y1="-5" x2="3" y2="-5" stroke="#B9770E" stroke-width="0.5"/>
+        <line x1="-3" y1="0" x2="3" y2="0" stroke="#B9770E" stroke-width="0.5"/>
+        <!-- llama -->
+        <polygon points="-5,15 -2,8 2,12 5,5 8,15" fill="#E74C3C"/>
+      </g>
+      <text x="150" y="32" font-size="12" font-weight="bold" fill="#2C3338">FILTRAR + HERVIR</text>
+      <text x="150" y="50" font-size="10" fill="#5C6770">Quebrada clara · tela + carbón</text>
+      <text x="150" y="64" font-size="10" fill="#5C6770">hervir ≥ 1 minuto borboteo</text>
+    </g>
+
+    <!-- 3 -->
+    <g transform="translate(30,240)">
+      <rect width="440" height="80" fill="#FAE5BB" stroke="#E67E22" stroke-width="2"/>
+      <rect width="80" height="80" fill="#E67E22"/>
+      <text x="40" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">3</text>
+      <text x="40" y="58" text-anchor="middle" font-size="9" fill="#FBF7EA">NARANJA</text>
+      <g transform="translate(110,40)">
+        <!-- recipiente con sedimento -->
+        <rect x="-10" y="-12" width="20" height="24" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+        <rect x="-8" y="-3" width="16" height="13" fill="#5DADE2"/>
+        <line x1="-8" y1="6" x2="8" y2="6" stroke="#5C3317" stroke-width="0.8"/>
+      </g>
+      <text x="150" y="32" font-size="12" font-weight="bold" fill="#2C3338">DECANTAR + FILTRAR + HERVIR</text>
+      <text x="150" y="50" font-size="10" fill="#5C6770">Charco turbio · reposar 1 h</text>
+      <text x="150" y="64" font-size="10" fill="#5C6770">filtrar tela fina · hervir 3 min</text>
+    </g>
+
+    <!-- 4 -->
+    <g transform="translate(30,330)">
+      <rect width="440" height="80" fill="#F5C6C0" stroke="#B83227" stroke-width="2"/>
+      <rect width="80" height="80" fill="#B83227"/>
+      <text x="40" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">4</text>
+      <text x="40" y="58" text-anchor="middle" font-size="9" fill="#FBF7EA">ROJO</text>
+      <g transform="translate(110,40)">
+        <!-- destilador rudimentario -->
+        <ellipse cx="0" cy="8" rx="12" ry="3" fill="#A9D8E8" stroke="#2874A6"/>
+        <path d="M -10 8 L -7 -10 L 7 -10 L 10 8" fill="none" stroke="#7F8C8D" stroke-width="1.5"/>
+        <path d="M -7 -10 L 0 -15 L 7 -10" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+        <!-- llama abajo -->
+        <polygon points="-5,15 -2,11 2,14 5,8" fill="#E74C3C"/>
+      </g>
+      <text x="150" y="32" font-size="12" font-weight="bold" fill="#2C3338">DESTILAR o NO BEBER</text>
+      <text x="150" y="50" font-size="10" fill="#5C6770">Salobre/manglar · ÚNICA opción</text>
+      <text x="150" y="64" font-size="10" fill="#B83227" font-weight="bold">★ Beber sal acelera deshidratación</text>
+    </g>
+
+    <!-- 5 -->
+    <g transform="translate(30,420)">
+      <rect width="440" height="80" fill="#FDEAA7" stroke="#7E5109" stroke-width="2"/>
+      <rect width="80" height="80" fill="#7E5109"/>
+      <text x="40" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">5</text>
+      <text x="40" y="58" text-anchor="middle" font-size="9" fill="#FBF7EA">CENIZA</text>
+      <g transform="translate(110,40)">
+        <!-- tela varias capas -->
+        <rect x="-12" y="-12" width="24" height="6" fill="#FBF7EA" stroke="#7E5109"/>
+        <rect x="-12" y="-4" width="24" height="6" fill="#D5C8A0" stroke="#7E5109"/>
+        <rect x="-12" y="4" width="24" height="6" fill="#FBF7EA" stroke="#7E5109"/>
+      </g>
+      <text x="150" y="32" font-size="12" font-weight="bold" fill="#2C3338">FILTRAR CENIZA + HERVIR</text>
+      <text x="150" y="50" font-size="10" fill="#5C6770">Si no hay químicos · 2 capas tela</text>
+      <text x="150" y="64" font-size="10" fill="#B83227" font-weight="bold">★ Si huele químico: RECHAZAR</text>
+    </g>
+
+    <!-- regla central -->
+    <g transform="translate(30,515)">
+      <rect width="440" height="60" fill="#2C3338"/>
+      <text x="220" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#F4D03F">★ JERARQUÍA SIEMPRE ★</text>
+      <text x="220" y="42" text-anchor="middle" font-size="10" fill="#FBF7EA">CAPTAR &gt; HERVIR &gt; FILTRAR &gt; DESTILAR &gt; RECHAZAR</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">BRÚJULA IMPROVISADA FLOTANTE</text>
+  <text x="40" y="74" class="subtit">PC-14.1 · IMG-04 · 🔴 VITAL · Agua quieta · Aguja magnetizada · Lejos de metales · Verificar con sol</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- Diagrama principal -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#34495E"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">VISTA CENITAL · BRÚJULA RÚSTICA EN ACCIÓN</text>
+
+    <g transform="translate(0,28)">
+      <rect width="780" height="552" fill="#E8DCB0"/>
+
+      <!-- RECIPIENTE con agua -->
+      <g transform="translate(380,280)">
+        <!-- recipiente (vista cenital) -->
+        <ellipse cx="0" cy="0" rx="140" ry="85" fill="#A89070" stroke="#5C3317" stroke-width="4"/>
+        <ellipse cx="0" cy="-3" rx="130" ry="78" fill="#A9D8E8" opacity="0.7" stroke="#3498DB" stroke-width="2"/>
+        <!-- agua quieta (sin ondas) -->
+        <text x="-100" y="-50" font-size="9" font-style="italic" fill="#2874A6">agua quieta</text>
+        
+        <!-- HOJA FLOTANTE en el centro -->
+        <g transform="translate(0,0)">
+          <ellipse cx="0" cy="0" rx="35" ry="14" fill="#27AE60" stroke="#1E5A2E" stroke-width="2"/>
+          <!-- nervadura -->
+          <line x1="-30" y1="0" x2="30" y2="0" stroke="#1E5A2E" stroke-width="1"/>
+          <line x1="-25" y1="-3" x2="25" y2="-3" stroke="#1E5A2E" stroke-width="0.5"/>
+          <line x1="-25" y1="3" x2="25" y2="3" stroke="#1E5A2E" stroke-width="0.5"/>
+          
+          <!-- AGUJA MAGNETIZADA encima -->
+          <line x1="-20" y1="0" x2="20" y2="0" stroke="#2C3338" stroke-width="3"/>
+          <!-- punta roja (norte) -->
+          <line x1="10" y1="0" x2="20" y2="0" stroke="#B83227" stroke-width="3"/>
+          <polygon points="18,-3 22,0 18,3" fill="#B83227"/>
+          <!-- otra punta -->
+          <polygon points="-18,-3 -22,0 -18,3" fill="#2C3338"/>
+        </g>
+        
+        <!-- Eje NORTE-SUR indicado -->
+        <g>
+          <line x1="0" y1="-100" x2="0" y2="100" stroke="#B83227" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="0" y="-95" text-anchor="middle" font-size="12" font-weight="bold" fill="#B83227">N</text>
+          <text x="0" y="105" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C3338">S</text>
+          <text x="-100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#5C6770">W</text>
+          <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#5C6770">E</text>
+        </g>
+      </g>
+
+      <!-- METALES ALEJADOS Y TACHADOS (esquinas) -->
+      <!-- Machete -->
+      <g transform="translate(120,120)">
+        <line x1="-25" y1="0" x2="25" y2="0" stroke="#7F8C8D" stroke-width="6"/>
+        <rect x="-35" y="-3" width="10" height="6" fill="#5C3317"/>
+        <!-- tachado -->
+        <circle r="30" fill="none" stroke="#B83227" stroke-width="4"/>
+        <line x1="-22" y1="-22" x2="22" y2="22" stroke="#B83227" stroke-width="4"/>
+        <text x="0" y="50" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">machete LEJOS</text>
+      </g>
+      
+      <!-- Lata -->
+      <g transform="translate(660,120)">
+        <rect x="-12" y="-15" width="24" height="30" fill="#7F8C8D" stroke="#2C3338" stroke-width="2"/>
+        <ellipse cx="0" cy="-15" rx="12" ry="3" fill="#5D6D7E"/>
+        <circle r="30" fill="none" stroke="#B83227" stroke-width="4"/>
+        <line x1="-22" y1="-22" x2="22" y2="22" stroke="#B83227" stroke-width="4"/>
+        <text x="0" y="50" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">lata LEJOS</text>
+      </g>
+
+      <!-- Clavos -->
+      <g transform="translate(120,460)">
+        <line x1="-10" y1="-12" x2="-10" y2="12" stroke="#7F8C8D" stroke-width="2"/>
+        <ellipse cx="-10" cy="-12" rx="4" ry="1.5" fill="#7F8C8D"/>
+        <line x1="0" y1="-15" x2="0" y2="15" stroke="#7F8C8D" stroke-width="2"/>
+        <ellipse cx="0" cy="-15" rx="4" ry="1.5" fill="#7F8C8D"/>
+        <line x1="10" y1="-10" x2="10" y2="14" stroke="#7F8C8D" stroke-width="2"/>
+        <ellipse cx="10" cy="-10" rx="4" ry="1.5" fill="#7F8C8D"/>
+        <circle r="30" fill="none" stroke="#B83227" stroke-width="4"/>
+        <line x1="-22" y1="-22" x2="22" y2="22" stroke="#B83227" stroke-width="4"/>
+        <text x="0" y="50" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">clavos LEJOS</text>
+      </g>
+
+      <!-- VERIFICAR CON SOL -->
+      <g transform="translate(660,460)">
+        <circle r="20" fill="#F1C40F"/>
+        <g stroke="#F39C12" stroke-width="2.5">
+          <line x1="-25" y1="0" x2="-35" y2="0"/>
+          <line x1="25" y1="0" x2="35" y2="0"/>
+          <line x1="0" y1="-25" x2="0" y2="-35"/>
+          <line x1="0" y1="25" x2="0" y2="35"/>
+        </g>
+        <text x="0" y="55" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">VERIFICAR</text>
+        <text x="0" y="68" text-anchor="middle" font-size="9" fill="#1E8449">con sombra del sol</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Paso magnetización + reglas (derecha) -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#34495E"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CÓMO MAGNETIZAR</text>
+
+    <g transform="translate(15,55)">
+      <!-- Paso 1: aguja + imán/seda -->
+      <g>
+        <rect width="200" height="80" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <rect width="35" height="80" fill="#34495E"/>
+        <text x="17" y="40" text-anchor="middle" font-size="18" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="50" y="20" font-size="10" font-weight="bold" fill="#2C3338">FROTAR AGUJA</text>
+        <text x="50" y="35" font-size="9" fill="#5C6770">contra seda, lana o imán</text>
+        <!-- mini ilustración aguja+frotación -->
+        <g transform="translate(120,55)">
+          <line x1="-25" y1="0" x2="25" y2="0" stroke="#2C3338" stroke-width="2"/>
+          <line x1="20" y1="0" x2="25" y2="0" stroke="#B83227" stroke-width="3"/>
+          <!-- flecha en una sola dirección -->
+          <line x1="-30" y1="-8" x2="30" y2="-8" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <polygon points="28,-11 35,-8 28,-5" fill="#1E8449"/>
+          <text x="0" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#1E8449">UNA SOLA DIRECCIÓN</text>
+        </g>
+      </g>
+      <!-- Paso 2: colocar en hoja -->
+      <g transform="translate(0,90)">
+        <rect width="200" height="60" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <rect width="35" height="60" fill="#34495E"/>
+        <text x="17" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="50" y="20" font-size="10" font-weight="bold" fill="#2C3338">SOBRE HOJA</text>
+        <text x="50" y="35" font-size="9" fill="#5C6770">o corteza muy ligera</text>
+        <text x="50" y="48" font-size="9" fill="#5C6770">en agua quieta</text>
+      </g>
+      <!-- Paso 3: esperar -->
+      <g transform="translate(0,160)">
+        <rect width="200" height="60" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <rect width="35" height="60" fill="#34495E"/>
+        <text x="17" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="50" y="20" font-size="10" font-weight="bold" fill="#2C3338">DEJAR GIRAR</text>
+        <text x="50" y="35" font-size="9" fill="#5C6770">esperar inmovilidad</text>
+        <text x="50" y="48" font-size="9" fill="#5C6770">15–30 seg</text>
+      </g>
+      <!-- Paso 4: identificar N -->
+      <g transform="translate(0,230)">
+        <rect width="200" height="60" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+        <rect width="35" height="60" fill="#B83227"/>
+        <text x="17" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="50" y="20" font-size="10" font-weight="bold" fill="#2C3338">IDENTIFICAR N</text>
+        <text x="50" y="35" font-size="9" fill="#5C6770">verificar con sol/sombra</text>
+        <text x="50" y="48" font-size="9" fill="#B83227" font-weight="bold">o estrellas (Cruz del Sur)</text>
+      </g>
+
+      <!-- precisión -->
+      <g transform="translate(0,305)">
+        <rect x="-5" y="-12" width="210" height="100" fill="#FDF2E9" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">★ PRECISIÓN</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B9770E" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#2C3338">▸ ±5–15° (no exacta)</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338">▸ Útil para RUMBO general</text>
+        <text x="0" y="64" font-size="10" fill="#2C3338">▸ NO para navegación fina</text>
+        <text x="0" y="82" font-size="10" fill="#B9770E" font-weight="bold">★ Suficiente para no perderse</text>
+      </g>
+
+      <!-- errores comunes -->
+      <g transform="translate(0,420)">
+        <rect x="-5" y="-12" width="210" height="125" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ ERRORES COMUNES</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#B83227" font-weight="bold">✕ Agua con movimiento</text>
+        <text x="0" y="48" font-size="10" fill="#B83227" font-weight="bold">✕ Metales cerca (&lt; 1 m)</text>
+        <text x="0" y="64" font-size="10" fill="#B83227" font-weight="bold">✕ Aguja frotada en ambos sentidos</text>
+        <text x="0" y="80" font-size="10" fill="#B83227" font-weight="bold">✕ Hoja muy pesada (se hunde)</text>
+        <text x="0" y="96" font-size="10" fill="#B83227" font-weight="bold">✕ Confiar sin verificar con sol</text>
+      </g>
+    </g>
+  </g>
+</svg>

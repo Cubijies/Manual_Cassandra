@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPAT - Sistema de Planificación Agrícola Tropical | PC-4.7</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-deep: #0a1a0a;
+            --bg-panel: #0f2810;
+            --bg-card: #1a3a1a;
+            --accent: #4CAF50;
+            --accent-hover: #45a049;
+            --accent-secondary: #8BC34A;
+            --text-main: #e0e0e0;
+            --text-muted: #888;
+            --border: #2a4a2a;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --print-bg: #ffffff;
+            --print-text: #000000;
+        }
+
+        * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg-panel); }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; height: 100vh; background: var(--bg-deep); color: var(--text-main); display: flex; overflow: hidden; }
+
+        /* --- SIDEBAR --- */
+        #sidebar { width: 70px; background: #051005; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding-top: 20px; z-index: 100; flex-shrink: 0; }
+        .nav-btn { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; cursor: pointer; color: #555; font-size: 1.4em; border-radius: 10px; transition: 0.3s; }
+        .nav-btn:hover, .nav-btn.active { color: #000; background: var(--accent); box-shadow: 0 0 15px rgba(76, 175, 80, 0.4); }
+
+        /* --- MAIN CONTENT --- */
+        #main-container { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        
+        .header-bar { height: 60px; background: var(--bg-panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 30px; justify-content: space-between; }
+        .header-title { font-size: 1.2em; font-weight: 800; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; }
+
+        .content-area { flex: 1; overflow-y: auto; padding: 30px; position: relative; }
+        .section { display: none; animation: fadeIn 0.4s; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- CARDS & FORMS --- */
+        .card { background: var(--bg-card); padding: 20px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; }
+        .card h3 { color: var(--accent); margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; font-size: 1em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+
+        label { display: block; margin-bottom: 5px; font-size: 0.85em; color: var(--text-muted); font-weight: bold; }
+        input, select, textarea { width: 100%; background: #0a1a0a; border: 1px solid #3a5a3a; color: white; padding: 10px; border-radius: 4px; margin-bottom: 15px; font-family: inherit; }
+        input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+        button { background: var(--accent); color: white; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        button:hover { background: var(--accent-hover); box-shadow: 0 0 10px rgba(76, 175, 80, 0.3); }
+        .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+        .btn-outline:hover { background: var(--accent); color: white; }
+        .btn-warning { background: var(--warning); color: #000; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-info { background: var(--info); color: white; }
+
+        /* --- KPI CARDS --- */
+        .kpi-card { background: linear-gradient(135deg, var(--bg-card) 0%, #0f2810 100%); padding: 20px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+        .kpi-value { font-size: 2.5em; font-weight: bold; color: var(--accent); }
+        .kpi-label { font-size: 0.8em; color: var(--text-muted); text-transform: uppercase; margin-top: 5px; }
+        .kpi-trend { font-size: 0.9em; margin-top: 10px; }
+        .kpi-trend.up { color: var(--success); }
+        .kpi-trend.down { color: var(--danger); }
+
+        /* --- TABLES --- */
+        .excel-table { width: 100%; border-collapse: collapse; font-size: 0.9em; background: #0a1a0a; }
+        .excel-table th { background: #1a3a1a; color: var(--accent); padding: 12px 8px; text-align: left; border: 1px solid #3a5a3a; }
+        .excel-table td { padding: 10px 8px; border: 1px solid #2a4a2a; color: #ddd; }
+        .excel-table tr:hover { background: rgba(76, 175, 80, 0.1); }
+        .excel-table input { background: transparent; border: none; margin: 0; padding: 5px; width: 100%; text-align: right; color: #fff; }
+        .excel-table input:focus { background: #000; }
+        .total-row td { font-weight: bold; background: #1a3a1a; color: var(--accent); }
+
+        /* --- PROTOCOL VIEWER --- */
+        .protocol-layout { display: flex; height: calc(100vh - 120px); gap: 20px; }
+        .protocol-nav { width: 280px; background: var(--bg-card); overflow-y: auto; padding: 15px; border-radius: 8px; flex-shrink: 0; }
+        .protocol-nav a { display: block; padding: 8px; color: #aaa; text-decoration: none; border-left: 2px solid transparent; margin-bottom: 5px; font-size: 0.85em; cursor: pointer; }
+        .protocol-nav a:hover, .protocol-nav a.active { color: var(--accent); border-left-color: var(--accent); background: rgba(76,175,80,0.1); }
+        .protocol-content { flex: 1; background: #fff; color: #222; padding: 40px; overflow-y: auto; border-radius: 8px; line-height: 1.7; }
+        .protocol-content h1, .protocol-content h2, .protocol-content h3 { color: #2e7d32; margin-top: 30px; padding-bottom: 5px; border-bottom: 1px solid #ddd; scroll-margin-top: 30px; }
+        .protocol-content h1 { font-size: 1.8em; color: #1b5e20; }
+        .protocol-content h2 { font-size: 1.4em; }
+        .protocol-content table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .protocol-content th, .protocol-content td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        .protocol-content th { background: #e8f5e9; }
+
+        /* --- CALENDAR --- */
+        .calendar-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; font-size: 0.8em; }
+        .calendar-month { text-align: center; padding: 5px; background: #1a3a1a; border-radius: 4px; }
+        .calendar-month.siembra { background: #2e7d32; color: white; }
+        .calendar-month.cosecha { background: #ff9800; color: white; }
+        .calendar-month.proceso { background: #9c27b0; color: white; }
+
+        /* --- EVENTS --- */
+        .event-card { padding: 15px; border-radius: 8px; margin-bottom: 10px; }
+        .event-positive { background: rgba(40, 167, 69, 0.2); border-left: 4px solid var(--success); }
+        .event-negative { background: rgba(220, 53, 69, 0.2); border-left: 4px solid var(--danger); }
+        .event-neutral { background: rgba(23, 162, 184, 0.2); border-left: 4px solid var(--info); }
+
+        /* --- LANDING --- */
+        #landing-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0a1a0a 0%, #0f2810 50%, #1a3a1a 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.5s ease-out;
+        }
+        .landing-content {
+            max-width: 900px;
+            padding: 50px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: rgba(26, 58, 26, 0.9);
+            box-shadow: 0 0 80px rgba(0,0,0,0.8);
+        }
+        .landing-icon { font-size: 4em; color: var(--accent); margin-bottom: 20px; }
+        .landing-title { font-size: 3em; font-weight: 900; color: var(--accent); margin: 0; letter-spacing: 3px; text-transform: uppercase; }
+        .landing-subtitle { font-size: 1.1em; color: #aaa; margin: 20px 0 40px; font-weight: 300; border-bottom: 1px solid #3a5a3a; padding-bottom: 20px; }
+        .landing-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-landing { padding: 18px 35px; font-size: 1.1em; border-radius: 8px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border: none; font-weight: bold; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-secondary { background: transparent; border: 2px solid #555; color: #ccc; }
+        .btn-landing:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+        .hidden { opacity: 0; pointer-events: none; }
+
+        /* --- PROGRESS BAR --- */
+        .progress-container { background: #1a3a1a; border-radius: 10px; height: 20px; overflow: hidden; margin: 10px 0; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent) 0%, var(--accent-secondary) 100%); transition: width 0.5s; }
+
+        /* --- PRINT --- */
+        @media print {
+            body { background: white; color: black; }
+            #sidebar, .header-bar, .no-print { display: none !important; }
+            .card { border: 1px solid #ccc; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE PRESENTACIÓN -->
+    <div id="landing-overlay">
+        <div class="landing-content">
+            <div class="landing-icon"><i class="fas fa-seedling"></i></div>
+            <div class="landing-title">SPAT</div>
+            <p style="color:#666; font-size:0.9em; margin-top:5px;">SISTEMA DE PLANIFICACIÓN AGRÍCOLA TROPICAL | PC-4.7 v1.0</p>
+            
+            <p class="landing-subtitle">
+                Plataforma de gestión, simulación productiva y protocolo técnico para sistemas de cultivos tropicales de subsistencia en Ecuador.
+                <br><br>
+                <span style="color: var(--accent);">🌴 Costa · 🌳 Amazonía · 🏔️ Valles Cálidos</span>
+            </p>
+
+            <div class="landing-buttons">
+                <button class="btn-landing btn-primary" onclick="iniciarSistema('simulador')">
+                    <i class="fas fa-calculator"></i> Entrar al Simulador
+                </button>
+                <button class="btn-landing btn-secondary" onclick="iniciarSistema('protocolo')">
+                    <i class="fas fa-book"></i> Leer Protocolo (E-Book)
+                </button>
+            </div>
+            
+            <div style="margin-top:30px; font-size:0.8em; color:#555;">
+                Proyecto Cassandra | Manual de Supervivencia Post-Crisis
+            </div>
+        </div>
+    </div>
+
+    <div id="sidebar">
+        <div class="nav-btn active" onclick="showSection('simulador')" title="Simulador de Producción">
+            <i class="fas fa-calculator"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('calendario')" title="Calendario Agrícola">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('registros')" title="Registros y Contabilidad">
+            <i class="fas fa-table"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('dashboard')" title="Dashboard KPIs">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('eventos')" title="Simulador de Eventos">
+            <i class="fas fa-bolt"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('protocolo')" title="Protocolo PC-4.7">
+            <i class="fas fa-book"></i>
+        </div>
+    </div>
+
+    <div id="main-container">
+        <div class="header-bar">
+            <div class="header-title">
+                <i class="fas fa-leaf"></i> SPAT 
+                <span style="color:#666; font-size:0.6em;">v1.0 | Protocolo PC-4.7 Cultivos Tropicales</span>
+            </div>
+            <div class="no-print">
+                <button class="btn-outline" onclick="exportarDatos('json')"><i class="fas fa-download"></i> JSON</button>
+                <button class="btn-outline" onclick="exportarDatos('csv')"><i class="fas fa-file-csv"></i> CSV</button>
+                <button class="btn-outline" onclick="window.print()"><i class="fas fa-print"></i> PDF</button>
+            </div>
+        </div>
+
+        <div class="content-area">
+
+            <!-- ========== SIMULADOR ========== -->
+            <div id="simulador" class="section active">
+                <div class="card">
+                    <h3><i class="fas fa-sliders-h"></i> Configuración del Sistema</h3>
+                    <div class="grid-3">
+                        <div>
+                            <label>Zona Climática:</label>
+                            <select id="zona">
+                                <option value="costa_norte">🌴 Costa Norte (Esmeraldas)</option>
+                                <option value="costa_central">🌊 Costa Central (Manabí, Guayas)</option>
+                                <option value="amazonia_norte" selected>🌳 Amazonía Norte (Napo, Orellana)</option>
+                                <option value="amazonia_sur">🌿 Amazonía Sur (Pastaza, Morona)</option>
+                                <option value="valles">🏔️ Valles Cálidos Interandinos</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Número de Personas:</label>
+                            <input type="number" id="personas" value="5" min="1" max="20">
+                        </div>
+                        <div>
+                            <label>Área Total Disponible (m²):</label>
+                            <input type="number" id="area" value="1000" min="100" max="50000">
+                        </div>
+                        <div>
+                            <label>Nivel de Experiencia:</label>
+                            <select id="experiencia">
+                                <option value="principiante">🌱 Principiante</option>
+                                <option value="intermedio" selected>🌿 Intermedio</option>
+                                <option value="experto">🌳 Experto</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Acceso a Agua:</label>
+                            <select id="agua">
+                                <option value="abundante" selected>💧 Abundante (río, lluvia)</option>
+                                <option value="moderado">💦 Moderado (pozo, reservorio)</option>
+                                <option value="limitado">🏜️ Limitado (acarreo)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Tipo de Suelo:</label>
+                            <select id="suelo">
+                                <option value="fertil">🟢 Fértil (aluvial, volcánico)</option>
+                                <option value="medio" selected>🟡 Medio (arcilloso, limoso)</option>
+                                <option value="pobre">🔴 Pobre (arenoso, ácido)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="calcularProyeccion()" style="margin-top:20px; width:100%;">
+                        <i class="fas fa-calculator"></i> CALCULAR PROYECCIÓN ANUAL
+                    </button>
+                </div>
+
+                <div id="resultados-simulador" class="card" style="display:none; border-left: 4px solid var(--accent);">
+                    <h3><i class="fas fa-chart-pie"></i> Proyección de Producción Anual</h3>
+                    
+                    <div class="grid-5">
+                        <div class="kpi-card">
+                            <div class="kpi-value" id="res-autosuficiencia">0%</div>
+                            <div class="kpi-label">Autosuficiencia</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value" id="res-calorias">0</div>
+                            <div class="kpi-label">Millones kcal/año</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value" id="res-yuca">0</div>
+                            <div class="kpi-label">Kg Yuca</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value" id="res-platano">0</div>
+                            <div class="kpi-label">Kg Plátano</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-value" id="res-horas">0</div>
+                            <div class="kpi-label">Horas-Persona/Año</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <h4 style="color:var(--accent-secondary);">📊 Distribución Recomendada del Área</h4>
+                        <div class="grid-2" style="margin-top:15px;">
+                            <div>
+                                <canvas id="chartDistribucion"></canvas>
+                            </div>
+                            <div id="tabla-distribucion"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px; padding:15px; background:#0a1a0a; border-radius:4px;">
+                        <strong>📋 Análisis de la Zona:</strong> <span id="res-analisis"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== CALENDARIO ========== -->
+            <div id="calendario" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-calendar-alt"></i> Calendario Agrícola Tropical</h3>
+                    <p style="color:var(--text-muted);">Selecciona tu zona para ver el calendario recomendado de siembra, mantenimiento y cosecha.</p>
+                    
+                    <div class="grid-2" style="margin-bottom:20px;">
+                        <div>
+                            <label>Zona:</label>
+                            <select id="cal-zona" onchange="renderCalendario()">
+                                <option value="costa">Costa Ecuatoriana</option>
+                                <option value="amazonia" selected>Amazonía Ecuatoriana</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Cultivo:</label>
+                            <select id="cal-cultivo" onchange="renderCalendario()">
+                                <option value="yuca" selected>Yuca</option>
+                                <option value="platano">Plátano</option>
+                                <option value="camote">Camote</option>
+                                <option value="maiz">Maíz</option>
+                                <option value="frejol">Fréjol</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="calendario-visual"></div>
+                    
+                    <div style="margin-top:20px; display:flex; gap:20px; flex-wrap:wrap;">
+                        <span><span style="display:inline-block;width:20px;height:20px;background:#2e7d32;border-radius:3px;vertical-align:middle;"></span> Siembra Óptima</span>
+                        <span><span style="display:inline-block;width:20px;height:20px;background:#ff9800;border-radius:3px;vertical-align:middle;"></span> Cosecha</span>
+                        <span><span style="display:inline-block;width:20px;height:20px;background:#9c27b0;border-radius:3px;vertical-align:middle;"></span> Procesamiento</span>
+                        <span><span style="display:inline-block;width:20px;height:20px;background:#1a3a1a;border-radius:3px;vertical-align:middle;"></span> Mantenimiento</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-tasks"></i> Plan de Escalonamiento (Yuca)</h3>
+                    <div id="escalonamiento-tabla"></div>
+                </div>
+            </div>
+
+            <!-- ========== REGISTROS ========== -->
+            <div id="registros" class="section">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <h3><i class="fas fa-clipboard-list"></i> Registro de Producción y Recursos</h3>
+                        <div class="no-print">
+                            <select id="filtro-registros" onchange="renderRegistros()">
+                                <option value="all">Todos los Registros</option>
+                                <option value="30">Últimos 30 Días</option>
+                                <option value="90">Últimos 90 Días</option>
+                            </select>
+                            <button class="btn-outline" onclick="limpiarRegistros()">🗑️ Limpiar</button>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x:auto; margin-top:15px;">
+                        <table class="excel-table" id="tabla-registros">
+                            <thead>
+                                <tr>
+                                    <th style="width:100px">Fecha</th>
+                                    <th>Cultivo</th>
+                                    <th>Actividad</th>
+                                    <th>Área (m²)</th>
+                                    <th>Cantidad (kg)</th>
+                                    <th>Horas Trabajo</th>
+                                    <th>Notas</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-registros"></tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="3">TOTALES</td>
+                                    <td id="sum-area">0</td>
+                                    <td id="sum-cantidad">0</td>
+                                    <td id="sum-horas">0</td>
+                                    <td colspan="2"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== DASHBOARD ========== -->
+            <div id="dashboard" class="section">
+                <div class="grid-4">
+                    <div class="kpi-card">
+                        <div class="kpi-value" id="dash-cosechas">0</div>
+                        <div class="kpi-label">Total Cosechado (kg)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value" id="dash-horas">0</div>
+                        <div class="kpi-label">Horas Invertidas</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value" id="dash-eficiencia">0</div>
+                        <div class="kpi-label">Kg/Hora (Eficiencia)</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value" id="dash-registros">0</div>
+                        <div class="kpi-label">Registros Totales</div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:20px;">
+                    <h3><i class="fas fa-chart-bar"></i> Producción por Cultivo</h3>
+                    <div style="height:300px;">
+                        <canvas id="chartProduccion"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Tendencia de Cosechas (Últimos 30 días)</h3>
+                    <div style="height:250px;">
+                        <canvas id="chartTendencia"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== EVENTOS ========== -->
+            <div id="eventos" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-dice"></i> Simulador de Eventos Aleatorios</h3>
+                    <p style="color:var(--text-muted);">Simula eventos climáticos y de plagas para entrenar la toma de decisiones.</p>
+                    
+                    <div class="grid-2" style="margin-bottom:20px;">
+                        <div>
+                            <label>Estación del Año:</label>
+                            <select id="evento-estacion">
+                                <option value="lluviosa">🌧️ Época Lluviosa</option>
+                                <option value="seca">☀️ Época Seca</option>
+                                <option value="transicion">🌤️ Transición</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Nivel de Riesgo:</label>
+                            <select id="evento-riesgo">
+                                <option value="bajo">🟢 Bajo (Año Normal)</option>
+                                <option value="medio" selected>🟡 Medio</option>
+                                <option value="alto">🔴 Alto (Fenómeno Niño)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button onclick="generarEvento()" style="width:100%;">
+                        <i class="fas fa-bolt"></i> GENERAR EVENTO ALEATORIO
+                    </button>
+                </div>
+
+                <div id="evento-resultado" style="display:none;"></div>
+
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Historial de Eventos</h3>
+                    <div id="historial-eventos">
+                        <p style="color:var(--text-muted);">No hay eventos registrados. Genera tu primer evento de simulación.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== PROTOCOLO ========== -->
+            <div id="protocolo" class="section">
+                <div class="protocol-layout">
+                    <div class="protocol-nav" id="proto-nav">
+                        <h4 style="color:var(--accent);">ÍNDICE DE NAVEGACIÓN</h4>
+                        <p style="font-size:0.8em; color:#777;">Cargando protocolo...</p>
+                    </div>
+                    <div class="protocol-content" id="proto-viewer">
+                        <h1>🌴 PC-4.7: Cultivos Tropicales de Subsistencia</h1>
+                        <p>Cargando contenido del protocolo...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- PROTOCOLO EMBEBIDO -->
+    <script type="text/plain" id="protocolo-maestro">
+<!-- INSERTAR AQUÍ EL CONTENIDO HTML DEL PROTOCOLO PC-4.7 -->
+<h1>PC-4.7: CULTIVOS TROPICALES DE SUBSISTENCIA</h1>
+<p><em>Protocolo Maestro para la Autosuficiencia Alimentaria en Zonas Cálidas del Ecuador</em></p>
+
+<h2>1. INTRODUCCIÓN Y PROPÓSITO</h2>
+<p>Este protocolo es la guía central para establecer un sistema de producción alimentaria sostenible en las zonas tropicales del Ecuador (Costa y Amazonía).</p>
+
+<h3>1.1 Cultivos Prioritarios</h3>
+<table>
+<tr><th>Cultivo</th><th>Rol</th><th>Rendimiento</th></tr>
+<tr><td>Yuca</td><td>Base calórica principal</td><td>20-35 ton/ha/año</td></tr>
+<tr><td>Plátano</td><td>Cosecha continua</td><td>15-25 ton/ha/año</td></tr>
+<tr><td>Camote</td><td>Diversificación</td><td>15-25 ton/ha/año</td></tr>
+<tr><td>Fréjol</td><td>Proteína vegetal</td><td>1-2 ton/ha/año</td></tr>
+</table>
+
+<h2>2. SISTEMA DE CHACRA (POLICULTIVO)</h2>
+<p>La chacra es un sistema de policultivo tradicional amazónico que imita la estructura del bosque tropical...</p>
+
+<h3>2.1 Distribución del Espacio</h3>
+<ul>
+<li><strong>Zona 1 (10%):</strong> Hortalizas intensivas, cerca de la vivienda</li>
+<li><strong>Zona 2 (40%):</strong> Cultivos anuales (yuca, camote, maíz)</li>
+<li><strong>Zona 3 (25%):</strong> Semi-permanentes (plátano, papaya)</li>
+<li><strong>Zona 4 (25%):</strong> Árboles frutales y forestales</li>
+</ul>
+
+<h2>3. CALENDARIO AGRÍCOLA</h2>
+<h3>3.1 Costa Ecuatoriana</h3>
+<p>Siembra principal: Diciembre-Febrero (inicio de lluvias)</p>
+<p>Cosecha principal: Mayo-Julio (época seca)</p>
+
+<h3>3.2 Amazonía Ecuatoriana</h3>
+<p>Siembra: Febrero-Abril (menos saturación)</p>
+<p>Procesamiento: Agosto-Noviembre (menos lluvia para secado)</p>
+
+<h2>4. PROCESAMIENTO DE YUCA</h2>
+<p>La yuca es perecedera (3-5 días). El procesamiento permite conservarla por meses:</p>
+<ul>
+<li><strong>Casabe:</strong> Pan plano, dura 6-12 meses</li>
+<li><strong>Fariña:</strong> Harina tostada, dura 6-12 meses</li>
+<li><strong>Almidón:</strong> Polvo refinado, dura 12+ meses</li>
+<li><strong>Chicha:</strong> Bebida fermentada, consumo inmediato</li>
+</ul>
+
+<h2>5. SEGURIDAD ALIMENTARIA</h2>
+<h3>5.1 Área Recomendada</h3>
+<p><strong>Regla práctica:</strong> 100 m² por persona en sistema intensivo de policultivo.</p>
+<table>
+<tr><th>Personas</th><th>Área Mínima</th><th>Área Óptima</th></tr>
+<tr><td>1-2</td><td>130 m²</td><td>200 m²</td></tr>
+<tr><td>3-4</td><td>260 m²</td><td>400 m²</td></tr>
+<tr><td>5-6</td><td>400 m²</td><td>600 m²</td></tr>
+</table>
+
+<h3>5.2 Reservas de Emergencia</h3>
+<p>Mantener siempre reserva de 1-3 meses de productos procesados (casabe, fariña, granos secos).</p>
+
+<h2>6. MANEJO DE RIESGOS</h2>
+<h3>6.1 Fenómeno de El Niño</h3>
+<p>Lluvias extremas en Costa, sequía en Amazonía. Estrategia: diversificación y reservas.</p>
+
+<h3>6.2 Plagas Principales</h3>
+<ul>
+<li>Mosca blanca en yuca: Control con extracto de ají/ajo</li>
+<li>Sigatoka en plátano: Deshoje sanitario</li>
+<li>Gusano cogollero en maíz: Control manual temprano</li>
+</ul>
+
+<h2>7. ENLACES A PROCEDIMIENTOS ESPECÍFICOS</h2>
+<ul>
+<li>NPE-4.7.1: Cultivo de Yuca-Mandioca</li>
+<li>NPE-4.7.2: Establecimiento de Plataneras</li>
+<li>NPE-4.7.3: La Chacra Amazónica</li>
+<li>NTA-4.7.5: Procesamiento de Yuca</li>
+</ul>
+    </script>
+
+    <script>
+    // ==========================================
+    // SPAT v1.0 - LÓGICA PRINCIPAL
+    // ==========================================
+
+    // --- DATOS BASE ---
+    const ZONAS = {
+        costa_norte: { nombre: 'Costa Norte', factorProd: 1.0, factorTrabajo: 1.0, desc: 'Alta humedad, suelos fértiles. Prioridad: drenaje.' },
+        costa_central: { nombre: 'Costa Central', factorProd: 0.95, factorTrabajo: 1.05, desc: 'Clima variable, riego puede ser necesario en época seca.' },
+        amazonia_norte: { nombre: 'Amazonía Norte', factorProd: 0.90, factorTrabajo: 1.1, desc: 'Lluvias constantes, suelos ácidos. Prioridad: manejo de acidez.' },
+        amazonia_sur: { nombre: 'Amazonía Sur', factorProd: 0.85, factorTrabajo: 1.15, desc: 'Alta humedad, presión de plagas. Requiere más manejo.' },
+        valles: { nombre: 'Valles Cálidos', factorProd: 0.80, factorTrabajo: 0.95, desc: 'Menor humedad, posible riego. Transición andina-tropical.' }
+    };
+
+    const CULTIVOS = {
+        yuca: { nombre: 'Yuca', rendimiento: 3.0, kcal: 1600, area: 0.30, color: '#8B4513' },
+        platano: { nombre: 'Plátano', rendimiento: 2.0, kcal: 1250, area: 0.20, color: '#FFD700' },
+        camote: { nombre: 'Camote', rendimiento: 2.5, kcal: 1150, area: 0.15, color: '#FF6347' },
+        maiz: { nombre: 'Maíz', rendimiento: 0.4, kcal: 3650, area: 0.10, color: '#F4A460' },
+        frejol: { nombre: 'Fréjol', rendimiento: 0.2, kcal: 3400, area: 0.10, color: '#228B22' },
+        papaya: { nombre: 'Papaya', rendimiento: 1.5, kcal: 320, area: 0.05, color: '#FF7F50' },
+        otros: { nombre: 'Otros/Hortalizas', rendimiento: 1.0, kcal: 500, area: 0.10, color: '#90EE90' }
+    };
+
+    const EVENTOS = [
+        { id: 1, nombre: 'Sequía Moderada', tipo: 'negativo', impacto: -0.20, estacion: ['seca', 'transicion'], mensaje: 'Una sequía de 3 semanas reduce la producción en un 20%.' },
+        { id: 2, nombre: 'Inundación Parcial', tipo: 'negativo', impacto: -0.30, estacion: ['lluviosa'], mensaje: 'Lluvias extremas causan encharcamiento. Pérdida del 30% de cultivos bajos.' },
+        { id: 3, nombre: 'Plaga de Mosca Blanca', tipo: 'negativo', impacto: -0.15, estacion: ['seca'], mensaje: 'Ataque de mosca blanca en yuca. Aplicar control urgente.' },
+        { id: 4, nombre: 'Cosecha Excepcional', tipo: 'positivo', impacto: 0.25, estacion: ['lluviosa', 'transicion'], mensaje: '¡Condiciones ideales! La producción aumenta un 25%.' },
+        { id: 5, nombre: 'Vientos Fuertes', tipo: 'negativo', impacto: -0.40, estacion: ['transicion'], mensaje: 'Vientos de 60 km/h derriban el 40% de las plataneras.' },
+        { id: 6, nombre: 'Año Sin Plagas', tipo: 'positivo', impacto: 0.15, estacion: ['seca', 'lluviosa'], mensaje: 'Equilibrio ecológico. Menos pérdidas por plagas (+15%).' },
+        { id: 7, nombre: 'El Niño (Leve)', tipo: 'negativo', impacto: -0.25, estacion: ['lluviosa'], mensaje: 'Fenómeno de El Niño causa lluvias excesivas en Costa, sequía en Amazonía.' },
+        { id: 8, nombre: 'Helada en Valle', tipo: 'negativo', impacto: -0.35, estacion: ['seca'], mensaje: 'Helada inusual en valle cálido. Daño severo a cultivos sensibles.' }
+    ];
+
+    const CALENDARIOS = {
+        costa: {
+            yuca: ['S','S','s','','','','','','','s','S','S'],
+            platano: ['S','S','S','s','','','','','','','s','S'],
+            camote: ['S','S','s','','C','C','','','','s','S','S'],
+            maiz: ['S','S','','','C','C','','','','','','S'],
+            frejol: ['S','S','','C','C','','','','','','','S']
+        },
+        amazonia: {
+            yuca: ['s','S','S','S','s','','','','S','S','S','s'],
+            platano: ['S','S','S','S','S','s','s','s','S','S','S','S'],
+            camote: ['s','S','S','s','','','','C','C','S','S','s'],
+            maiz: ['','S','S','','','C','C','','','S','S',''],
+            frejol: ['','S','S','','C','','','C','','S','S','']
+        }
+    };
+
+    let registrosDB = JSON.parse(localStorage.getItem('spat_registros')) || [];
+    let eventosDB = JSON.parse(localStorage.getItem('spat_eventos')) || [];
+    let chartDistribucion = null;
+    let chartProduccion = null;
+    let chartTendencia = null;
+
+    // --- FUNCIONES PRINCIPALES ---
+
+    function iniciarSistema(destino) {
+        const overlay = document.getElementById('landing-overlay');
+        overlay.classList.add('hidden');
+        setTimeout(() => { overlay.style.display = 'none'; }, 500);
+        showSection(destino);
+    }
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        const btn = document.querySelector(`.nav-btn[onclick="showSection('${id}')"]`);
+        if(btn) btn.classList.add('active');
+        
+        if(id === 'dashboard') actualizarDashboard();
+        if(id === 'calendario') renderCalendario();
+    }
+
+    // --- SIMULADOR DE PRODUCCIÓN ---
+
+    function calcularProyeccion() {
+        const zona = ZONAS[document.getElementById('zona').value];
+        const personas = parseInt(document.getElementById('personas').value) || 5;
+        const area = parseInt(document.getElementById('area').value) || 1000;
+        const experiencia = document.getElementById('experiencia').value;
+        const agua = document.getElementById('agua').value;
+        const suelo = document.getElementById('suelo').value;
+
+        // Factores de ajuste
+        let factorExp = experiencia === 'principiante' ? 0.7 : (experiencia === 'experto' ? 1.1 : 1.0);
+        let factorAgua = agua === 'abundante' ? 1.0 : (agua === 'limitado' ? 0.7 : 0.85);
+        let factorSuelo = suelo === 'fertil' ? 1.1 : (suelo === 'pobre' ? 0.75 : 1.0);
+        
+        const factorTotal = zona.factorProd * factorExp * factorAgua * factorSuelo;
+
+        // Cálculo por cultivo
+        let totalKcal = 0;
+        let totalHoras = 0;
+        let produccion = {};
+        let tablaHTML = '<table class="excel-table"><tr><th>Cultivo</th><th>Área (m²)</th><th>Producción (kg)</th><th>Calorías</th></tr>';
+
+        for (let key in CULTIVOS) {
+            const c = CULTIVOS[key];
+            const areaCultivo = Math.floor(area * c.area);
+            const rendimientoKg = areaCultivo * c.rendimiento * factorTotal;
+            const kcalCultivo = rendimientoKg * c.kcal;
+            
+            produccion[key] = { area: areaCultivo, kg: Math.floor(rendimientoKg), kcal: Math.floor(kcalCultivo) };
+            totalKcal += kcalCultivo;
+            tablaHTML += `<tr><td>${c.nombre}</td><td>${areaCultivo}</td><td>${Math.floor(rendimientoKg)}</td><td>${Math.floor(kcalCultivo/1000)}k</td></tr>`;
+        }
+        tablaHTML += '</table>';
+
+        // Necesidades calóricas anuales
+        const necesidadAnual = personas * 2500 * 365;
+        const autosuficiencia = Math.min(100, Math.floor((totalKcal / necesidadAnual) * 100));
+        
+        // Horas de trabajo (estimación: 10-15 HP por m² al año)
+        totalHoras = Math.floor(area * 12 * zona.factorTrabajo / factorExp);
+
+        // Mostrar resultados
+        document.getElementById('res-autosuficiencia').innerText = autosuficiencia + '%';
+        document.getElementById('res-calorias').innerText = (totalKcal / 1000000).toFixed(1);
+        document.getElementById('res-yuca').innerText = produccion.yuca.kg;
+        document.getElementById('res-platano').innerText = produccion.platano.kg;
+        document.getElementById('res-horas').innerText = totalHoras;
+        document.getElementById('res-analisis').innerText = zona.desc;
+        document.getElementById('tabla-distribucion').innerHTML = tablaHTML;
+        document.getElementById('resultados-simulador').style.display = 'block';
+
+        // Gráfico de distribución
+        renderChartDistribucion(produccion);
+    }
+
+    function renderChartDistribucion(produccion) {
+        const ctx = document.getElementById('chartDistribucion').getContext('2d');
+        if(chartDistribucion) chartDistribucion.destroy();
+        
+        const labels = Object.keys(produccion).map(k => CULTIVOS[k].nombre);
+        const data = Object.values(produccion).map(p => p.area);
+        const colors = Object.keys(produccion).map(k => CULTIVOS[k].color);
+
+        chartDistribucion = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{ data: data, backgroundColor: colors, borderWidth: 2, borderColor: '#1a3a1a' }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#aaa' } } } }
+        });
+    }
+
+    // --- CALENDARIO ---
+
+    function renderCalendario() {
+        const zona = document.getElementById('cal-zona').value;
+        const cultivo = document.getElementById('cal-cultivo').value;
+        const meses = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+        const calendario = CALENDARIOS[zona][cultivo];
+
+        let html = '<div class="calendar-grid">';
+        for(let i = 0; i < 12; i++) {
+            let clase = 'calendar-month';
+            if(calendario[i] === 'S') clase += ' siembra';
+            else if(calendario[i] === 's') clase += ' siembra';
+            else if(calendario[i] === 'C') clase += ' cosecha';
+            html += `<div class="${clase}">${meses[i]}<br><small>${calendario[i] || '·'}</small></div>`;
+        }
+        html += '</div>';
+        document.getElementById('calendario-visual').innerHTML = html;
+
+        // Escalonamiento
+        let escHTML = '<table class="excel-table"><tr><th>Parcela</th><th>Siembra</th><th>Cosecha</th><th>Producción Est.</th></tr>';
+        const siembras = ['Enero', 'Marzo', 'Mayo', 'Julio', 'Septiembre', 'Noviembre'];
+        siembras.forEach((s, i) => {
+            const cosecha = meses[(i*2 + 10) % 12];
+            escHTML += `<tr><td>Parcela ${i+1}</td><td>${s}</td><td>${cosecha}</td><td>35-50 kg</td></tr>`;
+        });
+        escHTML += '</table>';
+        document.getElementById('escalonamiento-tabla').innerHTML = escHTML;
+    }
+
+    // --- REGISTROS ---
+
+    function renderRegistros() {
+        const tbody = document.getElementById('body-registros');
+        tbody.innerHTML = `<tr style="background:#1a3a1a">
+            <td><input type="date" id="new-fecha"></td>
+            <td><select id="new-cultivo">
+                <option value="Yuca">Yuca</option>
+                <option value="Plátano">Plátano</option>
+                <option value="Camote">Camote</option>
+                <option value="Maíz">Maíz</option>
+                <option value="Fréjol">Fréjol</option>
+                <option value="Otro">Otro</option>
+            </select></td>
+            <td><select id="new-actividad">
+                <option value="Siembra">Siembra</option>
+                <option value="Mantenimiento">Mantenimiento</option>
+                <option value="Cosecha">Cosecha</option>
+                <option value="Procesamiento">Procesamiento</option>
+            </select></td>
+            <td><input type="number" id="new-area" placeholder="0"></td>
+            <td><input type="number" id="new-cantidad" placeholder="0" step="0.1"></td>
+            <td><input type="number" id="new-horas" placeholder="0" step="0.5"></td>
+            <td><input type="text" id="new-notas" placeholder="Notas"></td>
+            <td><button onclick="agregarRegistro()">+</button></td>
+        </tr>`;
+
+        let sumArea = 0, sumCantidad = 0, sumHoras = 0;
+        registrosDB.sort((a,b) => new Date(b.fecha) - new Date(a.fecha)).forEach((r, i) => {
+            sumArea += parseFloat(r.area) || 0;
+            sumCantidad += parseFloat(r.cantidad) || 0;
+            sumHoras += parseFloat(r.horas) || 0;
+            tbody.innerHTML += `<tr>
+                <td>${r.fecha}</td>
+                <td>${r.cultivo}</td>
+                <td>${r.actividad}</td>
+                <td>${r.area}</td>
+                <td>${r.cantidad}</td>
+                <td>${r.horas}</td>
+                <td>${r.notas}</td>
+                <td><i class="fas fa-trash" style="cursor:pointer;color:#666;" onclick="eliminarRegistro(${i})"></i></td>
+            </tr>`;
+        });
+
+        document.getElementById('sum-area').innerText = sumArea.toFixed(0);
+        document.getElementById('sum-cantidad').innerText = sumCantidad.toFixed(1);
+        document.getElementById('sum-horas').innerText = sumHoras.toFixed(1);
+        document.getElementById('new-fecha').valueAsDate = new Date();
+    }
+
+    function agregarRegistro() {
+        const fecha = document.getElementById('new-fecha').value;
+        if(!fecha) return alert('Fecha requerida');
+        
+        registrosDB.push({
+            fecha: fecha,
+            cultivo: document.getElementById('new-cultivo').value,
+            actividad: document.getElementById('new-actividad').value,
+            area: document.getElementById('new-area').value || 0,
+            cantidad: document.getElementById('new-cantidad').value || 0,
+            horas: document.getElementById('new-horas').value || 0,
+            notas: document.getElementById('new-notas').value || ''
+        });
+        localStorage.setItem('spat_registros', JSON.stringify(registrosDB));
+        renderRegistros();
+    }
+
+    function eliminarRegistro(index) {
+        if(confirm('¿Eliminar este registro?')) {
+            registrosDB.splice(index, 1);
+            localStorage.setItem('spat_registros', JSON.stringify(registrosDB));
+            renderRegistros();
+        }
+    }
+
+    function limpiarRegistros() {
+        if(confirm('¿Eliminar TODOS los registros?')) {
+            registrosDB = [];
+            localStorage.removeItem('spat_registros');
+            renderRegistros();
+        }
+    }
+
+    // --- DASHBOARD ---
+
+    function actualizarDashboard() {
+        const cosechas = registrosDB.filter(r => r.actividad === 'Cosecha');
+        const totalKg = cosechas.reduce((sum, r) => sum + (parseFloat(r.cantidad) || 0), 0);
+        const totalHoras = registrosDB.reduce((sum, r) => sum + (parseFloat(r.horas) || 0), 0);
+        
+        document.getElementById('dash-cosechas').innerText = totalKg.toFixed(0);
+        document.getElementById('dash-horas').innerText = totalHoras.toFixed(0);
+        document.getElementById('dash-eficiencia').innerText = totalHoras > 0 ? (totalKg / totalHoras).toFixed(2) : '0';
+        document.getElementById('dash-registros').innerText = registrosDB.length;
+
+        // Gráfico por cultivo
+        const porCultivo = {};
+        cosechas.forEach(r => {
+            porCultivo[r.cultivo] = (porCultivo[r.cultivo] || 0) + (parseFloat(r.cantidad) || 0);
+        });
+
+        const ctx1 = document.getElementById('chartProduccion').getContext('2d');
+        if(chartProduccion) chartProduccion.destroy();
+        chartProduccion = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(porCultivo),
+                datasets: [{ label: 'Kg Cosechados', data: Object.values(porCultivo), backgroundColor: '#4CAF50' }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+        });
+
+        // Gráfico tendencia (placeholder)
+        const ctx2 = document.getElementById('chartTendencia').getContext('2d');
+        if(chartTendencia) chartTendencia.destroy();
+        chartTendencia = new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4'],
+                datasets: [{ label: 'Kg/Semana', data: [10, 25, 18, 32], borderColor: '#8BC34A', fill: false }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    }
+
+    // --- EVENTOS ALEATORIOS ---
+
+    function generarEvento() {
+        const estacion = document.getElementById('evento-estacion').value;
+        const riesgo = document.getElementById('evento-riesgo').value;
+        
+        const eventosValidos = EVENTOS.filter(e => e.estacion.includes(estacion));
+        if(eventosValidos.length === 0) {
+            alert('No hay eventos para esta estación');
+            return;
+        }
+
+        // Probabilidad según riesgo
+        let probNegativo = riesgo === 'alto' ? 0.7 : (riesgo === 'bajo' ? 0.3 : 0.5);
+        const esNegativo = Math.random() < probNegativo;
+        
+        const eventosFiltrados = eventosValidos.filter(e => 
+            esNegativo ? e.tipo === 'negativo' : e.tipo === 'positivo'
+        );
+        
+        if(eventosFiltrados.length === 0) {
+            document.getElementById('evento-resultado').innerHTML = `
+                <div class="card event-neutral">
+                    <h4>🌤️ Sin Eventos Significativos</h4>
+                    <p>Este período transcurre sin eventos climáticos o de plagas relevantes.</p>
+                </div>`;
+            document.getElementById('evento-resultado').style.display = 'block';
+            return;
+        }
+
+        const evento = eventosFiltrados[Math.floor(Math.random() * eventosFiltrados.length)];
+        
+        const clase = evento.tipo === 'positivo' ? 'event-positive' : 'event-negative';
+        const icono = evento.tipo === 'positivo' ? '✅' : '⚠️';
+        
+        document.getElementById('evento-resultado').innerHTML = `
+            <div class="card ${clase}">
+                <h4>${icono} ${evento.nombre}</h4>
+                <p>${evento.mensaje}</p>
+                <p><strong>Impacto en producción:</strong> ${evento.impacto > 0 ? '+' : ''}${(evento.impacto * 100).toFixed(0)}%</p>
+                <div style="margin-top:15px;">
+                    <button class="btn-outline" onclick="irAProtocoloSeccion('MANEJO DE RIESGOS')">📖 Ver Protocolo de Respuesta</button>
+                </div>
+            </div>`;
+        document.getElementById('evento-resultado').style.display = 'block';
+
+        // Guardar en historial
+        eventosDB.unshift({ ...evento, fecha: new Date().toLocaleDateString() });
+        if(eventosDB.length > 10) eventosDB.pop();
+        localStorage.setItem('spat_eventos', JSON.stringify(eventosDB));
+        renderHistorialEventos();
+    }
+
+    function renderHistorialEventos() {
+        if(eventosDB.length === 0) {
+            document.getElementById('historial-eventos').innerHTML = '<p style="color:var(--text-muted);">No hay eventos registrados.</p>';
+            return;
+        }
+        let html = '';
+        eventosDB.forEach(e => {
+            const clase = e.tipo === 'positivo' ? 'event-positive' : 'event-negative';
+            html += `<div class="${clase}" style="padding:10px;margin-bottom:5px;border-radius:4px;">
+                <strong>${e.fecha}:</strong> ${e.nombre} (${e.impacto > 0 ? '+' : ''}${(e.impacto*100).toFixed(0)}%)
+            </div>`;
+        });
+        document.getElementById('historial-eventos').innerHTML = html;
+    }
+
+    // --- PROTOCOLO ---
+
+    function renderProtocolo() {
+        const rawContent = document.getElementById('protocolo-maestro').textContent;
+        const viewer = document.getElementById('proto-viewer');
+        const nav = document.getElementById('proto-nav');
+
+        if(!rawContent || rawContent.length < 50) {
+            viewer.innerHTML = '<h2>⚠️ Error de carga del protocolo</h2>';
+            return;
+        }
+
+        viewer.innerHTML = rawContent;
+
+        const headers = viewer.querySelectorAll('h1, h2, h3');
+        let navHTML = '<h4 style="color:var(--accent);border-bottom:1px solid #3a5a3a;padding-bottom:10px;">ÍNDICE</h4>';
+        
+        headers.forEach((header, index) => {
+            const safeID = 'sec-' + index;
+            header.id = safeID;
+            header.classList.add('titulo-nav');
+            const nivel = parseInt(header.tagName.substring(1));
+            const indent = (nivel - 1) * 12;
+            const color = nivel === 1 ? 'var(--accent)' : '#aaa';
+            
+            if(header.innerText.trim().length > 0) {
+                navHTML += `<a onclick="irASeccion('${safeID}')" style="padding-left:${indent}px;color:${color};">${header.innerText}</a>`;
+            }
+        });
+        nav.innerHTML = navHTML;
+    }
+
+    function irASeccion(id) {
+        const el = document.getElementById(id);
+        if(el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            el.style.backgroundColor = 'rgba(76,175,80,0.3)';
+            setTimeout(() => el.style.backgroundColor = 'transparent', 1500);
+        }
+    }
+
+    function irAProtocoloSeccion(busqueda) {
+        showSection('protocolo');
+        setTimeout(() => {
+            const headers = document.querySelectorAll('.titulo-nav');
+            for(let h of headers) {
+                if(h.innerText.toUpperCase().includes(busqueda.toUpperCase())) {
+                    irASeccion(h.id);
+                    break;
+                }
+            }
+        }, 100);
+    }
+
+    // --- EXPORTACIÓN ---
+
+    function exportarDatos(formato) {
+        const datos = {
+            fecha_exportacion: new Date().toISOString(),
+            registros: registrosDB,
+            eventos: eventosDB
+        };
+
+        if(formato === 'json') {
+            const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'spat_datos_' + new Date().toISOString().split('T')[0] + '.json';
+            a.click();
+        } else if(formato === 'csv') {
+            let csv = 'Fecha,Cultivo,Actividad,Area,Cantidad,Horas,Notas\n';
+            registrosDB.forEach(r => {
+                csv += `${r.fecha},${r.cultivo},${r.actividad},${r.area},${r.cantidad},${r.horas},"${r.notas}"\n`;
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'spat_registros_' + new Date().toISOString().split('T')[0] + '.csv';
+            a.click();
+        }
+    }
+
+    // --- INICIALIZACIÓN ---
+
+    window.onload = function() {
+        renderProtocolo();
+        renderRegistros();
+        renderCalendario();
+        renderHistorialEventos();
+    };
+    </script>
+</body>
+</html>

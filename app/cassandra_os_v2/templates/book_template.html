@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ doc_title }} — Manual de Campo Cassandra</title>
+<style>
+/* ══════════════════════════════════════════
+   MANUAL DE CAMPO CASSANDRA — LIBRO DIGITAL
+   Optimizado para lectura offline + impresión
+   ══════════════════════════════════════════ */
+
+:root {
+  --cassandra-azul:    #1a365d;
+  --cassandra-acero:   #2b6cb0;
+  --cassandra-cielo:   #ebf4ff;
+  --rojo-peligro:      #742a2a;
+  --rojo-bg:           #fff5f5;
+  --rojo-borde:        #fc8181;
+  --naranja-warn:      #7b341e;
+  --naranja-bg:        #fffaf0;
+  --naranja-borde:     #f6ad55;
+  --verde-tip:         #1c4532;
+  --verde-bg:          #f0fff4;
+  --verde-borde:       #68d391;
+  --gris-note:         #2d3748;
+  --gris-bg:           #f7fafc;
+  --gris-borde:        #a0aec0;
+  --dorado-quote:      #744210;
+  --dorado-bg:         #fffff0;
+  --dorado-borde:      #d69e2e;
+  --info-azul:         #1a365d;
+  --info-bg:           #ebf8ff;
+  --info-borde:        #63b3ed;
+  --abstract-morado:   #44337a;
+  --abstract-bg:       #faf5ff;
+  --abstract-borde:    #9f7aea;
+  --fuente-serif:      'Georgia', 'Times New Roman', serif;
+  --fuente-sans:       'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --fuente-mono:       'Courier New', 'Lucida Console', monospace;
+  --page-max:          820px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--fuente-serif);
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: #1a202c;
+  background: #f5f5f0;
+  padding: 0;
+}
+
+.page-wrapper {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  background: white;
+  min-height: 100vh;
+}
+
+/* ── PORTADA DEL CAPÍTULO ── */
+.chapter-cover {
+  background: linear-gradient(160deg, #1a365d 0%, #2c5282 60%, #2b6cb0 100%);
+  color: white;
+  padding: 64px 56px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.chapter-cover::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.chapter-cover::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 30%;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+}
+.chapter-id {
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+.chapter-cover h1 {
+  font-family: var(--fuente-serif);
+  font-size: 32px;
+  font-weight: normal;
+  line-height: 1.25;
+  margin-bottom: 18px;
+  color: white;
+}
+.chapter-subtitle {
+  font-style: italic;
+  font-size: 16px;
+  opacity: 0.85;
+  border-left: 3px solid rgba(255,255,255,0.4);
+  padding-left: 16px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+.chapter-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.meta-badge {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-family: var(--fuente-sans);
+}
+
+/* ── EPÍGRAFE ── */
+.chapter-epigraph {
+  background: var(--dorado-bg);
+  border-left: 5px solid var(--dorado-borde);
+  padding: 28px 36px;
+  margin: 0;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--dorado-quote);
+  line-height: 1.8;
+}
+.chapter-epigraph cite {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  text-align: right;
+  opacity: 0.75;
+  font-style: normal;
+}
+
+/* ── TABLA DE CONTENIDOS ── */
+.toc {
+  background: var(--cassandra-cielo);
+  border-bottom: 2px solid #bee3f8;
+  padding: 28px 40px;
+}
+.toc h2 {
+  font-family: var(--fuente-sans);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cassandra-acero);
+  margin-bottom: 16px;
+}
+.toc ol { padding-left: 20px; }
+.toc li {
+  font-family: var(--fuente-sans);
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: var(--cassandra-azul);
+}
+.toc li a { color: var(--cassandra-acero); text-decoration: none; }
+.toc li a:hover { text-decoration: underline; }
+
+/* ── CONTENIDO PRINCIPAL ── */
+.chapter-content {
+  padding: 48px 56px;
+}
+
+/* ── HEADINGS ── */
+h1, h2, h3, h4 {
+  font-family: var(--fuente-sans);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.section-h2 {
+  color: var(--cassandra-azul);
+  font-size: 22px;
+  margin: 52px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #bee3f8;
+}
+.section-h2 .section-number {
+  font-family: var(--fuente-mono);
+  font-size: 13px;
+  color: var(--cassandra-acero);
+  display: block;
+  margin-bottom: 4px;
+  letter-spacing: 1px;
+}
+.section-h3 {
+  color: #2c5282;
+  font-size: 17px;
+  margin: 36px 0 14px;
+}
+.section-h3 .subsection-id {
+  font-size: 11px;
+  font-family: var(--fuente-mono);
+  color: #718096;
+  margin-right: 8px;
+}
+
+/* ── NARRATIVA INTRODUCTORIA ── */
+.narrative-intro {
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8f4fd 100%);
+  border-left: 4px solid var(--cassandra-acero);
+  border-radius: 0 8px 8px 0;
+  padding: 24px 28px;
+  margin: 0 0 28px 0;
+  font-size: 15px;
+  color: #2d3748;
+  line-height: 1.85;
+}
+.narrative-intro .narrative-label {
+  font-family: var(--fuente-sans);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cassandra-acero);
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* ── PÁRRAFOS ── */
+.prose p {
+  margin-bottom: 18px;
+  text-align: justify;
+  hyphens: auto;
+}
+.prose p:last-child { margin-bottom: 0; }
+
+/* ── CALLOUTS ── */
+.callout {
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin: 24px 0;
+  border-width: 1px;
+  border-style: solid;
+  page-break-inside: avoid;
+}
+.callout-header {
+  font-family: var(--fuente-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.callout-content {
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+.callout-content p { margin-bottom: 10px; }
+.callout-content p:last-child { margin-bottom: 0; }
+
+/* Danger */
+.callout-danger {
+  background: var(--rojo-bg);
+  border-color: var(--rojo-borde);
+}
+.callout-danger .callout-header { color: var(--rojo-peligro); }
+.callout-danger .callout-content { color: #742a2a; }
+.callout-danger { border-left: 5px solid #e53e3e; }
+
+/* Warning */
+.callout-warning {
+  background: var(--naranja-bg);
+  border-color: var(--naranja-borde);
+  border-left: 5px solid #dd6b20;
+}
+.callout-warning .callout-header { color: var(--naranja-warn); }
+
+/* Note */
+.callout-note {
+  background: var(--gris-bg);
+  border-color: var(--gris-borde);
+}
+.callout-note .callout-header { color: var(--gris-note); }
+
+/* Tip */
+.callout-tip {
+  background: var(--verde-bg);
+  border-color: var(--verde-borde);
+  border-left: 5px solid #38a169;
+}
+.callout-tip .callout-header { color: var(--verde-tip); }
+
+/* Quote */
+.callout-quote {
+  background: var(--dorado-bg);
+  border-color: var(--dorado-borde);
+  border-left: 5px solid #d69e2e;
+  font-style: italic;
+}
+.callout-quote .callout-header { color: var(--dorado-quote); }
+
+/* Abstract */
+.callout-abstract {
+  background: var(--abstract-bg);
+  border-color: var(--abstract-borde);
+  border-left: 5px solid #805ad5;
+}
+.callout-abstract .callout-header { color: var(--abstract-morado); }
+
+/* Info */
+.callout-info {
+  background: var(--info-bg);
+  border-color: var(--info-borde);
+}
+.callout-info .callout-header { color: var(--info-azul); }
+
+/* Example — ocultar prompts de imagen en el libro */
+.callout-example {
+  display: none;
+}
+
+/* ── DEGRADACIÓN ELEGANTE ── */
+.degradacion-block {
+  background: #1a202c;
+  color: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 28px 0;
+  page-break-inside: avoid;
+}
+.degradacion-header {
+  background: #2d3748;
+  padding: 12px 20px;
+  font-family: var(--fuente-sans);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a0aec0;
+  font-weight: 600;
+}
+.degradacion-levels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+}
+.nivel {
+  padding: 16px 18px;
+  border-right: 1px solid #4a5568;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.nivel:last-child { border-right: none; }
+.nivel-label {
+  font-family: var(--fuente-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  display: block;
+}
+.nivel-alfa  .nivel-label { color: #68d391; }
+.nivel-beta  .nivel-label { color: #f6ad55; }
+.nivel-gamma .nivel-label { color: #fc8181; }
+
+/* ── TABLAS ── */
+.table-container {
+  overflow-x: auto;
+  margin: 24px 0;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  page-break-inside: avoid;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-family: var(--fuente-sans);
+}
+thead tr {
+  background: var(--cassandra-azul);
+  color: white;
+}
+thead th {
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+tbody tr:nth-child(even) { background: #f7fafc; }
+tbody tr:hover { background: #ebf8ff; }
+tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+  line-height: 1.5;
+}
+
+/* ── DIAGRAMAS MERMAID (SVG inline) ── */
+.mermaid-container {
+  margin: 28px 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+.mermaid-container svg {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ── PLACEHOLDER DE IMAGEN ── */
+.image-placeholder {
+  background: #f7fafc;
+  border: 2px dashed #a0aec0;
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  margin: 24px 0;
+  color: #718096;
+  font-family: var(--fuente-sans);
+  font-size: 13px;
+}
+.image-placeholder .img-id {
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  background: #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* ── LISTAS ── */
+ul, ol {
+  padding-left: 24px;
+  margin: 14px 0;
+}
+li {
+  margin-bottom: 7px;
+  line-height: 1.7;
+}
+
+/* ── CÓDIGO ── */
+pre {
+  background: #1a202c;
+  color: #e2e8f0;
+  padding: 18px 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: var(--fuente-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 20px 0;
+}
+code {
+  font-family: var(--fuente-mono);
+  font-size: 13px;
+  background: #e2e8f0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #2d3748;
+}
+pre code { background: none; color: inherit; padding: 0; }
+
+/* ── SÍNTESIS OPERATIVA (bloque especial) ── */
+.sintesis-operativa {
+  background: var(--cassandra-azul);
+  color: white;
+  border-radius: 10px;
+  padding: 28px 32px;
+  margin: 40px 0;
+  page-break-inside: avoid;
+}
+.sintesis-operativa h3 {
+  font-family: var(--fuente-sans);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+.sintesis-operativa p {
+  font-size: 16px;
+  line-height: 1.75;
+  font-style: italic;
+}
+
+/* ── PIE DE PÁGINA ── */
+.chapter-footer {
+  background: #1a202c;
+  color: #a0aec0;
+  padding: 24px 56px;
+  font-family: var(--fuente-sans);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.chapter-footer .project-name { color: #63b3ed; font-weight: 600; }
+.chapter-footer .version { font-family: var(--fuente-mono); opacity: 0.6; }
+
+/* ══════════════════
+   ESTILOS DE IMPRESIÓN
+   ══════════════════ */
+@media print {
+  body { background: white; font-size: 11pt; }
+  .page-wrapper { max-width: none; box-shadow: none; }
+  .chapter-cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .degradacion-block { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  thead tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sintesis-operativa { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h2, h3, h4 { page-break-after: avoid; }
+  .callout, .table-container, .mermaid-container { page-break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+  .toc { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- PORTADA DEL CAPÍTULO -->
+  <div class="chapter-cover">
+    <div class="chapter-id">{{ chapter_id }}</div>
+    <h1>{{ doc_title }}</h1>
+    {% if subtitle %}
+    <div class="chapter-subtitle">{{ subtitle }}</div>
+    {% endif %}
+    <div class="chapter-meta">
+      <span class="meta-badge">Manual de Campo Cassandra</span>
+      {% if meta.criticidad %}<span class="meta-badge">{{ meta.criticidad }}</span>{% endif %}
+      {% if meta.tiempo_lectura %}<span class="meta-badge">⏱ {{ meta.tiempo_lectura }}</span>{% endif %}
+      {% if meta.nivel %}<span class="meta-badge">{{ meta.nivel }}</span>{% endif %}
+    </div>
+  </div>
+
+  <!-- EPÍGRAFE -->
+  {% if epigraph %}
+  <div class="chapter-epigraph">
+    {{ epigraph | replace('\n', '<br>') | safe }}
+    <cite>— Proyecto Cassandra</cite>
+  </div>
+  {% endif %}
+
+  <!-- TABLA DE CONTENIDOS -->
+  {% if toc_items %}
+  <div class="toc">
+    <h2>En este capítulo</h2>
+    <ol>
+      {% for item in toc_items %}
+      <li><a href="#{{ item.anchor }}">{{ item.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="chapter-content">
+    {{ body_html | safe }}
+  </div>
+
+  <!-- PIE -->
+  <div class="chapter-footer">
+    <span><span class="project-name">Proyecto Cassandra</span> — Manual de Campo C-L1</span>
+    <span class="version">{{ chapter_id }} · v{{ meta.version | default('1.0') }}</span>
+  </div>
+
+</div>
+</body>
+</html>

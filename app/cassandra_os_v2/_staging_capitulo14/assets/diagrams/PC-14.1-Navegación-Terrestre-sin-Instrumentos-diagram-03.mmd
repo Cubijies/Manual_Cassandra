@@ -1,0 +1,14 @@
+﻿> flowchart TD
+>     A[No reconozco la ruta] --> B[Detener al grupo]
+>     B --> C{¿Último punto seguro identificado?}
+>     C -->|Sí| D[Retornar por marcas o referencias]
+>     C -->|No| E{¿Hay luz suficiente?}
+>     E -->|Sí| F[Buscar referencia alta o clara sin abandonar punto marcado]
+>     E -->|No| G[Refugio mínimo y esperar amanecer]
+>     F --> H{¿Referencia confirmada por dos señales?}
+>     H -->|Sí| I[Mover por tramos cortos]
+>     H -->|No| G
+>     D --> J[Actualizar mapa y corregir error]
+>     I --> J
+>     G --> K[Agua, abrigo, señalización, rutina nocturna]
+>

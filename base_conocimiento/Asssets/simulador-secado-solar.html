@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌞 Simulador PC-6.1-T2: Secado Solar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .game-area {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #667eea;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .status-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .status-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .status-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .drying-tray {
+            background: linear-gradient(135deg, #fff5e1 0%, #ffe4b5 100%);
+            border: 3px solid #d2691e;
+            border-radius: 15px;
+            padding: 20px;
+            min-height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sun-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 3em;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .food-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .food-item {
+            aspect-ratio: 1;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            cursor: help;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .food-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .moisture-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .moisture-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #FFC107, #f44336);
+            transition: width 0.5s;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            color: #0c5460;
+        }
+
+        .weather-display {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .weather-item {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .weather-icon {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .weather-value {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .log-area {
+            max-height: 300px;
+            overflow-y: auto;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .log-entry {
+            padding: 8px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .time-indicator {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+            animation: modalIn 0.3s;
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .modal-content p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .food-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .food-option {
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            background: white;
+        }
+
+        .food-option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+            transform: scale(1.05);
+        }
+
+        .food-option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .game-area {
+                grid-template-columns: 1fr;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+            }
+
+            .weather-display {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .food-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌞 Simulador PC-6.1-T2: Secado Solar</h1>
+            <p>Practica el protocolo de secado en tiempo real</p>
+        </div>
+
+        <div class="game-area">
+            <div class="main-panel">
+                <div id="alerts"></div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>⏰</span>
+                        <span>Control de Tiempo</span>
+                    </div>
+                    <div class="time-indicator" id="timeDisplay">Día 1 - 06:00 (Amanecer)</div>
+                    <div class="controls">
+                        <button class="btn btn-primary" onclick="advanceTime(1)" id="btn1h">
+                            <span>⏭️</span> +1 Hora
+                        </button>
+                        <button class="btn btn-success" onclick="advanceTime(3)" id="btn3h">
+                            <span>⏩</span> +3 Horas
+                        </button>
+                        <button class="btn btn-warning" onclick="ventilate()">
+                            <span>💨</span> Ventilar
+                        </button>
+                        <button class="btn btn-danger" onclick="flipFood()">
+                            <span>🔄</span> Voltear
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>🌾</span>
+                        <span>Bandeja de Secado</span>
+                    </div>
+                    <div class="drying-tray">
+                        <div class="sun-indicator" id="sunIndicator">☀️</div>
+                        <div class="food-items" id="foodItems"></div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar" style="width: 0%;">0% Seco</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>📋</span>
+                        <span>Registro de Eventos</span>
+                    </div>
+                    <div class="log-area" id="logArea"></div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="card">
+                    <div class="card-header">
+                        <span>📊</span>
+                        <span>Estado del Alimento</span>
+                    </div>
+                    <div class="status-grid">
+                        <div class="status-item">
+                            <div class="status-label">Humedad</div>
+                            <div class="status-value" id="moistureValue">85%</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-label">Calidad</div>
+                            <div class="status-value" id="qualityValue">100%</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-label">Tiempo Total</div>
+                            <div class="status-value" id="totalTime">0h</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-label">Ventilaciones</div>
+                            <div class="status-value" id="ventCount">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>🌤️</span>
+                        <span>Condiciones Climáticas</span>
+                    </div>
+                    <div class="weather-display">
+                        <div class="weather-item">
+                            <div class="weather-icon">🌡️</div>
+                            <div class="weather-value" id="temperature">25°C</div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="weather-icon">💧</div>
+                            <div class="weather-value" id="humidity">50%</div>
+                        </div>
+                        <div class="weather-item">
+                            <div class="weather-icon">💨</div>
+                            <div class="weather-value" id="wind">Moderado</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span>🎯</span>
+                        <span>Objetivos</span>
+                    </div>
+                    <div style="line-height: 1.8;">
+                        <div>✅ Alcanzar <strong>10-15% humedad</strong></div>
+                        <div>✅ Mantener calidad <strong>>80%</strong></div>
+                        <div>✅ Evitar moho y rehidratación</div>
+                        <div>✅ Ventilar regularmente</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <button class="btn btn-primary" onclick="resetSimulation()" style="width: 100%;">
+                        <span>🔄</span> Reiniciar Simulación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Inicio -->
+    <div class="modal active" id="startModal">
+        <div class="modal-content">
+            <h2>🌞 Bienvenido al Simulador</h2>
+            <p>Selecciona el alimento que deseas secar:</p>
+            <div class="food-selector">
+                <div class="food-option" data-food="manzana">
+                    <div style="font-size: 3em;">🍎</div>
+                    <div><strong>Manzana</strong></div>
+                    <div style="font-size: 0.8em; color: #666;">2-4 días</div>
+                </div>
+                <div class="food-option" data-food="zanahoria">
+                    <div style="font-size: 3em;">🥕</div>
+                    <div><strong>Zanahoria</strong></div>
+                    <div style="font-size: 0.8em; color: #666;">1-2 días</div>
+                </div>
+                <div class="food-option" data-food="tomate">
+                    <div style="font-size: 3em;">🍅</div>
+                    <div><strong>Tomate</strong></div>
+                    <div style="font-size: 0.8em; color: #666;">3-4 días</div>
+                </div>
+                <div class="food-option" data-food="platano">
+                    <div style="font-size: 3em;">🍌</div>
+                    <div><strong>Plátano</strong></div>
+                    <div style="font-size: 0.8em; color: #666;">2-3 días</div>
+                </div>
+                <div class="food-option" data-food="cebolla">
+                    <div style="font-size: 3em;">🧅</div>
+                    <div><strong>Cebolla</strong></div>
+                    <div style="font-size: 0.8em; color: #666;">1-2 días</div>
+                </div>
+                <div class="food-option" data-food="hierbas">
+                    <div style="font-size: 3em;">🌿</div>
+                    <div><strong>Hierbas</strong></div>
+                    <div style="font-size: 0.8em; color: #666;">12-24h</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Fin -->
+    <div class="modal" id="endModal">
+        <div class="modal-content">
+            <h2 id="endTitle">🎉 ¡Felicitaciones!</h2>
+            <p id="endMessage"></p>
+            <div class="stats-summary" id="finalStats"></div>
+            <button class="btn btn-primary" onclick="closeEndModal()" style="width: 100%; margin-top: 20px;">
+                <span>🔄</span> Nueva Simulación
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Estado del juego
+        let gameState = {
+            food: null,
+            hour: 6,
+            day: 1,
+            moisture: 85,
+            quality: 100,
+            ventilationCount: 0,
+            lastVentilation: 0,
+            lastFlip: 0,
+            isNight: false,
+            protectedNight: true,
+            totalHours: 0,
+            foodItems: [],
+            weather: {
+                temperature: 25,
+                humidity: 50,
+                wind: 'Moderado',
+                condition: 'Soleado'
+            }
+        };
+
+        // Configuración de alimentos
+        const foodConfig = {
+            manzana: {
+                emoji: '🍎',
+                name: 'Manzana',
+                initialMoisture: 85,
+                targetMoisture: 15,
+                dryingRate: 3.5,
+                color: '#ffcdd2'
+            },
+            zanahoria: {
+                emoji: '🥕',
+                name: 'Zanahoria',
+                initialMoisture: 88,
+                targetMoisture: 8,
+                dryingRate: 4.5,
+                color: '#ffcc80'
+            },
+            tomate: {
+                emoji: '🍅',
+                name: 'Tomate',
+                initialMoisture: 95,
+                targetMoisture: 12,
+                dryingRate: 2.8,
+                color: '#ef9a9a'
+            },
+            platano: {
+                emoji: '🍌',
+                name: 'Plátano',
+                initialMoisture: 75,
+                targetMoisture: 18,
+                dryingRate: 3.8,
+                color: '#fff59d'
+            },
+            cebolla: {
+                emoji: '🧅',
+                name: 'Cebolla',
+                initialMoisture: 89,
+                targetMoisture: 5,
+                dryingRate: 5.0,
+                color: '#f8bbd0'
+            },
+            hierbas: {
+                emoji: '🌿',
+                name: 'Hierbas',
+                initialMoisture: 80,
+                targetMoisture: 8,
+                dryingRate: 8.0,
+                color: '#c5e1a5'
+            }
+        };
+
+        // Event listeners para selección de alimento
+        document.addEventListener('DOMContentLoaded', function() {
+            const foodOptions = document.querySelectorAll('.food-option');
+            foodOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const foodType = this.getAttribute('data-food');
+                    selectFood(foodType);
+                });
+            });
+        });
+
+        function selectFood(foodType) {
+            gameState.food = foodType;
+            gameState.moisture = foodConfig[foodType].initialMoisture;
+            initializeFoodItems();
+            document.getElementById('startModal').classList.remove('active');
+            addLog(`🌞 Iniciando secado de ${foodConfig[foodType].name}`);
+            addLog(`📊 Humedad inicial: ${gameState.moisture}%`);
+            addLog(`🎯 Objetivo: ${foodConfig[foodType].targetMoisture}% humedad`);
+            updateDisplay();
+        }
+
+        function initializeFoodItems() {
+            const container = document.getElementById('foodItems');
+            container.innerHTML = '';
+            gameState.foodItems = [];
+
+            for (let i = 0; i < 20; i++) {
+                const item = {
+                    moisture: gameState.moisture,
+                    quality: 100
+                };
+                gameState.foodItems.push(item);
+
+                const div = document.createElement('div');
+                div.className = 'food-item';
+                div.style.background = foodConfig[gameState.food].color;
+                div.innerHTML = `
+                    ${foodConfig[gameState.food].emoji}
+                    <div class="moisture-bar">
+                        <div class="moisture-fill" style="width: ${item.moisture}%"></div>
+                    </div>
+                `;
+                div.title = `Humedad: ${item.moisture}%`;
+                container.appendChild(div);
+            }
+        }
+
+        function advanceTime(hours) {
+            for (let i = 0; i < hours; i++) {
+                gameState.hour++;
+                gameState.totalHours++;
+
+                if (gameState.hour >= 24) {
+                    gameState.hour = 0;
+                    gameState.day++;
+                }
+
+                updateWeather();
+                processHour();
+            }
+
+            updateDisplay();
+            checkGameEnd();
+        }
+
+        function updateWeather() {
+            const hour = gameState.hour;
+            
+            // Ciclo día/noche
+            if (hour >= 6 && hour < 18) {
+                gameState.isNight = false;
+                gameState.weather.condition = 'Soleado';
+                
+                // Temperatura sigue curva del sol
+                if (hour < 12) {
+                    gameState.weather.temperature = 20 + (hour - 6) * 2;
+                } else {
+                    gameState.weather.temperature = 32 - (hour - 12) * 2;
+                }
+                
+                // Humedad baja durante el día
+                gameState.weather.humidity = Math.max(30, 60 - (hour - 6) * 3);
+                
+            } else {
+                gameState.isNight = true;
+                gameState.weather.condition = 'Noche';
+                gameState.weather.temperature = 15 + Math.random() * 5;
+                gameState.weather.humidity = 70 + Math.random() * 20;
+            }
+
+            // Viento aleatorio
+            const windRandom = Math.random();
+            if (windRandom < 0.3) gameState.weather.wind = 'Suave';
+            else if (windRandom < 0.7) gameState.weather.wind = 'Moderado';
+            else gameState.weather.wind = 'Fuerte';
+        }
+
+        function processHour() {
+            const hoursSinceVent = gameState.totalHours - gameState.lastVentilation;
+            const hoursSinceFlip = gameState.totalHours - gameState.lastFlip;
+
+            if (gameState.isNight) {
+                processNightHour();
+            } else {
+                processDayHour(hoursSinceVent, hoursSinceFlip);
+            }
+        }
+
+        function processDayHour(hoursSinceVent, hoursSinceFlip) {
+            let dryingRate = foodConfig[gameState.food].dryingRate;
+
+            // Factores climáticos
+            if (gameState.weather.temperature > 30) dryingRate *= 1.3;
+            if (gameState.weather.temperature < 20) dryingRate *= 0.7;
+            if (gameState.weather.humidity > 70) dryingRate *= 0.5;
+            if (gameState.weather.wind === 'Fuerte') dryingRate *= 1.2;
+
+            // Penalización por falta de ventilación
+            if (hoursSinceVent > 2) {
+                dryingRate *= 0.5;
+                gameState.quality -= 0.5;
+                if (hoursSinceVent === 3) {
+                    addLog('⚠️ ADVERTENCIA: Necesitas ventilar más frecuentemente', 'warning');
+                    showAlert('⚠️ Hace 3 horas sin ventilar. La calidad está bajando.', 'warning');
+                }
+            }
+
+            // Penalización por no voltear
+            if (hoursSinceFlip > 4) {
+                dryingRate *= 0.7;
+                gameState.quality -= 0.3;
+            }
+
+            // Aplicar secado
+            gameState.moisture = Math.max(0, gameState.moisture - dryingRate);
+
+            // Riesgo de sobre-calentamiento
+            if (gameState.weather.temperature > 38 && hoursSinceVent > 1) {
+                gameState.quality -= 2;
+                addLog('🔥 ALERTA: Temperatura muy alta, riesgo de quemado', 'danger');
+                showAlert('🔥 ¡Temperatura crítica! Ventila inmediatamente.', 'danger');
+            }
+        }
+
+        function processNightHour() {
+            if (!gameState.protectedNight) {
+                // Rehidratación nocturna
+                const rehydration = (gameState.weather.humidity - 50) * 0.1;
+                gameState.moisture = Math.min(100, gameState.moisture + rehydration);
+                gameState.quality -= 5;
+                addLog('💧 PROBLEMA: Alimento se rehidrató durante la noche', 'danger');
+            } else {
+                // Protegido pero sigue evaporando lentamente
+                gameState.moisture = Math.max(0, gameState.moisture - 0.5);
+            }
+        }
+
+        function ventilate() {
+            if (gameState.isNight) {
+                addLog('🌙 Ventilación nocturna realizada', 'info');
+            } else {
+                addLog('💨 Ventilación manual realizada', 'success');
+            }
+
+            gameState.ventilationCount++;
+            gameState.lastVentilation = gameState.totalHours;
+            gameState.quality = Math.min(100, gameState.quality + 1);
+
+            // Bonus de secado inmediato
+            gameState.moisture = Math.max(0, gameState.moisture - 2);
+
+            updateDisplay();
+        }
+
+        function flipFood() {
+            addLog('🔄 Alimento volteado correctamente', 'success');
+            gameState.lastFlip = gameState.totalHours;
+            gameState.quality = Math.min(100, gameState.quality + 0.5);
+
+            // Bonus de secado
+            gameState.moisture = Math.max(0, gameState.moisture - 1.5);
+
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            // Tiempo
+            const period = gameState.hour >= 6 && gameState.hour < 12 ? 'Mañana' :
+                          gameState.hour >= 12 && gameState.hour < 18 ? 'Tarde' :
+                          gameState.hour >= 18 && gameState.hour < 22 ? 'Noche' : 'Madrugada';
+            document.getElementById('timeDisplay').textContent = 
+                `Día ${gameState.day} - ${String(gameState.hour).padStart(2, '0')}:00 (${period})`;
+
+            // Estado del alimento
+            document.getElementById('moistureValue').textContent = `${Math.round(gameState.moisture)}%`;
+            document.getElementById('qualityValue').textContent = `${Math.round(gameState.quality)}%`;
+            document.getElementById('totalTime').textContent = `${gameState.totalHours}h`;
+            document.getElementById('ventCount').textContent = gameState.ventilationCount;
+
+            // Barra de progreso
+            const targetMoisture = foodConfig[gameState.food].targetMoisture;
+            const initialMoisture = foodConfig[gameState.food].initialMoisture;
+            const progress = ((initialMoisture - gameState.moisture) / (initialMoisture - targetMoisture)) * 100;
+            const progressClamped = Math.min(100, Math.max(0, progress));
+            
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = `${progressClamped}%`;
+            progressBar.textContent = `${Math.round(progressClamped)}% Seco`;
+
+            // Clima
+            document.getElementById('temperature').textContent = `${Math.round(gameState.weather.temperature)}°C`;
+            document.getElementById('humidity').textContent = `${Math.round(gameState.weather.humidity)}%`;
+            document.getElementById('wind').textContent = gameState.weather.wind;
+
+            // Indicador solar
+            const sunIndicator = document.getElementById('sunIndicator');
+            if (gameState.isNight) {
+                sunIndicator.textContent = '🌙';
+            } else if (gameState.hour < 9) {
+                sunIndicator.textContent = '🌅';
+            } else if (gameState.hour > 16) {
+                sunIndicator.textContent = '🌇';
+            } else {
+                sunIndicator.textContent = '☀️';
+            }
+
+            // Actualizar items de comida
+            updateFoodItems();
+
+            // Color de calidad
+            const qualityValue = document.getElementById('qualityValue');
+            if (gameState.quality > 80) {
+                qualityValue.style.color = '#28a745';
+            } else if (gameState.quality > 50) {
+                qualityValue.style.color = '#ffc107';
+            } else {
+                qualityValue.style.color = '#dc3545';
+            }
+
+            // Color de humedad
+            const moistureValue = document.getElementById('moistureValue');
+            if (gameState.moisture < 20) {
+                moistureValue.style.color = '#28a745';
+            } else if (gameState.moisture < 50) {
+                moistureValue.style.color = '#ffc107';
+            } else {
+                moistureValue.style.color = '#dc3545';
+            }
+        }
+
+        function updateFoodItems() {
+            const items = document.querySelectorAll('.food-item');
+            items.forEach((item, index) => {
+                // Actualizar humedad visual
+                const moistureFill = item.querySelector('.moisture-fill');
+                if (moistureFill) {
+                    moistureFill.style.width = `${gameState.moisture}%`;
+                }
+                
+                // Cambiar apariencia según humedad
+                if (gameState.moisture < 30) {
+                    item.style.filter = 'brightness(0.8) saturate(0.7)';
+                } else if (gameState.moisture < 60) {
+                    item.style.filter = 'brightness(0.9) saturate(0.85)';
+                } else {
+                    item.style.filter = 'brightness(1) saturate(1)';
+                }
+                
+                // Calidad afecta opacidad
+                item.style.opacity = 0.5 + (gameState.quality / 200);
+                
+                item.title = `Humedad: ${Math.round(gameState.moisture)}% | Calidad: ${Math.round(gameState.quality)}%`;
+            });
+        }
+
+        function addLog(message, type = 'info') {
+            const logArea = document.getElementById('logArea');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            
+            const timeStamp = `[Día ${gameState.day} - ${String(gameState.hour).padStart(2, '0')}:00]`;
+            entry.textContent = `${timeStamp} ${message}`;
+            
+            if (type === 'warning') entry.style.color = '#856404';
+            if (type === 'danger') entry.style.color = '#721c24';
+            if (type === 'success') entry.style.color = '#155724';
+            if (type === 'info') entry.style.color = '#0c5460';
+            
+            logArea.insertBefore(entry, logArea.firstChild);
+            
+            // Limitar a 50 entradas
+            while (logArea.children.length > 50) {
+                logArea.removeChild(logArea.lastChild);
+            }
+        }
+
+        function showAlert(message, type = 'info') {
+            const alertsDiv = document.getElementById('alerts');
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            
+            const icon = type === 'success' ? '✅' : 
+                        type === 'warning' ? '⚠️' : 
+                        type === 'danger' ? '❌' : 'ℹ️';
+            
+            alert.innerHTML = `<span style="font-size: 1.5em;">${icon}</span><span>${message}</span>`;
+            alertsDiv.appendChild(alert);
+            
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.remove(), 300);
+            }, 5000);
+        }
+
+        function checkGameEnd() {
+            const targetMoisture = foodConfig[gameState.food].targetMoisture;
+            
+            // Victoria: alcanzó la humedad objetivo con buena calidad
+            if (gameState.moisture <= targetMoisture && gameState.quality >= 60) {
+                endGame(true);
+                return;
+            }
+            
+            // Derrota: calidad muy baja
+            if (gameState.quality < 30) {
+                endGame(false, 'La calidad del alimento cayó por debajo del 30%. Posible moho o sobre-calentamiento grave.');
+                return;
+            }
+            
+            // Derrota: demasiado tiempo
+            if (gameState.totalHours > 200) {
+                endGame(false, 'El proceso tomó más de 200 horas (8+ días). El alimento se deterioró por exposición prolongada.');
+                return;
+            }
+            
+            // Advertencias
+            const hoursSinceVent = gameState.totalHours - gameState.lastVentilation;
+            if (hoursSinceVent > 4 && !gameState.isNight && gameState.moisture > 30) {
+                showAlert('⚠️ ¡Hace más de 4 horas sin ventilar! La calidad está bajando rápidamente.', 'warning');
+            }
+            
+            if (gameState.moisture < 30 && gameState.moisture > targetMoisture) {
+                showAlert(`✅ ¡Excelente progreso! Objetivo: ${targetMoisture}% humedad`, 'success');
+            }
+        }
+
+        function endGame(victory, reason = '') {
+            const modal = document.getElementById('endModal');
+            const title = document.getElementById('endTitle');
+            const message = document.getElementById('endMessage');
+            const stats = document.getElementById('finalStats');
+            
+            if (victory) {
+                title.textContent = '🎉 ¡Felicitaciones! Secado Exitoso';
+                message.textContent = `Has completado el secado de ${foodConfig[gameState.food].name} exitosamente. `;
+                message.textContent += `Lograste ${Math.round(gameState.quality)}% de calidad en ${gameState.totalHours} horas (${Math.round(gameState.totalHours/24 * 10)/10} días).`;
+                
+                // Calificación
+                let rating = '';
+                let ratingColor = '#667eea';
+                if (gameState.quality >= 90 && gameState.totalHours <= 72) {
+                    rating = '🏆 Maestro del Secado';
+                    ratingColor = '#FFD700';
+                } else if (gameState.quality >= 85 && gameState.totalHours <= 96) {
+                    rating = '⭐ Experto';
+                    ratingColor = '#C0C0C0';
+                } else if (gameState.quality >= 75) {
+                    rating = '✅ Competente';
+                    ratingColor = '#CD7F32';
+                } else {
+                    rating = '📝 Aprobado';
+                    ratingColor = '#667eea';
+                }
+                
+                stats.innerHTML = `
+                    <div class="stat-box" style="grid-column: 1/-1;">
+                        <div class="stat-label">Calificación Final</div>
+                        <div class="stat-value" style="font-size: 1.5em; color: ${ratingColor};">${rating}</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Tiempo Total</div>
+                        <div class="stat-value">${gameState.totalHours}h</div>
+                        <div style="font-size: 0.8em; color: #666;">(${Math.round(gameState.totalHours/24 * 10)/10} días)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Calidad Final</div>
+                        <div class="stat-value">${Math.round(gameState.quality)}%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Ventilaciones</div>
+                        <div class="stat-value">${gameState.ventilationCount}</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Humedad Final</div>
+                        <div class="stat-value">${Math.round(gameState.moisture)}%</div>
+                    </div>
+                `;
+                
+                addLog('🎉 ¡SECADO COMPLETADO CON ÉXITO!', 'success');
+                showAlert(`🎉 ¡Proceso completado! ${rating}`, 'success');
+            } else {
+                title.textContent = '❌ Secado Fallido';
+                message.textContent = reason || 'El proceso de secado no fue exitoso. Revisa los errores cometidos e intenta nuevamente.';
+                
+                stats.innerHTML = `
+                    <div class="stat-box">
+                        <div class="stat-label">Tiempo Invertido</div>
+                        <div class="stat-value">${gameState.totalHours}h</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Calidad Final</div>
+                        <div class="stat-value">${Math.round(gameState.quality)}%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Humedad Final</div>
+                        <div class="stat-value">${Math.round(gameState.moisture)}%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Ventilaciones</div>
+                        <div class="stat-value">${gameState.ventilationCount}</div>
+                    </div>
+                `;
+                
+                addLog('❌ PROCESO FALLIDO - Revisar registro de eventos', 'danger');
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeEndModal() {
+            document.getElementById('endModal').classList.remove('active');
+            resetSimulation();
+        }
+
+        function resetSimulation() {
+            gameState = {
+                food: null,
+                hour: 6,
+                day: 1,
+                moisture: 85,
+                quality: 100,
+                ventilationCount: 0,
+                lastVentilation: 0,
+                lastFlip: 0,
+                isNight: false,
+                protectedNight: true,
+                totalHours: 0,
+                foodItems: [],
+                weather: {
+                    temperature: 25,
+                    humidity: 50,
+                    wind: 'Moderado',
+                    condition: 'Soleado'
+                }
+            };
+            
+            document.getElementById('logArea').innerHTML = '';
+            document.getElementById('alerts').innerHTML = '';
+            document.getElementById('foodItems').innerHTML = '';
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('progressBar').textContent = '0% Seco';
+            document.getElementById('startModal').classList.add('active');
+        }
+
+        // Atajos de teclado
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('startModal').classList.contains('active')) return;
+            if (document.getElementById('endModal').classList.contains('active')) return;
+            
+            switch(e.key) {
+                case '1':
+                    advanceTime(1);
+                    break;
+                case '3':
+                    advanceTime(3);
+                    break;
+                case 'v':
+                case 'V':
+                    ventilate();
+                    break;
+                case 'f':
+                case 'F':
+                    flipFood();
+                    break;
+                case 'r':
+                case 'R':
+                    if (e.ctrlKey || e.metaKey) {
+                        e.preventDefault();
+                        resetSimulation();
+                    }
+                    break;
+            }
+        });
+
+        // Tutorial inicial
+        setTimeout(() => {
+            if (gameState.food) {
+                showAlert('💡 TIP: Usa las teclas 1, 3, V y F para controles rápidos', 'info');
+            }
+        }, 2000);
+    </script>
+</body>
+</html>

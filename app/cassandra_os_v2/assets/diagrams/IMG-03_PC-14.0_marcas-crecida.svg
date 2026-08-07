@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">LECTURA DE MARCAS DE CRECIDA Y SITIO SEGURO</text>
+  <text x="40" y="74" class="subtit">PC-14.0 · IMG-03 · 🔴 VITAL · Leer las señales ANTES de instalar el campamento</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ CORTE TRANSVERSAL DE RIBERA ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#2C3338"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CORTE TRANSVERSAL · RIBERA Y SEÑALES VISIBLES</text>
+
+    <!-- cielo -->
+    <rect y="28" width="780" height="80" fill="#D5E5EA"/>
+
+    <!-- ===== TERRAZA ALTA SEGURA (derecha, verde) ===== -->
+    <path d="M 400 200 Q 500 175 620 180 Q 720 185 780 178 L 780 460 L 400 460 Z" fill="#E8DCB0"/>
+    <path d="M 400 200 Q 500 175 620 180 Q 720 185 780 178" fill="none" stroke="#5C3317" stroke-width="2"/>
+    <!-- zona verde -->
+    <rect x="450" y="185" width="280" height="100" fill="#D5F0DE" opacity="0.5" stroke="#1E8449" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <text x="590" y="170" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E8449">✓ TERRAZA SEGURA</text>
+    
+    <!-- refugio en zona segura -->
+    <g transform="translate(580,225)">
+      <polygon points="-25,20 25,20 0,-15" fill="#8B6F47" stroke="#2C3338" stroke-width="2"/>
+      <polygon points="-25,20 25,20 22,28 -22,28" fill="#6B5638" stroke="#2C3338" stroke-width="2"/>
+    </g>
+    <!-- árboles sanos -->
+    <g transform="translate(480,180)">
+      <line x1="0" y1="0" x2="0" y2="-30" stroke="#5C3317" stroke-width="3"/>
+      <circle cx="0" cy="-35" r="15" fill="#1E5A2E"/>
+    </g>
+    <g transform="translate(700,170)">
+      <line x1="0" y1="0" x2="0" y2="-35" stroke="#5C3317" stroke-width="3"/>
+      <circle cx="0" cy="-40" r="18" fill="#229A4F"/>
+    </g>
+
+    <!-- ===== ZONA DE ARRASTRE (centro, amarillo) ===== -->
+    <path d="M 200 280 L 400 200 L 400 460 L 200 460 Z" fill="#E8DCB0"/>
+    <line x1="200" y1="280" x2="400" y2="200" stroke="#5C3317" stroke-width="2"/>
+    <rect x="200" y="280" width="200" height="180" fill="#FCF3CF" opacity="0.4"/>
+    <text x="300" y="305" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">! ZONA DE ARRASTRE</text>
+    <text x="300" y="320" text-anchor="middle" font-size="9" fill="#B9770E" font-style="italic">no acampar (crecida puede llegar)</text>
+
+    <!-- ===== CAUCE ACTIVO (izquierda, rojo) ===== -->
+    <path d="M 0 360 Q 60 350 130 365 Q 180 375 200 370 L 200 460 L 0 460 Z" fill="#C9B98E"/>
+    <rect x="0" y="380" width="200" height="80" fill="#F5C6C0" opacity="0.4"/>
+    <text x="100" y="400" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ CAUCE ACTIVO</text>
+    <!-- piedras redondeadas (señal cauce) -->
+    <ellipse cx="40" cy="430" rx="14" ry="6" fill="#7F8C8D" stroke="#2C3338"/>
+    <ellipse cx="80" cy="445" rx="16" ry="7" fill="#95A5A6" stroke="#2C3338"/>
+    <ellipse cx="130" cy="425" rx="13" ry="6" fill="#7F8C8D" stroke="#2C3338"/>
+    <ellipse cx="170" cy="450" rx="15" ry="7" fill="#95A5A6" stroke="#2C3338"/>
+    <text x="100" y="440" text-anchor="middle" font-size="9" font-style="italic" fill="#5C3317">piedras redondeadas</text>
+
+    <!-- ===== LÍNEA DE CRECIDA marcada ===== -->
+    <!-- línea visible roja -->
+    <line x1="0" y1="320" x2="400" y2="240" stroke="#B83227" stroke-width="2.5" stroke-dasharray="8,4"/>
+    
+    <!-- marcas en troncos -->
+    <g transform="translate(150,310)">
+      <!-- tronco vertical -->
+      <line x1="0" y1="0" x2="0" y2="-80" stroke="#5C3317" stroke-width="6"/>
+      <!-- marca de barro/hojas -->
+      <ellipse cx="0" cy="0" rx="8" ry="3" fill="#3D2817"/>
+      <path d="M -5 -2 q 3 -3 5 -1" fill="none" stroke="#3D2817" stroke-width="1"/>
+      <!-- hoja enganchada -->
+      <ellipse cx="6" cy="-2" rx="6" ry="3" fill="#1E5A2E" transform="rotate(30 6 -2)"/>
+    </g>
+    <text x="125" y="300" font-size="9" font-weight="bold" fill="#B83227">← marca en tronco</text>
+
+    <!-- basura natural atrapada en ramas -->
+    <g transform="translate(280,270)">
+      <line x1="0" y1="0" x2="20" y2="-10" stroke="#5C3317" stroke-width="2"/>
+      <rect x="5" y="-8" width="6" height="4" fill="#F1C40F" transform="rotate(20 8 -6)"/>
+      <line x1="-5" y1="2" x2="10" y2="0" stroke="#5C3317" stroke-width="1.5"/>
+      <ellipse cx="2" cy="1" rx="4" ry="2" fill="#1E5A2E"/>
+    </g>
+    <text x="290" y="260" font-size="9" font-weight="bold" fill="#B83227">basura natural →</text>
+
+    <!-- barro seco en otro tronco -->
+    <g transform="translate(360,255)">
+      <line x1="0" y1="0" x2="0" y2="-50" stroke="#5C3317" stroke-width="5"/>
+      <rect x="-5" y="-5" width="10" height="6" fill="#7E5109"/>
+      <text x="10" y="-5" font-size="9" font-weight="bold" fill="#B83227">barro seco →</text>
+    </g>
+
+    <!-- etiqueta LINEA DE CRECIDA -->
+    <g transform="translate(450,265)">
+      <rect x="0" y="-15" width="180" height="22" fill="#B83227"/>
+      <text x="90" y="0" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">LÍNEA DE CRECIDA</text>
+    </g>
+
+    <!-- RUTA DE ESCAPE (desde la terraza hacia altura) -->
+    <g>
+      <path d="M 580 220 Q 670 170 750 110" fill="none" stroke="#1E8449" stroke-width="3" stroke-dasharray="6,3"/>
+      <polygon points="748,108 758,104 758,115" fill="#1E8449"/>
+      <text x="690" y="140" font-size="10" font-weight="bold" fill="#1E8449">RUTA DE ESCAPE ↗</text>
+    </g>
+
+    <!-- agua actual (nivel bajo) -->
+    <g transform="translate(0,400)">
+      <path d="M 0 0 Q 50 -5 100 0 Q 150 5 200 0" fill="#A9D8E8" opacity="0.6"/>
+      <text x="50" y="-10" font-size="9" font-style="italic" fill="#2874A6">nivel actual</text>
+    </g>
+
+    <!-- listado señales -->
+    <g transform="translate(30,500)">
+      <rect width="500" height="75" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+      <text x="250" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#B83227">★ 4 SEÑALES DE CRECIDA HISTÓRICA</text>
+      <text x="10" y="38" font-size="10" fill="#B83227" font-weight="bold">1. Línea de barro seco en troncos</text>
+      <text x="10" y="52" font-size="10" fill="#B83227" font-weight="bold">2. Hojas/basura atrapadas en ramas altas</text>
+      <text x="10" y="66" font-size="10" fill="#B83227" font-weight="bold">3. Piedras redondeadas en zona "seca"</text>
+      <text x="260" y="38" font-size="10" fill="#B83227" font-weight="bold">4. Vegetación ausente bajo cierta altura</text>
+      <text x="260" y="58" font-size="10" fill="#1E8449" font-weight="bold">→ acampar SIEMPRE arriba de</text>
+      <text x="260" y="70" font-size="10" fill="#1E8449" font-weight="bold">  todas estas marcas</text>
+    </g>
+    <!-- zona verde leyenda -->
+    <g transform="translate(560,500)">
+      <rect width="200" height="75" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+      <text x="100" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">✓ TERRAZA SEGURA</text>
+      <text x="10" y="38" font-size="10" fill="#1E8449">▸ Sobre línea de crecida</text>
+      <text x="10" y="52" font-size="10" fill="#1E8449">▸ Drenaje natural lejano</text>
+      <text x="10" y="66" font-size="10" fill="#1E8449">▸ Árboles vivos · suelo firme</text>
+    </g>
+  </g>
+
+  <!-- ============ ZONAS RESUMEN ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#B83227"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">3 ZONAS A IDENTIFICAR</text>
+
+    <g transform="translate(15,55)">
+      <!-- zona roja -->
+      <g>
+        <rect width="200" height="80" fill="#F5C6C0" stroke="#B83227" stroke-width="2"/>
+        <rect width="40" height="80" fill="#B83227"/>
+        <text x="20" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="20" y="58" text-anchor="middle" font-size="9" fill="#FBF7EA">CAUCE</text>
+        <text x="50" y="20" font-size="11" font-weight="bold" fill="#2C3338">CAUCE ACTIVO</text>
+        <text x="50" y="34" font-size="9" fill="#5C6770">Piedras redondeadas</text>
+        <text x="50" y="46" font-size="9" fill="#5C6770">Sin vegetación</text>
+        <text x="50" y="62" font-size="9" fill="#B83227" font-weight="bold">PROHIBIDO acampar</text>
+        <text x="50" y="74" font-size="9" fill="#B83227" font-weight="bold">PROHIBIDO cruzar lluvia</text>
+      </g>
+      <!-- zona amarilla -->
+      <g transform="translate(0,95)">
+        <rect width="200" height="80" fill="#FCF3CF" stroke="#B9770E" stroke-width="2"/>
+        <rect width="40" height="80" fill="#B9770E"/>
+        <text x="20" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">!</text>
+        <text x="20" y="58" text-anchor="middle" font-size="9" fill="#FBF7EA">RIESGO</text>
+        <text x="50" y="20" font-size="11" font-weight="bold" fill="#2C3338">ARRASTRE</text>
+        <text x="50" y="34" font-size="9" fill="#5C6770">Entre cauce y línea</text>
+        <text x="50" y="46" font-size="9" fill="#5C6770">de crecida</text>
+        <text x="50" y="62" font-size="9" fill="#B9770E" font-weight="bold">NO acampar de noche</text>
+        <text x="50" y="74" font-size="9" fill="#B9770E" font-weight="bold">Solo paso temporal</text>
+      </g>
+      <!-- zona verde -->
+      <g transform="translate(0,190)">
+        <rect width="200" height="80" fill="#D5F0DE" stroke="#1E8449" stroke-width="2"/>
+        <rect width="40" height="80" fill="#1E8449"/>
+        <text x="20" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">✓</text>
+        <text x="20" y="58" text-anchor="middle" font-size="9" fill="#FBF7EA">SEGURA</text>
+        <text x="50" y="20" font-size="11" font-weight="bold" fill="#2C3338">TERRAZA</text>
+        <text x="50" y="34" font-size="9" fill="#5C6770">Sobre línea de crecida</text>
+        <text x="50" y="46" font-size="9" fill="#5C6770">Drenaje lateral natural</text>
+        <text x="50" y="62" font-size="9" fill="#1E8449" font-weight="bold">✓ ACAMPAR aquí</text>
+        <text x="50" y="74" font-size="9" fill="#1E8449" font-weight="bold">✓ Ruta de escape libre</text>
+      </g>
+
+      <!-- regla nemotécnica -->
+      <g transform="translate(0,290)">
+        <rect x="-5" y="-12" width="210" height="120" fill="#FDF2E9" stroke="#7E5109" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#7E5109">★ REGLA "30+30+30"</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#7E5109" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-weight="bold">▸ 30 m del agua</text>
+        <text x="0" y="50" font-size="10" fill="#2C3338" font-weight="bold">▸ 30 cm sobre línea</text>
+        <text x="0" y="62" font-size="9" fill="#5C6770">  de crecida</text>
+        <text x="0" y="80" font-size="10" fill="#2C3338" font-weight="bold">▸ 30 m hasta refugio</text>
+        <text x="0" y="92" font-size="9" fill="#5C6770">  alternativo más alto</text>
+      </g>
+
+      <!-- error letal -->
+      <g transform="translate(0,425)">
+        <rect x="-5" y="-12" width="210" height="100" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">★ ERROR LETAL</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">"Está seco hoy,</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-style="italic">acampamos aquí"</text>
+        <text x="0" y="68" font-size="10" fill="#B83227" font-weight="bold">→ Crecida nocturna</text>
+        <text x="0" y="82" font-size="10" fill="#B83227" font-weight="bold">→ Familia arrastrada</text>
+      </g>
+    </g>
+  </g>
+</svg>

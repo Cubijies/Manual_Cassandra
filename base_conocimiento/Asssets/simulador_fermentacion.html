@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Fermentación Láctica</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .input-group select,
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .result-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .result-detail {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .jar-visual {
+            width: 100%;
+            max-width: 300px;
+            height: 400px;
+            margin: 20px auto;
+            position: relative;
+            background: linear-gradient(to bottom, transparent 0%, #e3f2fd 20%, #90caf9 100%);
+            border: 3px solid #333;
+            border-radius: 10px 10px 20px 20px;
+            overflow: hidden;
+        }
+
+        .jar-content {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to bottom, #c8e6c9 0%, #81c784 100%);
+            transition: height 1s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 10px;
+        }
+
+        .bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: 0;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: rise 3s infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: 0;
+                opacity: 1;
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+            }
+        }
+
+        .timeline {
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .timeline-item.active {
+            border-left-color: #4caf50;
+            background: #f1f8e9;
+        }
+
+        .timeline-day {
+            font-weight: bold;
+            color: #667eea;
+            min-width: 60px;
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .reset-btn {
+            background: #e74c3c;
+            margin-top: 10px;
+        }
+
+        .reset-btn:hover {
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+
+        .recommendation {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .recommendation h4 {
+            color: #ff9800;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🫙 Simulador de Fermentación Láctica</h1>
+            <p>Calcula proporciones perfectas y simula tu proceso de fermentación</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Panel Izquierdo: Configuración -->
+            <div class="panel">
+                <h2>⚙️ Configuración del Proyecto</h2>
+
+                <div class="input-group">
+                    <label for="vegetal">🥬 Tipo de Vegetal:</label>
+                    <select id="vegetal" onchange="updateRecommendations()">
+                        <option value="repollo">Repollo (Chucrut)</option>
+                        <option value="col-china">Col China (Kimchi)</option>
+                        <option value="pepinos">Pepinos (Enteros)</option>
+                        <option value="zanahorias">Zanahorias (Palitos)</option>
+                        <option value="pimientos">Pimientos/Chiles (Salsa)</option>
+                        <option value="remolacha">Remolacha</option>
+                        <option value="mixto">Encurtido Mixto</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="peso">⚖️ Peso del Vegetal (gramos):</label>
+                    <input type="number" id="peso" value="2000" min="100" max="50000" step="100">
+                </div>
+
+                <div class="input-group">
+                    <label for="metodo">🧂 Método de Fermentación:</label>
+                    <select id="metodo" onchange="updateRecommendations()">
+                        <option value="seco">Método Seco (Masaje)</option>
+                        <option value="salmuera">Salmuera Húmeda</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="temperatura">🌡️ Temperatura de Fermentación (°C):</label>
+                    <input type="number" id="temperatura" value="20" min="10" max="30" step="1">
+                </div>
+
+                <button class="btn" onclick="calcular()">🧮 Calcular Proporciones</button>
+                <button class="btn reset-btn" onclick="resetear()">🔄 Reiniciar Simulación</button>
+
+                <div id="recommendations" style="margin-top: 20px;"></div>
+            </div>
+
+            <!-- Panel Derecho: Resultados -->
+            <div class="panel">
+                <h2>📊 Resultados y Simulación</h2>
+
+                <div id="results"></div>
+
+                <div class="jar-visual" id="jarVisual">
+                    <div class="jar-content" id="jarContent">
+                        <div class="bubbles" id="bubbles"></div>
+                    </div>
+                </div>
+
+                <div id="timeline"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let fermentacionActiva = false;
+        let diaActual = 0;
+        let intervalId = null;
+
+        const configuraciones = {
+            repollo: { sal: 2.0, metodo: 'seco', dias: 21, salmuera: false },
+            'col-china': { sal: 2.5, metodo: 'seco', dias: 14, salmuera: false },
+            pepinos: { sal: 5.0, metodo: 'salmuera', dias: 21, salmuera: true },
+            zanahorias: { sal: 3.0, metodo: 'salmuera', dias: 14, salmuera: true },
+            pimientos: { sal: 2.5, metodo: 'seco', dias: 21, salmuera: false },
+            remolacha: { sal: 3.0, metodo: 'salmuera', dias: 10, salmuera: true },
+            mixto: { sal: 3.5, metodo: 'salmuera', dias: 21, salmuera: true }
+        };
+
+        const cronologia = [
+            { dia: 0, evento: "Inicio: Preparación y empacado completo", estado: "success" },
+            { dia: 1, evento: "Sin cambios visibles. Olor a repollo fresco y sal.", estado: "info" },
+            { dia: 2, evento: "Primeras burbujas aparecen. Líquido se torna turbio.", estado: "success" },
+            { dia: 3, evento: "Burbujeo activo constante. Olor ácido agradable.", estado: "success" },
+            { dia: 4, evento: "Máxima actividad. Puede desbordarse. Eructar 2x/día.", estado: "warning" },
+            { dia: 7, evento: "Primera prueba de sabor. Acidez media, muy crujiente.", estado: "success" },
+            { dia: 10, evento: "Burbujeo disminuye. Líquido empieza a aclararse.", estado: "info" },
+            { dia: 14, evento: "Segunda prueba. Acidez pronunciada, sabor complejo.", estado: "success" },
+            { dia: 21, evento: "¡Fermentación completa! Listo para almacenamiento frío.", estado: "success" }
+        ];
+
+        function updateRecommendations() {
+            const vegetal = document.getElementById('vegetal').value;
+            const config = configuraciones[vegetal];
+            const recomHTML = `
+                <div class="recommendation">
+                    <h4>💡 Recomendaciones para ${document.getElementById('vegetal').selectedOptions[0].text}:</h4>
+                    <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+                        <li><strong>% Sal recomendado:</strong> ${config.sal}%</li>
+                        <li><strong>Método ideal:</strong> ${config.metodo === 'seco' ? 'Masaje en seco' : 'Salmuera húmeda'}</li>
+                        <li><strong>Tiempo fermentación:</strong> ${config.dias} días</li>
+                        <li><strong>Salmuera adicional:</strong> ${config.salmuera ? 'Sí, preparar aparte' : 'No necesaria'}</li>
+                    </ul>
+                </div>
+            `;
+            document.getElementById('recommendations').innerHTML = recomHTML;
+        }
+
+        function calcular() {
+            const vegetal = document.getElementById('vegetal').value;
+            const peso = parseFloat(document.getElementById('peso').value);
+            const temperatura = parseFloat(document.getElementById('temperatura').value);
+            const config = configuraciones[vegetal];
+
+            // Calcular sal
+            const salNecesaria = (peso * config.sal / 100).toFixed(1);
+
+            // Calcular agua si es salmuera
+            let aguaNecesaria = 0;
+            let salParaSalmuera = 0;
+            if (config.salmuera) {
+                aguaNecesaria = Math.round(peso * 0.6); // Aproximación: 60% del peso del vegetal
+                salParaSalmuera = (aguaNecesaria * config.sal / 100).toFixed(1);
+            }
+
+            // Ajustar tiempo según temperatura
+            let diasAjustados = config.dias;
+            if (temperatura < 15) {
+                diasAjustados = Math.round(config.dias * 1.5);
+            } else if (temperatura > 25) {
+                diasAjustados = Math.round(config.dias * 0.7);
+            }
+
+            // Calcular frascos necesarios
+            const frascos2L = Math.ceil(peso / 2500);
+            const frascos1L = Math.ceil(peso / 1200);
+
+            // Alertas según temperatura
+            let alertaTemp = '';
+            if (temperatura < 15) {
+                alertaTemp = '<div class="alert alert-warning">⚠️ Temperatura baja: La fermentación será más lenta pero más segura.</div>';
+            } else if (temperatura > 25) {
+                alertaTemp = '<div class="alert alert-danger">🔴 Temperatura alta: Riesgo de textura blanda. Vigilar de cerca.</div>';
+            } else {
+                alertaTemp = '<div class="alert alert-success">✅ Temperatura óptima para fermentación.</div>';
+            }
+
+            const resultadosHTML = `
+                ${alertaTemp}
+
+                <div class="result-card">
+                    <h3>🧂 Sal Necesaria</h3>
+                    <div class="result-value">${salNecesaria}g</div>
+                    <div class="result-detail">
+                        Concentración: ${config.sal}% sobre ${peso}g de vegetal
+                        ${config.salmuera ? `<br><strong>Para salmuera:</strong> ${salParaSalmuera}g de sal en ${aguaNecesaria}ml de agua` : ''}
+                    </div>
+                </div>
+
+                ${config.salmuera ? `
+                <div class="result-card">
+                    <h3>💧 Salmuera</h3>
+                    <div class="result-value">${aguaNecesaria}ml</div>
+                    <div class="result-detail">
+                        Preparar: ${aguaNecesaria}ml de agua + ${salParaSalmuera}g de sal
+                        <br>Disolver completamente antes de verter
+                    </div>
+                </div>
+                ` : ''}
+
+                <div class="result-card">
+                    <h3>⏱️ Tiempo de Fermentación</h3>
+                    <div class="result-value">${diasAjustados} días</div>
+                    <div class="result-detail">
+                        A ${temperatura}°C
+                        ${temperatura < 15 ? '<br>⚠️ +50% tiempo por temperatura baja' : ''}
+                        ${temperatura > 25 ? '<br>⚠️ -30% tiempo por temperatura alta' : ''}
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value">${frascos2L}</div>
+                        <div class="stat-label">Frascos 2L</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">${frascos1L}</div>
+                        <div class="stat-label">Frascos 1L</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">${Math.round(peso * 0.75)}g</div>
+                        <div class="stat-label">Rendimiento final</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">${diasAjustados}</div>
+                        <div class="stat-label">Días totales</div>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="iniciarSimulacion(${diasAjustados})" style="margin-top: 20px;">
+                    ▶️ Iniciar Simulación Visual
+                </button>
+            `;
+
+            document.getElementById('results').innerHTML = resultadosHTML;
+        }
+
+        function iniciarSimulacion(diasTotales) {
+            if (fermentacionActiva) return;
+
+            fermentacionActiva = true;
+            diaActual = 0;
+
+            // Limpiar timeline anterior
+            document.getElementById('timeline').innerHTML = '<h3 style="margin-bottom: 15px;">📅 Línea de Tiempo</h3>';
+
+            // Crear timeline
+            cronologia.forEach(item => {
+                if (item.dia <= diasTotales) {
+                    const timelineItem = document.createElement('div');
+                    timelineItem.className = 'timeline-item';
+                    timelineItem.id = `dia-${item.dia}`;
+                    timelineItem.innerHTML = `
+                        <div class="timeline-day">Día ${item.dia}</div>
+                        <div class="timeline-content">
+                            ${item.evento}
+                        </div>
+                    `;
+                    document.getElementById('timeline').appendChild(timelineItem);
+                }
+            });
+
+            // Crear burbujas
+            crearBurbujas();
+
+            // Iniciar animación
+            intervalId = setInterval(() => {
+                if (diaActual > diasTotales) {
+                    clearInterval(intervalId);
+                    fermentacionActiva = false;
+                    return;
+                }
+
+                actualizarVisualizacion(diaActual, diasTotales);
+                diaActual++;
+            }, 1000); // 1 segundo por día
+        }
+
+        function actualizarVisualizacion(dia, diasTotales) {
+            // Actualizar altura del contenido (simula llenado)
+            const porcentaje = Math.min(100, (dia / diasTotales) * 100);
+            const altura = 70 + (porcentaje * 0.3); // Entre 70% y 100%
+            document.getElementById('jarContent').style.height = altura + '%';
+
+            // Cambiar color según fase
+            const jarContent = document.getElementById('jarContent');
+            if (dia < 3) {
+                jarContent.style.background = 'linear-gradient(to bottom, #c8e6c9 0%, #81c784 100%)';
+            } else if (dia < 10) {
+                jarContent.style.background = 'linear-gradient(to bottom, #fff9c4 0%, #fff59d 100%)';
+            } else {
+                jarContent.style.background = 'linear-gradient(to bottom, #ffe0b2 0%, #ffcc80 100%)';
+            }
+
+            // Activar item en timeline
+            const itemAnterior = document.querySelector('.timeline-item.active');
+            if (itemAnterior) itemAnterior.classList.remove('active');
+
+            const eventoActual = cronologia.find(e => e.dia === dia);
+            if (eventoActual) {
+                const elemento = document.getElementById(`dia-${dia}`);
+                if (elemento) {
+                    elemento.classList.add('active');
+                    elemento.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+
+            // Intensidad de burbujas según día
+            const bubbles = document.querySelectorAll('.bubble');
+            bubbles.forEach(bubble => {
+                if (dia >= 2 && dia <= 7) {
+                    bubble.style.animationDuration = '2s'; // Máxima actividad
+                } else if (dia > 7 && dia <= 14) {
+                    bubble.style.animationDuration = '4s'; // Actividad media
+                } else if (dia > 14) {
+                    bubble.style.animationDuration = '8s'; // Actividad baja
+                } else {
+                    bubble.style.animationDuration = '10s'; // Sin actividad
+                }
+            });
+        }
+
+        function crearBurbujas() {
+            const bubblesContainer = document.getElementById('bubbles');
+            bubblesContainer.innerHTML = '';
+
+            for (let i = 0; i < 15; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                bubble.style.left = Math.random() * 90 + 5 + '%';
+                bubble.style.animationDelay = Math.random() * 3 + 's';
+                bubble.style.width = bubble.style.height = Math.random() * 10 + 5 + 'px';
+                bubblesContainer.appendChild(bubble);
+            }
+        }
+
+        function resetear() {
+            if (intervalId) clearInterval(intervalId);
+            fermentacionActiva = false;
+            diaActual = 0;
+
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('timeline').innerHTML = '';
+            document.getElementById('jarContent').style.height = '0%';
+            document.getElementById('bubbles').innerHTML = '';
+
+            document.getElementById('peso').value = 2000;
+            document.getElementById('temperatura').value = 20;
+            document.getElementById('vegetal').selectedIndex = 0;
+            document.getElementById('metodo').selectedIndex = 0;
+
+            updateRecommendations();
+        }
+
+        // Inicializar recomendaciones al cargar
+        window.onload = function() {
+            updateRecommendations();
+        };
+    </script>
+</body>
+</html>

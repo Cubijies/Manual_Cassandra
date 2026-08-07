@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .paso-lbl{font-size:12px;font-weight:bold;fill:#FBF7EA}
+      .nombre{font-size:11px;font-weight:bold;fill:#2C3338}
+      .desc{font-size:9px;fill:#5C6770;font-style:italic}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">ARQUITECTURA MENTAL DE SUPERVIVENCIA</text>
+  <text x="40" y="74" class="subtit">PC-14.13 · IMG-01 · 🔴 VITAL · Cuerpo seguro → Respira → Cuenta → Tarea → Rutina</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ SECUENCIA CIRCULAR (izq) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="720" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="720" height="28" fill="#34495E"/>
+    <text x="360" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">SECUENCIA DE RESPUESTA EN CRISIS</text>
+
+    <!-- círculo grande con 8 nodos -->
+    <g transform="translate(360,330)">
+      <!-- arco grande de fondo -->
+      <circle r="220" fill="none" stroke="#D9CFB4" stroke-width="2" stroke-dasharray="6,4"/>
+      
+      <!-- flecha circular sentido -->
+      <path d="M -240 0 A 240 240 0 0 1 0 -240" fill="none" stroke="#2C3338" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.3"/>
+
+      <!-- 8 nodos posicionados (top, 45° intervalos) -->
+      <!-- 1. DETENER (12h, arriba) -->
+      <g transform="translate(0,-220)">
+        <circle r="35" fill="#B83227" stroke="#FBF7EA" stroke-width="3"/>
+        <text x="0" y="-3" text-anchor="middle" font-size="18" font-weight="bold" fill="#FBF7EA">■</text>
+        <text x="0" y="13" text-anchor="middle" class="paso-lbl">1</text>
+        <text x="0" y="-55" text-anchor="middle" class="nombre" fill="#B83227">DETENER</text>
+        <text x="0" y="-43" text-anchor="middle" class="desc">no reacciones</text>
+      </g>
+
+      <!-- 2. RESPIRAR -->
+      <g transform="translate(155,-155)">
+        <circle r="32" fill="#3498DB" stroke="#FBF7EA" stroke-width="3"/>
+        <text x="0" y="5" text-anchor="middle" font-size="20" fill="#FBF7EA">≋</text>
+        <text x="0" y="-50" text-anchor="middle" class="nombre" fill="#3498DB">RESPIRAR</text>
+        <text x="0" y="-38" text-anchor="middle" class="desc">4 in · 4 out · 4×</text>
+      </g>
+
+      <!-- 3. CONTAR PERSONAS -->
+      <g transform="translate(220,0)">
+        <circle r="32" fill="#1E8449" stroke="#FBF7EA" stroke-width="3"/>
+        <text x="0" y="5" text-anchor="middle" font-size="18" font-weight="bold" fill="#FBF7EA">👥</text>
+        <text x="55" y="-5" class="nombre" fill="#1E8449">CONTAR</text>
+        <text x="55" y="8" class="desc">¿quiénes y dónde?</text>
+      </g>
+
+      <!-- 4. AGUA / ABRIGO -->
+      <g transform="translate(155,155)">
+        <circle r="32" fill="#5DADE2" stroke="#FBF7EA" stroke-width="3"/>
+        <text x="0" y="5" text-anchor="middle" font-size="16" fill="#FBF7EA">💧</text>
+        <text x="0" y="50" text-anchor="middle" class="nombre" fill="#2874A6">AGUA · ABRIGO</text>
+        <text x="0" y="62" text-anchor="middle" class="desc">cuerpo antes que mente</text>
+      </g>
+
+      <!-- 5. NOMBRAR REALIDAD -->
+      <g transform="translate(0,220)">
+        <circle r="32" fill="#7E5109" stroke="#FBF7EA" stroke-width="3"/>
+        <text x="0" y="5" text-anchor="middle" font-size="16" fill="#FBF7EA">💬</text>
+        <text x="0" y="55" text-anchor="middle" class="nombre" fill="#7E5109">NOMBRAR REALIDAD</text>
+        <text x="0" y="67" text-anchor="middle" class="desc">"esto pasó · estamos vivos"</text>
+      </g>
+
+      <!-- 6. TAREA SIMPLE -->
+      <g transform="translate(-155,155)">
+        <circle r="32" fill="#1E8449" stroke="#FBF7EA" stroke-width="3"/>
+        <text x="0" y="5" text-anchor="middle" font-size="16" fill="#FBF7EA">✓</text>
+        <text x="0" y="50" text-anchor="middle" class="nombre" fill="#1E8449">TAREA SIMPLE</text>
+        <text x="0" y="62" text-anchor="middle" class="desc">una a cada uno</text>
+      </g>
+
+      <!-- 7. RUTINA -->
+      <g transform="translate(-220,0)">
+        <circle r="32" fill="#B9770E" stroke="#FBF7EA" stroke-width="3"/>
+        <text x="0" y="5" text-anchor="middle" font-size="16" fill="#FBF7EA">⟳</text>
+        <text x="-55" y="-5" text-anchor="end" class="nombre" fill="#B9770E">RUTINA</text>
+        <text x="-55" y="8" text-anchor="end" class="desc">repetir, dar marco</text>
+      </g>
+
+      <!-- 8. DECIDIR -->
+      <g transform="translate(-155,-155)">
+        <circle r="32" fill="#A569BD" stroke="#FBF7EA" stroke-width="3"/>
+        <text x="0" y="5" text-anchor="middle" font-size="16" font-weight="bold" fill="#FBF7EA">?</text>
+        <text x="0" y="-50" text-anchor="middle" class="nombre" fill="#7D3C98">DECIDIR</text>
+        <text x="0" y="-38" text-anchor="middle" class="desc">próxima acción</text>
+      </g>
+
+      <!-- flechas direccionales entre nodos (mini-arcos) -->
+      <g stroke="#2C3338" stroke-width="1.5" fill="none" opacity="0.5">
+        <path d="M 40 -210 q 80 -10 100 40" marker-end="url(#flecha)"/>
+        <path d="M 200 -120 q 30 60 0 100"/>
+        <path d="M 200 40 q -30 90 -60 100"/>
+        <path d="M 110 200 q -90 30 -130 0"/>
+        <path d="M -50 220 q -90 -10 -120 -50"/>
+        <path d="M -220 -50 q -10 -90 30 -110"/>
+        <path d="M -100 -200 q 50 -50 100 -10"/>
+      </g>
+
+      <!-- CENTRO: figura mentor calmando al grupo -->
+      <g>
+        <circle r="65" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+        <!-- mentor centro -->
+        <g transform="translate(0,-10)">
+          <circle cx="0" cy="-15" r="9" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+          <path d="M -10 -3 L -12 25 L 12 25 L 10 -3 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.2"/>
+          <!-- brazos abiertos -->
+          <line x1="-10" y1="0" x2="-22" y2="-8" stroke="#F5DEB3" stroke-width="4" stroke-linecap="round"/>
+          <line x1="-10" y1="0" x2="-22" y2="-8" stroke="#2C3338" stroke-width="0.8"/>
+          <line x1="10" y1="0" x2="22" y2="-8" stroke="#F5DEB3" stroke-width="4" stroke-linecap="round"/>
+          <line x1="10" y1="0" x2="22" y2="-8" stroke="#2C3338" stroke-width="0.8"/>
+        </g>
+        <text x="0" y="40" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3338">MENTOR</text>
+        <text x="0" y="52" text-anchor="middle" font-size="8" fill="#5C6770" font-style="italic">guía el orden</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ TEORÍA + COLORES (derecha) ============ -->
+  <g transform="translate(780,110)">
+    <rect width="280" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="280" height="28" fill="#34495E"/>
+    <text x="140" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">PRINCIPIOS</text>
+
+    <g transform="translate(20,55)">
+      <!-- 3 fases temporales -->
+      <text x="0" y="0" font-size="12" font-weight="bold" fill="#2C3338">3 FASES DE LA CRISIS</text>
+      <line x1="0" y1="6" x2="240" y2="6" stroke="#2C3338" stroke-width="0.5"/>
+
+      <g transform="translate(0,18)">
+        <rect width="240" height="40" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="10" y="14" font-size="10" font-weight="bold" fill="#B83227">ROJO · 0–5 min</text>
+        <text x="10" y="28" font-size="9" fill="#2C3338">DETENER · RESPIRAR · NO HABLAR</text>
+      </g>
+      <g transform="translate(0,65)">
+        <rect width="240" height="40" fill="#FCF3CF" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="10" y="14" font-size="10" font-weight="bold" fill="#B9770E">AMARILLO · 5–30 min</text>
+        <text x="10" y="28" font-size="9" fill="#2C3338">CONTAR · AGUA · TAREA SIMPLE</text>
+      </g>
+      <g transform="translate(0,112)">
+        <rect width="240" height="40" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="10" y="14" font-size="10" font-weight="bold" fill="#1E8449">VERDE · 30 min+</text>
+        <text x="10" y="28" font-size="9" fill="#2C3338">RUTINA · NOMBRAR · DECIDIR</text>
+      </g>
+
+      <!-- principios psicológicos -->
+      <g transform="translate(0,180)">
+        <text x="0" y="0" font-size="12" font-weight="bold" fill="#2C3338">PRINCIPIOS</text>
+        <line x1="0" y1="6" x2="240" y2="6" stroke="#2C3338" stroke-width="0.5"/>
+
+        <g transform="translate(0,20)">
+          <circle cx="8" cy="8" r="8" fill="#3498DB"/>
+          <text x="8" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">1</text>
+          <text x="22" y="6" font-size="10" font-weight="bold" fill="#2C3338">CUERPO ANTES QUE</text>
+          <text x="22" y="18" font-size="10" font-weight="bold" fill="#2C3338">MENTE</text>
+        </g>
+        <g transform="translate(0,48)">
+          <circle cx="8" cy="8" r="8" fill="#1E8449"/>
+          <text x="8" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">2</text>
+          <text x="22" y="6" font-size="10" font-weight="bold" fill="#2C3338">NO DISCURSO,</text>
+          <text x="22" y="18" font-size="10" font-weight="bold" fill="#2C3338">SÍ TAREA</text>
+        </g>
+        <g transform="translate(0,76)">
+          <circle cx="8" cy="8" r="8" fill="#B9770E"/>
+          <text x="8" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">3</text>
+          <text x="22" y="6" font-size="10" font-weight="bold" fill="#2C3338">REPETIR</text>
+          <text x="22" y="18" font-size="10" font-weight="bold" fill="#2C3338">DA SEGURIDAD</text>
+        </g>
+        <g transform="translate(0,104)">
+          <circle cx="8" cy="8" r="8" fill="#B83227"/>
+          <text x="8" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">4</text>
+          <text x="22" y="6" font-size="10" font-weight="bold" fill="#2C3338">NOMBRAR LO QUE</text>
+          <text x="22" y="18" font-size="10" font-weight="bold" fill="#2C3338">PASA EVITA PÁNICO</text>
+        </g>
+        <g transform="translate(0,132)">
+          <circle cx="8" cy="8" r="8" fill="#7D3C98"/>
+          <text x="8" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">5</text>
+          <text x="22" y="6" font-size="10" font-weight="bold" fill="#2C3338">UN ADULTO ASUME</text>
+          <text x="22" y="18" font-size="10" font-weight="bold" fill="#2C3338">EL RITMO</text>
+        </g>
+      </g>
+
+      <!-- cita doctrinal -->
+      <g transform="translate(0,365)">
+        <rect x="-5" y="-12" width="250" height="155" fill="#34495E"/>
+        <text x="120" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4D03F">★ DOCTRINA</text>
+        <line x1="0" y1="15" x2="240" y2="15" stroke="#F4D03F" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#FBF7EA" font-style="italic">La crisis no se piensa,</text>
+        <text x="0" y="48" font-size="10" fill="#FBF7EA" font-style="italic">se ejecuta.</text>
+        <text x="0" y="72" font-size="10" fill="#FBF7EA" font-style="italic">Primero el cuerpo:</text>
+        <text x="0" y="86" font-size="10" fill="#FBF7EA" font-style="italic">respira, agua, abrigo.</text>
+        <text x="0" y="110" font-size="10" fill="#FBF7EA" font-style="italic">Después la mente:</text>
+        <text x="0" y="124" font-size="10" fill="#FBF7EA" font-style="italic">contar, nombrar, decidir.</text>
+        <text x="120" y="142" text-anchor="middle" font-size="9" fill="#F4D03F">— Proyecto Cassandra</text>
+      </g>
+    </g>
+  </g>
+</svg>

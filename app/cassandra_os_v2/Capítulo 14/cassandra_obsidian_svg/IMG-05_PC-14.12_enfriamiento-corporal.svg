@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">ENFRIAMIENTO CORPORAL SIN HIELO</text>
+  <text x="40" y="74" class="subtit">PC-14.12 · IMG-05 · 🔴 VITAL · puntos de enfriamiento + compuerta de seguridad anti-aspiración</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- panel ✓ verde -->
+  <rect x="40" y="100" width="500" height="540" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="500" height="32" fill="#1E8449"/>
+  <text x="290" y="121" class="lbl" text-anchor="middle" font-size="13">✓ ENFRIAMIENTO CORRECTO</text>
+
+  <!-- sombra (árbol) -->
+  <g transform="translate(70,155)">
+    <line x1="20" y1="60" x2="20" y2="40" stroke="#5C3317" stroke-width="3"/>
+    <ellipse cx="20" cy="30" rx="40" ry="32" fill="#A8C99B" stroke="#5C7A48" stroke-width="1.5"/>
+  </g>
+  <text x="90" y="270" class="ts" text-anchor="middle">sombra</text>
+
+  <!-- persona recostada -->
+  <g transform="translate(180,330)">
+    <!-- esterilla -->
+    <ellipse cx="120" cy="60" rx="150" ry="14" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- cuerpo recostado -->
+    <ellipse cx="120" cy="48" rx="120" ry="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- cabeza -->
+    <circle cx="20" cy="44" r="18" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- detalles ropa aflojada -->
+    <line x1="60" y1="32" x2="80" y2="60" stroke="#2C3338" stroke-width="1"/>
+    <!-- piernas -->
+    <line x1="225" y1="48" x2="260" y2="40" stroke="#2C3338" stroke-width="2"/>
+    <line x1="225" y1="55" x2="260" y2="60" stroke="#2C3338" stroke-width="2"/>
+    <!-- tela húmeda en cuello -->
+    <rect x="38" y="38" width="22" height="14" fill="#A9D8E8" stroke="#2874A6" stroke-width="1.5"/>
+    <line x1="62" y1="42" x2="78" y2="40" stroke="#2874A6" stroke-width="1.5"/>
+    <text x="62" y="22" class="ts" font-weight="bold" fill="#2874A6">CUELLO</text>
+    <line x1="68" y1="26" x2="55" y2="38" stroke="#2874A6" stroke-width="1"/>
+    <!-- tela húmeda axila -->
+    <rect x="78" y="32" width="20" height="14" fill="#A9D8E8" stroke="#2874A6" stroke-width="1.5"/>
+    <text x="88" y="14" class="ts" font-weight="bold" fill="#2874A6">AXILA</text>
+    <line x1="88" y1="18" x2="88" y2="32" stroke="#2874A6" stroke-width="1"/>
+    <!-- tela húmeda ingle -->
+    <rect x="155" y="45" width="22" height="14" fill="#A9D8E8" stroke="#2874A6" stroke-width="1.5"/>
+    <text x="166" y="92" class="ts" font-weight="bold" fill="#2874A6">INGLE</text>
+    <line x1="166" y1="80" x2="166" y2="62" stroke="#2874A6" stroke-width="1"/>
+    <!-- mochila retirada -->
+    <rect x="240" y="80" width="40" height="38" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="240" y1="90" x2="280" y2="90" stroke="#A89070" stroke-width="1.5"/>
+    <text x="260" y="135" class="ts" text-anchor="middle">mochila retirada</text>
+  </g>
+
+  <!-- persona abanicando -->
+  <g transform="translate(110,370)">
+    <circle cx="0" cy="0" r="10" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="10" x2="0" y2="40" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="40" x2="-7" y2="60" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="40" x2="7" y2="60" stroke="#2C3338" stroke-width="2"/>
+    <!-- brazo con hoja -->
+    <line x1="0" y1="18" x2="22" y2="10" stroke="#2C3338" stroke-width="2"/>
+    <path d="M22 10 L48 -8 L50 4 L26 18 Z" fill="#1E8449" stroke="#0E5C2E" stroke-width="1.5"/>
+    <path d="M22 10 L48 -8" stroke="#0E5C2E" stroke-width="0.5"/>
+    <!-- flechas aire -->
+    <g stroke="#2874A6" stroke-width="1.5" fill="none">
+      <path d="M55 0 Q70 -4 85 0"/>
+      <polygon points="85,0 80,-3 80,3" fill="#2874A6"/>
+      <path d="M55 12 Q70 8 85 12"/>
+      <polygon points="85,12 80,9 80,15" fill="#2874A6"/>
+    </g>
+  </g>
+  <text x="125" y="450" class="ts" text-anchor="middle">abanico con hoja</text>
+
+  <!-- recipiente de agua + etiqueta -->
+  <g transform="translate(400,500)">
+    <rect x="0" y="0" width="50" height="60" fill="#5DADE2" stroke="#2874A6" stroke-width="1.5"/>
+    <rect x="-4" y="-8" width="58" height="10" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="25" y="35" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">H₂O</text>
+    <text x="25" y="48" font-size="9" fill="#fff" text-anchor="middle">segura</text>
+    <!-- etiqueta -->
+    <rect x="60" y="0" width="80" height="60" fill="#FBF7EA" stroke="#B9770E" stroke-width="1.5"/>
+    <text x="100" y="16" font-size="10" fill="#B9770E" text-anchor="middle" font-weight="bold">SOLO SI</text>
+    <text x="100" y="30" font-size="9" fill="#2C3338" text-anchor="middle">consciente</text>
+    <text x="100" y="42" font-size="9" fill="#2C3338" text-anchor="middle">y puede</text>
+    <text x="100" y="54" font-size="9" fill="#2C3338" text-anchor="middle">tragar</text>
+  </g>
+
+  <text x="290" y="620" class="t" text-anchor="middle" font-style="italic">tela húmeda + ventilación + sombra</text>
+
+  <!-- panel ✕ rojo -->
+  <rect x="560" y="100" width="280" height="540" fill="#FBEFEA" stroke="#B83227" stroke-width="2"/>
+  <rect x="560" y="100" width="280" height="32" fill="#B83227"/>
+  <text x="700" y="121" class="lbl" text-anchor="middle" font-size="13">✕ ERROR</text>
+
+  <!-- sol grande -->
+  <g transform="translate(700,180)">
+    <circle r="28" fill="#F4D03F" stroke="#E67E22" stroke-width="2"/>
+    <g stroke="#E67E22" stroke-width="2.5">
+      <line x1="-44" y1="0" x2="-36" y2="0"/>
+      <line x1="44" y1="0" x2="36" y2="0"/>
+      <line x1="0" y1="-44" x2="0" y2="-36"/>
+      <line x1="0" y1="44" x2="0" y2="36"/>
+      <line x1="-31" y1="-31" x2="-25" y2="-25"/>
+      <line x1="31" y1="-31" x2="25" y2="-25"/>
+      <line x1="-31" y1="31" x2="-25" y2="25"/>
+      <line x1="31" y1="31" x2="25" y2="25"/>
+    </g>
+  </g>
+
+  <!-- persona al sol con mochila -->
+  <g transform="translate(670,300)">
+    <circle r="14" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- sudor -->
+    <text x="-18" y="-2" font-size="9" fill="#2874A6">●</text>
+    <text x="18" y="2" font-size="9" fill="#2874A6">●</text>
+    <!-- ojos confundidos -->
+    <line x1="-5" y1="-3" x2="-3" y2="-5" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="5" y1="-3" x2="3" y2="-5" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="-4" y1="5" x2="4" y2="5" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="14" x2="0" y2="60" stroke="#2C3338" stroke-width="2.5"/>
+    <line x1="0" y1="30" x2="-18" y2="50" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="30" x2="18" y2="50" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="60" x2="-12" y2="90" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="60" x2="12" y2="90" stroke="#2C3338" stroke-width="2"/>
+    <!-- mochila -->
+    <rect x="-18" y="20" width="36" height="40" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+  </g>
+  <text x="700" y="425" class="t" text-anchor="middle" font-weight="bold">mochila puesta</text>
+  <text x="700" y="440" class="t" text-anchor="middle">expuesto al sol</text>
+  <text x="700" y="455" class="t" text-anchor="middle" fill="#B83227" font-style="italic">confusión = signo</text>
+  <text x="700" y="468" class="t" text-anchor="middle" fill="#B83227" font-style="italic">de golpe de calor</text>
+
+  <rect x="580" y="500" width="240" height="120" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="700" y="522" class="h" text-anchor="middle" fill="#B83227">NUNCA</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="595" y="545">✕ Dar agua a inconsciente</text>
+    <text x="595" y="562">✕ Forzar bebida si no traga</text>
+    <text x="595" y="579">✕ Sol directo con carga</text>
+    <text x="595" y="596">✕ Encierro sin ventilación</text>
+    <text x="595" y="613">✕ Inmersión brusca en agua fría</text>
+  </g>
+
+  <!-- panel derecho compuerta -->
+  <rect x="860" y="100" width="200" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="860" y="100" width="200" height="30" fill="#2C3338"/>
+  <text x="960" y="120" class="lbl" text-anchor="middle" font-size="12">TRIAJE TÉRMICO</text>
+
+  <g transform="translate(875,150)">
+    <circle cx="14" cy="14" r="11" fill="#1E8449"/>
+    <text x="36" y="14" class="h">LEVE</text>
+    <text x="36" y="30" class="ts">Consciente, sudando.</text>
+    <text x="36" y="44" class="ts">Sombra + tela + sorbos.</text>
+  </g>
+  <line x1="875" y1="200" x2="1045" y2="200" stroke="#D9CFB4"/>
+  <g transform="translate(875,215)">
+    <circle cx="14" cy="14" r="11" fill="#B9770E"/>
+    <text x="36" y="14" class="h">MODERADO</text>
+    <text x="36" y="30" class="ts">Cefalea, náusea, calambres.</text>
+    <text x="36" y="44" class="ts">Enfriar agresivo + reposo.</text>
+  </g>
+  <line x1="875" y1="265" x2="1045" y2="265" stroke="#D9CFB4"/>
+  <g transform="translate(875,280)">
+    <circle cx="14" cy="14" r="11" fill="#B83227"/>
+    <text x="36" y="14" class="h">GRAVE</text>
+    <text x="36" y="30" class="ts">Confuso o inconsciente.</text>
+    <text x="36" y="44" class="ts">Enfriar YA. NO dar agua.</text>
+    <text x="36" y="58" class="ts">Evacuar.</text>
+  </g>
+
+  <rect x="875" y="360" width="170" height="170" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="960" y="382" class="h" text-anchor="middle" fill="#1E8449">3 PUNTOS DE FRÍO</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="960" y="408" text-anchor="middle">▸ Cuello</text>
+    <text x="960" y="428" text-anchor="middle">▸ Axilas</text>
+    <text x="960" y="448" text-anchor="middle">▸ Ingles</text>
+  </g>
+  <text x="960" y="478" class="ts" text-anchor="middle">vasos grandes</text>
+  <text x="960" y="492" class="ts" text-anchor="middle">cerca de piel</text>
+  <text x="960" y="515" class="ts" text-anchor="middle" font-style="italic">tela mojada, no hielo</text>
+
+  <text x="875" y="555" class="h">QUITAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="875" y="575">▸ Mochila / carga</text>
+    <text x="875" y="592">▸ Ropa apretada</text>
+    <text x="875" y="609">▸ Exposición directa</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">SOMBRA · VENTILACIÓN · QUITAR CARGA · CUELLO·AXILAS·INGLES · NO FORZAR BEBIDA INCONSCIENTE</text>
+</svg>

@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .nodo-lbl{font-size:11px;font-weight:bold;fill:#FBF7EA}
+      .ruptura-lbl{font-size:10px;font-weight:bold;fill:#FBF7EA}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CADENA FECAL-ORAL Y PUNTOS DE RUPTURA</text>
+  <text x="40" y="74" class="subtit">PC-14.11 · IMG-02 · 🔴 VITAL · Cortar la cadena ANTES de enfermar al grupo</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ FLUJO IZQUIERDA (cadena negativa) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="540" height="580" fill="#F5F1DC" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="540" height="28" fill="#B83227"/>
+    <text x="270" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ CADENA SIN ROMPER</text>
+
+    <!-- 5 nodos verticales -->
+    <!-- NODO 1: HECES / LETRINA MAL -->
+    <g transform="translate(270,90)">
+      <rect x="-100" y="-30" width="200" height="60" fill="#5C3317" stroke="#3D2817" stroke-width="2"/>
+      <text x="0" y="-10" text-anchor="middle" class="nodo-lbl">💩 HECES / LETRINA MAL</text>
+      <text x="0" y="6" text-anchor="middle" font-size="9" fill="#FBF7EA">cerca del agua · descubierta</text>
+      <text x="0" y="20" text-anchor="middle" font-size="9" fill="#FBF7EA">sin profundidad · expuesta</text>
+    </g>
+
+    <!-- flecha 1→2 -->
+    <line x1="270" y1="125" x2="270" y2="165" stroke="#B83227" stroke-width="3"/>
+    <polygon points="266,163 270,175 274,163" fill="#B83227"/>
+
+    <!-- NODO 2: BIFURCACIÓN (3 vías) -->
+    <g transform="translate(270,200)">
+      <!-- 3 sub-nodos en línea horizontal -->
+      <!-- MOSCAS -->
+      <g transform="translate(-160,0)">
+        <rect x="-50" y="-20" width="100" height="40" fill="#7F8C8D" stroke="#5C6770" stroke-width="2"/>
+        <ellipse cx="-20" cy="0" rx="4" ry="2.5" fill="#FBF7EA"/>
+        <ellipse cx="0" cy="-3" rx="4" ry="2.5" fill="#FBF7EA"/>
+        <ellipse cx="20" cy="2" rx="4" ry="2.5" fill="#FBF7EA"/>
+        <text x="0" y="-28" text-anchor="middle" class="nodo-lbl" fill="#2C3338">MOSCAS</text>
+      </g>
+      <!-- MANOS SUCIAS -->
+      <g transform="translate(0,0)">
+        <rect x="-50" y="-20" width="100" height="40" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+        <!-- mano -->
+        <g transform="translate(0,3)">
+          <path d="M -10 5 q -2 -12 10 -12 q 12 0 10 12 Z" fill="#F5DEB3" stroke="#2C3338"/>
+          <circle cx="-5" cy="0" r="1.5" fill="#5C3317"/>
+          <circle cx="3" cy="-3" r="1.5" fill="#5C3317"/>
+        </g>
+        <text x="0" y="-28" text-anchor="middle" class="nodo-lbl" fill="#2C3338">MANOS SUCIAS</text>
+      </g>
+      <!-- AGUA CONTAMINADA -->
+      <g transform="translate(160,0)">
+        <rect x="-50" y="-20" width="100" height="40" fill="#5DADE2" stroke="#2874A6" stroke-width="2"/>
+        <path d="M -30 0 q 15 -5 30 0 t 30 0" fill="none" stroke="#FBF7EA" stroke-width="1.5"/>
+        <text x="-15" y="-5" font-size="11" fill="#B83227">☠</text>
+        <text x="15" y="5" font-size="11" fill="#B83227">☠</text>
+        <text x="0" y="-28" text-anchor="middle" class="nodo-lbl" fill="#2C3338">AGUA CONTAMINADA</text>
+      </g>
+    </g>
+
+    <!-- líneas de bifurcación desde nodo 1 -->
+    <g stroke="#B83227" stroke-width="2" fill="none">
+      <path d="M 270 140 Q 200 175 130 195"/>
+      <path d="M 270 140 Q 270 175 270 195"/>
+      <path d="M 270 140 Q 340 175 410 195"/>
+    </g>
+
+    <!-- flechas a comida -->
+    <g stroke="#B83227" stroke-width="2" fill="none">
+      <path d="M 130 220 Q 200 270 270 295"/>
+      <path d="M 270 220 Q 270 270 270 295"/>
+      <path d="M 410 220 Q 340 270 270 295"/>
+    </g>
+
+    <!-- NODO 3: COMIDA / BOCA -->
+    <g transform="translate(270,330)">
+      <rect x="-100" y="-30" width="200" height="60" fill="#E67E22" stroke="#B9770E" stroke-width="2"/>
+      <text x="0" y="-10" text-anchor="middle" class="nodo-lbl">🍞 COMIDA / BOCA</text>
+      <text x="0" y="6" text-anchor="middle" font-size="9" fill="#FBF7EA">sin tapar · manos sin lavar</text>
+      <text x="0" y="20" text-anchor="middle" font-size="9" fill="#FBF7EA">utensilios contaminados</text>
+    </g>
+
+    <!-- flecha 3→4 -->
+    <line x1="270" y1="365" x2="270" y2="405" stroke="#B83227" stroke-width="3"/>
+    <polygon points="266,403 270,415 274,403" fill="#B83227"/>
+
+    <!-- NODO 4: INGESTIÓN -->
+    <g transform="translate(270,440)">
+      <rect x="-100" y="-30" width="200" height="60" fill="#A569BD" stroke="#7D3C98" stroke-width="2"/>
+      <text x="0" y="-10" text-anchor="middle" class="nodo-lbl">⚠ PATÓGENO INGERIDO</text>
+      <text x="0" y="6" text-anchor="middle" font-size="9" fill="#FBF7EA">E. coli, Salmonella, Giardia</text>
+      <text x="0" y="20" text-anchor="middle" font-size="9" fill="#FBF7EA">Vibrio, hepatitis A, parásitos</text>
+    </g>
+
+    <!-- flecha 4→5 -->
+    <line x1="270" y1="475" x2="270" y2="515" stroke="#B83227" stroke-width="3"/>
+    <polygon points="266,513 270,525 274,513" fill="#B83227"/>
+
+    <!-- NODO 5: ENFERMEDAD -->
+    <g transform="translate(270,550)">
+      <rect x="-100" y="-30" width="200" height="60" fill="#B83227" stroke="#7F2A22" stroke-width="2.5"/>
+      <text x="0" y="-10" text-anchor="middle" class="nodo-lbl">🤒 DIARREA · DESHIDRATACIÓN</text>
+      <text x="0" y="6" text-anchor="middle" font-size="9" fill="#FBF7EA">vómito · fiebre · debilidad</text>
+      <text x="0" y="20" text-anchor="middle" font-size="9" fill="#FBF7EA">★ PRIMERA CAUSA DE MUERTE EN CAMPO</text>
+    </g>
+  </g>
+
+  <!-- ============ PUNTOS DE RUPTURA (derecha) ============ -->
+  <g transform="translate(600,110)">
+    <rect width="460" height="580" fill="#F5F1DC" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="460" height="28" fill="#1E8449"/>
+    <text x="230" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ CORTAR LA CADENA · 5 RUPTURAS</text>
+
+    <!-- Cada ruptura en un bloque -->
+    <g transform="translate(20,55)">
+      <!-- Ruptura 1: LETRINA correcta -->
+      <g>
+        <rect width="420" height="80" fill="#D5F0DE" stroke="#1E8449" stroke-width="2"/>
+        <rect width="60" height="80" fill="#1E8449"/>
+        <text x="30" y="35" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">①</text>
+        <text x="30" y="55" text-anchor="middle" font-size="9" fill="#FBF7EA">CORTE</text>
+        <text x="75" y="20" font-size="12" font-weight="bold" fill="#2C3338">LETRINA LEJOS Y CUBIERTA</text>
+        <text x="75" y="36" font-size="10" fill="#5C6770">▸ ≥ 30 m del agua y refugio</text>
+        <text x="75" y="50" font-size="10" fill="#5C6770">▸ Profundidad mínima 30 cm</text>
+        <text x="75" y="64" font-size="10" fill="#5C6770">▸ Cubrir con tierra tras uso</text>
+        <text x="75" y="76" font-size="9" fill="#1E8449" font-weight="bold">→ corta acceso de moscas</text>
+      </g>
+      
+      <!-- Ruptura 2: LAVADO DE MANOS -->
+      <g transform="translate(0,90)">
+        <rect width="420" height="80" fill="#D5F0DE" stroke="#1E8449" stroke-width="2"/>
+        <rect width="60" height="80" fill="#1E8449"/>
+        <text x="30" y="35" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">②</text>
+        <text x="30" y="55" text-anchor="middle" font-size="9" fill="#FBF7EA">CORTE</text>
+        <text x="75" y="20" font-size="12" font-weight="bold" fill="#2C3338">LAVADO DE MANOS</text>
+        <text x="75" y="36" font-size="10" fill="#5C6770">▸ Después de letrina, antes de comer</text>
+        <text x="75" y="50" font-size="10" fill="#5C6770">▸ Agua + jabón o ceniza</text>
+        <text x="75" y="64" font-size="10" fill="#5C6770">▸ Frotar ≥ 20 segundos</text>
+        <text x="75" y="76" font-size="9" fill="#1E8449" font-weight="bold">→ corta vía mano → boca</text>
+      </g>
+
+      <!-- Ruptura 3: AGUA TRATADA -->
+      <g transform="translate(0,180)">
+        <rect width="420" height="80" fill="#D5F0DE" stroke="#1E8449" stroke-width="2"/>
+        <rect width="60" height="80" fill="#1E8449"/>
+        <text x="30" y="35" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">③</text>
+        <text x="30" y="55" text-anchor="middle" font-size="9" fill="#FBF7EA">CORTE</text>
+        <text x="75" y="20" font-size="12" font-weight="bold" fill="#2C3338">AGUA TRATADA Y ELEVADA</text>
+        <text x="75" y="36" font-size="10" fill="#5C6770">▸ Hervir ≥ 1 min · filtrar · cloro</text>
+        <text x="75" y="50" font-size="10" fill="#5C6770">▸ Recipiente tapado, elevado</text>
+        <text x="75" y="64" font-size="10" fill="#5C6770">▸ Verter (no sumergir taza)</text>
+        <text x="75" y="76" font-size="9" fill="#1E8449" font-weight="bold">→ corta vía agua → boca</text>
+      </g>
+
+      <!-- Ruptura 4: COMIDA TAPADA -->
+      <g transform="translate(0,270)">
+        <rect width="420" height="80" fill="#D5F0DE" stroke="#1E8449" stroke-width="2"/>
+        <rect width="60" height="80" fill="#1E8449"/>
+        <text x="30" y="35" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">④</text>
+        <text x="30" y="55" text-anchor="middle" font-size="9" fill="#FBF7EA">CORTE</text>
+        <text x="75" y="20" font-size="12" font-weight="bold" fill="#2C3338">COMIDA TAPADA Y COCIDA</text>
+        <text x="75" y="36" font-size="10" fill="#5C6770">▸ Tapar SIEMPRE entre preparación</text>
+        <text x="75" y="50" font-size="10" fill="#5C6770">▸ Cocinar completamente</text>
+        <text x="75" y="64" font-size="10" fill="#5C6770">▸ No mezclar crudo y cocido</text>
+        <text x="75" y="76" font-size="9" fill="#1E8449" font-weight="bold">→ corta vía mosca → comida</text>
+      </g>
+
+      <!-- Ruptura 5: AISLAR ENFERMO -->
+      <g transform="translate(0,360)">
+        <rect width="420" height="80" fill="#FCF3CF" stroke="#B9770E" stroke-width="2"/>
+        <rect width="60" height="80" fill="#B9770E"/>
+        <text x="30" y="35" text-anchor="middle" font-size="24" font-weight="bold" fill="#FBF7EA">⑤</text>
+        <text x="30" y="55" text-anchor="middle" font-size="9" fill="#FBF7EA">CORTE</text>
+        <text x="75" y="20" font-size="12" font-weight="bold" fill="#2C3338">AISLAR AL ENFERMO YA INFECTADO</text>
+        <text x="75" y="36" font-size="10" fill="#5C6770">▸ Letrina y utensilios separados</text>
+        <text x="75" y="50" font-size="10" fill="#5C6770">▸ Un cuidador único (no rotar)</text>
+        <text x="75" y="64" font-size="10" fill="#5C6770">▸ SRO: agua + sal + azúcar</text>
+        <text x="75" y="76" font-size="9" fill="#B9770E" font-weight="bold">→ evita brote en cadena</text>
+      </g>
+
+      <!-- doctrina -->
+      <g transform="translate(0,450)">
+        <rect width="420" height="100" fill="#2C3338"/>
+        <text x="210" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#F4D03F">★ JERARQUÍA DE RUPTURA</text>
+        <line x1="20" y1="28" x2="400" y2="28" stroke="#F4D03F" stroke-width="0.5"/>
+        <text x="210" y="45" text-anchor="middle" font-size="10" fill="#FBF7EA" font-weight="bold">① LETRINA &gt; ② MANOS &gt; ③ AGUA &gt; ④ COMIDA</text>
+        <text x="210" y="62" text-anchor="middle" font-size="9" fill="#FBF7EA" font-style="italic">Romper UN solo eslabón ya reduce 80% del riesgo.</text>
+        <text x="210" y="78" text-anchor="middle" font-size="9" fill="#F4D03F" font-weight="bold">Romper los CUATRO = casi inmunidad de campo.</text>
+        <text x="210" y="92" text-anchor="middle" font-size="9" fill="#FBF7EA" font-style="italic">La diarrea NO es destino: es protocolo roto.</text>
+      </g>
+    </g>
+  </g>
+</svg>

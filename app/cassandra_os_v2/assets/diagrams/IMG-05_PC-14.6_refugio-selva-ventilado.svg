@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="selva" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#A8C99B"/>
+      <stop offset="1" stop-color="#5C7A48"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">REFUGIO DE SELVA TROPICAL VENTILADO</text>
+  <text x="40" y="74" class="subtit">PC-14.6 · IMG-05 · 🔴 VITAL · corte transversal · equilibrio impermeabilidad ↔ ventilación</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- escena principal -->
+  <rect x="40" y="100" width="780" height="540" fill="url(#selva)" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- nube + lluvia -->
+  <g transform="translate(400,135)">
+    <ellipse cx="0" cy="0" rx="100" ry="22" fill="#5C6770"/>
+    <ellipse cx="-60" cy="-12" rx="40" ry="20" fill="#5C6770"/>
+    <ellipse cx="60" cy="-12" rx="40" ry="20" fill="#5C6770"/>
+    <text x="0" y="4" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">LLUVIA INTENSA</text>
+  </g>
+  <g stroke="#2874A6" stroke-width="1.5" opacity="0.8">
+    <line x1="320" y1="165" x2="312" y2="200"/>
+    <line x1="360" y1="165" x2="352" y2="210"/>
+    <line x1="400" y1="165" x2="392" y2="200"/>
+    <line x1="440" y1="165" x2="432" y2="210"/>
+    <line x1="480" y1="165" x2="472" y2="200"/>
+  </g>
+
+  <!-- suelo -->
+  <rect x="40" y="540" width="780" height="100" fill="#5C3317"/>
+  <line x1="40" y1="540" x2="820" y2="540" stroke="#2C3338" stroke-width="1.5"/>
+  <text x="60" y="600" class="ts" fill="#fff">SUELO DE SELVA (húmedo, con bichos)</text>
+
+  <!-- plataforma elevada -->
+  <g transform="translate(150,490)">
+    <!-- patas -->
+    <line x1="0" y1="0" x2="0" y2="50" stroke="#5C3317" stroke-width="6"/>
+    <line x1="160" y1="0" x2="160" y2="50" stroke="#5C3317" stroke-width="6"/>
+    <line x1="320" y1="0" x2="320" y2="50" stroke="#5C3317" stroke-width="6"/>
+    <line x1="480" y1="0" x2="480" y2="50" stroke="#5C3317" stroke-width="6"/>
+    <!-- plataforma -->
+    <rect x="-10" y="-12" width="500" height="14" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <line x1="40" y1="-12" x2="40" y2="2" stroke="#7E5109"/>
+    <line x1="120" y1="-12" x2="120" y2="2" stroke="#7E5109"/>
+    <line x1="200" y1="-12" x2="200" y2="2" stroke="#7E5109"/>
+    <line x1="280" y1="-12" x2="280" y2="2" stroke="#7E5109"/>
+    <line x1="360" y1="-12" x2="360" y2="2" stroke="#7E5109"/>
+    <line x1="440" y1="-12" x2="440" y2="2" stroke="#7E5109"/>
+    <!-- cama/estera -->
+    <rect x="20" y="-20" width="200" height="9" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.8"/>
+  </g>
+
+  <!-- techo de dos aguas -->
+  <g>
+    <!-- estructura -->
+    <line x1="120" y1="490" x2="160" y2="280" stroke="#5C3317" stroke-width="4"/>
+    <line x1="650" y1="490" x2="610" y2="280" stroke="#5C3317" stroke-width="4"/>
+    <line x1="160" y1="280" x2="610" y2="280" stroke="#5C3317" stroke-width="4"/>
+    <!-- hojas grandes capa 1 (atrás) -->
+    <g fill="#1E8449" stroke="#0E5C2E" stroke-width="1.5">
+      <polygon points="120,490 160,290 230,300 200,490"/>
+      <polygon points="200,490 230,300 320,300 290,490"/>
+      <polygon points="290,490 320,300 410,300 380,490"/>
+      <polygon points="380,490 410,300 500,300 470,490"/>
+      <polygon points="470,490 500,300 590,300 560,490"/>
+      <polygon points="560,490 590,300 650,290 650,490"/>
+    </g>
+    <!-- nervaduras hojas -->
+    <g stroke="#0E5C2E" stroke-width="0.6">
+      <line x1="160" y1="350" x2="220" y2="345"/>
+      <line x1="160" y1="400" x2="220" y2="395"/>
+      <line x1="160" y1="450" x2="220" y2="445"/>
+      <line x1="250" y1="360" x2="310" y2="355"/>
+      <line x1="250" y1="410" x2="310" y2="405"/>
+      <line x1="250" y1="460" x2="310" y2="455"/>
+      <line x1="340" y1="360" x2="400" y2="355"/>
+      <line x1="430" y1="360" x2="490" y2="355"/>
+      <line x1="520" y1="360" x2="580" y2="355"/>
+    </g>
+  </g>
+
+  <!-- lluvia escurriendo lateralmente -->
+  <g stroke="#2874A6" stroke-width="2" fill="none">
+    <path d="M120 495 Q105 510 95 530"/>
+    <polygon points="95,530 100,520 90,525" fill="#2874A6"/>
+    <path d="M650 495 Q665 510 675 530"/>
+    <polygon points="675,530 670,520 680,525" fill="#2874A6"/>
+  </g>
+  <text x="80" y="545" class="ts" fill="#2874A6" font-weight="bold">drenaje</text>
+  <text x="680" y="545" class="ts" fill="#2874A6" font-weight="bold">drenaje</text>
+
+  <!-- ventilación lateral: aire -->
+  <g stroke="#5DADE2" stroke-width="2" fill="none">
+    <path d="M70 410 Q110 415 150 420"/>
+    <polygon points="150,420 142,416 142,424" fill="#5DADE2"/>
+    <path d="M70 440 Q110 445 150 450"/>
+    <polygon points="150,450 142,446 142,454" fill="#5DADE2"/>
+    <path d="M790 410 Q750 415 710 420"/>
+    <polygon points="710,420 718,416 718,424" fill="#5DADE2"/>
+    <path d="M790 440 Q750 445 710 450"/>
+    <polygon points="710,450 718,446 718,454" fill="#5DADE2"/>
+  </g>
+  <text x="60" y="400" class="ts" fill="#2874A6" font-weight="bold">aire →</text>
+  <text x="720" y="400" class="ts" fill="#2874A6" font-weight="bold">← aire</text>
+
+  <!-- almacenamiento elevado (esquina) -->
+  <g transform="translate(550,420)">
+    <rect x="0" y="0" width="60" height="40" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <line x1="0" y1="13" x2="60" y2="13" stroke="#5C3317" stroke-width="0.6"/>
+    <line x1="0" y1="26" x2="60" y2="26" stroke="#5C3317" stroke-width="0.6"/>
+    <!-- bolsas -->
+    <circle cx="15" cy="8" r="5" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+    <circle cx="30" cy="8" r="5" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+    <circle cx="45" cy="8" r="5" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+    <text x="30" y="60" class="ts" text-anchor="middle">almacén</text>
+    <text x="30" y="72" class="ts" text-anchor="middle">elevado</text>
+  </g>
+
+  <!-- persona descansando en cama -->
+  <g transform="translate(220,470)">
+    <ellipse cx="50" cy="0" rx="60" ry="6" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.8"/>
+    <circle cx="0" cy="-3" r="9" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+  </g>
+
+  <!-- fuego SEPARADO fuera -->
+  <g transform="translate(720,500)">
+    <ellipse cx="0" cy="30" rx="22" ry="6" fill="#5C3317"/>
+    <polygon points="-12,30 12,30 8,12 -8,12" fill="#E67E22" stroke="#B83227" stroke-width="1"/>
+    <polygon points="-7,18 7,18 4,6 -4,6" fill="#F4D03F"/>
+    <path d="M0 4 Q-6 -10 0 -22 Q6 -32 -2 -44" fill="none" stroke="#5C6770" stroke-width="2" opacity="0.6"/>
+    <text x="0" y="55" class="ts" text-anchor="middle" font-weight="bold">FUEGO</text>
+    <text x="0" y="68" class="ts" text-anchor="middle">separado</text>
+  </g>
+  <!-- distancia fuego ↔ refugio -->
+  <line x1="660" y1="540" x2="720" y2="540" stroke="#B83227" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="690" y="535" class="ts" text-anchor="middle" fill="#B83227" font-weight="bold">≥ 3 m</text>
+
+  <!-- etiquetas -->
+  <line x1="380" y1="295" x2="380" y2="240" stroke="#2C3338" stroke-width="1"/>
+  <text x="380" y="232" class="t" text-anchor="middle" font-weight="bold">TECHO 2 AGUAS · HOJAS SUPERPUESTAS</text>
+  <text x="380" y="248" class="ts" text-anchor="middle">solape ↓ desde arriba</text>
+
+  <line x1="100" y1="430" x2="50" y2="450" stroke="#2C3338" stroke-width="1"/>
+  <text x="48" y="465" class="ts" text-anchor="end" font-weight="bold">LATERAL ABIERTO</text>
+  <text x="48" y="478" class="ts" text-anchor="end">ventilación crítica</text>
+
+  <line x1="280" y1="490" x2="280" y2="535" stroke="#2C3338" stroke-width="1"/>
+  <text x="280" y="556" class="ts" text-anchor="middle" font-weight="bold" fill="#fff">CAMA ELEVADA</text>
+
+  <!-- panel derecho -->
+  <rect x="840" y="100" width="220" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="840" y="100" width="220" height="30" fill="#2C3338"/>
+  <text x="950" y="120" class="lbl" text-anchor="middle" font-size="12">EQUILIBRIO CRÍTICO</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="855" y="155" class="h">TECHO</text>
+    <text x="855" y="172" class="ts">▸ Pendiente 30–45°</text>
+    <text x="855" y="186" class="ts">▸ Hojas solapadas</text>
+    <text x="855" y="200" class="ts">▸ Desde abajo hacia arriba</text>
+
+    <text x="855" y="228" class="h">LATERALES</text>
+    <text x="855" y="245" class="ts">▸ Abiertos (no cerrar)</text>
+    <text x="855" y="259" class="ts">▸ Cortavientos solo si</text>
+    <text x="855" y="273" class="ts">  lluvia viene de lado</text>
+
+    <text x="855" y="301" class="h">PISO</text>
+    <text x="855" y="318" class="ts">▸ Elevado ≥ 30 cm</text>
+    <text x="855" y="332" class="ts">▸ Aleja bichos, agua</text>
+    <text x="855" y="346" class="ts">  y reptiles</text>
+
+    <text x="855" y="374" class="h">DRENAJE</text>
+    <text x="855" y="391" class="ts">▸ Zanja perimetral</text>
+    <text x="855" y="405" class="ts">▸ Agua lejos de patas</text>
+
+    <text x="855" y="433" class="h">FUEGO</text>
+    <text x="855" y="450" class="ts">▸ Separado ≥ 3 m</text>
+    <text x="855" y="464" class="ts">▸ Humo no entra al sueño</text>
+  </g>
+
+  <rect x="855" y="485" width="190" height="145" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="950" y="507" class="h" text-anchor="middle" fill="#B83227">ERROR EN SELVA</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="865" y="528">✕ Cerrar todo «por la lluvia»</text>
+    <text x="865" y="545">  → humedad interna alta</text>
+    <text x="865" y="559">  → moho, hongos, asma</text>
+    <text x="865" y="578">✕ Dormir en suelo</text>
+    <text x="865" y="592">  → hipotermia, picaduras</text>
+    <text x="865" y="611">✕ Fuego dentro del techo</text>
+    <text x="865" y="625">  → asfixia silenciosa</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">TECHO CON PENDIENTE · VENTILACIÓN LATERAL · CAMA ELEVADA · ALMACÉN SECO · FUEGO SEPARADO · DRENAJE FUERA</text>
+</svg>

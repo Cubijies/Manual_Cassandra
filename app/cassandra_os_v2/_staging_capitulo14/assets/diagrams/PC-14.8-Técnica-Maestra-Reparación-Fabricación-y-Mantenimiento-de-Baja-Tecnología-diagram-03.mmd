@@ -1,0 +1,13 @@
+﻿> flowchart TD
+>     A[Reparación terminada] --> B[Limpieza y secado]
+>     B --> C[Inspección visual]
+>     C --> D{¿Función crítica?}
+>     D -->|Sí| E[Prueba gradual: 25%, 50%, 75%]
+>     D -->|No| F[Prueba de uso normal breve]
+>     E --> G{¿Cruje, filtra, se mueve o deforma?}
+>     F --> G
+>     G -->|Sí| H[Retirar, reforzar o degradar]
+>     G -->|No| I[Marcar como operativo]
+>     I --> J[Revisión posterior al primer uso]
+>     H --> J
+>

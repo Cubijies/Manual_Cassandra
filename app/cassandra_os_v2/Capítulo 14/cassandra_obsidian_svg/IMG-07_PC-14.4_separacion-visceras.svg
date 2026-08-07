@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:13px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">SEPARACIÓN DE VÍSCERAS Y CARNE SEGURA</text>
+  <text x="40" y="74" class="subtit">PC-14.4 · IMG-07 · 🔴 VITAL · secuencia 4 paneles · zona LIMPIO/SUCIO · no perforar intestino o bilis</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- PANEL 1: SUPERFICIE LIMPIA -->
+  <rect x="40" y="100" width="250" height="500" fill="#FBF7EA" stroke="#5C6770" stroke-width="2"/>
+  <rect x="40" y="100" width="250" height="34" fill="#5C6770"/>
+  <text x="50" y="123" class="ttile">① SUPERFICIE LIMPIA</text>
+
+  <!-- hoja grande / corteza como tabla -->
+  <g transform="translate(165,260)">
+    <ellipse cx="0" cy="0" rx="95" ry="75" fill="#1E8449" stroke="#0E5C2E" stroke-width="2"/>
+    <!-- nervadura central -->
+    <line x1="-90" y1="0" x2="90" y2="0" stroke="#0E5C2E" stroke-width="1.5"/>
+    <!-- nervaduras laterales -->
+    <line x1="-70" y1="-22" x2="60" y2="-50" stroke="#0E5C2E" stroke-width="0.6"/>
+    <line x1="-70" y1="22" x2="60" y2="50" stroke="#0E5C2E" stroke-width="0.6"/>
+    <line x1="-40" y1="-40" x2="-30" y2="-60" stroke="#0E5C2E" stroke-width="0.6"/>
+    <line x1="40" y1="-40" x2="50" y2="-60" stroke="#0E5C2E" stroke-width="0.6"/>
+    <line x1="-40" y1="40" x2="-30" y2="60" stroke="#0E5C2E" stroke-width="0.6"/>
+    <line x1="40" y1="40" x2="50" y2="60" stroke="#0E5C2E" stroke-width="0.6"/>
+    <text x="0" y="4" class="t" font-weight="bold" fill="#fff" text-anchor="middle">HOJA GRANDE</text>
+    <text x="0" y="18" class="ts" fill="#fff" text-anchor="middle">o corteza limpia</text>
+  </g>
+
+  <rect x="50" y="380" width="230" height="80" fill="#EAEEF2" stroke="#5C6770" stroke-width="1.5"/>
+  <text x="165" y="400" class="h" text-anchor="middle" fill="#5C6770">PREPARAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="60" y="420">▸ Lavar manos con jabón/ceniza</text>
+    <text x="60" y="437">▸ Cuchillo limpio (pasar al fuego)</text>
+    <text x="60" y="454">▸ Hoja grande sin polvo ni insectos</text>
+  </g>
+
+  <rect x="50" y="470" width="230" height="120" fill="#FBF7EA" stroke="#5C6770" stroke-width="1.5"/>
+  <text x="165" y="490" class="h" text-anchor="middle">ZONIFICAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="60" y="510">Definir 2 zonas con cinta o</text>
+    <text x="60" y="524">trozos de hoja:</text>
+    <g transform="translate(75,540)">
+      <rect x="0" y="0" width="50" height="30" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+      <text x="25" y="20" class="ts" text-anchor="middle" font-weight="bold" fill="#B83227">SUCIO</text>
+    </g>
+    <g transform="translate(135,540)">
+      <rect x="0" y="0" width="50" height="30" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+      <text x="25" y="20" class="ts" text-anchor="middle" font-weight="bold" fill="#1E8449">LIMPIO</text>
+    </g>
+  </g>
+
+  <!-- PANEL 2: CORTE SUPERFICIAL -->
+  <rect x="300" y="100" width="250" height="500" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+  <rect x="300" y="100" width="250" height="34" fill="#B9770E"/>
+  <text x="310" y="123" class="ttile">② CORTE SUPERFICIAL</text>
+
+  <!-- silueta de animal (vista lateral) -->
+  <g transform="translate(425,260)">
+    <!-- cuerpo de animal pequeño (sin gore) -->
+    <ellipse cx="0" cy="0" rx="80" ry="32" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <!-- cabeza -->
+    <ellipse cx="-85" cy="-5" rx="22" ry="18" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <!-- oreja -->
+    <ellipse cx="-95" cy="-22" rx="6" ry="10" fill="#7E5109"/>
+    <!-- ojo -->
+    <circle cx="-95" cy="-3" r="2" fill="#2C3338"/>
+    <!-- patas -->
+    <line x1="-50" y1="28" x2="-50" y2="55" stroke="#5C3317" stroke-width="4"/>
+    <line x1="50" y1="28" x2="50" y2="55" stroke="#5C3317" stroke-width="4"/>
+    <line x1="-30" y1="30" x2="-30" y2="55" stroke="#5C3317" stroke-width="4"/>
+    <line x1="30" y1="30" x2="30" y2="55" stroke="#5C3317" stroke-width="4"/>
+    <!-- cola -->
+    <path d="M75 -10 Q90 -20 90 0" fill="none" stroke="#5C3317" stroke-width="2"/>
+
+    <!-- línea de corte (superficial, NO profunda) -->
+    <line x1="-40" y1="-5" x2="55" y2="0" stroke="#B83227" stroke-width="2.5" stroke-dasharray="6,3"/>
+    <text x="10" y="-22" class="ts" font-weight="bold" fill="#B83227" text-anchor="middle">línea de corte</text>
+    <text x="10" y="-10" class="ts" fill="#B83227" text-anchor="middle">SUPERFICIAL ↓</text>
+
+    <!-- zonas peligrosas indicadas -->
+    <circle cx="20" cy="10" r="14" fill="none" stroke="#B83227" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="20" y="42" class="ts" text-anchor="middle" font-weight="bold" fill="#B83227">intestino</text>
+    <circle cx="-25" cy="0" r="10" fill="none" stroke="#B9770E" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="-25" y="-25" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">bilis</text>
+  </g>
+
+  <!-- cuchillo -->
+  <g transform="translate(540,310)">
+    <rect x="0" y="0" width="8" height="32" fill="#5C3317"/>
+    <polygon points="4,32 -2,80 10,80" fill="#7E8A95" stroke="#2C3338" stroke-width="1.5"/>
+  </g>
+
+  <rect x="310" y="380" width="230" height="210" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5"/>
+  <text x="425" y="400" class="h" text-anchor="middle" fill="#B9770E">REGLAS</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="320" y="420">▸ Cortar SOLO la piel</text>
+    <text x="320" y="435">▸ Profundidad 1-2 mm máx</text>
+    <text x="320" y="450">▸ Pasar 2 dedos en vez del</text>
+    <text x="320" y="464">  cuchillo si dudas</text>
+    <text x="320" y="485" font-weight="bold" fill="#B83227">NUNCA cortes:</text>
+    <text x="320" y="502">✕ Intestino (heces salen)</text>
+    <text x="320" y="517">✕ Bilis (vesícula verde-amarilla)</text>
+    <text x="320" y="532">✕ Estómago (jugos ácidos)</text>
+    <text x="320" y="547">✕ Vejiga (orina)</text>
+    <text x="320" y="567" class="ts">Si rompes → toda la carne</text>
+    <text x="320" y="581" class="ts">en contacto se descarta</text>
+  </g>
+
+  <!-- PANEL 3: VÍSCERAS A SUCIO -->
+  <rect x="560" y="100" width="250" height="500" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+  <rect x="560" y="100" width="250" height="34" fill="#B83227"/>
+  <text x="570" y="123" class="ttile">③ VÍSCERAS → SUCIO</text>
+
+  <!-- zona sucio: marca roja -->
+  <g transform="translate(685,250)">
+    <rect x="-100" y="-30" width="200" height="160" fill="#FDECEA" stroke="#B83227" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="0" y="-12" class="t" font-weight="bold" fill="#B83227" text-anchor="middle">ZONA SUCIO</text>
+    <!-- vísceras representadas con formas abstractas -->
+    <ellipse cx="-50" cy="40" rx="22" ry="14" fill="#B9770E" stroke="#7E5109" stroke-width="1.5"/>
+    <text x="-50" y="44" class="ts" text-anchor="middle" font-weight="bold" fill="#fff">hígado</text>
+    <ellipse cx="40" cy="30" rx="18" ry="10" fill="#7E5109" stroke="#3A2A1A" stroke-width="1.5"/>
+    <text x="40" y="33" class="ts" text-anchor="middle" font-weight="bold" fill="#fff">corazón</text>
+    <path d="M-30 80 Q-20 70 -10 80 Q0 90 10 80 Q20 70 30 80 Q40 90 50 80" stroke="#5C3317" stroke-width="6" fill="none"/>
+    <text x="10" y="105" class="ts" text-anchor="middle" font-weight="bold" fill="#5C3317">intestino (descartar)</text>
+  </g>
+
+  <rect x="570" y="420" width="230" height="170" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="685" y="440" class="h" text-anchor="middle" fill="#B83227">QUÉ APROVECHAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="580" y="462">✓ Hígado: COCIDO COMPLETO</text>
+    <text x="580" y="476" class="ts">  (mayor riesgo bacteriano)</text>
+    <text x="580" y="495">✓ Corazón: COCIDO</text>
+    <text x="580" y="514">✓ Riñones: COCIDOS (descartar grasa)</text>
+    <text x="580" y="535" font-weight="bold" fill="#B83227">DESCARTAR siempre:</text>
+    <text x="580" y="552">✕ Intestinos, estómago, vejiga</text>
+    <text x="580" y="567">✕ Vesícula (bilis)</text>
+    <text x="580" y="582">✕ Cualquier órgano con olor raro</text>
+  </g>
+
+  <!-- PANEL 4: CARNE A LIMPIO + COCINAR -->
+  <rect x="820" y="100" width="240" height="500" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="820" y="100" width="240" height="34" fill="#1E8449"/>
+  <text x="830" y="123" class="ttile">④ CARNE → LIMPIO · COCER</text>
+
+  <!-- zona limpio -->
+  <g transform="translate(940,230)">
+    <rect x="-100" y="-30" width="200" height="120" fill="#EAF4ED" stroke="#1E8449" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="0" y="-12" class="t" font-weight="bold" fill="#1E8449" text-anchor="middle">ZONA LIMPIO</text>
+    <!-- piezas de carne -->
+    <rect x="-80" y="10" width="60" height="40" fill="#A89070" stroke="#7E5109" stroke-width="1.5" rx="4"/>
+    <line x1="-70" y1="20" x2="-30" y2="20" stroke="#7E5109" stroke-width="0.6"/>
+    <line x1="-70" y1="30" x2="-30" y2="30" stroke="#7E5109" stroke-width="0.6"/>
+    <line x1="-70" y1="40" x2="-30" y2="40" stroke="#7E5109" stroke-width="0.6"/>
+    <rect x="0" y="20" width="50" height="30" fill="#A89070" stroke="#7E5109" stroke-width="1.5" rx="4"/>
+    <rect x="-30" y="60" width="70" height="25" fill="#A89070" stroke="#7E5109" stroke-width="1.5" rx="4"/>
+    <text x="0" y="98" class="ts" text-anchor="middle" font-weight="bold">músculo</text>
+  </g>
+
+  <!-- olla con fuego: cocinar -->
+  <g transform="translate(940,420)">
+    <!-- fogón -->
+    <ellipse cx="0" cy="50" rx="40" ry="6" fill="#3A2A1A"/>
+    <polygon points="-25,50 25,50 18,30 -18,30" fill="#E67E22" stroke="#B83227" stroke-width="1.5"/>
+    <polygon points="-12,38 12,38 8,18 -8,18" fill="#F4D03F"/>
+    <!-- olla -->
+    <ellipse cx="0" cy="0" rx="40" ry="5" fill="#5C3317"/>
+    <path d="M-40 0 L-35 25 L35 25 L40 0 Z" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- vapor -->
+    <path d="M-10 -8 Q-7 -22 -12 -34" fill="none" stroke="#5C6770" stroke-width="1.5" opacity="0.6"/>
+    <path d="M10 -8 Q13 -22 8 -34" fill="none" stroke="#5C6770" stroke-width="1.5" opacity="0.6"/>
+    <text x="0" y="-50" class="t" text-anchor="middle" font-weight="bold">COCINAR PRONTO</text>
+  </g>
+
+  <rect x="830" y="500" width="220" height="90" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="940" y="520" class="h" text-anchor="middle" fill="#1E8449">REGLA FINAL</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="840" y="540">▸ Cocinar dentro de 2-4 horas</text>
+    <text x="840" y="555">▸ Cocción al hueso (no rosado)</text>
+    <text x="840" y="570">▸ Si no se come hoy: ahumar/secar</text>
+    <text x="840" y="585">▸ Nunca crudo · nunca tibio</text>
+  </g>
+
+  <!-- flechas entre paneles -->
+  <g stroke="#2C3338" stroke-width="3" fill="#2C3338">
+    <line x1="290" y1="350" x2="300" y2="350"/>
+    <polygon points="300,350 293,346 293,354"/>
+    <line x1="550" y1="350" x2="560" y2="350"/>
+    <polygon points="560,350 553,346 553,354"/>
+    <line x1="810" y1="350" x2="820" y2="350"/>
+    <polygon points="820,350 813,346 813,354"/>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">NO PERFORAR INTESTINOS · NO ROMPER BILIS · MANTENER PELO/TIERRA FUERA · COCINAR PRONTO · LIMPIO ≠ SUCIO</text>
+</svg>

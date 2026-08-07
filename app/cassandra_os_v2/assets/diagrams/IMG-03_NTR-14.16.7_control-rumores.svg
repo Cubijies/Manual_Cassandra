@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .entrada{font-size:10px;fill:#2C3338;font-family:"Courier New",monospace}
+    </style>
+    <pattern id="tablonR" x="0" y="0" width="100" height="20" patternUnits="userSpaceOnUse">
+      <rect width="100" height="20" fill="#A89070"/>
+      <path d="M 0 10 q 25 -3 50 0 t 50 0" fill="none" stroke="#7E5109" stroke-width="0.4"/>
+    </pattern>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CONTROL DE RUMORES VERIFICADOS Y NO VERIFICADOS</text>
+  <text x="40" y="74" class="subtit">NTR-14.16.7 · IMG-03 · 🔴 VITAL · Solo rumores verificados cambian ruta o recursos</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ TABLÓN DE RUMORES ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="url(#tablonR)" stroke="#5C3317" stroke-width="3"/>
+    <rect width="780" height="32" fill="#5C3317"/>
+    <text x="390" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#FBF7EA">★ TABLÓN DE CONTROL DE RUMORES ★</text>
+    
+    <!-- agujeros de clavos -->
+    <circle cx="15" cy="45" r="3" fill="#3D2817"/>
+    <circle cx="765" cy="45" r="3" fill="#3D2817"/>
+    <circle cx="15" cy="565" r="3" fill="#3D2817"/>
+    <circle cx="765" cy="565" r="3" fill="#3D2817"/>
+
+    <!-- ENCABEZADO TABLA -->
+    <g transform="translate(40,70)">
+      <rect width="700" height="32" fill="#2C3338"/>
+      <line x1="180" y1="0" x2="180" y2="32" stroke="#FBF7EA" stroke-width="1"/>
+      <line x1="320" y1="0" x2="320" y2="32" stroke="#FBF7EA" stroke-width="1"/>
+      <line x1="460" y1="0" x2="460" y2="32" stroke="#FBF7EA" stroke-width="1"/>
+      <line x1="560" y1="0" x2="560" y2="32" stroke="#FBF7EA" stroke-width="1"/>
+      <text x="90" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">RUMOR</text>
+      <text x="250" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">FUENTE</text>
+      <text x="390" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">EVIDENCIA</text>
+      <text x="510" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">ESTADO</text>
+      <text x="630" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">ACCIÓN</text>
+    </g>
+
+    <!-- FILAS -->
+    <g transform="translate(40,102)">
+      <!-- Fila 1: VERIFICADO ✓ -->
+      <g>
+        <rect width="700" height="55" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <line x1="180" y1="0" x2="180" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="320" y1="0" x2="320" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="460" y1="0" x2="460" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="560" y1="0" x2="560" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <text x="8" y="18" class="entrada" font-weight="bold">"Hay agua a 3 km</text>
+        <text x="8" y="32" class="entrada" font-weight="bold">al norte"</text>
+        <text x="188" y="22" class="entrada">C. Suárez</text>
+        <text x="188" y="36" class="entrada">(día 10/11)</text>
+        <text x="328" y="22" class="entrada">Visto en</text>
+        <text x="328" y="36" class="entrada">expedición</text>
+        <g transform="translate(510,27)">
+          <rect x="-32" y="-13" width="64" height="22" fill="#1E8449"/>
+          <text x="0" y="3" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✓ VERIF</text>
+        </g>
+        <text x="568" y="22" class="entrada">Mover</text>
+        <text x="568" y="36" class="entrada">campamento</text>
+      </g>
+
+      <!-- Fila 2: FALSO ✕ -->
+      <g transform="translate(0,55)">
+        <rect width="700" height="55" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <line x1="180" y1="0" x2="180" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="320" y1="0" x2="320" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="460" y1="0" x2="460" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="560" y1="0" x2="560" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <text x="8" y="18" class="entrada" font-weight="bold">"Viene militar"</text>
+        <text x="8" y="32" class="entrada">(no se sabe</text>
+        <text x="8" y="44" class="entrada">quién lo dijo)</text>
+        <text x="188" y="22" class="entrada">Anónima</text>
+        <text x="188" y="36" class="entrada" fill="#B83227">(rumor pasado)</text>
+        <text x="328" y="22" class="entrada">No vista</text>
+        <text x="328" y="36" class="entrada">por nadie</text>
+        <g transform="translate(510,27)">
+          <rect x="-32" y="-13" width="64" height="22" fill="#B83227"/>
+          <text x="0" y="3" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✕ FALSO</text>
+        </g>
+        <text x="568" y="22" class="entrada">Descartar</text>
+        <text x="568" y="36" class="entrada">NO repetir</text>
+      </g>
+
+      <!-- Fila 3: POR VERIFICAR ? -->
+      <g transform="translate(0,110)">
+        <rect width="700" height="55" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <line x1="180" y1="0" x2="180" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="320" y1="0" x2="320" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="460" y1="0" x2="460" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="560" y1="0" x2="560" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <text x="8" y="18" class="entrada" font-weight="bold">"Puente del río</text>
+        <text x="8" y="32" class="entrada" font-weight="bold">está roto"</text>
+        <text x="188" y="22" class="entrada">M. Pérez</text>
+        <text x="188" y="36" class="entrada">(escuchó a otro)</text>
+        <text x="328" y="22" class="entrada">No verificado</text>
+        <text x="328" y="36" class="entrada">aún</text>
+        <g transform="translate(510,27)">
+          <rect x="-32" y="-13" width="64" height="22" fill="#F1C40F"/>
+          <text x="0" y="3" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">? VER</text>
+        </g>
+        <text x="568" y="22" class="entrada">Asignar</text>
+        <text x="568" y="36" class="entrada">expedición</text>
+      </g>
+
+      <!-- Fila 4: VERIFICADO ✓ -->
+      <g transform="translate(0,165)">
+        <rect width="700" height="55" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <line x1="180" y1="0" x2="180" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="320" y1="0" x2="320" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="460" y1="0" x2="460" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="560" y1="0" x2="560" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <text x="8" y="18" class="entrada" font-weight="bold">"Frutas amarillas</text>
+        <text x="8" y="32" class="entrada" font-weight="bold">en el sur"</text>
+        <text x="188" y="22" class="entrada">J. Rojas</text>
+        <text x="188" y="36" class="entrada">+ A. Tello</text>
+        <text x="328" y="22" class="entrada">Trajeron</text>
+        <text x="328" y="36" class="entrada">muestra</text>
+        <g transform="translate(510,27)">
+          <rect x="-32" y="-13" width="64" height="22" fill="#1E8449"/>
+          <text x="0" y="3" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✓ VERIF</text>
+        </g>
+        <text x="568" y="22" class="entrada">Recolectar</text>
+        <text x="568" y="36" class="entrada">si edible</text>
+      </g>
+
+      <!-- Fila 5: FALSO ✕ -->
+      <g transform="translate(0,220)">
+        <rect width="700" height="55" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+        <line x1="180" y1="0" x2="180" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="320" y1="0" x2="320" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="460" y1="0" x2="460" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <line x1="560" y1="0" x2="560" y2="55" stroke="#5C3317" stroke-width="1"/>
+        <text x="8" y="18" class="entrada" font-weight="bold">"El niño X</text>
+        <text x="8" y="32" class="entrada" font-weight="bold">robó comida"</text>
+        <text x="188" y="22" class="entrada">Anónima</text>
+        <text x="188" y="36" class="entrada">(chisme)</text>
+        <text x="328" y="22" class="entrada">Niño tenía</text>
+        <text x="328" y="36" class="entrada">su ración</text>
+        <g transform="translate(510,27)">
+          <rect x="-32" y="-13" width="64" height="22" fill="#B83227"/>
+          <text x="0" y="3" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✕ FALSO</text>
+        </g>
+        <text x="568" y="22" class="entrada">Disculpa</text>
+        <text x="568" y="36" class="entrada">pública</text>
+      </g>
+    </g>
+
+    <!-- FLECHA DE FILTRO + COORDINADOR -->
+    <g transform="translate(390,460)">
+      <rect x="-200" y="-25" width="400" height="50" fill="#D5F0DE" stroke="#1E8449" stroke-width="2.5"/>
+      <text x="0" y="-5" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E8449">★ SOLO RUMORES VERIFICADOS ★</text>
+      <text x="0" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">CAMBIAN RUTA o RECURSOS</text>
+    </g>
+
+    <!-- coordinador hablando al grupo -->
+    <g transform="translate(150,510)">
+      <circle cx="0" cy="-13" r="11" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -14 -3 L -16 32 L 16 32 L 14 -3 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-9" cy="35" rx="11" ry="3" fill="#5C3317"/>
+      <ellipse cx="9" cy="35" rx="11" ry="3" fill="#5C3317"/>
+      <!-- brazo señalando -->
+      <line x1="13" y1="0" x2="35" y2="-10" stroke="#F5DEB3" stroke-width="4" stroke-linecap="round"/>
+      <text x="0" y="-30" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">COORDINADOR</text>
+    </g>
+
+    <!-- grupo escuchando -->
+    <g transform="translate(620,510)">
+      <g transform="translate(-20,0)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 25 L 9 25 L 7 5 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(0,0)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 25 L 9 25 L 7 5 Z" fill="#A569BD" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(20,0)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 25 L 9 25 L 7 5 Z" fill="#E67E22" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <text x="0" y="-15" text-anchor="middle" font-size="9" font-weight="bold" fill="#5C6770">grupo escucha calmado</text>
+    </g>
+  </g>
+
+  <!-- ============ REGLAS (derecha) ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#7E5109"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">PROTOCOLO RUMOR</text>
+
+    <g transform="translate(15,55)">
+      <g>
+        <rect width="200" height="40" fill="#FBF7EA" stroke="#1E8449" stroke-width="1.5"/>
+        <rect width="35" height="40" fill="#1E8449"/>
+        <text x="17" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#FBF7EA">✓</text>
+        <text x="43" y="16" font-size="10" font-weight="bold" fill="#1E8449">VERIFICADO</text>
+        <text x="43" y="30" font-size="9" fill="#5C6770">testigo + evidencia</text>
+      </g>
+      <g transform="translate(0,50)">
+        <rect width="200" height="40" fill="#FBF7EA" stroke="#F1C40F" stroke-width="1.5"/>
+        <rect width="35" height="40" fill="#F1C40F"/>
+        <text x="17" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#2C3338">?</text>
+        <text x="43" y="16" font-size="10" font-weight="bold" fill="#B9770E">POR VERIFICAR</text>
+        <text x="43" y="30" font-size="9" fill="#5C6770">asignar expedición</text>
+      </g>
+      <g transform="translate(0,100)">
+        <rect width="200" height="40" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+        <rect width="35" height="40" fill="#B83227"/>
+        <text x="17" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="43" y="16" font-size="10" font-weight="bold" fill="#B83227">FALSO</text>
+        <text x="43" y="30" font-size="9" fill="#5C6770">descartar · disculpa</text>
+      </g>
+
+      <!-- proceso de verificación -->
+      <g transform="translate(0,160)">
+        <text x="0" y="0" font-size="11" font-weight="bold" fill="#2C3338">CÓMO VERIFICAR</text>
+        <line x1="0" y1="6" x2="200" y2="6" stroke="#2C3338" stroke-width="0.5"/>
+        <text x="0" y="22" font-size="10" fill="#2C3338" font-weight="bold">1. ¿Quién lo dijo?</text>
+        <text x="0" y="36" font-size="10" fill="#2C3338" font-weight="bold">2. ¿Lo vio en persona?</text>
+        <text x="0" y="50" font-size="10" fill="#2C3338" font-weight="bold">3. ¿Hay 2do testigo?</text>
+        <text x="0" y="64" font-size="10" fill="#2C3338" font-weight="bold">4. ¿Trajo evidencia?</text>
+        <text x="0" y="86" font-size="9" fill="#5C6770" font-style="italic">Si NO a alguna → ?</text>
+      </g>
+
+      <!-- doctrina -->
+      <g transform="translate(0,275)">
+        <rect x="-5" y="-12" width="210" height="135" fill="#FDF2E9" stroke="#7E5109" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#7E5109">★ EL RUMOR MANDA</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#7E5109" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">Sin tablón, el rumor</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-style="italic">no verificado gobierna</text>
+        <text x="0" y="62" font-size="10" fill="#2C3338" font-style="italic">al grupo.</text>
+        <text x="0" y="82" font-size="10" fill="#2C3338" font-style="italic">Con tablón,</text>
+        <text x="0" y="96" font-size="10" fill="#B9770E" font-weight="bold">el rumor se etiqueta y</text>
+        <text x="0" y="110" font-size="10" fill="#B9770E" font-weight="bold">deja de mandar.</text>
+      </g>
+
+      <!-- prohibido -->
+      <g transform="translate(0,420)">
+        <rect x="-5" y="-12" width="210" height="100" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ PROHIBIDO</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#B83227" font-weight="bold">✕ Repetir rumor anónimo</text>
+        <text x="0" y="48" font-size="10" fill="#B83227" font-weight="bold">✕ Decidir por chisme</text>
+        <text x="0" y="64" font-size="10" fill="#B83227" font-weight="bold">✕ Asustar a niños</text>
+        <text x="0" y="80" font-size="10" fill="#B83227" font-weight="bold">✕ Acusar sin evidencia</text>
+      </g>
+    </g>
+  </g>
+</svg>

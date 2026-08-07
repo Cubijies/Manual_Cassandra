@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .rol-lbl{font-size:11px;font-weight:bold;fill:#FBF7EA;letter-spacing:0.5px}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">ROLES DE GRUPO PEQUEÑO</text>
+  <text x="40" y="74" class="subtit">PC-14.13 · IMG-04 · 🔴 VITAL · Roles temporales · Suplentes asignados · Objetivo único · Revisión al atardecer</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- Vista cenital con 7 figuras + tablilla central -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#2C3338"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CAMPAMENTO CON 7 ROLES VISIBLES · 2 SUPLENTES</text>
+
+    <g transform="translate(0,28)">
+      <rect width="780" height="552" fill="#E8DCB0"/>
+
+      <!-- TABLILLA CENTRAL con objetivo de 6 horas -->
+      <g transform="translate(390,280)">
+        <rect x="-90" y="-50" width="180" height="100" fill="#FBF7EA" stroke="#2C3338" stroke-width="2.5"/>
+        <rect x="-90" y="-50" width="180" height="24" fill="#34495E"/>
+        <text x="0" y="-34" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">OBJETIVO 6 HORAS</text>
+        <text x="0" y="-8" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">Llegar a punto alterno</text>
+        <text x="0" y="6" text-anchor="middle" font-size="10" fill="#5C6770">con TODOS sanos</text>
+        <text x="0" y="22" text-anchor="middle" font-size="9" font-style="italic" fill="#1E8449">★ una sola misión clara</text>
+        <text x="0" y="38" text-anchor="middle" font-size="9" fill="#5C6770">06:00 → 12:00</text>
+      </g>
+
+      <!-- ===== 7 ROLES distribuidos radialmente ===== -->
+      <!-- COORDINADOR (norte) -->
+      <g transform="translate(390,100)">
+        <circle r="28" fill="#2C3338" stroke="#F4D03F" stroke-width="3"/>
+        <text x="0" y="-3" text-anchor="middle" font-size="9" fill="#F4D03F" font-weight="bold">★</text>
+        <circle cx="0" cy="-2" r="8" fill="#F5DEB3" stroke="#FBF7EA" stroke-width="1"/>
+        <path d="M -10 8 L -12 22 L 12 22 L 10 8 Z" fill="#34495E" stroke="#FBF7EA" stroke-width="1"/>
+        <text x="0" y="-40" text-anchor="middle" class="rol-lbl" fill="#2C3338">COORDINADOR</text>
+      </g>
+
+      <!-- AGUA (NE) -->
+      <g transform="translate(570,170)">
+        <circle r="26" fill="#2874A6" stroke="#FBF7EA" stroke-width="2"/>
+        <circle cx="0" cy="-2" r="8" fill="#F5DEB3"/>
+        <path d="M -10 8 L -12 22 L 12 22 L 10 8 Z" fill="#3498DB" stroke="#FBF7EA" stroke-width="1"/>
+        <text x="0" y="-37" text-anchor="middle" class="rol-lbl" fill="#2874A6">AGUA</text>
+        <!-- suplente -->
+        <g transform="translate(30,15)">
+          <circle r="14" fill="#5DADE2" stroke="#FBF7EA" stroke-width="1.5"/>
+          <text x="0" y="3" text-anchor="middle" font-size="8" font-weight="bold" fill="#FBF7EA">SUP</text>
+        </g>
+        <line x1="22" y1="0" x2="26" y2="10" stroke="#5DADE2" stroke-width="1.5" stroke-dasharray="2,1"/>
+      </g>
+
+      <!-- REFUGIO/FUEGO (E) -->
+      <g transform="translate(640,310)">
+        <circle r="26" fill="#E67E22" stroke="#FBF7EA" stroke-width="2"/>
+        <circle cx="0" cy="-2" r="8" fill="#F5DEB3"/>
+        <path d="M -10 8 L -12 22 L 12 22 L 10 8 Z" fill="#F39C12" stroke="#FBF7EA" stroke-width="1"/>
+        <text x="0" y="-37" text-anchor="middle" class="rol-lbl" fill="#E67E22">REFUGIO/FUEGO</text>
+        <!-- suplente -->
+        <g transform="translate(30,15)">
+          <circle r="14" fill="#FAD7A0" stroke="#FBF7EA" stroke-width="1.5"/>
+          <text x="0" y="3" text-anchor="middle" font-size="8" font-weight="bold" fill="#E67E22">SUP</text>
+        </g>
+        <line x1="22" y1="0" x2="26" y2="10" stroke="#E67E22" stroke-width="1.5" stroke-dasharray="2,1"/>
+      </g>
+
+      <!-- SALUD/HIGIENE (SE) -->
+      <g transform="translate(570,460)">
+        <circle r="26" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+        <circle cx="0" cy="-2" r="8" fill="#F5DEB3"/>
+        <path d="M -10 8 L -12 22 L 12 22 L 10 8 Z" fill="#7F2A22" stroke="#FBF7EA" stroke-width="1"/>
+        <text x="0" y="-37" text-anchor="middle" class="rol-lbl" fill="#B83227">SALUD</text>
+      </g>
+
+      <!-- VIGILANCIA/RUTA (S) -->
+      <g transform="translate(390,500)">
+        <circle r="26" fill="#34495E" stroke="#FBF7EA" stroke-width="2"/>
+        <circle cx="0" cy="-2" r="8" fill="#F5DEB3"/>
+        <path d="M -10 8 L -12 22 L 12 22 L 10 8 Z" fill="#5D6D7E" stroke="#FBF7EA" stroke-width="1"/>
+        <text x="0" y="40" text-anchor="middle" class="rol-lbl" fill="#34495E">VIGILANCIA/RUTA</text>
+      </g>
+
+      <!-- CUIDADO VULNERABLES (SO) -->
+      <g transform="translate(210,460)">
+        <circle r="26" fill="#A569BD" stroke="#FBF7EA" stroke-width="2"/>
+        <circle cx="0" cy="-2" r="8" fill="#F5DEB3"/>
+        <path d="M -10 8 L -12 22 L 12 22 L 10 8 Z" fill="#8E44AD" stroke="#FBF7EA" stroke-width="1"/>
+        <text x="0" y="-37" text-anchor="middle" class="rol-lbl" fill="#A569BD">CUIDADO VULNERAB.</text>
+      </g>
+
+      <!-- REGISTRO/BITÁCORA (O) -->
+      <g transform="translate(140,310)">
+        <circle r="26" fill="#7E5109" stroke="#FBF7EA" stroke-width="2"/>
+        <circle cx="0" cy="-2" r="8" fill="#F5DEB3"/>
+        <path d="M -10 8 L -12 22 L 12 22 L 10 8 Z" fill="#5C3317" stroke="#FBF7EA" stroke-width="1"/>
+        <text x="0" y="-37" text-anchor="middle" class="rol-lbl" fill="#7E5109">REGISTRO</text>
+      </g>
+
+      <!-- COORDINADOR conecta a todos (líneas tenues) -->
+      <g stroke="#5C6770" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.4" fill="none">
+        <line x1="390" y1="128" x2="390" y2="230"/>
+        <line x1="540" y1="180" x2="430" y2="260"/>
+        <line x1="610" y1="310" x2="450" y2="290"/>
+        <line x1="540" y1="450" x2="430" y2="310"/>
+        <line x1="390" y1="470" x2="390" y2="330"/>
+        <line x1="240" y1="450" x2="350" y2="310"/>
+        <line x1="170" y1="310" x2="320" y2="290"/>
+      </g>
+
+      <!-- revisión al atardecer (icono esquina) -->
+      <g transform="translate(80,80)">
+        <circle r="22" fill="#F4D03F" opacity="0.7"/>
+        <text x="0" y="3" text-anchor="middle" font-size="12">🌅</text>
+        <text x="0" y="35" text-anchor="middle" font-size="9" font-weight="bold" fill="#B9770E">REVISIÓN</text>
+        <text x="0" y="46" text-anchor="middle" font-size="9" font-weight="bold" fill="#B9770E">AL ATARDECER</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Tabla de roles (derecha) -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#2C3338"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">PRINCIPIOS</text>
+
+    <g transform="translate(15,55)">
+      <g>
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">ROLES TEMPORALES</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">rotación cada 24-48 h</text>
+      </g>
+      <g transform="translate(0,45)">
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">SUPLENTES ASIGNADOS</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">para roles críticos (agua/fuego)</text>
+      </g>
+      <g transform="translate(0,90)">
+        <circle cx="12" cy="12" r="12" fill="#B9770E"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">OBJETIVO ÚNICO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">una sola misión por bloque 6 h</text>
+      </g>
+      <g transform="translate(0,135)">
+        <circle cx="12" cy="12" r="12" fill="#34495E"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">SIN MONOPOLIO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">no siempre el mismo coordinador</text>
+      </g>
+      <g transform="translate(0,180)">
+        <circle cx="12" cy="12" r="12" fill="#B9770E"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">REVISIÓN ATARDECER</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">qué funcionó · qué falló</text>
+      </g>
+
+      <g transform="translate(0,240)">
+        <rect x="-5" y="-12" width="210" height="135" fill="#FDF2E9" stroke="#7E5109" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#7E5109">★ ANTI-MONOPOLIO</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#7E5109" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">El coordinador rota.</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-style="italic">El que decide todo:</text>
+        <text x="0" y="68" font-size="10" fill="#B83227" font-weight="bold">▸ Se cansa primero</text>
+        <text x="0" y="82" font-size="10" fill="#B83227" font-weight="bold">▸ Se vuelve único</text>
+        <text x="0" y="96" font-size="10" fill="#B83227" font-weight="bold">▸ Si cae, cae el grupo</text>
+        <text x="0" y="118" font-size="10" fill="#1E8449" font-weight="bold">★ Roles distribuidos</text>
+      </g>
+
+      <g transform="translate(0,395)">
+        <rect x="-5" y="-12" width="210" height="160" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">★ LOS 7 ROLES MÍNIMOS</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#1E8449" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="9" fill="#2C3338">1. Coordinador</text>
+        <text x="0" y="46" font-size="9" fill="#2C3338">2. Agua (+ suplente)</text>
+        <text x="0" y="60" font-size="9" fill="#2C3338">3. Refugio/Fuego (+ suplente)</text>
+        <text x="0" y="74" font-size="9" fill="#2C3338">4. Salud / Higiene</text>
+        <text x="0" y="88" font-size="9" fill="#2C3338">5. Vigilancia / Ruta</text>
+        <text x="0" y="102" font-size="9" fill="#2C3338">6. Cuidado de vulnerables</text>
+        <text x="0" y="116" font-size="9" fill="#2C3338">7. Registro / Bitácora</text>
+        <text x="0" y="138" font-size="9" fill="#1E8449" font-weight="bold">→ Grupo de 6+ personas</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "PRINT-KIR-COMPLETE",
+    "title": "Paquete KIR completo",
+    "description": "Imprime los 9 KIR como núcleo de campo para las primeras 72 horas.",
+    "type": "kir",
+    "format": ["A4", "A5", "A6"],
+    "items": [
+      "KIR-00",
+      "KIR-01",
+      "KIR-02",
+      "KIR-03",
+      "KIR-04",
+      "KIR-05",
+      "KIR-06",
+      "KIR-07",
+      "KIR-08"
+    ]
+  },
+  {
+    "id": "PRINT-FIELDBOOK-CRISIS",
+    "title": "Fieldbook de crisis",
+    "description": "Selección mínima para llevar al campo: evaluación, agua, refugio, fuego, primeros auxilios, orientación, seguridad y señalización.",
+    "type": "fieldbook",
+    "format": ["A5", "A6"],
+    "items": [
+      "KIR-00",
+      "KIR-01",
+      "KIR-02",
+      "KIR-03",
+      "KIR-05",
+      "KIR-06",
+      "KIR-07",
+      "KIR-08"
+    ]
+  },
+  {
+    "id": "PRINT-SIERRA-PARAMO",
+    "title": "Tarjeta Sierra/Páramo",
+    "description": "Paquete regional para frío, altura, viento, ceniza, ebullición en altitud y orientación en páramo.",
+    "type": "regional",
+    "biome": "sierra",
+    "format": ["A4", "A5"],
+    "items": [
+      "KIR-00",
+      "KIR-01",
+      "KIR-02",
+      "KIR-03",
+      "KIR-05",
+      "KIR-06"
+    ]
+  },
+  {
+    "id": "PRINT-COSTA",
+    "title": "Tarjeta Costa",
+    "description": "Paquete regional para calor, inundación, agua salobre, mosquitos, manglar y saneamiento.",
+    "type": "regional",
+    "biome": "costa",
+    "format": ["A4", "A5"],
+    "items": [
+      "KIR-00",
+      "KIR-01",
+      "KIR-02",
+      "KIR-04",
+      "KIR-05",
+      "KIR-08"
+    ]
+  },
+  {
+    "id": "PRINT-AMAZONIA",
+    "title": "Tarjeta Amazonía",
+    "description": "Paquete regional para humedad extrema, infección, desorientación, ríos, fauna y agua biológicamente cargada.",
+    "type": "regional",
+    "biome": "amazonia",
+    "format": ["A4", "A5"],
+    "items": [
+      "KIR-00",
+      "KIR-01",
+      "KIR-02",
+      "KIR-04",
+      "KIR-05",
+      "KIR-06",
+      "KIR-08"
+    ]
+  }
+]

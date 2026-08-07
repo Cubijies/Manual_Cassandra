@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:14px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">SELLADO DE OLLA DE BARRO Y CONTENEDOR</text>
+  <text x="40" y="74" class="subtit">PC-14.8 · IMG-05 · 🔴 VITAL · secuencia 3 paneles · arcilla · metal · bambú/calabaza</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- 3 paneles secuenciales -->
+
+  <!-- PANEL 1: OLLA BARRO -->
+  <rect x="40" y="100" width="335" height="540" fill="#FBF7EA" stroke="#7E5109" stroke-width="2"/>
+  <rect x="40" y="100" width="335" height="36" fill="#7E5109"/>
+  <text x="55" y="124" class="ttile">① OLLA DE BARRO · arcilla + ceniza + fibra</text>
+
+  <!-- paso A: limpieza -->
+  <g transform="translate(75,160)">
+    <text x="0" y="0" class="h">A. LIMPIEZA</text>
+    <text x="0" y="15" class="ts">retirar polvo, secar al sol</text>
+    <!-- olla con grieta -->
+    <g transform="translate(50,30)">
+      <path d="M0 20 Q0 0 30 0 L60 0 Q90 0 90 20 L80 80 Q80 95 60 95 L30 95 Q10 95 10 80 Z" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+      <ellipse cx="45" cy="0" rx="45" ry="6" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+      <!-- grieta -->
+      <path d="M30 40 L40 60 L36 75" stroke="#B83227" stroke-width="1.5" fill="none"/>
+      <text x="98" y="55" font-size="11" fill="#B83227" font-weight="bold">grieta</text>
+      <text x="98" y="69" font-size="10" fill="#B83227">leve</text>
+    </g>
+  </g>
+
+  <!-- paso B: masilla -->
+  <g transform="translate(75,290)">
+    <text x="0" y="0" class="h">B. MASILLA</text>
+    <text x="0" y="15" class="ts">arcilla + ceniza + fibra vegetal</text>
+    <!-- bowl mezcla -->
+    <g transform="translate(20,30)">
+      <ellipse cx="30" cy="0" rx="35" ry="8" fill="#5C3317"/>
+      <path d="M-5 0 L65 0 L58 30 L2 30 Z" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+      <!-- contenido -->
+      <ellipse cx="30" cy="2" rx="30" ry="6" fill="#A89070"/>
+      <text x="30" y="3" font-size="9" fill="#2C3338" text-anchor="middle" font-weight="bold">mezcla</text>
+    </g>
+    <g transform="translate(140,15)">
+      <!-- íconos -->
+      <text x="0" y="10" font-size="10" fill="#7E5109">▸ arcilla húmeda</text>
+      <text x="0" y="26" font-size="10" fill="#5C6770">▸ ceniza fina</text>
+      <text x="0" y="42" font-size="10" fill="#1E8449">▸ fibra vegetal</text>
+      <text x="0" y="58" font-size="10" fill="#2874A6">▸ agua mínima</text>
+    </g>
+  </g>
+
+  <!-- paso C: aplicación externa -->
+  <g transform="translate(75,420)">
+    <text x="0" y="0" class="h">C. APLICAR EXTERNO</text>
+    <text x="0" y="15" class="ts">solo por fuera, capa 3–5 mm</text>
+    <g transform="translate(50,30)">
+      <path d="M0 20 Q0 0 30 0 L60 0 Q90 0 90 20 L80 80 Q80 95 60 95 L30 95 Q10 95 10 80 Z" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+      <ellipse cx="45" cy="0" rx="45" ry="6" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+      <!-- parche masilla externa -->
+      <path d="M22 40 Q28 52 34 60 L46 78 Q40 80 30 78 Z" fill="#5C3317" stroke="#2C1A09" stroke-width="1"/>
+      <text x="98" y="55" font-size="11" fill="#1E8449" font-weight="bold">sellado</text>
+    </g>
+  </g>
+
+  <!-- secado lento -->
+  <rect x="55" y="555" width="305" height="70" fill="#FCF8E8" stroke="#7E5109" stroke-width="1.5"/>
+  <text x="207" y="575" class="h" text-anchor="middle" fill="#7E5109">D. SECADO Y CALENTAMIENTO</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="65" y="595">▸ secar 24h a la sombra</text>
+    <text x="65" y="610">▸ calentar gradualmente (fuego suave)</text>
+    <text x="65" y="623">▸ probar fuga antes de uso</text>
+  </g>
+
+  <!-- PANEL 2: LATA METÁLICA -->
+  <rect x="385" y="100" width="335" height="540" fill="#FBF7EA" stroke="#5C6770" stroke-width="2"/>
+  <rect x="385" y="100" width="335" height="36" fill="#5C6770"/>
+  <text x="400" y="124" class="ttile">② LATA METÁLICA · parche + remache</text>
+
+  <g transform="translate(420,160)">
+    <text x="0" y="0" class="h">A. LIMPIAR Y MARCAR</text>
+    <text x="0" y="15" class="ts">retirar óxido, marcar agujero</text>
+    <g transform="translate(40,30)">
+      <path d="M0 0 L80 0 L75 95 L5 95 Z" fill="#A89070" stroke="#5C6770" stroke-width="2"/>
+      <ellipse cx="40" cy="0" rx="40" ry="5" fill="#7E8A95"/>
+      <!-- agujero -->
+      <circle cx="35" cy="50" r="4" fill="#2C3338" stroke="#B83227" stroke-width="1.5"/>
+      <text x="95" y="55" font-size="11" fill="#B83227" font-weight="bold">agujero</text>
+    </g>
+  </g>
+
+  <g transform="translate(420,290)">
+    <text x="0" y="0" class="h">B. CORTAR PARCHE</text>
+    <text x="0" y="15" class="ts">lámina metálica + caucho/fibra</text>
+    <g transform="translate(30,30)">
+      <rect x="0" y="0" width="50" height="40" fill="#7E8A95" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="25" y="24" font-size="10" fill="#fff" text-anchor="middle" font-weight="bold">lámina</text>
+      <!-- empaque circular -->
+      <circle cx="100" cy="20" r="14" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="100" y="24" font-size="9" fill="#fff" text-anchor="middle">empaque</text>
+    </g>
+  </g>
+
+  <g transform="translate(420,400)">
+    <text x="0" y="0" class="h">C. REMACHE / ALAMBRE</text>
+    <text x="0" y="15" class="ts">fijar de fuera hacia dentro</text>
+    <g transform="translate(40,30)">
+      <path d="M0 0 L80 0 L75 95 L5 95 Z" fill="#A89070" stroke="#5C6770" stroke-width="2"/>
+      <ellipse cx="40" cy="0" rx="40" ry="5" fill="#7E8A95"/>
+      <!-- parche aplicado -->
+      <rect x="22" y="40" width="30" height="22" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+      <circle cx="28" cy="45" r="2" fill="#2C3338"/>
+      <circle cx="46" cy="45" r="2" fill="#2C3338"/>
+      <circle cx="28" cy="57" r="2" fill="#2C3338"/>
+      <circle cx="46" cy="57" r="2" fill="#2C3338"/>
+      <text x="95" y="55" font-size="11" fill="#1E8449" font-weight="bold">sellado</text>
+    </g>
+  </g>
+
+  <rect x="400" y="555" width="305" height="70" fill="#EAEEF2" stroke="#5C6770" stroke-width="1.5"/>
+  <text x="552" y="575" class="h" text-anchor="middle" fill="#5C6770">D. PRUEBA Y USO</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="410" y="595">▸ probar con agua limpia 1h</text>
+    <text x="410" y="610">▸ uso alimentario SOLO si material seguro</text>
+    <text x="410" y="623">▸ si era lata de químicos → solo para acarreo</text>
+  </g>
+
+  <!-- PANEL 3: BAMBÚ / CALABAZA -->
+  <rect x="730" y="100" width="330" height="540" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="730" y="100" width="330" height="36" fill="#1E8449"/>
+  <text x="745" y="124" class="ttile">③ BAMBÚ / CALABAZA · secado + curado</text>
+
+  <g transform="translate(765,160)">
+    <text x="0" y="0" class="h">A. SECADO</text>
+    <text x="0" y="15" class="ts">a la sombra 3–7 días</text>
+    <g transform="translate(20,30)">
+      <!-- bambú -->
+      <rect x="0" y="0" width="40" height="80" fill="#A8C99B" stroke="#5C7A48" stroke-width="1.5"/>
+      <line x1="0" y1="25" x2="40" y2="25" stroke="#5C7A48" stroke-width="2"/>
+      <line x1="0" y1="55" x2="40" y2="55" stroke="#5C7A48" stroke-width="2"/>
+      <text x="20" y="100" font-size="10" text-anchor="middle">bambú</text>
+      <!-- calabaza -->
+      <ellipse cx="110" cy="40" rx="32" ry="40" fill="#B9770E" stroke="#7E5109" stroke-width="1.5"/>
+      <path d="M105 0 Q108 -8 115 -8 Q120 -2 116 4" fill="#5C7A48" stroke="#0E5C2E" stroke-width="1.5"/>
+      <text x="110" y="100" font-size="10" text-anchor="middle">calabaza</text>
+    </g>
+  </g>
+
+  <g transform="translate(765,300)">
+    <text x="0" y="0" class="h">B. CURADO</text>
+    <text x="0" y="15" class="ts">lavado · pulido interior · sellado</text>
+    <g transform="translate(50,30)">
+      <ellipse cx="50" cy="40" rx="38" ry="42" fill="#B9770E" stroke="#7E5109" stroke-width="1.5"/>
+      <ellipse cx="50" cy="0" rx="10" ry="3" fill="#2C3338"/>
+      <text x="50" y="-8" font-size="10" text-anchor="middle">abierta</text>
+      <!-- contenido -->
+      <ellipse cx="50" cy="45" rx="28" ry="6" fill="#5DADE2"/>
+    </g>
+  </g>
+
+  <g transform="translate(765,420)">
+    <text x="0" y="0" class="h">C. PRUEBA DE FUGA</text>
+    <text x="0" y="15" class="ts">llenar con agua y esperar</text>
+    <g transform="translate(40,30)">
+      <ellipse cx="50" cy="50" rx="38" ry="42" fill="#B9770E" stroke="#7E5109" stroke-width="1.5"/>
+      <ellipse cx="50" cy="15" rx="10" ry="3" fill="#2C3338"/>
+      <!-- agua dentro -->
+      <ellipse cx="50" cy="55" rx="30" ry="6" fill="#5DADE2"/>
+      <!-- gotas externas (si filtra) -->
+      <line x1="14" y1="60" x2="12" y2="72" stroke="#2874A6" stroke-width="1.5"/>
+      <text x="100" y="55" font-size="11" fill="#B83227" font-weight="bold">¿fuga?</text>
+    </g>
+  </g>
+
+  <rect x="745" y="555" width="305" height="70" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="895" y="575" class="h" text-anchor="middle" fill="#1E8449">D. DEGRADAR USO SI DUDA</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="755" y="595">▸ Sin fuga + sin olor → potable</text>
+    <text x="755" y="610">▸ Fuga leve → cocina o lavado</text>
+    <text x="755" y="623">▸ Material desconocido → solo acarreo</text>
+  </g>
+
+  <!-- banda inferior -->
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">PROBAR FUGA · CALENTAR GRADUALMENTE · DEGRADAR USO SI DUDA · POTABLE SOLO SI MATERIAL SEGURO</text>
+</svg>

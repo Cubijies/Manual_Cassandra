@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+    <linearGradient id="nocheDesp" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F1924"/>
+      <stop offset="1" stop-color="#2C3E50"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">DESPERTAR SIN PÁNICO · RELEVO NOCTURNO</text>
+  <text x="40" y="74" class="subtit">NPE-14.16.6 · IMG-03 · 🔴 VITAL · Nombre · Frase corta · Herramientas lejos · Peligro solo si real</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL VERDE ============ -->
+  <g transform="translate(40,110)">
+    <rect width="500" height="580" fill="url(#nocheDesp)" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#1E8449"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ RELEVO TRANQUILO</text>
+
+    <!-- estrellas -->
+    <g fill="#FBF7EA">
+      <circle cx="80" cy="80" r="1"/>
+      <circle cx="200" cy="60" r="1.2"/>
+      <circle cx="380" cy="90" r="1"/>
+      <circle cx="450" cy="70" r="1"/>
+    </g>
+    <!-- luna tenue -->
+    <circle cx="430" cy="80" r="18" fill="#F4D03F" opacity="0.7"/>
+    <circle cx="424" cy="76" r="15" fill="#0F1924"/>
+
+    <!-- terreno -->
+    <rect y="380" width="500" height="200" fill="#1B2631"/>
+
+    <!-- ===== ESCENA: dormido + guardia toca hombro ===== -->
+    <g transform="translate(250,390)">
+      <!-- persona dormida -->
+      <g transform="translate(-60,0)">
+        <!-- cama de hojas -->
+        <rect x="-60" y="40" width="120" height="20" fill="#5C3317" stroke="#3D2817" stroke-width="1"/>
+        <!-- cuerpo dormido (perfil) -->
+        <ellipse cx="0" cy="35" rx="55" ry="14" fill="#5D6D7E" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- cabeza -->
+        <circle cx="-50" cy="30" r="12" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- ojos cerrados -->
+        <path d="M -55 27 q 3 -2 6 0" fill="none" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -47 27 q 3 -2 6 0" fill="none" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- Zzz -->
+        <text x="-30" y="15" font-size="14" font-weight="bold" fill="#FBF7EA" opacity="0.7">z</text>
+        <text x="-20" y="5" font-size="11" font-weight="bold" fill="#FBF7EA" opacity="0.5">z</text>
+      </g>
+
+      <!-- GUARDIA tocando hombro con calma -->
+      <g transform="translate(20,-10)">
+        <!-- guardia agachado -->
+        <ellipse cx="0" cy="60" rx="14" ry="5" fill="#5C3317" opacity="0.5"/>
+        <!-- piernas en cuclillas -->
+        <path d="M -7 35 L -10 55 L 8 55 L 10 35 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- torso -->
+        <path d="M -15 0 L -18 35 L 18 35 L 15 0 Z" fill="#5D6D7E" stroke="#FBF7EA" stroke-width="1.5"/>
+        <!-- gorro/abrigo -->
+        <rect x="-12" y="-2" width="24" height="5" fill="#B83227"/>
+        <!-- cabeza con expresión tranquila -->
+        <circle cx="0" cy="-15" r="11" fill="#F5DEB3" stroke="#FBF7EA" stroke-width="1.5"/>
+        <path d="M -10 -18 q 10 -8 20 0" fill="#34495E" stroke="#FBF7EA" stroke-width="1"/>
+        <!-- ojos serenos -->
+        <circle cx="-3" cy="-15" r="1.5" fill="#2C3338"/>
+        <circle cx="3" cy="-15" r="1.5" fill="#2C3338"/>
+        <!-- boca calmada -->
+        <line x1="-3" y1="-9" x2="3" y2="-9" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- brazo tocando hombro -->
+        <line x1="-15" y1="5" x2="-50" y2="20" stroke="#F5DEB3" stroke-width="6" stroke-linecap="round"/>
+        <!-- mano sobre hombro de dormido -->
+        <ellipse cx="-50" cy="20" rx="6" ry="4" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- diálogo en burbuja calmada -->
+        <g transform="translate(20,-30)">
+          <rect x="0" y="-15" width="100" height="25" rx="6" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+          <polygon points="0,-2 -8,0 -2,5" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+          <text x="50" y="-5" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">"María, tu turno"</text>
+          <text x="50" y="5" text-anchor="middle" font-size="8" font-style="italic" fill="#1E5A2E">voz baja, calmada</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- HERRAMIENTAS LEJOS (zona separada) -->
+    <g transform="translate(80,500)">
+      <rect x="-40" y="-25" width="80" height="40" fill="#1B2631" stroke="#F4D03F" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="0" y="-32" text-anchor="middle" font-size="9" font-weight="bold" fill="#F4D03F">HERRAMIENTAS</text>
+      <!-- machete envuelto -->
+      <line x1="-25" y1="-5" x2="20" y2="-5" stroke="#7F8C8D" stroke-width="5"/>
+      <rect x="-30" y="-9" width="10" height="8" fill="#5C3317"/>
+      <!-- cuchillo -->
+      <line x1="-15" y1="8" x2="10" y2="8" stroke="#7F8C8D" stroke-width="3"/>
+      <text x="0" y="30" text-anchor="middle" font-size="9" font-weight="bold" fill="#F4D03F">LEJOS del dormido</text>
+      <!-- línea distancia -->
+      <line x1="50" y1="-15" x2="120" y2="-90" stroke="#F4D03F" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="55" y="-50" font-size="8" font-style="italic" fill="#F4D03F">≥ 2 m</text>
+    </g>
+
+    <!-- NIÑO durmiendo sin sobresalto -->
+    <g transform="translate(390,420)">
+      <ellipse cx="0" cy="20" rx="40" ry="12" fill="#5C3317" opacity="0.4"/>
+      <ellipse cx="0" cy="10" rx="35" ry="10" fill="#3498DB" stroke="#FBF7EA" stroke-width="1"/>
+      <circle cx="-25" cy="8" r="8" fill="#F5DEB3" stroke="#FBF7EA" stroke-width="1"/>
+      <path d="M -29 7 q 2 -1 4 0" fill="none" stroke="#2C3338" stroke-width="0.8"/>
+      <path d="M -22 7 q 2 -1 4 0" fill="none" stroke="#2C3338" stroke-width="0.8"/>
+      <text x="-10" y="-5" font-size="11" font-weight="bold" fill="#FBF7EA" opacity="0.7">z</text>
+      <text x="0" y="-15" font-size="9" font-weight="bold" fill="#82E0AA">niño sigue durmiendo</text>
+    </g>
+
+    <!-- listado -->
+    <g transform="translate(15,550)">
+      <text x="0" y="0" font-size="10" font-weight="bold" fill="#82E0AA">✓ Toque suave  ✓ Nombre primero  ✓ Frase corta  ✓ Confirmar orientación  ✓ Herramientas lejos</text>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO ============ -->
+  <g transform="translate(560,110)">
+    <rect width="500" height="580" fill="url(#nocheDesp)" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#B83227"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ SACUDIDO VIOLENTO · PÁNICO</text>
+
+    <g fill="#FBF7EA">
+      <circle cx="50" cy="80" r="1"/>
+      <circle cx="200" cy="60" r="1"/>
+      <circle cx="380" cy="90" r="1"/>
+    </g>
+
+    <rect y="380" width="500" height="200" fill="#1B2631"/>
+
+    <!-- escena: persona siendo sacudida violentamente -->
+    <g transform="translate(250,400)">
+      <!-- persona dormida CON machete al lado -->
+      <g transform="translate(-60,0)">
+        <rect x="-60" y="40" width="120" height="20" fill="#5C3317" stroke="#3D2817" stroke-width="1"/>
+        <ellipse cx="0" cy="35" rx="55" ry="14" fill="#5D6D7E" stroke="#B83227" stroke-width="1.5"/>
+        <!-- MACHETE PELIGROSAMENTE AL LADO -->
+        <line x1="40" y1="30" x2="80" y2="32" stroke="#7F8C8D" stroke-width="6"/>
+        <rect x="78" y="28" width="14" height="8" fill="#5C3317"/>
+        <text x="60" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">¡machete!</text>
+        <!-- cabeza despertando con miedo -->
+        <circle cx="-50" cy="25" r="13" fill="#F5DEB3" stroke="#B83227" stroke-width="2"/>
+        <!-- ojos abiertos asustados -->
+        <circle cx="-54" cy="22" r="3" fill="#FBF7EA"/>
+        <circle cx="-46" cy="22" r="3" fill="#FBF7EA"/>
+        <circle cx="-54" cy="22" r="1.5" fill="#2C3338"/>
+        <circle cx="-46" cy="22" r="1.5" fill="#2C3338"/>
+        <!-- boca gritando -->
+        <ellipse cx="-50" cy="32" rx="4" ry="4" fill="#2C3338"/>
+        <!-- líneas de pánico -->
+        <line x1="-65" y1="10" x2="-70" y2="5" stroke="#B83227" stroke-width="2"/>
+        <line x1="-65" y1="20" x2="-75" y2="20" stroke="#B83227" stroke-width="2"/>
+        <line x1="-65" y1="30" x2="-72" y2="35" stroke="#B83227" stroke-width="2"/>
+      </g>
+
+      <!-- GUARDIA SACUDIENDO violentamente -->
+      <g transform="translate(40,-15)">
+        <!-- guardia de pie sobre dormido -->
+        <ellipse cx="0" cy="70" rx="15" ry="5" fill="#5C3317" opacity="0.4"/>
+        <line x1="-5" y1="40" x2="-8" y2="65" stroke="#34495E" stroke-width="5"/>
+        <line x1="5" y1="40" x2="10" y2="65" stroke="#34495E" stroke-width="5"/>
+        <path d="M -15 0 L -18 40 L 18 40 L 15 0 Z" fill="#7F2A22" stroke="#B83227" stroke-width="1.5"/>
+        <circle cx="0" cy="-15" r="11" fill="#F5DEB3" stroke="#B83227" stroke-width="1.5"/>
+        <!-- ojos exaltados -->
+        <circle cx="-3" cy="-15" r="2" fill="#2C3338"/>
+        <circle cx="3" cy="-15" r="2" fill="#2C3338"/>
+        <!-- brazo SACUDIENDO -->
+        <line x1="-15" y1="5" x2="-50" y2="15" stroke="#F5DEB3" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="-50" cy="15" rx="7" ry="5" fill="#F5DEB3" stroke="#B83227" stroke-width="1.5"/>
+        <!-- líneas movimiento agresivo -->
+        <path d="M -50 0 l 5 5 l -5 5 l 5 5" stroke="#B83227" stroke-width="2" fill="none"/>
+        <path d="M -55 5 l 5 5 l -5 5 l 5 5" stroke="#B83227" stroke-width="2" fill="none"/>
+        <!-- grito en burbuja -->
+        <g transform="translate(20,-30)">
+          <rect x="0" y="-15" width="110" height="25" rx="2" fill="#F5C6C0" stroke="#B83227" stroke-width="2"/>
+          <polygon points="0,-2 -10,0 -2,7" fill="#F5C6C0" stroke="#B83227" stroke-width="2"/>
+          <text x="55" y="-2" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">"¡DESPIERTA YA!"</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- NIÑO DESPERTANDO ASUSTADO -->
+    <g transform="translate(390,440)">
+      <ellipse cx="0" cy="20" rx="35" ry="10" fill="#5C3317" opacity="0.4"/>
+      <circle cx="0" cy="0" r="12" fill="#F5DEB3" stroke="#B83227" stroke-width="2"/>
+      <circle cx="-4" cy="-3" r="2" fill="#FBF7EA"/>
+      <circle cx="4" cy="-3" r="2" fill="#FBF7EA"/>
+      <circle cx="-4" cy="-3" r="1" fill="#2C3338"/>
+      <circle cx="4" cy="-3" r="1" fill="#2C3338"/>
+      <ellipse cx="0" cy="6" rx="4" ry="3" fill="#2C3338"/>
+      <text x="0" y="-25" text-anchor="middle" font-size="14" font-weight="bold" fill="#B83227">¡!</text>
+      <text x="0" y="40" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">niño asustado</text>
+    </g>
+
+    <!-- tachado -->
+    <g transform="translate(230,420)">
+      <circle r="90" fill="none" stroke="#B83227" stroke-width="6" opacity="0.5"/>
+      <line x1="-64" y1="-64" x2="64" y2="64" stroke="#B83227" stroke-width="6" opacity="0.5"/>
+    </g>
+
+    <!-- errores -->
+    <g transform="translate(15,545)">
+      <text x="0" y="0" font-size="9" font-weight="bold" fill="#B83227">✕ Sacudida violenta  ✕ Sin nombre  ✕ Filo cerca</text>
+      <text x="0" y="14" font-size="9" font-weight="bold" fill="#B83227">✕ Niño despierta asustado  ✕ Reacción defensiva peligrosa</text>
+    </g>
+  </g>
+</svg>

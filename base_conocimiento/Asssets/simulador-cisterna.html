@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Cisterna - NTA-2.2.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #dee2e6;
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #e9ecef;
+            border: none;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            min-width: 150px;
+        }
+
+        .tab:hover {
+            background: #dee2e6;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            margin-bottom: -3px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .calculator-group {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+        }
+
+        .calculator-group h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .result-box h4 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .cistern-visual {
+            margin-top: 30px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .cistern-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 20px auto;
+            border: 4px solid #2c3e50;
+            border-radius: 0 0 20px 20px;
+            background: #ecf0f1;
+            overflow: hidden;
+        }
+
+        .water-level {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, #3498db 0%, #2980b9 100%);
+            transition: height 0.5s ease;
+        }
+
+        .water-surface {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255,255,255,0.5);
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        .dimensions-display {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        .alert {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .cost-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .cost-card {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .cost-card h5 {
+            color: #6c757d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .cost-card .amount {
+            font-size: 2em;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 16px;
+            width: 2px;
+            height: calc(100% - 16px);
+            background: #dee2e6;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-warning {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .badge-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                flex: 1 1 50%;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        .info-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .info-card h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .info-card li::before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💧 Simulador de Cisterna de Ferrocemento</h1>
+            <p>Calculadora interactiva - Protocolo NTA-2.2.1</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('calculator')">🧮 Calculadora</button>
+            <button class="tab" onclick="showSection('dimensions')">📐 Dimensiones</button>
+            <button class="tab" onclick="showSection('costs')">💰 Costos</button>
+            <button class="tab" onclick="showSection('timeline')">📅 Cronograma</button>
+            <button class="tab" onclick="showSection('comparison')">⚖️ Comparación</button>
+        </div>
+
+        <div class="content">
+            <!-- SECCIÓN 1: CALCULADORA DE NECESIDADES -->
+            <div id="calculator" class="section active">
+                <div class="alert alert-info">
+                    <strong>ℹ️ Instrucciones:</strong> Complete los datos de su situación para calcular la capacidad de cisterna que necesita.
+                </div>
+
+                <div class="calculator-group">
+                    <h3>👨‍👩‍👧‍👦 Datos de la Familia</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Número de personas:</label>
+                            <input type="number" id="personas" min="1" value="4" oninput="calcular()">
+                        </div>
+                        <div class="input-group">
+                            <label>Consumo por persona (L/día):</label>
+                            <select id="consumoPersona" onchange="calcular()">
+                                <option value="5">Supervivencia (5 L/día)</option>
+                                <option value="15">Básico (15 L/día)</option>
+                                <option value="20" selected>Confortable (20 L/día)</option>
+                                <option value="50">Abundante (50 L/día)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calculator-group">
+                    <h3>🌱 Usos Adicionales</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Huerto (m²):</label>
+                            <input type="number" id="huerto" min="0" value="0" oninput="calcular()">
+                        </div>
+                        <div class="input-group">
+                            <label>Clima:</label>
+                            <select id="clima" onchange="calcular()">
+                                <option value="3">Templado (3 L/m²/día)</option>
+                                <option value="7" selected>Cálido (7 L/m²/día)</option>
+                                <option value="10">Muy cálido (10 L/m²/día)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Animales pequeños (gallinas, conejos):</label>
+                            <input type="number" id="animalesPeq" min="0" value="0" oninput="calcular()">
+                            <small style="color: #6c757d;">0.5 L/animal/día</small>
+                        </div>
+                        <div class="input-group">
+                            <label>Animales grandes (cabras, ovejas):</label>
+                            <input type="number" id="animalesGrandes" min="0" value="0" oninput="calcular()">
+                            <small style="color: #6c757d;">8 L/animal/día</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calculator-group">
+                    <h3>⏱️ Autonomía Deseada</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Días de autonomía:</label>
+                            <select id="autonomia" onchange="calcular()">
+                                <option value="15">Emergencia (15 días)</option>
+                                <option value="30" selected>Básica (30 días)</option>
+                                <option value="60">Alta (60 días)</option>
+                                <option value="90">Máxima (90 días)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Precipitación anual (mm):</label>
+                            <input type="number" id="precipitacion" min="0" value="800" oninput="calcular()">
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Área de techo disponible (m²):</label>
+                            <input type="number" id="areaTecho" min="0" value="80" oninput="calcular()">
+                        </div>
+                        <div class="input-group">
+                            <label>Eficiencia de captación:</label>
+                            <select id="eficiencia" onchange="calcular()">
+                                <option value="0.7">Básica (70%)</option>
+                                <option value="0.8" selected>Buena (80%)</option>
+                                <option value="0.9">Excelente (90%)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="button" onclick="calcular()">🔄 Recalcular</button>
+
+                <div class="result-box" id="resultados">
+                    <h4>📊 Resultados del Cálculo</h4>
+                    <div class="result-item">
+                        <span class="result-label">Consumo diario total:</span>
+                        <span class="result-value" id="consumoDiario">0 L/día</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Capacidad recomendada:</span>
+                        <span class="result-value" id="capacidadRecomendada">0 L</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Captación anual estimada:</span>
+                        <span class="result-value" id="captacionAnual">0 L</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Balance anual:</span>
+                        <span class="result-value" id="balanceAnual">--</span>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning" id="alertaBalance" style="display: none; margin-top: 20px;">
+                    <strong>⚠️ Advertencia:</strong> <span id="mensajeBalance"></span>
+                </div>
+
+                <div class="alert alert-success" id="alertaExito" style="display: none; margin-top: 20px;">
+                    <strong>✅ Excelente:</strong> <span id="mensajeExito"></span>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: DIMENSIONES DE LA CISTERNA -->
+            <div id="dimensions" class="section">
+                <div class="alert alert-info">
+                    <strong>📐 Dimensiones óptimas:</strong> Basadas en su capacidad calculada.
+                </div>
+
+                <div class="cistern-visual">
+                    <h3>Visualización de la Cisterna</h3>
+                    <div class="cistern-container" id="cisternContainer">
+                        <div class="water-level" id="waterLevel">
+                            <div class="water-surface"></div>
+                        </div>
+                    </div>
+                    <div class="dimensions-display">
+                        <strong>Dimensiones calculadas:</strong><br>
+                        <span id="dimensionesTexto">Diámetro: -- m | Altura: -- m</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h4>📏 Especificaciones Técnicas</h4>
+                    <ul>
+                        <li><strong>Diámetro interno:</strong> <span id="diametroInfo">--</span> metros</li>
+                        <li><strong>Radio:</strong> <span id="radioInfo">--</span> metros</li>
+                        <li><strong>Altura interna:</strong> <span id="alturaInfo">--</span> metros</li>
+                        <li><strong>Volumen real:</strong> <span id="volumenReal">--</span> litros</li>
+                        <li><strong>Espesor de pared:</strong> 3-4 cm (ferrocemento)</li>
+                        <li><strong>Diámetro exterior:</strong> <span id="diametroExterior">--</span> metros</li>
+                        <li><strong>Área de base necesaria:</strong> <span id="areaBase">--</span> m²</li>
+                    </ul>
+                </div>
+
+                <div class="calculator-group">
+                    <h3>🎨 Personalizar Dimensiones (Opcional)</h3>
+                    <p style="color: #6c757d; margin-bottom: 15px;">
+                        Las dimensiones se calculan automáticamente, pero puede ajustarlas si lo desea:
+                    </p>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Diámetro deseado (m):</label>
+                            <input type="number" id="diametroCustom" step="0.1" min="1" max="4" oninput="recalcularDimensiones()">
+                        </div>
+                        <div class="input-group">
+                            <label>Altura deseada (m):</label>
+                            <input type="number" id="alturaCustom" step="0.1" min="1" max="5" oninput="recalcularDimensiones()">
+                        </div>
+                    </div>
+                    <button class="button" onclick="resetDimensiones()">↺ Restaurar Dimensiones Óptimas</button>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: COSTOS -->
+            <div id="costs" class="section">
+                <div class="alert alert-info">
+                    <strong>💰 Estimación de costos:</strong> Basada en su cisterna calculada. Los precios son aproximados y pueden variar según ubicación.
+                </div>
+
+                <div class="cost-breakdown">
+                    <div class="cost-card">
+                        <h5>Cemento y Mortero</h5>
+                        <div class="amount" id="costoCemento">$0</div>
+                        <small id="detalleCemento">0 sacos de cemento</small>
+                    </div>
+                    <div class="cost-card">
+                        <h5>Malla y Refuerzo</h5>
+                        <div class="amount" id="costoMalla">$0</div>
+                        <small>Gallinera + ciclónica + varillas</small>
+                    </div>
+                    <div class="cost-card">
+                        <h5>Válvulas y Tubería</h5>
+                        <div class="amount" id="costoValvulas">$0</div>
+                        <small>PVC, válvulas, conectores</small>
+                    </div>
+                    <div class="cost-card">
+                        <h5>Techo</h5>
+                        <div class="amount" id="costoTecho">$0</div>
+                        <small>Madera + láminas + pintura</small>
+                    </div>
+                </div>
+
+                <div class="result-box" style="margin-top: 30px;">
+                    <h4>💵 Resumen de Costos</h4>
+                    <div class="result-item">
+                        <span class="result-label">Materiales base:</span>
+                        <span class="result-value" id="costoMaterialesBase">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Herramientas (si hay que comprar):</span>
+                        <span class="result-value" id="costoHerramientas">$80-150</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">COSTO TOTAL:</span>
+                        <span class="result-value" id="costoTotal">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Costo por litro:</span>
+                        <span class="result-value" id="costoPorLitro">$0.00</span>
+                    </div>
+                </div>
+
+                <div class="info-card" style="margin-top: 30px;">
+                    <h4>💡 Comparación de Inversión</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Método</th>
+                                <th>Costo Total</th>
+                                <th>Costo/Litro</th>
+                                <th>Durabilidad</th>
+                                <th>Recomendación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ferrocemento DIY</strong></td>
+                                <td id="comparacionFerro">$826-1,416</td>
+                                <td id="comparacionFerroLitro">$0.08-0.14</td>
+                                <td>40-60 años</td>
+                                <td><span class="badge badge-success">Mejor inversión</span></td>
+                            </tr>
+                            <tr>
+                                <td>Tanque plástico comercial</td>
+                                <td id="comparacionPlastico">$1,800-2,500</td>
+                                <td>$0.18-0.25</td>
+                                <td>15-25 años</td>
+                                <td><span class="badge badge-warning">Difícil encontrar</span></td>
+                            </tr>
+                            <tr>
+                                <td>Múltiples barriles</td>
+                                <td id="comparacionBarriles">$0-250</td>
+                                <td>$0-0.025</td>
+                                <td>15 años</td>
+                                <td><span class="badge badge-warning">Tedioso</span></td>
+                            </tr>
+                            <tr>
+                                <td>Comprar agua embotellada (1 año)</td>
+                                <td id="comparacionEmbotellada">$18,000+</td>
+                                <td>$3-5</td>
+                                <td>--</td>
+                                <td><span class="badge badge-danger">No sostenible</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-success" style="margin-top: 30px;">
+                    <strong>🎯 Retorno de Inversión:</strong><br>
+                    Si anteriormente compraba agua a <strong>$0.50/litro</strong>, recuperará su inversión en aproximadamente <strong id="tiempoRetorno">--</strong> días de uso.
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: CRONOGRAMA -->
+            <div id="timeline" class="section">
+                <div class="alert alert-info">
+                    <strong>📅 Cronograma de construcción:</strong> Planificación detallada para su cisterna.
+                </div>
+
+                <div class="result-box">
+                    <h4>⏱️ Tiempo Total Estimado</h4>
+                    <div class="result-item">
+                        <span class="result-label">Días de trabajo activo:</span>
+                        <span class="result-value" id="diasTrabajo">15-18 días</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Días de curado/espera:</span>
+                        <span class="result-value" id="diasCurado">14-17 días</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">TOTAL:</span>
+                        <span class="result-value" id="diasTotal">29-35 días</span>
+                    </div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Días 1-3: FASE 1 - Base de Hormigón</div>
+                            <p><strong>Trabajo activo:</strong> 3 días</p>
+                            <ul style="margin: 10px 0; padding-left: 20px;">
+                                <li>Excavación y preparación</li>
+                                <li>Armado de refuerzo</li>
+                                <li>Vaciado de hormigón</li>
+                            </ul>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 10%">10%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">Días 4-10: CURADO DE BASE</div>
+                            <p><strong>Espera obligatoria:</strong> 7 días</p>
+                            <ul style="margin: 10px 0;padding-left: 20px;">
+<li>Rociar con agua 4-6 veces/día</li>
+<li>Mantener cubierto con sacos húmedos</li>
+<li>NO CONSTRUIR hasta completar curado</li>
+</ul>
+<div class="progress-bar">
+<div class="progress-fill" style="width: 30%">30%</div>
+</div>
+</div>
+</div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Días 11-13: FASE 2 - Estructura de Malla</div>
+                        <p><strong>Trabajo activo:</strong> 2-3 días</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Instalación de postes verticales</li>
+                            <li>Anillos horizontales</li>
+                            <li>3 capas de malla (gallinera + ciclónica)</li>
+                        </ul>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%">40%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Días 14-15: FASE 3A - Primera Capa Mortero</div>
+                        <p><strong>Trabajo activo:</strong> 2 días</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Aplicación desde interior</li>
+                            <li>Penetrar todas las capas de malla</li>
+                            <li>Espesor: 1-1.5cm</li>
+                        </ul>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 50%">50%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Días 16-17: CURADO PRIMERA CAPA</div>
+                        <p><strong>Espera:</strong> 48 horas</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Rociar cada 2-3 horas</li>
+                            <li>Cubrir con lona</li>
+                        </ul>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 55%">55%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Días 18-19: FASE 3B - Segunda Capa Mortero</div>
+                        <p><strong>Trabajo activo:</strong> 2 días</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Aplicación desde exterior</li>
+                            <li>Acabado de superficie visible</li>
+                            <li>Espesor adicional: 1-1.5cm</li>
+                        </ul>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%">65%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Días 20-26: CURADO CRÍTICO</div>
+                        <p><strong>Espera OBLIGATORIA:</strong> 7 días mínimo</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Rociar 6-8 veces/día primeras 24h</li>
+                            <li>Luego 4-6 veces/día</li>
+                            <li>Mantener SIEMPRE húmedo</li>
+                            <li><strong>NO LLENAR antes de 21 días total</strong></li>
+                        </ul>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%">75%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Días 27-29: FASE 4 - Construcción Techo</div>
+                        <p><strong>Trabajo activo:</strong> 3-4 días</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Estructura de madera</li>
+                            <li>Instalación de láminas</li>
+                            <li>Abertura de inspección</li>
+                            <li>Ventilación con malla</li>
+                        </ul>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%">85%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Día 30: FASE 5 - Sistemas Auxiliares</div>
+                        <p><strong>Trabajo activo:</strong> 1 día</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Filtro de entrada</li>
+                            <li>Instalación de válvulas</li>
+                            <li>Indicador de nivel</li>
+                            <li>Rebosadero</li>
+                        </ul>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%">90%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Días 31-35: FASE 6 - Pruebas y Comisionamiento</div>
+                        <p><strong>Trabajo activo:</strong> 3-4 días</p>
+                        <ul style="margin: 10px 0; padding-left: 20px;">
+                            <li>Llenado gradual (observar fugas)</li>
+                            <li>Prueba de 72 horas</li>
+                            <li>Desinfección inicial</li>
+                            <li>Prueba de calidad de agua</li>
+                        </ul>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%">100% ✓</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-warning" style="margin-top: 30px;">
+                <strong>⚠️ ADVERTENCIA CRÍTICA:</strong><br>
+                El curado del cemento NO es negociable. Si apresuras el curado, el cemento será débil y poroso, puede agrietarse o colapsar. <strong>Nunca llenes la cisterna antes de 21 días de curado mínimo.</strong>
+            </div>
+
+            <div class="info-card" style="margin-top: 30px;">
+                <h4>👥 Personal Recomendado</h4>
+                <ul>
+                    <li>2-3 personas trabajando simultáneamente</li>
+                    <li>Fase de base: 3-4 personas (trabajo pesado)</li>
+                    <li>Aplicación de mortero: 2-3 personas</li>
+                    <li>Construcción de techo: 2 personas</li>
+                    <li>Pruebas: 1-2 personas</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5: COMPARACIÓN DE MÉTODOS -->
+        <div id="comparison" class="section">
+            <div class="alert alert-info">
+                <strong>⚖️ Comparación de métodos:</strong> Evalúe diferentes opciones de almacenamiento según sus necesidades.
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Método</th>
+                        <th>Capacidad</th>
+                        <th>Tiempo</th>
+                        <th>Costo</th>
+                        <th>Durabilidad</th>
+                        <th>Habilidad</th>
+                        <th>Mejor Para</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="background: #e7f3ff;">
+                        <td><strong>🏛️ Ferrocemento</strong></td>
+                        <td>2,000-20,000+ L</td>
+                        <td>4-5 semanas</td>
+                        <td>$600-1,400</td>
+                        <td><span class="badge badge-success">40-60 años</span></td>
+                        <td>⭐⭐⭐⭐</td>
+                        <td>Solución permanente óptima</td>
+                    </tr>
+                    <tr>
+                        <td><strong>💙 Barriles plástico</strong></td>
+                        <td>200-1,000 L</td>
+                        <td>1-2 horas</td>
+                        <td>$0-60</td>
+                        <td><span class="badge badge-success">15-20 años</span></td>
+                        <td>⭐</td>
+                        <td>Emergencia, sistemas modulares</td>
+                    </tr>
+                    <tr>
+                        <td><strong>📦 IBC</strong></td>
+                        <td>1,000 L</td>
+                        <td>2-4 horas</td>
+                        <td>$30-80</td>
+                        <td><span class="badge badge-success">10-20 años</span></td>
+                        <td>⭐⭐</td>
+                        <td>Solución inmediata gran volumen</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🏊 Piscina reparada</strong></td>
+                        <td>5,000-50,000+ L</td>
+                        <td>3-7 días</td>
+                        <td>$200-500</td>
+                        <td><span class="badge badge-warning">10-30 años</span></td>
+                        <td>⭐⭐⭐</td>
+                        <td>Almacenamiento masivo si existe</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🔥 Tanque agua caliente</strong></td>
+                        <td>80-300 L</td>
+                        <td>2-4 horas</td>
+                        <td>$15-40</td>
+                        <td><span class="badge badge-warning">5-15 años</span></td>
+                        <td>⭐⭐</td>
+                        <td>Uso doméstico pequeño</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🛢️ Tambor metálico</strong></td>
+                        <td>200 L</td>
+                        <td>1 día</td>
+                        <td>$30-60</td>
+                        <td><span class="badge badge-warning">5-10 años</span></td>
+                        <td>⭐⭐⭐</td>
+                        <td>Cuando no hay plástico</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🧱 Bloques hormigón</strong></td>
+                        <td>1,000-10,000 L</td>
+                        <td>2-3 semanas</td>
+                        <td>$800-1,600</td>
+                        <td><span class="badge badge-success">25-40 años</span></td>
+                        <td>⭐⭐⭐⭐</td>
+                        <td>Cuando hay albañiles</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🌊 Estanque revestido</strong></td>
+                        <td>1,000-100,000+ L</td>
+                        <td>3-7 días</td>
+                        <td>$300-800</td>
+                        <td><span class="badge badge-warning">10-25 años</span></td>
+                        <td>⭐⭐⭐</td>
+                        <td>Riego agrícola principalmente</td>
+                    </tr>
+                    <tr>
+                        <td><strong>🗑️ Contenedor basura</strong></td>
+                        <td>80-240 L</td>
+                        <td>30 minutos</td>
+                        <td>$15-40</td>
+                        <td><span class="badge badge-danger">3-8 años</span></td>
+                        <td>⭐</td>
+                        <td>Respaldo temporal</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="calculator-group" style="margin-top: 40px;">
+                <h3>🎯 Ayuda para Elegir</h3>
+                <p style="color: #495057; margin-bottom: 20px;">Responda estas preguntas para recibir una recomendación:</p>
+                
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>¿Cuánta capacidad necesita?</label>
+                        <select id="capacidadNecesaria" onchange="generarRecomendacion()">
+                            <option value="">Seleccione...</option>
+                            <option value="pequena">Pequeña (<500 L)</option>
+                            <option value="media">Media (500-2,000 L)</option>
+                            <option value="grande">Grande (2,000-10,000 L)</option>
+                            <option value="masiva">Masiva (>10,000 L)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>¿Cuánto tiempo tiene disponible?</label>
+                        <select id="tiempoDisponible" onchange="generarRecomendacion()">
+                            <option value="">Seleccione...</option>
+                            <option value="urgente">Urgente (hoy/mañana)</option>
+                            <option value="corto">Corto plazo (1 semana)</option>
+                            <option value="medio">Mediano plazo (2-4 semanas)</option>
+                            <option value="largo">Sin prisa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label>¿Qué presupuesto tiene?</label>
+                        <select id="presupuesto" onchange="generarRecomendacion()">
+                            <option value="">Seleccione...</option>
+                            <option value="minimo">Mínimo (<$100)</option>
+                            <option value="bajo">Bajo ($100-300)</option>
+                            <option value="medio">Medio ($300-800)</option>
+                            <option value="alto">Alto (>$800)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>¿Tiene habilidades de construcción?</label>
+                        <select id="habilidades" onchange="generarRecomendacion()">
+                            <option value="">Seleccione...</option>
+                            <option value="ninguna">Ninguna</option>
+                            <option value="basicas">Básicas</option>
+                            <option value="intermedias">Intermedias</option>
+                            <option value="avanzadas">Avanzadas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="button" onclick="generarRecomendacion()">✨ Obtener Recomendación</button>
+            </div>
+
+            <div id="recomendacionResultado" style="display: none; margin-top: 30px;">
+                <!-- Se llenará dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Variables globales
+    let capacidadCalculada = 0;
+    let consumoDiarioCalculado = 0;
+    let diametroOptimo = 0;
+    let alturaOptima = 0;
+
+    // Función principal de cálculo
+    function calcular() {
+        // Obtener valores
+        const personas = parseInt(document.getElementById('personas').value) || 0;
+        const consumoPersona = parseInt(document.getElementById('consumoPersona').value) || 0;
+        const huerto = parseInt(document.getElementById('huerto').value) || 0;
+        const clima = parseInt(document.getElementById('clima').value) || 0;
+        const animalesPeq = parseInt(document.getElementById('animalesPeq').value) || 0;
+        const animalesGrandes = parseInt(document.getElementById('animalesGrandes').value) || 0;
+        const autonomia = parseInt(document.getElementById('autonomia').value) || 30;
+        const precipitacion = parseInt(document.getElementById('precipitacion').value) || 0;
+        const areaTecho = parseFloat(document.getElementById('areaTecho').value) || 0;
+        const eficiencia = parseFloat(document.getElementById('eficiencia').value) || 0.8;
+
+        // Calcular consumo diario
+        const consumoHumanos = personas * consumoPersona;
+        const consumoHuerto = huerto * clima;
+        const consumoAnimalesPeq = animalesPeq * 0.5;
+        const consumoAnimalesGrandes = animalesGrandes * 8;
+        
+        consumoDiarioCalculado = consumoHumanos + consumoHuerto + consumoAnimalesPeq + consumoAnimalesGrandes;
+
+        // Calcular capacidad recomendada
+        capacidadCalculada = Math.ceil(consumoDiarioCalculado * autonomia / 100) * 100; // Redondear a centenas
+
+        // Calcular captación anual
+        const captacionAnual = Math.round(areaTecho * (precipitacion / 1000) * eficiencia * 1000);
+        const consumoAnual = Math.round(consumoDiarioCalculado * 365);
+        const balance = captacionAnual - consumoAnual;
+        const porcentajeBalance = consumoAnual > 0 ? Math.round((balance / consumoAnual) * 100) : 0;
+
+        // Mostrar resultados
+        document.getElementById('consumoDiario').textContent = `${consumoDiarioCalculado.toFixed(1)} L/día`;
+        document.getElementById('capacidadRecomendada').textContent = `${capacidadCalculada.toLocaleString()} L`;
+        document.getElementById('captacionAnual').textContent = `${captacionAnual.toLocaleString()} L`;
+        
+        // Balance con color
+        const balanceElement = document.getElementById('balanceAnual');
+        if (balance >= 0) {
+            balanceElement.innerHTML = `<span style="color: #28a745;">+${balance.toLocaleString()} L (${porcentajeBalance}% superávit)</span>`;
+            document.getElementById('alertaBalance').style.display = 'none';
+            document.getElementById('alertaExito').style.display = 'block';
+            document.getElementById('mensajeExito').textContent = 
+                `Su captación de lluvia cubre el ${Math.min(100 + porcentajeBalance, 100)}% de sus necesidades anuales. Sistema autosuficiente.`;
+        } else {
+            balanceElement.innerHTML = `<span style="color: #dc3545;">${balance.toLocaleString()} L (${porcentajeBalance}% déficit)</span>`;
+            document.getElementById('alertaBalance').style.display = 'block';
+            document.getElementById('alertaExito').style.display = 'none';
+            const deficit = Math.abs(balance);
+            const litrosDiarios = Math.round(deficit / 365);
+            document.getElementById('mensajeBalance').textContent = 
+                `Su captación cubre solo el ${100 + porcentajeBalance}% de sus necesidades. Necesitará ${deficit.toLocaleString()} L adicionales al año (${litrosDiarios} L/día) de otra fuente, o reducir consumo.`;
+        }
+
+        // Calcular dimensiones óptimas
+        calcularDimensiones();
+        
+        // Calcular costos
+        calcularCostos();
+
+        // Actualizar cronograma
+        actualizarCronograma();
+    }
+
+    // Calcular dimensiones de la cisterna
+    function calcularDimensiones() {
+        const capacidadM3 = capacidadCalculada / 1000;
+        
+        // Relación óptima: Altura = 1.5 × Diámetro
+        // Volumen cilindro: V = π × r² × h
+        // Si h = 1.5 × d, entonces h = 1.5 × 2r = 3r
+        // V = π × r² × 3r = 3πr³
+        // r = ∛(V / 3π)
+        
+        const radio = Math.pow(capacidadM3 / (3 * Math.PI), 1/3);
+        diametroOptimo = radio * 2;
+        alturaOptima = diametroOptimo * 1.5;
+
+        // Ajustar para estar en rangos prácticos
+        if (diametroOptimo < 1) diametroOptimo = 1;
+        if (diametroOptimo > 3) diametroOptimo = 3;
+        if (alturaOptima < 1.5) alturaOptima = 1.5;
+        if (alturaOptima > 4.5) alturaOptima = 4.5;
+
+        // Recalcular volumen real con dimensiones ajustadas
+        const volumenReal = Math.round(Math.PI * Math.pow(diametroOptimo/2, 2) * alturaOptima * 1000);
+
+        // Actualizar visualización
+        actualizarVisualizacion();
+    }
+
+    // Actualizar visualización de la cisterna
+    function actualizarVisualizacion() {
+        const diametro = diametroOptimo;
+        const altura = alturaOptima;
+        const radio = diametro / 2;
+        const volumenReal = Math.round(Math.PI * Math.pow(radio, 2) * altura * 1000);
+        const diametroExterior = (diametro + 0.08).toFixed(2); // +4cm cada lado
+        const areaBase = (Math.PI * Math.pow(diametro/2 + 0.2, 2)).toFixed(2);
+
+        // Actualizar textos
+        document.getElementById('dimensionesTexto').textContent = 
+            `Diámetro: ${diametro.toFixed(2)} m | Altura: ${altura.toFixed(2)} m`;
+        document.getElementById('diametroInfo').textContent = diametro.toFixed(2);
+        document.getElementById('radioInfo').textContent = radio.toFixed(2);
+        document.getElementById('alturaInfo').textContent = altura.toFixed(2);
+        document.getElementById('volumenReal').textContent = volumenReal.toLocaleString();
+        document.getElementById('diametroExterior').textContent = diametroExterior;
+        document.getElementById('areaBase').textContent = areaBase;
+
+        // Actualizar inputs personalizados
+        document.getElementById('diametroCustom').value = diametro.toFixed(1);
+        document.getElementById('alturaCustom').value = altura.toFixed(1);
+
+        // Actualizar nivel de agua en visualización (80% lleno)
+        const waterLevel = document.getElementById('waterLevel');
+        waterLevel.style.height = '80%';
+    }
+
+    // Recalcular dimensiones personalizadas
+    function recalcularDimensiones() {
+        const diametroCustom = parseFloat(document.getElementById('diametroCustom').value);
+        const alturaCustom = parseFloat(document.getElementById('alturaCustom').value);
+
+        if (diametroCustom > 0 && alturaCustom > 0) {
+            diametroOptimo = diametroCustom;
+            alturaOptima = alturaCustom;
+            actualizarVisualizacion();
+            calcularCostos(); // Los costos cambian con dimensiones
+        }
+    }
+
+    // Resetear a dimensiones óptimas
+    function resetDimensiones() {
+        calcularDimensiones();
+    }
+
+    // Calcular costos
+    function calcularCostos() {
+        const volumen = capacidadCalculada;
+        const diametro = diametroOptimo;
+        const altura = alturaOptima;
+
+        // Cemento y mortero (aproximado)
+        const areaSuperficie = 2 * Math.PI * (diametro/2) * altura + Math.PI * Math.pow(diametro/2, 2);
+        const sacosCemento = Math.ceil(areaSuperficie * 3); // ~3 sacos por m² de superficie
+        const costoCemento = sacosCemento * 12; // $12 por saco promedio
+        const costoArena = Math.round(areaSuperficie * 15); // Arena
+        const costoImper = Math.round(sacosCemento * 2); // Impermeabilizante
+        const totalCementoMortero = costoCemento + costoArena + costoImper;
+
+        // Malla y refuerzo
+        const perimetro = Math.PI * diametro;
+        const areaVertical = perimetro * altura;
+        const costoMallaGallinera = Math.ceil(areaVertical / 30) * 50; // Rollos de malla
+        const costoMallaCiclonica = Math.ceil(areaVertical / 40) * 100;
+        const costoVarillas = Math.ceil(perimetro / 0.5) * 3; // Varillas cada 50cm
+        const totalMalla = costoMallaGallinera + costoMallaCiclonica + costoVarillas;
+
+        // Válvulas y tubería
+        const costoValvulas = 50; // Promedio fijo
+
+        // Techo
+        const areaTecho = Math.PI * Math.pow((diametro/2) + 0.3, 2);
+        const costoMadera = Math.ceil(areaTecho * 25);
+        const costoLaminas = Math.ceil(areaTecho * 30);
+        const totalTecho = costoMadera + costoLaminas;
+
+        // Totales
+        const costoMaterialesBase = totalCementoMortero + totalMalla + costoValvulas + totalTecho;
+        const costoHerramientasMin = 80;
+        const costoHerramientasMax = 150;
+        const costoTotalMin = costoMaterialesBase + costoHerramientasMin;
+        const costoTotalMax = costoMaterialesBase + costoHerramientasMax;
+        const costoPorLitro = (costoTotalMin / volumen).toFixed(3);
+
+        // Actualizar DOM
+        document.getElementById('costoCemento').textContent = `$${totalCementoMortero}`;
+        document.getElementById('detalleCemento').textContent = `${sacosCemento} sacos de cemento`;
+        document.getElementById('costoMalla').textContent = `$${totalMalla}`;
+        document.getElementById('costoValvulas').textContent = `$${costoValvulas}`;
+        document.getElementById('costoTecho').textContent = `$${totalTecho}`;
+        document.getElementById('costoMaterialesBase').textContent = `$${costoMaterialesBase}`;
+        document.getElementById('costoHerramientas').textContent = `$${costoHerramientasMin}-${costoHerramientasMax}`;
+        document.getElementById('costoTotal').textContent = `$${costoTotalMin}-${costoTotalMax}`;
+        document.getElementById('costoPorLitro').textContent = `$${costoPorLitro}/L`;
+
+        // Actualizar comparación
+        document.getElementById('comparacionFerro').textContent = `$${costoTotalMin}-${costoTotalMax}`;
+        document.getElementById('comparacionFerroLitro').textContent = `$${costoPorLitro}`;
+        
+        const costoPlasticoMin = Math.round(volumen * 0.18);
+        const costoPlasticoMax = Math.round(volumen * 0.25);
+        document.getElementById('comparacionPlastico').textContent = `$${costoPlasticoMin}-${costoPlasticoMax}`;
+        
+        const numBarriles = Math.ceil(volumen / 200);
+        const costoBarriles = numBarriles * 5;
+        document.getElementById('comparacionBarriles').textContent = `$0-${costoBarriles}`;
+        
+        const costoEmbotellada = Math.round(consumoDiarioCalculado * 365 * 0.5);
+        document.getElementById('comparacionEmbotellada').textContent = `$${costoEmbotellada.toLocaleString()}+`;
+
+        // Retorno de inversión
+        if (consumoDiarioCalculado > 0) {
+            const ahorroD iario = consumoDiarioCalculado * 0.5; // $0.50 por litro
+            const diasRetorno = Math.ceil(costoTotalMin / ahorroDiario);
+            document.getElementById('tiempoRetorno').textContent = `${diasRetorno} días (${Math.round(diasRetorno/30)} meses)`;
+        }
+    }
+
+    // Actualizar cronograma basado en tamaño
+    function actualizarCronograma() {
+        // Ajustar días según complejidad
+        let diasTrabajo = 15;
+        let diasCurado = 14;
+        
+        if (capacidadCalculada > 15000) {
+            diasTrabajo = 18;
+            diasCurado = 17;
+        } else if (capacidadCalculada < 5000) {
+            diasTrabajo = 12;
+            diasCurado = 14;
+        }
+
+        const diasTotal = diasTrabajo + diasCurado;
+
+        document.getElementById('diasTrabajo').textContent = `${diasTrabajo} días`;
+        document.getElementById('diasCurado').textContent = `${diasCurado} días`;
+        document.getElementById('diasTotal').textContent = ${diasTotal} días (${Math.round(diasTotal/7)} semanas);
+}
+    // Generar recomendación personalizada
+    function generarRecomendacion() {
+        const capacidad = document.getElementById('capacidadNecesaria').value;
+        const tiempo = document.getElementById('tiempoDisponible').value;
+        const presupuesto = document.getElementById('presupuesto').value;
+        const habilidades = document.getElementById('habilidades').value;
+
+        if (!capacidad || !tiempo || !presupuesto || !habilidades) {
+            alert('Por favor complete todas las preguntas para recibir una recomendación.');
+            return;
+        }
+
+        let recomendacion = '';
+        let metodoRecomendado = '';
+        let razonamiento = '';
+        let alternativas = '';
+
+        // Lógica de recomendación
+        if (tiempo === 'urgente') {
+            if (capacidad === 'pequena') {
+                metodoRecomendado = '💙 Barriles de Plástico Recuperados';
+                razonamiento = `
+                    <p><strong>Por qué esta opción:</strong></p>
+                    <ul>
+                        <li>✅ Implementación en 1-2 horas</li>
+                        <li>✅ No requiere habilidades especiales</li>
+                        <li>✅ Bajo costo ($0-60 USD)</li>
+                        <li>✅ Modular - puede conectar múltiples</li>
+                    </ul>
+                    <p><strong>Próximos pasos:</strong></p>
+                    <ol>
+                        <li>Buscar barriles de 200L en lavados de autos, fábricas de alimentos</li>
+                        <li>Verificar que sean grado alimentario (símbolo 🍴 o código #2)</li>
+                        <li>Limpiar exhaustivamente siguiendo protocolo</li>
+                        <li>Instalar grifo a 10cm del fondo</li>
+                        <li>Pintar de negro si son claros</li>
+                    </ol>
+                `;
+                alternativas = '<li>📦 IBC de 1000L (si encuentra uno disponible)</li><li>🗑️ Contenedores de basura industriales (último recurso)</li>';
+            } else {
+                metodoRecomendado = '📦 Contenedor IBC 1000L';
+                razonamiento = `
+                    <p><strong>Por qué esta opción:</strong></p>
+                    <ul>
+                        <li>✅ 1,000 litros en una sola unidad</li>
+                        <li>✅ Instalación en 2-4 horas</li>
+                        <li>✅ Válvula ya instalada</li>
+                        <li>✅ Bajo costo recuperado ($30-80)</li>
+                    </ul>
+                    <p><strong>CRÍTICO:</strong> Debe proteger del sol con lona o estructura. El UV degrada el plástico.</p>
+                    <p><strong>Próximos pasos:</strong></p>
+                    <ol>
+                        <li>Buscar en fábricas de jugos, alimentos, cervecerías</li>
+                        <li>Verificar certificación UN para líquidos alimentarios</li>
+                        <li>Limpiar profundamente</li>
+                        <li>Envolver con lona negra o construir refugio simple</li>
+                    </ol>
+                `;
+                alternativas = '<li>💙 Múltiples barriles conectados en serie</li><li>🏊 Si hay piscina abandonada cerca, considere repararla</li>';
+            }
+        } else if (tiempo === 'corto') {
+            if (capacidad === 'grande' || capacidad === 'masiva') {
+                metodoRecomendado = '🏊 Reparación de Piscina/Jacuzzi';
+                razonamiento = `
+                    <p><strong>Por qué esta opción:</strong></p>
+                    <ul>
+                        <li>✅ Capacidad enorme (5,000-50,000L) ya construida</li>
+                        <li>✅ Solo necesita reparación y cubierta</li>
+                        <li>✅ Costo bajo comparado con nueva construcción</li>
+                        <li>✅ Implementable en 3-7 días</li>
+                    </ul>
+                    <p><strong>Requisitos:</strong></p>
+                    <ul>
+                        <li>Debe existir piscina/jacuzzi en su área</li>
+                        <li>Grietas reparables (<2cm de ancho)</li>
+                        <li>Estructura básicamente intacta</li>
+                    </ul>
+                    <p><strong>Pasos clave:</strong></p>
+                    <ol>
+                        <li>Evaluar viabilidad (ver checklist del protocolo)</li>
+                        <li>Limpieza profunda (1-2 días)</li>
+                        <li>Reparación de grietas con mortero hidráulico</li>
+                        <li>Impermeabilización completa</li>
+                        <li>Construcción de cubierta opaca (CRÍTICO)</li>
+                        <li>Sistema de extracción (bomba manual)</li>
+                    </ol>
+                `;
+                alternativas = '<li>🏛️ Ferrocemento (mejor a largo plazo pero requiere 4-5 semanas)</li><li>📦 Múltiples IBCs mientras construye solución permanente</li>';
+            } else {
+                metodoRecomendado = '🔥 Tanque de Agua Caliente + Barriles';
+                razonamiento = `
+                    <p><strong>Por qué esta combinación:</strong></p>
+                    <ul>
+                        <li>✅ Tanques de agua caliente: 80-300L (recuperables de edificios)</li>
+                        <li>✅ Barriles: Capacidad adicional modular</li>
+                        <li>✅ Costo muy bajo ($15-100 total)</li>
+                        <li>✅ Implementación en 1 semana</li>
+                    </ul>
+                    <p><strong>Estrategia:</strong></p>
+                    <ol>
+                        <li>Buscar tanques de agua caliente en edificios abandonados</li>
+                        <li>Priorizar acero inoxidable (mejor opción)</li>
+                        <li>Limpiar y adaptar conexiones</li>
+                        <li>Complementar con 2-3 barriles de 200L</li>
+                        <li>Conectar en sistema integrado</li>
+                    </ol>
+                `;
+                alternativas = '<li>💙 Solo barriles (más simple pero más unidades)</li><li>🛢️ Tambores metálicos con revestimiento (si no hay plástico)</li>';
+            }
+        } else if (tiempo === 'medio' || tiempo === 'largo') {
+            if (presupuesto === 'minimo' || presupuesto === 'bajo') {
+                metodoRecomendado = '🏛️ Ferrocemento con materiales recuperados';
+                razonamiento = `
+                    <p><strong>Por qué esta opción:</strong></p>
+                    <ul>
+                        <li>✅ Mejor inversión a largo plazo (40-60 años durabilidad)</li>
+                        <li>✅ Costo reducible recuperando materiales</li>
+                        <li>✅ Aprende habilidad valiosa</li>
+                        <li>✅ Escalable a cualquier tamaño</li>
+                    </ul>
+                    <p><strong>Estrategias para reducir costos:</strong></p>
+                    <ul>
+                        <li>💡 Recuperar varillas de construcciones abandonadas</li>
+                        <li>💡 Usar triple capa malla gallinera (más económica que ciclónica)</li>
+                        <li>💡 Madera para techo de palets/tarimas</li>
+                        <li>💡 Láminas recuperadas de techos viejos</li>
+                        <li>💡 Sistema de trabajo comunitario (intercambio de mano de obra)</li>
+                    </ul>
+                    <p><strong>Con estas estrategias, costo puede bajar a $400-600 USD</strong></p>
+                `;
+                alternativas = '<li>🌊 Estanque revestido (si es principalmente para riego)</li><li>🏊 Piscina reparada (si existe en su área)</li>';
+            } else {
+                metodoRecomendado = '🏛️ Cisterna de Ferrocemento Estándar';
+                razonamiento = `
+                    <p><strong>Por qué esta es LA MEJOR opción:</strong></p>
+                    <ul>
+                        <li>✅ <strong>Durabilidad excepcional:</strong> 40-60 años</li>
+                        <li>✅ <strong>Más económica por litro:</strong> $0.08-0.14/L</li>
+                        <li>✅ <strong>Totalmente personalizable:</strong> Cualquier capacidad</li>
+                        <li>✅ <strong>Resistente a sismos:</strong> Estructura flexible</li>
+                        <li>✅ <strong>Mantiene agua fresca:</strong> Masa térmica</li>
+                        <li>✅ <strong>Habilidad transferible:</strong> Puedes construir más o ayudar a otros</li>
+                    </ul>
+                    <p><strong>Proceso completo:</strong></p>
+                    <ol>
+                        <li><strong>Semana 1-2:</strong> Construcción y curado de base</li>
+                        <li><strong>Semana 3:</strong> Estructura de malla</li>
+                        <li><strong>Semana 4-5:</strong> Aplicación de mortero y curado</li>
+                        <li><strong>Semana 6:</strong> Techo y sistemas auxiliares</li>
+                        <li><strong>Semana 7:</strong> Pruebas y comisionamiento</li>
+                    </ol>
+                    <p><strong>Inversión:</strong> $${Math.round(capacidadCalculada * 0.08)}-${Math.round(capacidadCalculada * 0.14)} USD para ${capacidadCalculada.toLocaleString()} litros</p>
+                    <p><strong>Esta calculadora ya calculó sus dimensiones óptimas:</strong></p>
+                    <ul>
+                        <li>Diámetro: ${diametroOptimo.toFixed(2)} m</li>
+                        <li>Altura: ${alturaOptima.toFixed(2)} m</li>
+                        <li>Capacidad real: ${Math.round(Math.PI * Math.pow(diametroOptimo/2, 2) * alturaOptima * 1000).toLocaleString()} L</li>
+                    </ul>
+                `;
+                alternativas = '<li>🧱 Cisterna de bloques de hormigón (si hay albañiles disponibles)</li><li>💼 Contratar construcción de ferrocemento ($400-800 mano de obra adicional)</li>';
+            }
+        }
+
+        // Consideraciones adicionales por habilidad
+        let notaHabilidades = '';
+        if (habilidades === 'ninguna' && (metodoRecomendado.includes('Ferrocemento') || metodoRecomendado.includes('Piscina'))) {
+            notaHabilidades = `
+                <div class="alert alert-warning" style="margin-top: 20px;">
+                    <strong>⚠️ Nota sobre habilidades:</strong><br>
+                    Indicaste que no tienes habilidades de construcción. Para ${metodoRecomendado}, considera:
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>Buscar capacitación local (ONG, gobierno, vecinos con experiencia)</li>
+                        <li>Trabajar en equipo con alguien que tenga experiencia</li>
+                        <li>Empezar con un proyecto pequeño para aprender</li>
+                        <li>O considerar opciones más simples mientras aprendes</li>
+                    </ul>
+                </div>
+            `;
+        }
+
+        // Renderizar recomendación
+        const resultadoHTML = `
+            <div class="result-box">
+                <h4>🎯 Tu Método Recomendado</h4>
+                <h2 style="text-align: center; margin: 20px 0; font-size: 2em;">${metodoRecomendado}</h2>
+            </div>
+            
+            <div class="info-card" style="margin-top: 30px;">
+                ${razonamiento}
+            </div>
+            
+            ${notaHabilidades}
+            
+            <div class="info-card" style="margin-top: 30px;">
+                <h4>🔄 Alternativas a Considerar</h4>
+                <ul>
+                    ${alternativas}
+                </ul>
+            </div>
+            
+            <div class="alert alert-info" style="margin-top: 30px;">
+                <strong>📖 Próximo paso:</strong><br>
+                Consulte la sección correspondiente en el protocolo completo NTA-2.2.1 para instrucciones detalladas paso a paso.
+            </div>
+        `;
+
+        document.getElementById('recomendacionResultado').innerHTML = resultadoHTML;
+        document.getElementById('recomendacionResultado').style.display = 'block';
+
+        // Scroll suave hacia el resultado
+        document.getElementById('recomendacionResultado').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Navegación entre secciones
+    function showSection(sectionId) {
+        // Ocultar todas las secciones
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => section.classList.remove('active'));
+
+        // Desactivar todos los tabs
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Activar sección y tab seleccionados
+        document.getElementById(sectionId).classList.add('active');
+        event.target.classList.add('active');
+
+        // Scroll al inicio de la sección
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Inicializar al cargar
+    window.onload = function() {
+        calcular();
+    };
+</script>
+</body>
+</html>

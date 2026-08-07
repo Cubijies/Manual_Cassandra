@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Secado Solar - NPE-6.1.6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #dee2e6;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #e9ecef;
+            border: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            color: #495057;
+        }
+
+        .tab:hover {
+            background: #dee2e6;
+        }
+
+        .tab.active {
+            background: white;
+            color: #f5576c;
+            border-bottom: 3px solid #f5576c;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #495057;
+            font-size: 1.1em;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #f5576c;
+        }
+
+        .slider-container {
+            margin-top: 10px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #dee2e6;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f5576c;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #f5576c;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            border: none;
+        }
+
+        .value-display {
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #f5576c;
+            margin-top: 5px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .result-box h3 {
+            color: #d84315;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .result-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .result-item span:first-child {
+            font-weight: bold;
+            color: #495057;
+        }
+
+        .result-item span:last-child {
+            color: #f5576c;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .alert {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 5px solid #ffc107;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+
+        .alert-icon {
+            font-size: 2em;
+        }
+
+        .timeline {
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #f5576c;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item h4 {
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            transition: width 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .weather-icon {
+            font-size: 3em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-color: #f5576c;
+        }
+
+        .card h4 {
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .emoji {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist li::before {
+            content: "✓";
+            background: #28a745;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .checklist li.warning::before {
+            content: "⚠";
+            background: #ffc107;
+        }
+
+        .checklist li.danger::before {
+            content: "✗";
+            background: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌞 Simulador de Secado Solar</h1>
+            <p>Protocolo NPE-6.1.6 - Tomates, Pimientos y Chiles</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="openTab('calculator')">🧮 Calculadora</button>
+            <button class="tab" onclick="openTab('conditions')">🌤️ Condiciones</button>
+            <button class="tab" onclick="openTab('timeline')">⏰ Línea de Tiempo</button>
+            <button class="tab" onclick="openTab('checklist')">✅ Lista de Verificación</button>
+        </div>
+
+        <div class="content">
+            <!-- TAB 1: CALCULADORA -->
+            <div id="calculator" class="tab-content active">
+                <h2 style="color: #f5576c; margin-bottom: 20px;">📊 Calculadora de Rendimiento</h2>
+                
+                <div class="form-group">
+                    <label>🍅 Tipo de Producto:</label>
+                    <select id="productType" onchange="updateCalculation()">
+                        <option value="tomato">Tomates</option>
+                        <option value="pepper">Pimientos Dulces</option>
+                        <option value="chile">Chiles Picantes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>📦 Peso Inicial (kg):</label>
+                    <div class="slider-container">
+                        <input type="range" id="initialWeight" min="1" max="100" value="10" oninput="updateWeightDisplay(); updateCalculation()">
+                        <div class="value-display"><span id="weightValue">10</span> kg</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>🔪 Preparación:</label>
+                    <select id="preparation" onchange="updateCalculation()">
+                        <option value="withSeeds">Con semillas</option>
+                        <option value="withoutSeeds">Sin semillas (tomates)</option>
+                        <option value="strips">En tiras (pimientos)</option>
+                        <option value="whole">Enteros (chiles)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>☀️ Método de Secado:</label>
+                    <select id="dryingMethod" onchange="updateCalculation()">
+                        <option value="solar">Secador Solar</option>
+                        <option value="sun">Al Sol Directo</option>
+                        <option value="ristra">Ristra (solo chiles)</option>
+                        <option value="indoor">Interior Ventilado</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="calculateResults()">🔬 Calcular Resultados</button>
+
+                <div id="results"></div>
+            </div>
+
+            <!-- TAB 2: CONDICIONES CLIMÁTICAS -->
+            <div id="conditions" class="tab-content">
+                <h2 style="color: #f5576c; margin-bottom: 20px;">🌤️ Evaluador de Condiciones Climáticas</h2>
+                
+                <div class="form-group">
+                    <label>🌡️ Temperatura (°C):</label>
+                    <div class="slider-container">
+                        <input type="range" id="temperature" min="15" max="45" value="30" oninput="updateTempDisplay(); evaluateConditions()">
+                        <div class="value-display"><span id="tempValue">30</span>°C</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>💧 Humedad Relativa (%):</label>
+                    <div class="slider-container">
+                        <input type="range" id="humidity" min="20" max="90" value="50" oninput="updateHumidityDisplay(); evaluateConditions()">
+                        <div class="value-display"><span id="humidityValue">50</span>%</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>☁️ Nubosidad (%):</label>
+                    <div class="slider-container">
+                        <input type="range" id="cloudiness" min="0" max="100" value="20" oninput="updateCloudinessDisplay(); evaluateConditions()">
+                        <div class="value-display"><span id="cloudinessValue">20</span>%</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>💨 Viento:</label>
+                    <select id="wind" onchange="evaluateConditions()">
+                        <option value="calm">Calmo</option>
+                        <option value="light" selected>Brisa Suave</option>
+                        <option value="moderate">Moderado</option>
+                        <option value="strong">Fuerte</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="evaluateConditions()">🔍 Evaluar Condiciones</button>
+
+                <div id="weatherResults"></div>
+            </div>
+
+            <!-- TAB 3: LÍNEA DE TIEMPO -->
+            <div id="timeline" class="tab-content">
+                <h2 style="color: #f5576c; margin-bottom: 20px;">⏰ Línea de Tiempo del Proceso</h2>
+                
+                <div class="form-group">
+                    <label>Seleccione el producto para ver su línea de tiempo:</label>
+                    <select id="timelineProduct" onchange="generateTimeline()">
+                        <option value="tomato">Tomates (sin semillas, secador solar)</option>
+                        <option value="tomatoSeeds">Tomates (con semillas, secador solar)</option>
+                        <option value="pepper">Pimientos (secador solar)</option>
+                        <option value="chile">Chiles (ristra)</option>
+                        <option value="powder">Polvo de Tomate (proceso completo)</option>
+                    </select>
+                </div>
+
+                <div id="timelineDisplay"></div>
+            </div>
+
+            <!-- TAB 4: LISTA DE VERIFICACIÓN -->
+            <div id="checklist" class="tab-content">
+                <h2 style="color: #f5576c; margin-bottom: 20px;">✅ Lista de Verificación</h2>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="emoji">📋</div>
+                        <h4>Preparación Previa</h4>
+                        <ul class="checklist">
+                            <li>Pronóstico 3 días sol</li>
+                            <li>Humedad < 60%</li>
+                            <li>Secador limpio</li>
+                            <li>Bandejas secas</li>
+                            <li>Mosquitera sin agujeros</li>
+                            <li>Cuchillos afilados</li>
+                            <li>Sal disponible</li>
+                            <li>Frascos limpios</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="emoji">☀️</div>
+                        <h4>Durante el Secado</h4>
+                        <ul class="checklist">
+                            <li>Inspección 2 horas</li>
+                            <li>Volteo mitad día 1</li>
+                            <li>Seguir el sol</li>
+                            <li>Protección nocturna</li>
+                            <li>Revisar moho diario</li>
+                            <li>Registro de tiempo</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="emoji">🔍</div>
+                        <h4>Pruebas Finales</h4>
+                        <ul class="checklist">
+                            <li>Prueba de tacto</li>
+                            <li>Prueba de doblado</li>
+                            <li>Inspección interior</li>
+                            <li>Verificar peso</li>
+                            <li>Enfriamiento completo</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="emoji">🏺</div>
+                        <h4>Almacenamiento</h4>
+                        <ul class="checklist">
+                            <li>Frascos herméticos</li>
+                            <li>Desecante añadido</li>
+                            <li>Etiquetas completas</li>
+                            <li>Lugar fresco/oscuro</li>
+                            <li>Sistema de rotación</li>
+                            <li>Inspección mensual</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #dc3545; margin-bottom: 15px;">🚨 Señales de Alerta</h3>
+                    <ul class="checklist">
+                        <li class="danger">Manchas blancas o verdes → RETIRE INMEDIATAMENTE</li>
+                        <li class="danger">Olor a fermentación → REVISE TODO</li>
+                        <li class="danger">Textura viscosa → DESCARTE</li>
+                        <li class="warning">Condensación en tapa → RE-SECAR</li>
+                        <li class="danger">Moho visible → DESCARTE FRASCO</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funciones de actualización de displays
+        function updateWeightDisplay() {
+            document.getElementById('weightValue').textContent = document.getElementById('initialWeight').value;
+        }
+
+        function updateTempDisplay() {
+            document.getElementById('tempValue').textContent = document.getElementById('temperature').value;
+        }
+
+        function updateHumidityDisplay() {
+            document.getElementById('humidityValue').textContent = document.getElementById('humidity').value;
+        }
+
+        function updateCloudinessDisplay() {
+            document.getElementById('cloudinessValue').textContent = document.getElementById('cloudiness').value;
+        }
+
+        // Sistema de tabs
+        function openTab(tabName) {
+            const tabs = document.getElementsByClassName('tab');
+            const contents = document.getElementsByClassName('tab-content');
+            
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+                contents[i].classList.remove('active');
+            }
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Calculadora de rendimiento
+        function calculateResults() {
+            const productType = document.getElementById('productType').value;
+            const initialWeight = parseFloat(document.getElementById('initialWeight').value);
+            const preparation = document.getElementById('preparation').value;
+            const method = document.getElementById('dryingMethod').value;
+
+            let ratio, dryingDays, finalWeight;
+
+            // Ratios según producto
+            if (productType === 'tomato') {
+                ratio = preparation === 'withoutSeeds' ? 16 : 18;
+                dryingDays = method === 'solar' ? (preparation === 'withoutSeeds' ? 1.5 : 2.5) : 
+                             (preparation === 'withoutSeeds' ? 2.5 : 4);
+            } else if (productType === 'pepper') {
+                ratio = 10;
+                dryingDays = method === 'solar' ? 0.5 : 2;
+            } else {
+                ratio = 11;
+                dryingDays = method === 'ristra' ? 14 : (method === 'solar' ? 3 : 21);
+            }
+
+            finalWeight = (initialWeight * 1000 / ratio).toFixed(0);
+            const jarsNeeded = Math.ceil(finalWeight / 250);
+            const familyDuration = Math.floor(finalWeight / 100);
+
+            let html = `
+                <div class="result-box">
+                    <h3>📊 Resultados de la Simulación</h3>
+                    <div class="result-item">
+                        <span>Peso Inicial:</span>
+                        <span>${initialWeight} kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Peso Final Estimado:</span>
+                        <span>${finalWeight}g</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Ratio de Conversión:</span>
+                        <span>${ratio}:1</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Tiempo de Secado:</span>
+                        <span>${dryingDays} días</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Frascos Necesarios (250g):</span>
+                        <span>${jarsNeeded} frascos</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Duración (familia 4 personas):</span>
+                        <span>${familyDuration} semanas</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h4 style="color: #495057;">📈 Progreso Estimado</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%;">Listo para calcular</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('results').innerHTML = html;
+        }
+
+        // Evaluador de condiciones climáticas
+        function evaluateConditions() {
+            const temp = parseInt(document.getElementById('temperature').value);
+            const humidity = parseInt(document.getElementById('humidity').value);
+            const cloudiness = parseInt(document.getElementById('cloudiness').value);
+            const wind = document.getElementById('wind').value;
+
+            let score = 0;
+            let alerts = [];
+            let recommendations = [];
+
+            // Evaluación temperatura
+            if (temp >= 28 && temp <= 35) {
+                score += 30;
+            } else if (temp >= 22 && temp < 28) {
+                score += 20;
+                recommendations.push("Temperatura aceptable pero no óptima. El secado será más lento.");
+            } else if (temp < 22) {
+                alerts.push("⚠️ Temperatura demasiado baja. NO recomendado para secar tomates.");
+            } else {
+                alerts.push("⚠️ Temperatura muy alta. Riesgo de cocinar el producto.");
+            }
+
+            // Evaluación humedad
+            if (humidity < 40) {
+                score += 40;
+            } else if (humidity >= 40 && humidity <= 60) {
+                score += 20;
+                recommendations.push("Humedad aceptable. Vigile el moho de cerca.");
+            } else {
+                alerts.push("🚨 HUMEDAD DEMASIADO ALTA. Alto riesgo de moho. NO secar tomates.");
+            }
+
+            // Evaluación nubosidad
+            if (cloudiness <= 10) {
+                score += 20;
+            } else if (cloudiness <= 30) {
+                score += 10;
+                recommendations.push("Algunas nubes. El secado será más lento.");
+            } else if (cloudiness <= 50) {
+                alerts.push("⚠️ Demasiadas nubes. Solo recomendado para chiles.");
+            } else {
+                alerts.push("🚨 Muy nublado. NO secar ningún producto.");
+            }
+
+            // Evaluación viento
+            if (wind === 'light' || wind === 'moderate') {
+                score += 10;
+            } else if (wind === 'calm') {
+                recommendations.push("Viento calmo. Asegure buena ventilación en el secador.");
+            } else {
+                alerts.push("⚠️ Viento fuerte. Asegure bien el secador y coberturas.");
+            }
+
+            let recommendation = "";
+            let alertClass = "";
+            let weatherEmoji = "";
+
+            if (score >= 80) {
+                recommendation = "✅ CONDICIONES ÓPTIMAS - Excelente día para secar cualquier producto";
+                alertClass = "alert-success";
+                weatherEmoji = "☀️";
+            } else if (score >= 60) {
+                recommendation = "⚠️ CONDICIONES ACEPTABLES - Puede secar con precauciones adicionales";
+                alertClass = "alert-warning";
+                weatherEmoji = "🌤️";
+            } else if (score >= 40) {
+                recommendation = "⚠️ CONDICIONES MARGINALES - Solo para chiles y pimientos";
+                alertClass = "alert-warning";
+                weatherEmoji = "⛅";
+            } else {
+                recommendation = "🚨 CONDICIONES NO RECOMENDADAS - Espere un mejor día";
+                alertClass = "alert-danger";
+                weatherEmoji = "☁️";
+            }
+
+            let html = `
+                <div class="weather-icon">${weatherEmoji}</div>
+                <div class="alert ${alertClass}">
+                    <span class="alert-icon">${score >= 80 ? '✅' : score >= 40 ? '⚠️' : '🚨'}</span>
+                    <div>
+                        <strong>Puntuación: ${score}/100</strong><br>
+                        ${recommendation}
+                    </div>
+                </div>
+            `;
+
+            if (alerts.length > 0) {
+                html += '<h4 style="color: #dc3545; margin-top: 20px;">⚠️ Alertas Importantes:</h4><ul>';
+                alerts.forEach(alert => html += `<li style="color: #721c24; margin: 10px 0;">${alert}</li>`);
+                html += '</ul>';
+            }
+
+            if (recommendations.length > 0) {
+                html += '<h4 style="color: #856404; margin-top: 20px;">💡 Recomendaciones:</h4><ul>';
+                recommendations.forEach(rec => html += `<li style="color: #856404; margin: 10px 0;">${rec}</li>`);
+                html += '</ul>';
+            }
+
+            html += `
+                <div class="card-grid" style="margin-top: 30px;">
+                    <div class="card">
+                        <h4>🍅 Tomates</h4>
+                        <p><strong>${score >= 60 ? '✅ Recomendado' : '❌ No Recomendado'}</strong></p>
+                        <p style="font-size: 0.9em;">Requiere condiciones óptimas</p>
+                    </div>
+                    <div class="card">
+                        <h4>🌶️ Pimientos</h4>
+                        <p><strong>${score >= 40 ? '✅ Recomendado' : '❌ No Recomendado'}</strong></p>
+                        <p style="font-size: 0.9em;">Más tolerante que tomates</p>
+                    </div>
+                    <div class="card">
+                        <h4>🔥 Chiles</h4>
+                        <p><strong>${score >= 30 ? '✅ Recomendado' : '⚠️ Marginal'}</strong></p>
+                        <p style="font-size: 0.9em;">Los más resistentes</p>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('weatherResults').innerHTML = html;
+        }
+
+        // Generador de línea de tiempo
+        function generateTimeline() {
+            const product = document.getElementById('timelineProduct').value;
+            let timeline = [];
+
+            if (product === 'tomato') {
+                timeline = [
+                    { day: 'Día 1 - Mañana (8:00 AM)', title: 'Preparación', desc: 'Lavar, cortar y retirar semillas. Pre-tratamiento con sal (20 min). Cargar secador.' },
+                    { day: 'Día 1 - Media Mañana (10:00 AM)', title: 'Primera Inspección', desc: 'Verificar que el secador esté caliente. Tomates deben estar tibios.' },
+                    { day: 'Día 1 - Tarde (17:00 PM)', title: 'Volteo', desc: 'Dar vuelta a todas las piezas. Revisar progreso.' },
+                    { day: 'Día 1 - Noche', title: 'Protección', desc: 'Cerrar secador (clima seco) o llevar a interior (clima húmedo).' },
+                    { day: 'Día 2 - Mañana (8:00 AM)', title: 'Segunda Inspección', desc: 'Revisar progreso. Tomates deben verse muy reducidos y arrugados.' },
+                    { day: 'Día 2 - Tarde (15:00 PM)', title: 'Pruebas Finales', desc: 'Realizar todas las pruebas: tacto, doblado, corte. Si pasan todas: ¡Listos!' },
+                    { day: 'Día 2 - Tarde (17:00 PM)', title: 'Retiro y Enfriamiento', desc: 'Retirar del secador. Dejar enfriar 2-3 horas.' },
+                    { day: 'Días 3-12', title: 'Acondicionamiento', desc: 'Empacar en frascos (2/3 llenos). Inspeccionar diariamente por condensación.' },
+                    { day: 'Día 13+', title: 'Almacenamiento Final', desc: 'Si no hubo condensación: Empacar en frascos herméticos. Guardar en lugar fresco y oscuro.' }
+                ];
+            } else if (product === 'tomatoSeeds') {
+                timeline = [
+                    { day: 'Día 1 - Mañana', title: 'Preparación', desc: 'Lavar y cortar tomates. NO retirar semillas. Pre-tratamiento con sal.' },
+                    { day: 'Día 1-2', title: 'Secado Inicial', desc: 'Voltear cada 8 horas. Progreso más lento que sin semillas.' },
+                    { day: 'Día 3', title: 'Inspección Crítica', desc: 'REVISAR MOHO. Las semillas retienen humedad. Voltear 2 veces este día.' },
+                    { day: 'Día 3-4', title: 'Secado Final', desc: 'Continuar hasta punto correoso. Puede tomar hasta 4 días en clima húmedo.' },
+                    { day: 'Días 5-14', title: 'Acondicionamiento', desc: 'CRÍTICO: Inspección diaria rigurosa. Mayor riesgo de condensación.' },
+                    { day: 'Día 15+', title: 'Almacenamiento', desc: 'Solo si pasó acondicionamiento sin problemas.' }
+                ];
+            } else if (product === 'pepper') {
+                timeline = [
+                    { day: 'Día 1 - Mañana (7:00 AM)', title: 'Preparación', desc: 'Lavar, descorazonar y cortar en tiras. Opcional: Escaldar 2 minutos.' },
+                    { day: 'Día 1 - Mañana (8:00 AM)', title: 'Inicio de Secado', desc: 'Cargar secador. Pimientos secan más rápido que tomates.' },
+                    { day: 'Día 1 - Mediodía (12:00 PM)', title: 'Primera Inspección', desc: 'Ya deben verse considerablemente reducidos.' },
+                    { day: 'Día 1 - Tarde (16:00 PM)', title: 'Volteo', desc: 'Dar vuelta. Muchas tiras ya estarán casi listas.' },
+                    { day: 'Día 1 - Tarde (18:00 PM)', title: 'Evaluación', desc: 'Si están correosos/quebradizos: ¡Listos! Si no: Dejar otra noche.' },
+                    { day: 'Día 2 (si necesario)', title: 'Secado Final', desc: 'Unas horas más de sol. Probar textura.' },
+                    { day: 'Días 3-12', title: 'Acondicionamiento', desc: 'Proceso estándar. Menor riesgo que tomates.' },
+                    { day: 'Día 13+', title: 'Uso', desc: 'Moler para pimentón o almacenar enteros.' }
+                ];
+            } else if (product === 'chile') {
+                timeline = [
+                    { day: 'Día 1', title: 'Preparación de Ristra', desc: 'Ensartar chiles en hilo. Dejar 1-2 cm entre cada uno. Hacer nudo al final.' },
+                    { day: 'Día 1 - Tarde', title: 'Colgado', desc: 'Colgar en lugar soleado con buena ventilación. Alero o pared exterior.' },
+                    { day: 'Días 2-7', title: 'Primera Semana', desc: 'Los chiles comenzarán a arrugarse. No tocar, solo observar.' },
+                    { day: 'Días 8-14', title: 'Segunda Semana', desc: 'Probar un chile: debe quebrarse. Si no, dar más tiempo.' },
+                    { day: 'Día 14', title: 'Prueba Final', desc: 'Retirar un chile y probarlo. Debe romperse al doblar. Semillas suenan sueltas.' },
+                    { day: 'Día 15+', title: 'Almacenamiento', desc: 'Pueden quedarse en ristra colgados o desensartar y guardar en frascos.' },
+                    { day: 'Uso Continuo', title: 'Consumo', desc: 'Ir tomando chiles según necesite. La ristra dura hasta 1 año.' }
+                ];
+            } else if (product === 'powder') {
+                timeline = [
+                    { day: 'Días 1-3', title: 'Secado Extra-Seco', desc: 'Secar tomates hasta completamente quebradizos (NO correosos). 1-2 días más que secado normal.' },
+                    { day: 'Día 4', title: 'Preparación para Molienda', desc: 'Partir en trozos pequeños. Preparar mortero o molino.' },
+                    { day: 'Día 4-5', title: 'Primera Molienda', desc: 'Moler hasta polvo grueso. Trabajar 30-40 min. Descansar.' },
+                    { day: 'Día 5', title: 'Tamizado', desc: 'Pasar por tamiz fino. Separar material grueso.' },
+                    { day: 'Día 6', title: 'Segunda Molienda', desc: 'Volver a moler el material grueso que quedó.' },
+                    { day: 'Día 6', title: 'Tamizado Final', desc: 'Obtener polvo fino uniforme.' },
+                    { day: 'Día 7', title: 'Secado Final del Polvo', desc: 'Extender polvo al sol 2-3 horas. Debe fluir como arena.' },
+                    { day: 'Día 7', title: 'Empaque', desc: 'Guardar en frascos herméticos CON DESECANTE. Muy importante.' },
+                    { day: 'Meses 1-6', title: 'Uso Óptimo', desc: 'Mejor sabor en primeros 6 meses. Usar en salsas, sopas, guisos.' }
+                ];
+            }
+
+            let html = '<div class="timeline">';
+            timeline.forEach((item, index) => {
+                html += `
+                    <div class="timeline-item" style="animation-delay: ${index * 0.1}s;">
+                        <h4>${item.day}</h4>
+                        <strong>${item.title}</strong>
+                        <p style="margin-top: 8px;">${item.desc}</p>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            document.getElementById('timelineDisplay').innerHTML = html;
+        }
+
+        // Inicialización
+        window.onload = function() {
+            updateWeightDisplay();
+            updateTempDisplay();
+            updateHumidityDisplay();
+            updateCloudinessDisplay();
+            generateTimeline();
+        };
+
+        // Auto-actualización en cambios
+        function updateCalculation() {
+            // Se puede agregar cálculo automático aquí si se desea
+        }
+    </script>
+</body>
+</html>

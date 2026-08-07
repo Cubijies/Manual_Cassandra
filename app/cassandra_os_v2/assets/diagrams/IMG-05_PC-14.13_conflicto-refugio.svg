@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">MANEJO DE CONFLICTO EN REFUGIO</text>
+  <text x="40" y="74" class="subtit">PC-14.13 · IMG-05 · 🔴 VITAL · separar, bajar volumen, mediar con hechos, registrar</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- panel ✓ -->
+  <rect x="40" y="100" width="540" height="540" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="540" height="32" fill="#1E8449"/>
+  <text x="310" y="121" class="lbl" text-anchor="middle" font-size="13">✓ CONFLICTO CONTENIDO</text>
+
+  <!-- refugio (corte parcial) -->
+  <g transform="translate(70,150)">
+    <!-- estructura -->
+    <polygon points="0,80 240,80 200,30 40,30" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="0" y="80" width="480" height="280" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- soportes -->
+    <line x1="0" y1="80" x2="0" y2="360" stroke="#5C3317" stroke-width="2.5"/>
+    <line x1="240" y1="80" x2="240" y2="360" stroke="#5C3317" stroke-width="2.5"/>
+    <line x1="480" y1="80" x2="480" y2="360" stroke="#5C3317" stroke-width="2.5"/>
+    <!-- piso -->
+    <rect x="0" y="350" width="480" height="10" fill="#8B6F47"/>
+
+    <!-- zona conflicto (izq) -->
+    <rect x="20" y="100" width="200" height="240" fill="#FBEFEA" stroke="#B83227" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="120" y="118" class="ts" text-anchor="middle" font-weight="bold" fill="#B83227">ZONA DE MEDIACIÓN</text>
+
+    <!-- adulto A -->
+    <g transform="translate(50,200)">
+      <circle r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="11" x2="0" y2="55" stroke="#2C3338" stroke-width="2.5"/>
+      <line x1="0" y1="25" x2="-14" y2="42" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="25" x2="14" y2="38" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="55" x2="-10" y2="85" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="55" x2="10" y2="85" stroke="#2C3338" stroke-width="2"/>
+      <text y="-16" class="t" text-anchor="middle" font-weight="bold">A</text>
+    </g>
+
+    <!-- coordinador (centro) -->
+    <g transform="translate(120,200)">
+      <circle r="12" fill="#A8C99B" stroke="#1E8449" stroke-width="2"/>
+      <line x1="0" y1="12" x2="0" y2="58" stroke="#1E8449" stroke-width="2.5"/>
+      <!-- brazos abiertos separadores -->
+      <line x1="0" y1="25" x2="-30" y2="22" stroke="#1E8449" stroke-width="2"/>
+      <line x1="0" y1="25" x2="30" y2="22" stroke="#1E8449" stroke-width="2"/>
+      <line x1="0" y1="58" x2="-10" y2="90" stroke="#1E8449" stroke-width="2"/>
+      <line x1="0" y1="58" x2="10" y2="90" stroke="#1E8449" stroke-width="2"/>
+      <text y="-16" class="t" text-anchor="middle" font-weight="bold" fill="#1E8449">COORDINADOR</text>
+    </g>
+
+    <!-- adulto B -->
+    <g transform="translate(190,200)">
+      <circle r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="11" x2="0" y2="55" stroke="#2C3338" stroke-width="2.5"/>
+      <line x1="0" y1="25" x2="14" y2="42" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="25" x2="-14" y2="38" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="55" x2="10" y2="85" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="55" x2="-10" y2="85" stroke="#2C3338" stroke-width="2"/>
+      <text y="-16" class="t" text-anchor="middle" font-weight="bold">B</text>
+    </g>
+
+    <!-- flecha distancia segura -->
+    <line x1="50" y1="320" x2="190" y2="320" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <polygon points="50,320 56,317 56,323" fill="#1E8449"/>
+    <polygon points="190,320 184,317 184,323" fill="#1E8449"/>
+    <text x="120" y="335" class="ts" text-anchor="middle" font-weight="bold" fill="#1E8449">distancia segura</text>
+
+    <!-- símbolo volumen bajo -->
+    <g transform="translate(120,140)">
+      <path d="M-7 -3 L0 -3 L6 -8 L6 6 L0 1 L-7 1 Z" fill="none" stroke="#1E8449" stroke-width="1.5"/>
+      <line x1="9" y1="-5" x2="13" y2="-9" stroke="#B83227" stroke-width="2"/>
+      <line x1="9" y1="-9" x2="13" y2="-5" stroke="#B83227" stroke-width="2"/>
+      <text x="20" y="3" font-size="10" fill="#1E8449" font-weight="bold">volumen bajo</text>
+    </g>
+
+    <!-- zona niños (der) -->
+    <rect x="270" y="100" width="120" height="240" fill="#EAF4ED" stroke="#1E8449" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="330" y="118" class="ts" text-anchor="middle" font-weight="bold" fill="#1E8449">NIÑOS PROTEGIDOS</text>
+    <g transform="translate(290,220)">
+      <circle r="7" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="7" x2="0" y2="28" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="28" x2="-7" y2="48" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="28" x2="7" y2="48" stroke="#2C3338" stroke-width="2"/>
+    </g>
+    <g transform="translate(320,225)">
+      <circle r="7" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="7" x2="0" y2="28" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="28" x2="-7" y2="48" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="28" x2="7" y2="48" stroke="#2C3338" stroke-width="2"/>
+    </g>
+    <g transform="translate(355,222)">
+      <circle r="7" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="7" x2="0" y2="28" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="28" x2="-7" y2="48" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="28" x2="7" y2="48" stroke="#2C3338" stroke-width="2"/>
+    </g>
+
+    <!-- zona herramientas (der lejos) -->
+    <rect x="400" y="100" width="70" height="240" fill="#FBF7EA" stroke="#5C3317" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="435" y="118" class="ts" text-anchor="middle" font-weight="bold">HERRAMIENTAS</text>
+    <text x="435" y="132" class="ts" text-anchor="middle">ALEJADAS</text>
+    <!-- machete -->
+    <g transform="translate(415,180)">
+      <rect x="0" y="0" width="6" height="20" fill="#5C3317"/>
+      <polygon points="3,20 -2,80 8,80" fill="#A89070" stroke="#2C3338" stroke-width="1"/>
+    </g>
+    <!-- hacha -->
+    <g transform="translate(445,180)">
+      <line x1="0" y1="0" x2="0" y2="80" stroke="#5C3317" stroke-width="4"/>
+      <polygon points="-12,10 12,10 12,30 -12,30" fill="#A89070" stroke="#2C3338" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- tablilla -->
+  <g transform="translate(60,520)">
+    <rect x="0" y="0" width="500" height="105" fill="#FBF7EA" stroke="#5C3317" stroke-width="2"/>
+    <rect x="0" y="0" width="500" height="22" fill="#5C3317"/>
+    <text x="250" y="16" class="lbl" text-anchor="middle" font-size="11">TABLILLA DE PROCESO</text>
+    <g font-size="11" fill="#2C3338">
+      <text x="15" y="42" font-weight="bold">HECHOS:</text>
+      <line x1="80" y1="42" x2="240" y2="42" stroke="#5C6770"/>
+      <text x="250" y="42" font-weight="bold">TAREA AFECTADA:</text>
+      <line x1="370" y1="42" x2="490" y2="42" stroke="#5C6770"/>
+
+      <text x="15" y="68" font-weight="bold">DECISIÓN TEMPORAL:</text>
+      <line x1="155" y1="68" x2="490" y2="68" stroke="#5C6770"/>
+
+      <text x="15" y="94" font-weight="bold">REVISIÓN AL ATARDECER:</text>
+      <line x1="180" y1="94" x2="490" y2="94" stroke="#5C6770"/>
+    </g>
+  </g>
+
+  <!-- panel ✕ rojo -->
+  <rect x="600" y="100" width="240" height="540" fill="#FBEFEA" stroke="#B83227" stroke-width="2"/>
+  <rect x="600" y="100" width="240" height="32" fill="#B83227"/>
+  <text x="720" y="121" class="lbl" text-anchor="middle" font-size="13">✕ ESCALADA</text>
+
+  <g transform="translate(620,180)">
+    <!-- 2 adultos enfrentados con machete -->
+    <g transform="translate(40,80)">
+      <circle r="12" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="12" x2="0" y2="60" stroke="#2C3338" stroke-width="2.5"/>
+      <line x1="0" y1="28" x2="22" y2="20" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="28" x2="-12" y2="48" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="60" x2="-10" y2="90" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="60" x2="10" y2="90" stroke="#2C3338" stroke-width="2"/>
+      <!-- machete -->
+      <rect x="22" y="14" width="4" height="14" fill="#5C3317"/>
+      <polygon points="24,28 18,60 30,60" fill="#A89070" stroke="#2C3338" stroke-width="1"/>
+    </g>
+    <g transform="translate(140,80)">
+      <circle r="12" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="12" x2="0" y2="60" stroke="#2C3338" stroke-width="2.5"/>
+      <line x1="0" y1="28" x2="-22" y2="20" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="28" x2="14" y2="48" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="60" x2="-10" y2="90" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="60" x2="10" y2="90" stroke="#2C3338" stroke-width="2"/>
+    </g>
+    <!-- símbolo grito -->
+    <text x="90" y="50" font-size="20" fill="#B83227" font-weight="bold" text-anchor="middle">!!!</text>
+    <!-- niños observando -->
+    <g transform="translate(50,210)">
+      <circle r="6" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="6" x2="0" y2="22" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="22" x2="-5" y2="36" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="22" x2="5" y2="36" stroke="#2C3338" stroke-width="2"/>
+    </g>
+    <g transform="translate(80,212)">
+      <circle r="6" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="6" x2="0" y2="22" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="22" x2="-5" y2="36" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="22" x2="5" y2="36" stroke="#2C3338" stroke-width="2"/>
+    </g>
+    <g transform="translate(110,210)">
+      <circle r="6" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="0" y1="6" x2="0" y2="22" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="22" x2="-5" y2="36" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="22" x2="5" y2="36" stroke="#2C3338" stroke-width="2"/>
+    </g>
+    <text x="100" y="265" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">niños observan</text>
+    <text x="100" y="280" class="ts" text-anchor="middle">trauma garantizado</text>
+  </g>
+
+  <rect x="615" y="490" width="210" height="140" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="720" y="512" class="h" text-anchor="middle" fill="#B83227">QUÉ FALLA</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="630" y="535">✕ Herramienta cortante al alcance</text>
+    <text x="630" y="552">✕ Niños en la audiencia</text>
+    <text x="630" y="569">✕ Volumen alto</text>
+    <text x="630" y="586">✕ Insultos en vez de hechos</text>
+    <text x="630" y="603">✕ Sin decisión escrita</text>
+    <text x="630" y="620">✕ Sin revisión posterior</text>
+  </g>
+
+  <!-- panel derecho protocolo -->
+  <rect x="860" y="100" width="200" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="860" y="100" width="200" height="30" fill="#2C3338"/>
+  <text x="960" y="120" class="lbl" text-anchor="middle" font-size="12">PROTOCOLO 5 PASOS</text>
+
+  <g font-size="11" fill="#2C3338">
+    <g transform="translate(875,145)">
+      <circle cx="10" cy="10" r="11" fill="#1E8449"/>
+      <text x="10" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+      <text x="30" y="14" class="h">SEPARAR</text>
+      <text x="30" y="30" class="ts">físicamente, sin público</text>
+    </g>
+    <g transform="translate(875,195)">
+      <circle cx="10" cy="10" r="11" fill="#1E8449"/>
+      <text x="10" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+      <text x="30" y="14" class="h">BAJAR VOLUMEN</text>
+      <text x="30" y="30" class="ts">el coordinador habla</text>
+      <text x="30" y="44" class="ts">primero, despacio</text>
+    </g>
+    <g transform="translate(875,260)">
+      <circle cx="10" cy="10" r="11" fill="#1E8449"/>
+      <text x="10" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+      <text x="30" y="14" class="h">HECHOS NO INSULTOS</text>
+      <text x="30" y="30" class="ts">«¿qué tarea está</text>
+      <text x="30" y="44" class="ts">afectada?»</text>
+    </g>
+    <g transform="translate(875,325)">
+      <circle cx="10" cy="10" r="11" fill="#1E8449"/>
+      <text x="10" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+      <text x="30" y="14" class="h">DECISIÓN TEMPORAL</text>
+      <text x="30" y="30" class="ts">válida hasta atardecer</text>
+    </g>
+    <g transform="translate(875,380)">
+      <circle cx="10" cy="10" r="11" fill="#1E8449"/>
+      <text x="10" y="14" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+      <text x="30" y="14" class="h">REGISTRAR</text>
+      <text x="30" y="30" class="ts">en bitácora comunitaria</text>
+    </g>
+  </g>
+
+  <rect x="875" y="450" width="170" height="180" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="960" y="472" class="h" text-anchor="middle" fill="#B83227">CONFLICTO ESCALA POR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="885" y="498">▸ Proximidad física</text>
+    <text x="885" y="515">▸ Herramientas a mano</text>
+    <text x="885" y="532">▸ Cansancio acumulado</text>
+    <text x="885" y="549">▸ Audiencia presente</text>
+    <text x="885" y="566">▸ Hambre / sed</text>
+    <text x="885" y="583">▸ Falta de sueño</text>
+    <text x="885" y="600">▸ Reglas no escritas</text>
+    <text x="885" y="617">▸ Liderazgo ambiguo</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">BAJAR VOLUMEN · SEPARAR HERRAMIENTAS · HECHOS NO INSULTOS · TAREA VITAL · REVISIÓN</text>
+</svg>

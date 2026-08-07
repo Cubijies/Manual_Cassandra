@@ -1,0 +1,155 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+width="800"
+height="1000">
+
+
+<style>
+text{
+font-family:Arial;
+}
+.titulo{
+font-size:26px;
+font-weight:bold;
+}
+.label{
+font-size:16px;
+}
+.warning{
+fill:red;
+font-size:15px;
+font-weight:bold;
+}
+</style>
+
+
+<text x="40" y="50"
+class="titulo">
+FILTRO RÚSTICO DE ARENA, CARBÓN, GRAVA Y TELA
+</text>
+
+
+<rect
+x="250"
+y="120"
+width="250"
+height="500"
+fill="none"
+stroke="black"
+stroke-width="4"/>
+
+
+    <rect
+    x="250"
+    y="120.0"
+    width="250"
+    height="100.0"
+    fill="#8b8b8b"/>
+    
+
+    <text
+    x="530"
+    y="150.0"
+    class="label">
+    grava gruesa
+    </text>
+    
+
+    <rect
+    x="250"
+    y="220.0"
+    width="250"
+    height="100.0"
+    fill="#aaaaaa"/>
+    
+
+    <text
+    x="530"
+    y="250.0"
+    class="label">
+    grava fina
+    </text>
+    
+
+    <rect
+    x="250"
+    y="320.0"
+    width="250"
+    height="100.0"
+    fill="#d8c08d"/>
+    
+
+    <text
+    x="530"
+    y="350.0"
+    class="label">
+    arena limpia
+    </text>
+    
+
+    <rect
+    x="250"
+    y="420.0"
+    width="250"
+    height="100.0"
+    fill="#222222"/>
+    
+
+    <text
+    x="530"
+    y="450.0"
+    class="label">
+    carbón vegetal
+    </text>
+    
+
+    <rect
+    x="250"
+    y="520.0"
+    width="250"
+    height="100.0"
+    fill="#f0f0f0"/>
+    
+
+    <text
+    x="530"
+    y="550.0"
+    class="label">
+    tela limpia
+    </text>
+    
+
+<text x="300" y="100">
+↓ agua turbia
+</text>
+
+
+<text x="290" y="680">
+↓ agua filtrada
+</text>
+
+
+    <text
+    x="50"
+    y="700"
+    class="warning">
+    ⚠ descartar primer flujo
+    </text>
+    
+
+    <text
+    x="50"
+    y="740"
+    class="warning">
+    ⚠ filtrar no desinfecta
+    </text>
+    
+
+    <text
+    x="50"
+    y="780"
+    class="warning">
+    ⚠ hervir después
+    </text>
+    
+</svg>

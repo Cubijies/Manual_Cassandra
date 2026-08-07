@@ -1,0 +1,10 @@
+﻿> flowchart LR
+>     A[Marcha] --> B[Tramo corto]
+>     B --> C[Alto breve]
+>     C --> D[Conteo del grupo]
+>     D --> E[Revisión: agua, pies, fatiga, luz]
+>     E --> F{¿Fatiga roja o riesgo nuevo?}
+>     F -->|Sí| G[Detener / refugio / retorno]
+>     F -->|No| H[Continuar o ajustar ruta]
+>     H --> B
+>

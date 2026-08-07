@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <pattern id="madera2" width="60" height="14" patternUnits="userSpaceOnUse">
+      <rect width="60" height="14" fill="#A89070"/>
+      <line x1="0" y1="7" x2="60" y2="7" stroke="#7E5109" stroke-width="0.5"/>
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#7E5109" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">NUTRICIÓN DE EMERGENCIA PARA VULNERABLES</text>
+  <text x="40" y="74" class="subtit">PC-14.14 · IMG-05 · 🔴 VITAL · agua segura primero, comida conocida, porciones pequeñas, registrar</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- panel ✓ -->
+  <rect x="40" y="100" width="560" height="540" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="560" height="32" fill="#1E8449"/>
+  <text x="320" y="121" class="lbl" text-anchor="middle" font-size="13">✓ DISTRIBUCIÓN CORRECTA</text>
+
+  <!-- mesa rústica -->
+  <rect x="70" y="280" width="500" height="20" fill="url(#madera2)" stroke="#5C3317" stroke-width="1.5"/>
+  <line x1="100" y1="300" x2="100" y2="380" stroke="#5C3317" stroke-width="4"/>
+  <line x1="540" y1="300" x2="540" y2="380" stroke="#5C3317" stroke-width="4"/>
+
+  <!-- jarra agua tratada tapada -->
+  <g transform="translate(110,210)">
+    <path d="M0 30 L0 70 Q0 80 10 80 L40 80 Q50 80 50 70 L50 30 Z" fill="#5DADE2" stroke="#2874A6" stroke-width="1.5"/>
+    <ellipse cx="25" cy="30" rx="25" ry="6" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="25" y="60" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">H₂O</text>
+    <text x="25" y="98" class="ts" text-anchor="middle" font-weight="bold">agua tratada</text>
+    <text x="25" y="110" class="ts" text-anchor="middle">tapada</text>
+    <circle cx="55" cy="20" r="9" fill="#1E8449"/>
+    <text x="55" y="24" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">✓</text>
+  </g>
+
+  <!-- porciones -->
+  <g transform="translate(210,250)">
+    <circle cx="0" cy="20" r="18" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="0" cy="18" rx="10" ry="4" fill="#B9770E"/>
+    <text x="0" y="55" class="ts" text-anchor="middle">niño</text>
+  </g>
+  <g transform="translate(280,250)">
+    <circle cx="0" cy="20" r="18" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="0" cy="18" rx="11" ry="4" fill="#B9770E"/>
+    <text x="0" y="55" class="ts" text-anchor="middle">embarazada</text>
+  </g>
+  <g transform="translate(360,250)">
+    <circle cx="0" cy="20" r="18" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="0" cy="18" rx="10" ry="4" fill="#B9770E"/>
+    <text x="0" y="55" class="ts" text-anchor="middle">anciano</text>
+  </g>
+  <g transform="translate(430,250)">
+    <circle cx="0" cy="20" r="18" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="0" cy="18" rx="10" ry="4" fill="#B9770E"/>
+    <text x="0" y="55" class="ts" text-anchor="middle">herido</text>
+  </g>
+
+  <!-- 4 perfiles vulnerables -->
+  <!-- niño -->
+  <g transform="translate(210,420)">
+    <circle r="14" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="14" x2="0" y2="50" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="25" x2="-10" y2="38" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="25" x2="10" y2="38" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="50" x2="-8" y2="70" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="50" x2="8" y2="70" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <!-- embarazada -->
+  <g transform="translate(280,400)">
+    <circle r="14" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="14" x2="0" y2="60" stroke="#2C3338" stroke-width="2"/>
+    <ellipse cx="6" cy="38" rx="14" ry="10" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="28" x2="-14" y2="42" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="28" x2="14" y2="40" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="60" x2="-9" y2="88" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="60" x2="9" y2="88" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <!-- anciano (con bastón) -->
+  <g transform="translate(360,400)">
+    <circle r="14" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <path d="M-7 -4 Q-2 -8 0 -10 Q3 -8 8 -4" stroke="#5C6770" stroke-width="1" fill="none"/>
+    <line x1="0" y1="14" x2="-2" y2="60" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-2" y1="30" x2="-16" y2="44" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-2" y1="30" x2="14" y2="42" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-2" y1="60" x2="-10" y2="88" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-2" y1="60" x2="8" y2="88" stroke="#2C3338" stroke-width="2"/>
+    <line x1="14" y1="42" x2="20" y2="90" stroke="#5C3317" stroke-width="2.5"/>
+  </g>
+  <!-- herido -->
+  <g transform="translate(430,420)">
+    <circle r="14" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="14" x2="0" y2="55" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="25" x2="-12" y2="38" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="25" x2="12" y2="38" stroke="#2C3338" stroke-width="2"/>
+    <!-- vendaje brazo -->
+    <rect x="-15" y="33" width="10" height="8" fill="#B83227"/>
+    <line x1="0" y1="55" x2="-8" y2="75" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="55" x2="8" y2="75" stroke="#2C3338" stroke-width="2"/>
+  </g>
+
+  <!-- tablilla registro -->
+  <g transform="translate(80,510)">
+    <rect x="0" y="0" width="480" height="120" fill="#FBF7EA" stroke="#5C3317" stroke-width="2"/>
+    <rect x="0" y="0" width="480" height="22" fill="#5C3317"/>
+    <text x="240" y="16" class="lbl" text-anchor="middle" font-size="11">REGISTRO: QUIÉN COMIÓ QUÉ</text>
+    <g font-family="Courier New, monospace" font-size="10" fill="#2C3338">
+      <text x="15" y="42" font-weight="bold">PERSONA       HORA   AGUA   COMIDA          CANT</text>
+      <line x1="15" y1="48" x2="465" y2="48" stroke="#5C6770"/>
+      <text x="15" y="64">niño-1        06:30  200ml  arroz cocido    1/2 taza</text>
+      <text x="15" y="80">embarazada    06:35  300ml  arroz + plátano 1 taza</text>
+      <text x="15" y="96">anciano       06:40  200ml  caldo + arroz   1/2 taza</text>
+      <text x="15" y="112">herido        06:50  250ml  caldo claro     1 taza</text>
+    </g>
+  </g>
+
+  <!-- panel ✕ -->
+  <rect x="620" y="100" width="220" height="540" fill="#FBEFEA" stroke="#B83227" stroke-width="2"/>
+  <rect x="620" y="100" width="220" height="32" fill="#B83227"/>
+  <text x="730" y="121" class="lbl" text-anchor="middle" font-size="13">✕ ERROR FATAL</text>
+
+  <!-- niño con planta desconocida -->
+  <g transform="translate(680,180)">
+    <circle r="14" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="0" y1="14" x2="0" y2="55" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="25" x2="-16" y2="35" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="25" x2="16" y2="38" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="55" x2="-8" y2="75" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="55" x2="8" y2="75" stroke="#2C3338" stroke-width="2"/>
+    <!-- fruto desconocido -->
+    <circle cx="22" cy="42" r="7" fill="#9B59B6" stroke="#2C3338" stroke-width="1"/>
+    <line x1="22" y1="36" x2="20" y2="32" stroke="#1E8449" stroke-width="1.5"/>
+    <text x="22" y="68" class="ts" text-anchor="middle" fill="#B83227" font-weight="bold">¿qué es?</text>
+  </g>
+
+  <!-- vaso agua sucia -->
+  <g transform="translate(750,230)">
+    <path d="M0 0 L30 0 L28 40 L2 40 Z" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="15" cy="5" rx="14" ry="3" fill="#7E5109"/>
+    <text x="15" y="58" class="ts" text-anchor="middle" font-weight="bold" fill="#B83227">agua sin tratar</text>
+  </g>
+
+  <!-- X grande sobre escena -->
+  <line x1="650" y1="170" x2="820" y2="310" stroke="#B83227" stroke-width="6" opacity="0.7"/>
+  <line x1="820" y1="170" x2="650" y2="310" stroke="#B83227" stroke-width="6" opacity="0.7"/>
+
+  <rect x="635" y="350" width="195" height="155" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="732" y="372" class="h" text-anchor="middle" fill="#B83227">QUÉ JAMÁS HACER</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="645" y="395">✕ Probar planta nueva en niño</text>
+    <text x="645" y="412">✕ Dar agua sin tratar</text>
+    <text x="645" y="429">✕ Compartir cuchara sin lavar</text>
+    <text x="645" y="446">✕ Mezclar lotes desconocidos</text>
+    <text x="645" y="463">✕ Repartir sin registro</text>
+    <text x="645" y="480">✕ Porción grande de golpe</text>
+    <text x="645" y="497">✕ Comida cruda a embarazadas</text>
+  </g>
+
+  <rect x="635" y="520" width="195" height="110" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+  <text x="732" y="542" class="h" text-anchor="middle">SI NUEVO ALIMENTO</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="645" y="565">▸ Probar primero en adulto sano</text>
+    <text x="645" y="582">▸ Esperar 8–12h sin síntomas</text>
+    <text x="645" y="599">▸ Recién entonces vulnerables</text>
+    <text x="645" y="616">▸ JAMÁS al revés</text>
+  </g>
+
+  <!-- panel derecho reglas -->
+  <rect x="860" y="100" width="200" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="860" y="100" width="200" height="30" fill="#2C3338"/>
+  <text x="960" y="120" class="lbl" text-anchor="middle" font-size="12">PRIORIDAD FISIOLÓGICA</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="875" y="155" class="h">1. AGUA SEGURA</text>
+    <text x="875" y="172" class="ts">tratada, tapada, primero</text>
+
+    <text x="875" y="200" class="h">2. SAL + AZÚCAR</text>
+    <text x="875" y="217" class="ts">si deshidratación, SRO</text>
+
+    <text x="875" y="245" class="h">3. CALORÍAS</text>
+    <text x="875" y="262" class="ts">cocidas, conocidas</text>
+
+    <text x="875" y="290" class="h">4. PROTEÍNA</text>
+    <text x="875" y="307" class="ts">caldo si no hay sólido</text>
+  </g>
+
+  <rect x="875" y="335" width="170" height="180" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="960" y="357" class="h" text-anchor="middle" fill="#1E8449">PERFILES PRIORITARIOS</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="885" y="382">▸ Niño &lt;5 años</text>
+    <text x="885" y="399">▸ Embarazada / lactante</text>
+    <text x="885" y="416">▸ Anciano frágil</text>
+    <text x="885" y="433">▸ Herido / convaleciente</text>
+    <text x="885" y="450">▸ Diabético / crónico</text>
+  </g>
+  <text x="960" y="478" class="ts" text-anchor="middle">razón: pérdida rápida</text>
+  <text x="960" y="492" class="ts" text-anchor="middle">de reservas y</text>
+  <text x="960" y="506" class="ts" text-anchor="middle">menor tolerancia</text>
+
+  <rect x="875" y="525" width="170" height="105" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="960" y="547" class="h" text-anchor="middle" fill="#B83227">DOCTRINA</text>
+  <text x="960" y="572" class="t" text-anchor="middle">Distribuir es</text>
+  <text x="960" y="587" class="t" text-anchor="middle">decidir.</text>
+  <text x="960" y="608" class="ts" text-anchor="middle">Decidir es</text>
+  <text x="960" y="622" class="ts" text-anchor="middle">registrar.</text>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">AGUA SEGURA PRIMERO · COMIDA CONOCIDA · PORCIONES PEQUEÑAS · NO PROBAR EN VULNERABLES · REGISTRAR</text>
+</svg>

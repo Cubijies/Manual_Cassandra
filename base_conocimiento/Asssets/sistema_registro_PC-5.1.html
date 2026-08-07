@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Gestión Banco de Semillas - Sistema Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5016;
+            --secondary: #6b8e23;
+            --accent: #f4a460;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --success: #28a745;
+            --info: #17a2b8;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* NAVIGATION TABS */
+        .nav-tabs {
+            display: flex;
+            background: var(--dark);
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 20px;
+            background: var(--dark);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-tab:hover {
+            background: #34495e;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: var(--dark);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        /* CONTENT SECTIONS */
+        .content-section {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.3s;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* DASHBOARD KPIs */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .kpi-card.success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .kpi-card.warning {
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+        }
+
+        .kpi-card.danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .kpi-card.info {
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        }
+
+        .kpi-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .kpi-subtitle {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
+        /* TABLE STYLES */
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: var(--primary);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        /* INPUT STYLES */
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.95em;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* BUTTONS */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: #333;
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+
+        /* FORM GROUPS */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* CHARTS */
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+
+        /* ALERTS */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        /* EXPORT BUTTONS */
+        .export-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        /* PROGRESS BARS */
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success) 0%, var(--primary) 100%);
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8em; }
+            .kpi-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .nav-tab { min-width: 120px; font-size: 0.9em; }
+            .export-buttons { flex-direction: column; }
+        }
+
+        /* LOADING SPINNER */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* TOOLTIPS */
+        [data-tooltip] {
+            position: relative;
+            cursor: help;
+        }
+
+        [data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 8px 12px;
+            background: #333;
+            color: white;
+            border-radius: 5px;
+            font-size: 0.85em;
+            white-space: nowrap;
+            z-index: 100;
+            margin-bottom: 5px;
+        }
+
+        /* ACTION ICONS */
+        .action-icon {
+            cursor: pointer;
+            font-size: 1.2em;
+            margin: 0 5px;
+            transition: transform 0.2s;
+        }
+
+        .action-icon:hover {
+            transform: scale(1.2);
+        }
+
+        .edit-icon { color: var(--info); }
+        .delete-icon { color: var(--danger); }
+        .view-icon { color: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🌱 Sistema de Gestión - Banco de Semillas</h1>
+            <p>Control completo de inventario, producción, planificación y análisis de KPIs</p>
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('dashboard')">📊 Dashboard</button>
+            <button class="nav-tab" onclick="showTab('inventario')">📦 Inventario</button>
+            <button class="nav-tab" onclick="showTab('plantas')">🌿 Plantas Madre</button>
+            <button class="nav-tab" onclick="showTab('planificacion')">📅 Planificación</button>
+            <button class="nav-tab" onclick="showTab('pruebas')">🧪 Pruebas</button>
+            <button class="nav-tab" onclick="showTab('movimientos')">📝 Movimientos</button>
+            <button class="nav-tab" onclick="showTab('reportes')">📈 Reportes</button>
+            <button class="nav-tab" onclick="showTab('export')">💾 Exportar</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="content-section active">
+            <h2 style="margin-bottom: 20px; color: var(--primary);">📊 Dashboard - Vista General</h2>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card success">
+                    <div class="kpi-label">Total Variedades</div>
+                    <div class="kpi-value" id="kpi-total-variedades">0</div>
+                    <div class="kpi-subtitle">En banco de semillas</div>
+                </div>
+
+                <div class="kpi-card info">
+                    <div class="kpi-label">Viabilidad Promedio</div>
+                    <div class="kpi-value" id="kpi-viabilidad">0%</div>
+                    <div class="kpi-subtitle">Germinación media</div>
+                </div>
+
+                <div class="kpi-card warning">
+                    <div class="kpi-label">Renovación Urgente</div>
+                    <div class="kpi-value" id="kpi-urgentes">0</div>
+                    <div class="kpi-subtitle">Requieren atención</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-label">Años Autonomía</div>
+                    <div class="kpi-value" id="kpi-autonomia">0</div>
+                    <div class="kpi-subtitle">Mínimo cultivos críticos</div>
+                </div>
+
+                <div class="kpi-card success">
+                    <div class="kpi-label">Diversidad Genética</div>
+                    <div class="kpi-value" id="kpi-diversidad">0</div>
+                    <div class="kpi-subtitle">Familias representadas</div>
+                </div>
+
+                <div class="kpi-card info">
+                    <div class="kpi-label">Tasa Renovación</div>
+                    <div class="kpi-value" id="kpi-renovacion">0%</div>
+                    <div class="kpi-subtitle">Anual</div>
+                </div>
+            </div>
+
+            <!-- ALERTAS -->
+            <div id="alerts-container"></div>
+
+            <!-- GRÁFICOS -->
+            <div class="chart-container">
+                <h3 style="margin-bottom: 15px; color: var(--primary);">📈 Estado del Inventario por Familia</h3>
+                <canvas id="chart-familias"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <h3 style="margin-bottom: 15px; color: var(--primary);">⏰ Vida Útil Restante</h3>
+                <canvas id="chart-vida-util"></canvas>
+            </div>
+        </div>
+
+        <!-- INVENTARIO -->
+        <div id="inventario" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary);">📦 Inventario de Semillas</h2>
+                <button class="btn btn-primary" onclick="showAddSemillaModal()">➕ Añadir Semilla</button>
+            </div>
+
+            <div class="table-container">
+                <table id="tabla-inventario">
+                    <thead>
+                        <tr>
+                            <th>Cultivo</th>
+                            <th>Variedad</th>
+                            <th>Familia</th>
+                            <th>Año Cosecha</th>
+                            <th>Cantidad</th>
+                            <th>% Germ</th>
+                            <th>Vida Restante</th>
+                            <th>Estado</th>
+                            <th>Ubicación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-inventario">
+                        <!-- Dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PLANTAS MADRE -->
+        <div id="plantas" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary);">🌿 Registro de Plantas Madre</h2>
+                <button class="btn btn-primary" onclick="showAddPlantaModal()">➕ Registrar Planta Madre</button>
+            </div>
+
+            <div class="table-container">
+                <table id="tabla-plantas">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Cultivo</th>
+                            <th>Variedad</th>
+                            <th>Año</th>
+                            <th>Fecha Siembra</th>
+                            <th>Puntaje</th>
+                            <th>Calificación</th>
+                            <th>Seleccionada</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-plantas">
+                        <!-- Dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PLANIFICACIÓN -->
+        <div id="planificacion" class="content-section">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">📅 Planificación de Renovación</h2>
+
+            <div class="alert alert-info">
+                <span style="font-size: 1.5em;">💡</span>
+                <div>
+                    <strong>Tip:</strong> El sistema calcula automáticamente las prioridades basándose en vida útil restante, viabilidad y importancia del cultivo.
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="tabla-planificacion">
+                    <thead>
+                        <tr>
+                            <th>Cultivo</th>
+                            <th>Variedad</th>
+                            <th>Año Programado</th>
+                            <th>Prioridad</th>
+                            <th>Vida Consumida</th>
+                            <th>Espacio (m²)</th>
+                            <th>Plantas Objetivo</th>
+                            <th>Método Aislamiento</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-planificacion">
+                        <!-- Dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PRUEBAS GERMINACIÓN -->
+        <div id="pruebas" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary);">🧪 Pruebas de Germinación</h2>
+                <button class="btn btn-primary" onclick="showAddPruebaModal()">➕ Nueva Prueba</button>
+            </div>
+
+            <div class="table-container">
+                <table id="tabla-pruebas">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Cultivo</th>
+                            <th>Variedad</th>
+                            <th>Semillas Probadas</th>
+                            <th>Día 3</th>
+                            <th>Día 7</th>
+                            <th>Día 14</th>
+                            <th>Total Germinadas</th>
+                            <th>% Final</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-pruebas">
+                        <!-- Dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MOVIMIENTOS -->
+        <div id="movimientos" class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary);">📝 Historial de Movimientos</h2>
+                <button class="btn btn-primary" onclick="showAddMovimientoModal()">➕ Registrar Movimiento</button>
+            </div>
+
+            <div class="table-container">
+                <table id="tabla-movimientos">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Cultivo</th>
+                            <th>Variedad</th>
+                            <th>Tipo</th>
+                            <th>Cantidad</th>
+                            <th>Motivo</th>
+                            <th>Responsable</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-movimientos">
+                        <!-- Dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- REPORTES -->
+        <div id="reportes" class="content-section">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">📈 Reportes y Análisis</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">📊 Distribución por Tipo de Polinización</h3>
+                    <canvas id="chart-polinizacion"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">📊 Estado de Viabilidad</h3>
+                    <canvas id="chart-viabilidad"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">📊 Prioridades de Renovación</h3>
+                    <canvas id="chart-prioridades"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3 style="margin-bottom: 15px; color: var(--primary);">📊 Evolución Viabilidad (6 meses)</h3>
+                    <canvas id="chart-evolucion"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPORT -->
+        <div id="export" class="content-section">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">💾 Exportar Datos</h2>
+
+            <div class="alert alert-info">
+                <span style="font-size: 1.5em;">💡</span>
+                <div>
+                    <strong>Exportación múltiple:</strong> Puedes exportar tus datos en diferentes formatos para usar en otras aplicaciones o hacer respaldos.
+                </div>
+            </div>
+
+            <div class="export-buttons">
+                <button class="btn btn-success" onclick="exportToCSV()">
+                    📊 Exportar a CSV (Excel)
+                </button>
+                <button class="btn btn-danger" onclick="exportToPDF()">
+                    📄 Exportar a PDF
+                </button>
+                <button class="btn btn-info" onclick="exportToJSON()">
+                    🔧 Exportar a JSON (Backup)
+                </button>
+                <button class="btn btn-primary" onclick="exportToMarkdown()">
+                    📝 Exportar a Markdown (Obsidian)
+                </button>
+                <button class="btn btn-warning" onclick="importFromJSON()">
+                    📥 Importar desde JSON
+                </button>
+            </div>
+
+            <div class="chart-container">
+                <h3 style="margin-bottom: 15px; color: var(--primary);">📋 Vista Previa de Exportación</h3>
+                <pre id="export-preview" style="background: #f5f5f5; padding: 20px; border-radius: 5px; overflow-x: auto; max-height: 400px;"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALES -->
+    <!-- Modal Añadir Semilla -->
+    <div id="modal-add-semilla" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Añadir Nueva Semilla</h2>
+                <button class="close-modal" onclick="closeModal('modal-add-semilla')">&times;</button>
+            </div>
+            <form id="form-add-semilla" onsubmit="addSemilla(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Cultivo *</label>
+                        <input type="text" id="cultivo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Variedad *</label>
+                        <input type="text" id="variedad" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Familia Botánica *</label>
+                        <select id="familia" required>
+                            <option value="">Seleccione...</option>
+                            <option value="Solanáceas">Solanáceas</option>
+                            <option value="Cucurbitáceas">Cucurbitáceas</option>
+                            <option value="Leguminosas">Leguminosas</option>
+                            <option value="Brasicáceas">Brasicáceas</option>
+                            <option value="Apiáceas">Apiáceas</option>
+                            <option value="Aliáceas">Aliáceas</option>
+                            <option value="Chenopodiáceas">Chenopodiáceas</option>
+                            <option value="Asteráceas">Asteráceas</option>
+                            <option value="Poáceas">Poáceas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Polinización *</label>
+                        <select id="tipo_polinizacion" required>
+                            <option value="">Seleccione...</option>
+                            <option value="Autógama">Autógama</option>
+                            <option value="Alógama-Insectos">Alógama por Insectos</option>
+                            <option value="Alógama-Viento">Alógama por Viento</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Año de Cosecha *</label>
+                        <input type="number" id="año_cosecha" min="2000" max="2030" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Vida Útil Esperada (años) *</label>
+                        <input type="number" id="vida_util" min="1" max="15" required>
+                    </div>
+</div>
+                </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Cantidad Inicial *</label>
+                    <input type="number" id="cantidad_inicial" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Unidad de Medida *</label>
+                    <select id="unidad_medida" required>
+                        <option value="g">Gramos (g)</option>
+                        <option value="unidades">Unidades</option>
+                        <option value="kg">Kilogramos (kg)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>% Germinación Inicial *</label>
+                    <input type="number" id="germinacion_inicial" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label>Fecha Prueba Germinación</label>
+                    <input type="date" id="fecha_prueba">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Ubicación Almacenamiento *</label>
+                    <input type="text" id="ubicacion" placeholder="Ej: Estante A-3" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Contenedor *</label>
+                    <select id="contenedor" required>
+                        <option value="Frasco vidrio">Frasco de vidrio</option>
+                        <option value="Lata metálica">Lata metálica</option>
+                        <option value="Bolsa tela">Bolsa de tela</option>
+                        <option value="Sobre papel">Sobre de papel</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Notas / Observaciones</label>
+                <textarea id="notas" rows="3" placeholder="Características especiales, origen, observaciones..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-semilla')">Cancelar</button>
+                <button type="submit" class="btn btn-primary">💾 Guardar Semilla</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Añadir Planta Madre -->
+<div id="modal-add-planta" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>🌿 Registrar Planta Madre</h2>
+            <button class="close-modal" onclick="closeModal('modal-add-planta')">&times;</button>
+        </div>
+        <form id="form-add-planta" onsubmit="addPlanta(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Seleccionar Semilla de Origen *</label>
+                    <select id="planta_semilla_id" required>
+                        <option value="">Seleccione la semilla...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Año de Cultivo *</label>
+                    <input type="number" id="planta_año" min="2020" max="2030" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Número de Planta *</label>
+                    <input type="number" id="planta_numero" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Fecha de Siembra *</label>
+                    <input type="date" id="planta_fecha_siembra" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Fecha de Germinación</label>
+                <input type="date" id="planta_fecha_germinacion">
+            </div>
+
+            <h3 style="color: var(--primary); margin: 20px 0 10px;">⭐ Evaluación (Puntaje 0-130)</h3>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label data-tooltip="Velocidad de germinación (peso x1)">Velocidad Germinación (1-5)</label>
+                    <input type="number" id="eval_germinacion" min="1" max="5" value="3">
+                </div>
+                <div class="form-group">
+                    <label data-tooltip="Vigor juvenil (peso x2)">Vigor Juvenil (1-5)</label>
+                    <input type="number" id="eval_vigor" min="1" max="5" value="3">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label data-tooltip="Resistencia a sequía (peso x3)">Resistencia Sequía (1-5)</label>
+                    <input type="number" id="eval_sequia" min="1" max="5" value="3">
+                </div>
+                <div class="form-group">
+                    <label data-tooltip="Resistencia a plagas (peso x3)">Resistencia Plagas (1-5)</label>
+                    <input type="number" id="eval_plagas" min="1" max="5" value="3">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label data-tooltip="Resistencia a enfermedades (peso x4)">Resistencia Enfermedades (1-5)</label>
+                    <input type="number" id="eval_enfermedades" min="1" max="5" value="3">
+                </div>
+                <div class="form-group">
+                    <label data-tooltip="Precocidad (peso x2)">Precocidad (1-5)</label>
+                    <input type="number" id="eval_precocidad" min="1" max="5" value="3">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label data-tooltip="Productividad total (peso x4)">Productividad Total (1-5)</label>
+                    <input type="number" id="eval_productividad" min="1" max="5" value="3">
+                </div>
+                <div class="form-group">
+                    <label data-tooltip="Calidad organoléptica (peso x3)">Calidad Sabor (1-5)</label>
+                    <input type="number" id="eval_sabor" min="1" max="5" value="3">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label data-tooltip="Uniformidad de frutos (peso x1)">Uniformidad (1-5)</label>
+                    <input type="number" id="eval_uniformidad" min="1" max="5" value="3">
+                </div>
+                <div class="form-group">
+                    <label data-tooltip="Capacidad de almacenamiento (peso x3)">Almacenamiento (1-5)</label>
+                    <input type="number" id="eval_almacenamiento" min="1" max="5" value="3">
+                </div>
+            </div>
+
+            <div class="alert alert-info" style="margin: 15px 0;">
+                <strong>Puntaje calculado:</strong> <span id="puntaje_calculado">78</span> / 130
+                <div id="calificacion_texto" style="margin-top: 5px;">⭐⭐⭐☆☆ ACEPTABLE</div>
+            </div>
+
+            <div class="form-group">
+                <label>¿Seleccionada como Planta Madre?</label>
+                <select id="planta_seleccionada">
+                    <option value="No">No</option>
+                    <option value="Si">Sí</option>
+                    <option value="Reserva">Reserva</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Características Destacadas</label>
+                <textarea id="planta_caracteristicas" rows="2" placeholder="Ej: Resistencia excepcional a mildiu, sabor superior..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Problemas Observados</label>
+                <textarea id="planta_problemas" rows="2" placeholder="Ej: Ataque leve de pulgones semana 5..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-planta')">Cancelar</button>
+                <button type="submit" class="btn btn-primary">💾 Guardar Planta Madre</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Añadir Prueba Germinación -->
+<div id="modal-add-prueba" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>🧪 Nueva Prueba de Germinación</h2>
+            <button class="close-modal" onclick="closeModal('modal-add-prueba')">&times;</button>
+        </div>
+        <form id="form-add-prueba" onsubmit="addPrueba(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Seleccionar Semilla *</label>
+                    <select id="prueba_semilla_id" required>
+                        <option value="">Seleccione la semilla...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fecha de Prueba *</label>
+                    <input type="date" id="prueba_fecha" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Cantidad de Semillas Probadas *</label>
+                <input type="number" id="prueba_cantidad" min="10" max="100" value="20" required>
+                <small style="color: #666;">Recomendado: 20 semillas para muestra estadística</small>
+            </div>
+
+            <h3 style="color: var(--primary); margin: 20px 0 10px;">📊 Resultados por Día</h3>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Germinadas Día 3</label>
+                    <input type="number" id="prueba_dia3" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Germinadas Día 5</label>
+                    <input type="number" id="prueba_dia5" min="0" value="0">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Germinadas Día 7</label>
+                    <input type="number" id="prueba_dia7" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Germinadas Día 10</label>
+                    <input type="number" id="prueba_dia10" min="0" value="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Germinadas Día 14 (Total)</label>
+                <input type="number" id="prueba_dia14" min="0" value="0">
+            </div>
+
+            <div class="alert alert-info" style="margin: 15px 0;">
+                <strong>% Germinación:</strong> <span id="porcentaje_germinacion_calculado">0%</span>
+                <div id="estado_germinacion" style="margin-top: 5px;"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Observaciones</label>
+                <textarea id="prueba_observaciones" rows="3" placeholder="Velocidad, uniformidad, problemas detectados..."></textarea>
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-prueba')">Cancelar</button>
+                <button type="submit" class="btn btn-primary">💾 Guardar Prueba</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Añadir Movimiento -->
+<div id="modal-add-movimiento" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>📝 Registrar Movimiento</h2>
+            <button class="close-modal" onclick="closeModal('modal-add-movimiento')">&times;</button>
+        </div>
+        <form id="form-add-movimiento" onsubmit="addMovimiento(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Seleccionar Semilla *</label>
+                    <select id="mov_semilla_id" required>
+                        <option value="">Seleccione la semilla...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fecha *</label>
+                    <input type="date" id="mov_fecha" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Tipo de Movimiento *</label>
+                    <select id="mov_tipo" required>
+                        <option value="Entrada">➕ Entrada (cosecha nueva)</option>
+                        <option value="Salida">➖ Salida (siembra/uso)</option>
+                        <option value="Ajuste">🔄 Ajuste (corrección)</option>
+                        <option value="Pérdida">❌ Pérdida (plagas/deterioro)</option>
+                        <option value="Intercambio">🤝 Intercambio (dado)</option>
+                        <option value="Recibido">📥 Recibido (intercambio)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Cantidad *</label>
+                    <input type="number" id="mov_cantidad" step="0.01" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Motivo / Descripción *</label>
+                <textarea id="mov_motivo" rows="3" placeholder="Ej: Siembra para producción de semillas 2025, Intercambio con Familia López..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Responsable</label>
+                <input type="text" id="mov_responsable" placeholder="Nombre de quien realiza el movimiento">
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                <button type="button" class="btn btn-secondary" onclick="closeModal('modal-add-movimiento')">Cancelar</button>
+                <button type="submit" class="btn btn-primary">💾 Guardar Movimiento</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- INPUT OCULTO PARA IMPORTAR JSON -->
+<input type="file" id="file-input-json" accept=".json" style="display: none;" onchange="handleFileImport(event)">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+    // ============================================
+    // ESTRUCTURA DE DATOS Y ALMACENAMIENTO LOCAL
+    // ============================================
+    
+    let datos = {
+        semillas: [],
+        plantas_madre: [],
+        pruebas_germinacion: [],
+        movimientos: [],
+        configuracion: {
+            nombre_banco: "Banco de Semillas Familiar",
+            responsable: "",
+            ubicacion: "",
+            fecha_creacion: new Date().toISOString().split('T')[0]
+        }
+    };
+
+    // Cargar datos desde localStorage al iniciar
+    function cargarDatos() {
+        const datosGuardados = localStorage.getItem('banco_semillas_datos');
+        if (datosGuardados) {
+            datos = JSON.parse(datosGuardados);
+            console.log('✅ Datos cargados desde localStorage');
+        } else {
+            console.log('ℹ️ No hay datos previos, iniciando con datos de ejemplo');
+            cargarDatosEjemplo();
+        }
+    }
+
+    // Guardar datos en localStorage
+    function guardarDatos() {
+        localStorage.setItem('banco_semillas_datos', JSON.stringify(datos));
+        console.log('💾 Datos guardados en localStorage');
+    }
+
+    // Cargar datos de ejemplo para demostración
+    function cargarDatosEjemplo() {
+        datos.semillas = [
+            {
+                id: 1,
+                cultivo: "Tomate",
+                variedad: "Marmande",
+                familia: "Solanáceas",
+                tipo_polinizacion: "Autógama",
+                año_cosecha: 2023,
+                cantidad_inicial: 5,
+                cantidad_actual: 3.5,
+                unidad_medida: "g",
+                germinacion_inicial: 95,
+                fecha_prueba: "2023-11-15",
+                ubicacion: "Estante A-2",
+                contenedor: "Frasco vidrio",
+                vida_util: 5,
+                notas: "Excelente resistencia a mildiu"
+            },
+            {
+                id: 2,
+                cultivo: "Frijol",
+                variedad: "Pinto San Francisco",
+                familia: "Leguminosas",
+                tipo_polinizacion: "Autógama",
+                año_cosecha: 2024,
+                cantidad_inicial: 250,
+                cantidad_actual: 200,
+                unidad_medida: "g",
+                germinacion_inicial: 92,
+                fecha_prueba: "2024-03-10",
+                ubicacion: "Estante A-1",
+                contenedor: "Frasco vidrio",
+                vida_util: 3,
+                notas: "Variedad local adaptada"
+            },
+            {
+                id: 3,
+                cultivo: "Maíz",
+                variedad: "Criollo Blanco",
+                familia: "Poáceas",
+                tipo_polinizacion: "Alógama-Viento",
+                año_cosecha: 2024,
+                cantidad_inicial: 800,
+                cantidad_actual: 600,
+                unidad_medida: "g",
+                germinacion_inicial: 88,
+                fecha_prueba: "2024-04-05",
+                ubicacion: "Estante A-1",
+                contenedor: "Lata metálica",
+                vida_util: 2,
+                notas: "Renovar en 2026"
+            },
+            {
+                id: 4,
+                cultivo: "Calabaza",
+                variedad: "Butternut",
+                familia: "Cucurbitáceas",
+                tipo_polinizacion: "Alógama-Insectos",
+                año_cosecha: 2024,
+                cantidad_inicial: 50,
+                cantidad_actual: 45,
+                unidad_medida: "unidades",
+                germinacion_inicial: 90,
+                fecha_prueba: "2024-02-20",
+                ubicacion: "Estante B-1",
+                contenedor: "Frasco vidrio",
+                vida_util: 6,
+                notas: "Excelente almacenamiento"
+            },
+            {
+                id: 5,
+                cultivo: "Lechuga",
+                variedad: "Romana",
+                familia: "Asteráceas",
+                tipo_polinizacion: "Autógama",
+                año_cosecha: 2022,
+                cantidad_inicial: 2,
+                cantidad_actual: 1.2,
+                unidad_medida: "g",
+                germinacion_inicial: 85,
+                fecha_prueba: "2024-01-15",
+                ubicacion: "Estante A-3",
+                contenedor: "Sobre papel",
+                vida_util: 5,
+                notas: "Monitorear germinación"
+            },
+            {
+                id: 6,
+                cultivo: "Cebolla",
+                variedad: "Valenciana",
+                familia: "Aliáceas",
+                tipo_polinizacion: "Alógama-Insectos",
+                año_cosecha: 2023,
+                cantidad_inicial: 3,
+                cantidad_actual: 2.5,
+                unidad_medida: "g",
+                germinacion_inicial: 80,
+                fecha_prueba: "2024-01-10",
+                ubicacion: "Estante A-1",
+                contenedor: "Frasco vidrio",
+                vida_util: 2,
+                notas: "Renovar urgente 2025"
+            }
+        ];
+
+        guardarDatos();
+    }
+
+    // ============================================
+    // FUNCIONES DE CÁLCULO Y FÓRMULAS
+    // ============================================
+
+    function calcularVidaRestante(semilla) {
+        const añoActual = new Date().getFullYear();
+        return semilla.vida_util - (añoActual - semilla.año_cosecha);
+    }
+
+    function calcularVidaConsumida(semilla) {
+        const añoActual = new Date().getFullYear();
+        return ((añoActual - semilla.año_cosecha) / semilla.vida_util) * 100;
+    }
+
+    function calcularEstado(semilla) {
+        const vidaConsumida = calcularVidaConsumida(semilla);
+        const germinacion = semilla.germinacion_inicial;
+
+        if (vidaConsumida > 75 || germinacion < 70) return "RENOVAR URGENTE";
+        if (vidaConsumida > 60 || germinacion < 80) return "RENOVAR PRONTO";
+        if (vidaConsumida > 40 || germinacion < 90) return "MONITOREAR";
+        return "ÓPTIMO";
+    }
+
+    function calcularPrioridad(semilla) {
+        const vidaConsumida = calcularVidaConsumida(semilla);
+        const germinacion = semilla.germinacion_inicial;
+        
+        // Importancia supervivencia (0-100)
+        const cultivos_criticos = ["Maíz", "Frijol", "Calabaza", "Papa", "Tomate"];
+        const importancia = cultivos_criticos.includes(semilla.cultivo) ? 100 : 50;
+        
+        // Adaptación local (asumimos 70 de base)
+        const adaptacion = 70;
+        
+        const prioridad = (vidaConsumida * 0.3) + 
+                        ((100 - germinacion) * 0.2) +
+                        (importancia * 0.3) +
+                        (adaptacion * 0.2);
+        
+        return Math.round(prioridad);
+    }
+
+    function calcularPuntajePlanta(evaluaciones) {
+        return (evaluaciones.germinacion * 1) +
+               (evaluaciones.vigor * 2) +
+               (evaluaciones.sequia * 3) +
+               (evaluaciones.plagas * 3) +
+               (evaluaciones.enfermedades * 4) +
+               (evaluaciones.precocidad * 2) +
+               (evaluaciones.productividad * 4) +
+               (evaluaciones.sabor * 3) +
+               (evaluaciones.uniformidad * 1) +
+               (evaluaciones.almacenamiento * 3);
+    }
+
+    function getCalificacionTexto(puntaje) {
+        if (puntaje >= 110) return "⭐⭐⭐⭐⭐ ÉLITE";
+        if (puntaje >= 90) return "⭐⭐⭐⭐☆ EXCELENTE";
+        if (puntaje >= 70) return "⭐⭐⭐☆☆ ACEPTABLE";
+        if (puntaje >= 50) return "⭐⭐☆☆☆ MEDIOCRE";
+        return "⭐☆☆☆☆ POBRE";
+    }
+
+    function getBadgeClass(estado) {
+        switch(estado) {
+            case "ÓPTIMO": return "badge-success";
+            case "MONITOREAR": return "badge-info";
+            case "RENOVAR PRONTO": return "badge-warning";
+            case "RENOVAR URGENTE": return "badge-danger";
+            default: return "badge-info";
+        }
+    }
+
+    // ============================================
+    // FUNCIONES DE INTERFAZ
+    // ============================================
+
+    function showTab(tabName) {
+        // Ocultar todas las secciones
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // Desactivar todos los tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        
+        // Activar el tab y sección seleccionados
+        document.getElementById(tabName).classList.add('active');
+        event.target.classList.add('active');
+        
+        // Actualizar contenido según el tab
+        switch(tabName) {
+            case 'dashboard':
+                actualizarDashboard();
+                break;
+            case 'inventario':
+                renderizarTablaInventario();
+                break;
+            case 'plantas':
+                renderizarTablaPlantas();
+                break;
+            case 'planificacion':
+                renderizarTablaPlanificacion();
+                break;
+            case 'pruebas':
+                renderizarTablaPruebas();
+                break;
+            case 'movimientos':
+                renderizarTablaMovimientos();
+                break;
+            case 'reportes':
+                actualizarGraficosReportes();
+                break;
+            case 'export':
+                actualizarVistaPrevia();
+                break;
+        }
+    }
+
+    function showModal(modalId) {
+        document.getElementById(modalId).classList.add('active');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+    }
+
+    function showAddSemillaModal() {
+        // Establecer año actual por defecto
+        document.getElementById('año_cosecha').value = new Date().getFullYear();
+        document.getElementById('fecha_prueba').value = new Date().toISOString().split('T')[0];
+        showModal('modal-add-semilla');
+    }
+
+    function showAddPlantaModal() {
+        // Poblar select de semillas
+        const select = document.getElementById('planta_semilla_id');
+        select.innerHTML = '<option value="">Seleccione la semilla...</option>';
+        datos.semillas.forEach(sem => {
+            select.innerHTML += `<option value="${sem.id}">${sem.cultivo} - ${sem.variedad}</option>`;
+        });
+        
+        // Establecer valores por defecto
+        document.getElementById('planta_año').value = new Date().getFullYear();
+        document.getElementById('planta_fecha_siembra').value = new Date().toISOString().split('T')[0];
+        
+        // Actualizar cálculo de puntaje en tiempo real
+        const inputs = ['eval_germinacion', 'eval_vigor', 'eval_sequia', 'eval_plagas', 
+                      'eval_enfermedades', 'eval_precocidad', 'eval_productividad', 
+                      'eval_sabor', 'eval_uniformidad', 'eval_almacenamiento'];
+        
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', actualizarPuntajePlanta);
+        });
+        
+        actualizarPuntajePlanta();
+        showModal('modal-add-planta');
+    }
+
+    function actualizarPuntajePlanta() {
+        const evaluaciones = {
+            germinacion: parseInt(document.getElementById('eval_germinacion').value) || 0,
+            vigor: parseInt(document.getElementById('eval_vigor').value) || 0,
+            sequia: parseInt(document.getElementById('eval_sequia').value) || 0,
+            plagas: parseInt(document.getElementById('eval_plagas').value) || 0,
+            enfermedades: parseInt(document.getElementById('eval_enfermedades').value) || 0,
+            precocidad: parseInt(document.getElementById('eval_precocidad').value) || 0,
+            productividad: parseInt(document.getElementById('eval_productividad').value) || 0,
+            sabor: parseInt(document.getElementById('eval_sabor').value) || 0,
+            uniformidad: parseInt(document.getElementById('eval_uniformidad').value) || 0,
+            almacenamiento: parseInt(document.getElementById('eval_almacenamiento').value) || 0
+        };
+        
+        const puntaje = calcularPuntajePlanta(evaluaciones);
+        document.getElementById('puntaje_calculado').textContent = puntaje;
+        document.getElementById('calificacion_texto').textContent = getCalificacionTexto(puntaje);
+    }
+
+    function showAddPruebaModal() {
+        // Poblar select de semillas
+        const select = document.getElementById('prueba_semilla_id');
+        select.innerHTML = '<option value="">Seleccione la semilla...</option>';datos.semillas.forEach(sem => {
+select.innerHTML += <option value="${sem.id}">${sem.cultivo} - ${sem.variedad}</option>;
+});
+        document.getElementById('prueba_fecha').value = new Date().toISOString().split('T')[0];
+        
+        // Actualizar cálculo de porcentaje en tiempo real
+        const inputs = ['prueba_cantidad', 'prueba_dia3', 'prueba_dia5', 'prueba_dia7', 'prueba_dia10', 'prueba_dia14'];
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', actualizarPorcentajeGerminacion);
+        });
+        
+        actualizarPorcentajeGerminacion();
+        showModal('modal-add-prueba');
+    }
+
+    function actualizarPorcentajeGerminacion() {
+        const cantidad = parseInt(document.getElementById('prueba_cantidad').value) || 20;
+        const germinadas = parseInt(document.getElementById('prueba_dia14').value) || 0;
+        const porcentaje = Math.round((germinadas / cantidad) * 100);
+        
+        document.getElementById('porcentaje_germinacion_calculado').textContent = porcentaje + '%';
+        
+        let estado = '';
+        if (porcentaje >= 90) estado = '⭐⭐⭐⭐⭐ EXCELENTE';
+        else if (porcentaje >= 80) estado = '⭐⭐⭐⭐☆ BUENA';
+        else if (porcentaje >= 70) estado = '⭐⭐⭐☆☆ ACEPTABLE';
+        else if (porcentaje >= 60) estado = '⭐⭐☆☆☆ POBRE';
+        else estado = '⭐☆☆☆☆ MUY POBRE - Renovar urgente';
+        
+        document.getElementById('estado_germinacion').textContent = estado;
+    }
+
+    function showAddMovimientoModal() {
+        // Poblar select de semillas
+        const select = document.getElementById('mov_semilla_id');
+        select.innerHTML = '<option value="">Seleccione la semilla...</option>';
+        datos.semillas.forEach(sem => {
+            select.innerHTML += `<option value="${sem.id}">${sem.cultivo} - ${sem.variedad} (${sem.cantidad_actual} ${sem.unidad_medida})</option>`;
+        });
+        
+        document.getElementById('mov_fecha').value = new Date().toISOString().split('T')[0];
+        showModal('modal-add-movimiento');
+    }
+
+    // ============================================
+    // FUNCIONES CRUD - SEMILLAS
+    // ============================================
+
+    function addSemilla(event) {
+        event.preventDefault();
+        
+        const nuevaSemilla = {
+            id: Date.now(),
+            cultivo: document.getElementById('cultivo').value,
+            variedad: document.getElementById('variedad').value,
+            familia: document.getElementById('familia').value,
+            tipo_polinizacion: document.getElementById('tipo_polinizacion').value,
+            año_cosecha: parseInt(document.getElementById('año_cosecha').value),
+            cantidad_inicial: parseFloat(document.getElementById('cantidad_inicial').value),
+            cantidad_actual: parseFloat(document.getElementById('cantidad_inicial').value),
+            unidad_medida: document.getElementById('unidad_medida').value,
+            germinacion_inicial: parseInt(document.getElementById('germinacion_inicial').value),
+            fecha_prueba: document.getElementById('fecha_prueba').value,
+            ubicacion: document.getElementById('ubicacion').value,
+            contenedor: document.getElementById('contenedor').value,
+            vida_util: parseInt(document.getElementById('vida_util').value),
+            notas: document.getElementById('notas').value
+        };
+        
+        datos.semillas.push(nuevaSemilla);
+        guardarDatos();
+        
+        closeModal('modal-add-semilla');
+        document.getElementById('form-add-semilla').reset();
+        
+        renderizarTablaInventario();
+        actualizarDashboard();
+        
+        mostrarNotificacion('✅ Semilla añadida exitosamente', 'success');
+    }
+
+    function deleteSemilla(id) {
+        if (confirm('¿Estás seguro de eliminar esta semilla? Esta acción no se puede deshacer.')) {
+            datos.semillas = datos.semillas.filter(s => s.id !== id);
+            guardarDatos();
+            renderizarTablaInventario();
+            actualizarDashboard();
+            mostrarNotificacion('🗑️ Semilla eliminada', 'info');
+        }
+    }
+
+    function renderizarTablaInventario() {
+        const tbody = document.getElementById('tbody-inventario');
+        
+        if (datos.semillas.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 40px;">No hay semillas registradas. ¡Añade tu primera semilla!</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = datos.semillas.map(sem => {
+            const vidaRestante = calcularVidaRestante(sem);
+            const estado = calcularEstado(sem);
+            const badgeClass = getBadgeClass(estado);
+            
+            return `
+                <tr>
+                    <td><strong>${sem.cultivo}</strong></td>
+                    <td>${sem.variedad}</td>
+                    <td>${sem.familia}</td>
+                    <td>${sem.año_cosecha}</td>
+                    <td>${sem.cantidad_actual} ${sem.unidad_medida}</td>
+                    <td><span class="badge ${sem.germinacion_inicial >= 85 ? 'badge-success' : sem.germinacion_inicial >= 75 ? 'badge-warning' : 'badge-danger'}">${sem.germinacion_inicial}%</span></td>
+                    <td>${vidaRestante} años</td>
+                    <td><span class="badge ${badgeClass}">${estado}</span></td>
+                    <td>${sem.ubicacion}</td>
+                    <td>
+                        <span class="action-icon view-icon" onclick="verDetalleSemilla(${sem.id})" title="Ver detalles">👁️</span>
+                        <span class="action-icon edit-icon" onclick="editarSemilla(${sem.id})" title="Editar">✏️</span>
+                        <span class="action-icon delete-icon" onclick="deleteSemilla(${sem.id})" title="Eliminar">🗑️</span>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    // ============================================
+    // FUNCIONES CRUD - PLANTAS MADRE
+    // ============================================
+
+    function addPlanta(event) {
+        event.preventDefault();
+        
+        const evaluaciones = {
+            germinacion: parseInt(document.getElementById('eval_germinacion').value),
+            vigor: parseInt(document.getElementById('eval_vigor').value),
+            sequia: parseInt(document.getElementById('eval_sequia').value),
+            plagas: parseInt(document.getElementById('eval_plagas').value),
+            enfermedades: parseInt(document.getElementById('eval_enfermedades').value),
+            precocidad: parseInt(document.getElementById('eval_precocidad').value),
+            productividad: parseInt(document.getElementById('eval_productividad').value),
+            sabor: parseInt(document.getElementById('eval_sabor').value),
+            uniformidad: parseInt(document.getElementById('eval_uniformidad').value),
+            almacenamiento: parseInt(document.getElementById('eval_almacenamiento').value)
+        };
+        
+        const puntaje = calcularPuntajePlanta(evaluaciones);
+        
+        const nuevaPlanta = {
+            id: Date.now(),
+            semilla_id: parseInt(document.getElementById('planta_semilla_id').value),
+            año_cultivo: parseInt(document.getElementById('planta_año').value),
+            numero_planta: parseInt(document.getElementById('planta_numero').value),
+            fecha_siembra: document.getElementById('planta_fecha_siembra').value,
+            fecha_germinacion: document.getElementById('planta_fecha_germinacion').value,
+            evaluaciones: evaluaciones,
+            puntaje_total: puntaje,
+            seleccionada: document.getElementById('planta_seleccionada').value,
+            caracteristicas: document.getElementById('planta_caracteristicas').value,
+            problemas: document.getElementById('planta_problemas').value
+        };
+        
+        if (!datos.plantas_madre) datos.plantas_madre = [];
+        datos.plantas_madre.push(nuevaPlanta);
+        guardarDatos();
+        
+        closeModal('modal-add-planta');
+        document.getElementById('form-add-planta').reset();
+        
+        renderizarTablaPlantas();
+        actualizarDashboard();
+        
+        mostrarNotificacion('✅ Planta madre registrada exitosamente', 'success');
+    }
+
+    function renderizarTablaPlantas() {
+        const tbody = document.getElementById('tbody-plantas');
+        
+        if (!datos.plantas_madre || datos.plantas_madre.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 40px;">No hay plantas madre registradas</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = datos.plantas_madre.map(planta => {
+            const semilla = datos.semillas.find(s => s.id === planta.semilla_id);
+            const calificacion = getCalificacionTexto(planta.puntaje_total);
+            
+            return `
+                <tr>
+                    <td><strong>#${planta.numero_planta}</strong></td>
+                    <td>${semilla ? semilla.cultivo : 'N/A'}</td>
+                    <td>${semilla ? semilla.variedad : 'N/A'}</td>
+                    <td>${planta.año_cultivo}</td>
+                    <td>${planta.fecha_siembra}</td>
+                    <td><strong>${planta.puntaje_total}/130</strong></td>
+                    <td>${calificacion}</td>
+                    <td><span class="badge ${planta.seleccionada === 'Si' ? 'badge-success' : planta.seleccionada === 'Reserva' ? 'badge-warning' : 'badge-info'}">${planta.seleccionada}</span></td>
+                    <td>
+                        <span class="action-icon view-icon" onclick="verDetallePlanta(${planta.id})" title="Ver detalles">👁️</span>
+                        <span class="action-icon delete-icon" onclick="deletePlanta(${planta.id})" title="Eliminar">🗑️</span>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function deletePlanta(id) {
+        if (confirm('¿Eliminar esta planta madre?')) {
+            datos.plantas_madre = datos.plantas_madre.filter(p => p.id !== id);
+            guardarDatos();
+            renderizarTablaPlantas();
+            mostrarNotificacion('🗑️ Planta madre eliminada', 'info');
+        }
+    }
+
+    // ============================================
+    // FUNCIONES CRUD - PRUEBAS GERMINACIÓN
+    // ============================================
+
+    function addPrueba(event) {
+        event.preventDefault();
+        
+        const semilla_id = parseInt(document.getElementById('prueba_semilla_id').value);
+        const cantidad = parseInt(document.getElementById('prueba_cantidad').value);
+        const dia14 = parseInt(document.getElementById('prueba_dia14').value);
+        const porcentaje = Math.round((dia14 / cantidad) * 100);
+        
+        const nuevaPrueba = {
+            id: Date.now(),
+            semilla_id: semilla_id,
+            fecha: document.getElementById('prueba_fecha').value,
+            cantidad_probadas: cantidad,
+            dia3: parseInt(document.getElementById('prueba_dia3').value),
+            dia5: parseInt(document.getElementById('prueba_dia5').value),
+            dia7: parseInt(document.getElementById('prueba_dia7').value),
+            dia10: parseInt(document.getElementById('prueba_dia10').value),
+            dia14: dia14,
+            porcentaje_final: porcentaje,
+            observaciones: document.getElementById('prueba_observaciones').value
+        };
+        
+        if (!datos.pruebas_germinacion) datos.pruebas_germinacion = [];
+        datos.pruebas_germinacion.push(nuevaPrueba);
+        
+        // Actualizar germinación en la semilla
+        const semilla = datos.semillas.find(s => s.id === semilla_id);
+        if (semilla) {
+            semilla.germinacion_inicial = porcentaje;
+            semilla.fecha_prueba = nuevaPrueba.fecha;
+        }
+        
+        guardarDatos();
+        
+        closeModal('modal-add-prueba');
+        document.getElementById('form-add-prueba').reset();
+        
+        renderizarTablaPruebas();
+        renderizarTablaInventario();
+        actualizarDashboard();
+        
+        mostrarNotificacion('✅ Prueba de germinación registrada', 'success');
+    }
+
+    function renderizarTablaPruebas() {
+        const tbody = document.getElementById('tbody-pruebas');
+        
+        if (!datos.pruebas_germinacion || datos.pruebas_germinacion.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 40px;">No hay pruebas de germinación registradas</td></tr>';
+            return;
+        }
+        
+        tbody.innerHTML = datos.pruebas_germinacion.map(prueba => {
+            const semilla = datos.semillas.find(s => s.id === prueba.semilla_id);
+            const badgeClass = prueba.porcentaje_final >= 85 ? 'badge-success' : 
+                              prueba.porcentaje_final >= 75 ? 'badge-warning' : 'badge-danger';
+            
+            return `
+                <tr>
+                    <td>${prueba.fecha}</td>
+                    <td>${semilla ? semilla.cultivo : 'N/A'}</td>
+                    <td>${semilla ? semilla.variedad : 'N/A'}</td>
+                    <td>${prueba.cantidad_probadas}</td>
+                    <td>${prueba.dia3}</td>
+                    <td>${prueba.dia7}</td>
+                    <td>${prueba.dia14}</td>
+                    <td><strong>${prueba.dia14}</strong></td>
+                    <td><span class="badge ${badgeClass}">${prueba.porcentaje_final}%</span></td>
+                    <td><span class="badge ${badgeClass}">${prueba.porcentaje_final >= 85 ? 'EXCELENTE' : prueba.porcentaje_final >= 75 ? 'BUENA' : prueba.porcentaje_final >= 60 ? 'ACEPTABLE' : 'POBRE'}</span></td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    // ============================================
+    // FUNCIONES CRUD - MOVIMIENTOS
+    // ============================================
+
+    function addMovimiento(event) {
+        event.preventDefault();
+        
+        const semilla_id = parseInt(document.getElementById('mov_semilla_id').value);
+        const tipo = document.getElementById('mov_tipo').value;
+        const cantidad = parseFloat(document.getElementById('mov_cantidad').value);
+        
+        const nuevoMovimiento = {
+            id: Date.now(),
+            semilla_id: semilla_id,
+            fecha: document.getElementById('mov_fecha').value,
+            tipo: tipo,
+            cantidad: cantidad,
+            motivo: document.getElementById('mov_motivo').value,
+            responsable: document.getElementById('mov_responsable').value
+        };
+        
+        if (!datos.movimientos) datos.movimientos = [];
+        datos.movimientos.push(nuevoMovimiento);
+        
+        // Actualizar cantidad en semilla
+        const semilla = datos.semillas.find(s => s.id === semilla_id);
+        if (semilla) {
+            if (tipo === 'Entrada' || tipo === 'Recibido') {
+                semilla.cantidad_actual += cantidad;
+            } else if (tipo === 'Salida' || tipo === 'Pérdida' || tipo === 'Intercambio') {
+                semilla.cantidad_actual -= cantidad;
+            } else if (tipo === 'Ajuste') {
+                semilla.cantidad_actual = cantidad;
+            }
+        }
+        
+        guardarDatos();
+        
+        closeModal('modal-add-movimiento');
+        document.getElementById('form-add-movimiento').reset();
+        
+        renderizarTablaMovimientos();
+        renderizarTablaInventario();
+        actualizarDashboard();
+        
+        mostrarNotificacion('✅ Movimiento registrado', 'success');
+    }
+
+    function renderizarTablaMovimientos() {
+        const tbody = document.getElementById('tbody-movimientos');
+        
+        if (!datos.movimientos || datos.movimientos.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 40px;">No hay movimientos registrados</td></tr>';
+            return;
+        }
+        
+        // Ordenar por fecha descendente
+        const movimientosOrdenados = [...datos.movimientos].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+        
+        tbody.innerHTML = movimientosOrdenados.map(mov => {
+            const semilla = datos.semillas.find(s => s.id === mov.semilla_id);
+            let tipoBadge = 'badge-info';
+            let tipoIcon = '📝';
+            
+            switch(mov.tipo) {
+                case 'Entrada': tipoBadge = 'badge-success'; tipoIcon = '➕'; break;
+                case 'Salida': tipoBadge = 'badge-warning'; tipoIcon = '➖'; break;
+                case 'Pérdida': tipoBadge = 'badge-danger'; tipoIcon = '❌'; break;
+                case 'Intercambio': tipoBadge = 'badge-info'; tipoIcon = '🤝'; break;
+                case 'Recibido': tipoBadge = 'badge-success'; tipoIcon = '📥'; break;
+            }
+            
+            return `
+                <tr>
+                    <td>${mov.fecha}</td>
+                    <td>${semilla ? semilla.cultivo : 'N/A'}</td>
+                    <td>${semilla ? semilla.variedad : 'N/A'}</td>
+                    <td><span class="badge ${tipoBadge}">${tipoIcon} ${mov.tipo}</span></td>
+                    <td><strong>${mov.cantidad} ${semilla ? semilla.unidad_medida : ''}</strong></td>
+                    <td>${mov.motivo}</td>
+                    <td>${mov.responsable || '-'}</td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    // ============================================
+    // FUNCIONES DE PLANIFICACIÓN
+    // ============================================
+
+    function renderizarTablaPlanificacion() {
+        const tbody = document.getElementById('tbody-planificacion');
+        
+        if (datos.semillas.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 40px;">No hay semillas para planificar</td></tr>';
+            return;
+        }
+        
+        const añoActual = new Date().getFullYear();
+        
+        // Generar planificación automática
+        const planificacion = datos.semillas.map(sem => {
+            const vidaRestante = calcularVidaRestante(sem);
+            const vidaConsumida = calcularVidaConsumida(sem);
+            const prioridad = calcularPrioridad(sem);
+            const añoProgramado = añoActual + Math.max(0, Math.floor(vidaRestante * 0.75));
+            
+            // Calcular espacio requerido según tipo de polinización
+            let espacioM2 = 20;
+            let plantasObjetivo = 10;
+            
+            if (sem.tipo_polinizacion === 'Autógama') {
+                espacioM2 = 15;
+                plantasObjetivo = 8;
+            } else if (sem.tipo_polinizacion === 'Alógama-Insectos') {
+                espacioM2 = 40;
+                plantasObjetivo = 30;
+            } else if (sem.tipo_polinizacion === 'Alógama-Viento') {
+                espacioM2 = 50;
+                plantasObjetivo = 50;
+            }
+            
+            // Método de aislamiento sugerido
+            let metodoAislamiento = 'Ninguno necesario';
+            if (sem.tipo_polinizacion === 'Alógama-Insectos') {
+                metodoAislamiento = 'Jaula o 500m distancia';
+            } else if (sem.tipo_polinizacion === 'Alógama-Viento') {
+                metodoAislamiento = 'Temporal o 1km+ distancia';
+            }
+            
+            return {
+                semilla: sem,
+                añoProgramado,
+                prioridad,
+                vidaConsumida,
+                espacioM2,
+                plantasObjetivo,
+                metodoAislamiento,
+                estado: vidaConsumida > 75 ? 'URGENTE' : vidaConsumida > 60 ? 'PRONTO' : 'PROGRAMADO'
+            };
+        }).sort((a, b) => b.prioridad - a.prioridad); // Ordenar por prioridad
+        
+        tbody.innerHTML = planificacion.map(plan => {
+            const badgePrioridad = plan.prioridad > 70 ? 'badge-danger' : 
+                                  plan.prioridad > 50 ? 'badge-warning' : 'badge-success';
+            const badgeEstado = plan.estado === 'URGENTE' ? 'badge-danger' : 
+                               plan.estado === 'PRONTO' ? 'badge-warning' : 'badge-info';
+            
+            return `
+                <tr>
+                    <td><strong>${plan.semilla.cultivo}</strong></td>
+                    <td>${plan.semilla.variedad}</td>
+                    <td><strong>${plan.añoProgramado}</strong></td>
+                    <td><span class="badge ${badgePrioridad}">${Math.round(plan.prioridad)}</span></td>
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${plan.vidaConsumida}%">${Math.round(plan.vidaConsumida)}%</div>
+                        </div>
+                    </td>
+                    <td>${plan.espacioM2}m²</td>
+                    <td>${plan.plantasObjetivo}</td>
+                    <td>${plan.metodoAislamiento}</td>
+                    <td><span class="badge ${badgeEstado}">${plan.estado}</span></td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    // ============================================
+    // FUNCIONES DE DASHBOARD Y KPIs
+    // ============================================
+
+    function actualizarDashboard() {
+        // KPI 1: Total Variedades
+        document.getElementById('kpi-total-variedades').textContent = datos.semillas.length;
+        
+        // KPI 2: Viabilidad Promedio
+        const viabilidadPromedio = datos.semillas.length > 0 
+            ? Math.round(datos.semillas.reduce((sum, s) => sum + s.germinacion_inicial, 0) / datos.semillas.length)
+            : 0;
+        document.getElementById('kpi-viabilidad').textContent = viabilidadPromedio + '%';
+        
+        // KPI 3: Renovación Urgente
+        const urgentes = datos.semillas.filter(s => calcularEstado(s) === 'RENOVAR URGENTE').length;
+        document.getElementById('kpi-urgentes').textContent = urgentes;
+        
+        // KPI 4: Años Autonomía
+        const vidasRestantes = datos.semillas.map(s => calcularVidaRestante(s));
+        const autonomia = vidasRestantes.length > 0 ? Math.min(...vidasRestantes) : 0;
+        document.getElementById('kpi-autonomia').textContent = Math.max(0, autonomia);
+        
+        // KPI 5: Diversidad Genética (familias únicas)
+        const familias = [...new Set(datos.semillas.map(s => s.familia))];
+        document.getElementById('kpi-diversidad').textContent = familias.length;
+        
+        // KPI 6: Tasa Renovación (semillas renovadas este año)
+        const añoActual = new Date().getFullYear();
+        const renovadasEsteAño = datos.semillas.filter(s => s.año_cosecha === añoActual).length;
+        const tasaRenovacion = datos.semillas.length > 0 
+            ? Math.round((renovadasEsteAño / datos.semillas.length) * 100)
+            : 0;
+        document.getElementById('kpi-renovacion').textContent = tasaRenovacion + '%';
+        
+        // Generar alertas
+        generarAlertas();
+        
+        // Actualizar gráficos
+        actualizarGraficos();
+    }
+
+    function generarAlertas() {
+        const container = document.getElementById('alerts-container');
+        let alertas = [];
+        
+        // Alerta por semillas urgentes
+        const urgentes = datos.semillas.filter(s => calcularEstado(s) === 'RENOVAR URGENTE');
+        if (urgentes.length > 0) {
+            alertas.push({
+                tipo: 'danger',
+                icon: '🚨',
+                titulo: 'Renovación Urgente',
+                mensaje: `${urgentes.length} variedades requieren renovación inmediata: ${urgentes.map(s => s.cultivo + ' ' + s.variedad).join(', ')}`
+            });
+        }
+        
+        // Alerta por baja viabilidad
+        const bajaViabilidad = datos.semillas.filter(s => s.germinacion_inicial < 75);
+        if (bajaViabilidad.length > 0) {
+            alertas.push({
+                tipo: 'warning',
+                icon: '⚠️',
+                titulo: 'Viabilidad Baja',
+                mensaje: `${bajaViabilidad.length} variedades con germinación <75%: ${bajaViabilidad.map(s => s.cultivo + ' (' + s.germinacion_inicial + '%)').join(', ')}`
+            });
+        }
+        
+        // Alerta positiva
+        const optimas = datos.semillas.filter(s => calcularEstado(s) === 'ÓPTIMO');
+        if (optimas.length > 0) {
+            alertas.push({
+                tipo: 'success',
+                icon: '✅',
+                titulo: 'Estado Óptimo',
+                mensaje: `${optimas.length} variedades en estado óptimo. ¡Excelente mantenimiento del banco!`
+            });
+        }
+        
+        container.innerHTML = alertas.map(alerta => `
+            <div class="alert alert-${alerta.tipo}">
+                <span style="font-size: 1.5em;">${alerta.icon}</span>
+                <div>
+                    <strong>${alerta.titulo}:</strong> ${alerta.mensaje}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ============================================
+    // GRÁFICOS CON CHART.JS
+    // ============================================
+
+    let charts = {};
+
+    function actualizarGraficos() {
+        actualizarGraficoFamilias();
+        actualizarGraficoVidaUtil();
+    }
+
+    function actualizarGraficoFamilias() {
+        const ctx = document.getElementById('chart-familias');
+        if (!ctx) return;
+        
+        // Agrupar por familia
+        const porFamilia = {};
+        datos.semillas.forEach(s => {
+            porFamilia[s.familia] = (porFamilia[s.familia] || 0) + 1;
+        });
+        
+        if (charts.familias) charts.familias.destroy();
+        
+        charts.familias = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(porFamilia),
+                datasets: [{
+                    label: 'Número de variedades',
+                    data: Object.values(porFamilia),
+                    backgroundColor: [
+                        'rgba(45, 80, 22, 0.8)',
+                        'rgba(107, 142, 35, 0.8)',
+                        'rgba(244, 164, 96, 0.8)',
+                        'rgba(220, 53, 69, 0.8)',
+                        'rgba(255, 193, 7, 0.8)',
+                        'rgba(40, 167, 69, 0.8)',
+                        'rgba(23, 162, 184, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                }
+            }
+        });
+    }
+
+    function actualizarGraficoVidaUtil() {
+        const ctx = document.getElementById('chart-vida-util');
+        if (!ctx) return;
+        
+        // Agrupar por estado
+        const estados = {};
+        datos.semillas.forEach(s => {
+            const estado = calcularEstado(s);
+            estados[estado] = (estados[estado] || 0) + 1;
+        });
+        
+        if (charts.vidaUtil) charts.vidaUtil.destroy();
+        
+        charts.vidaUtil = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: Object.keys(estados),
+                datasets: [{
+                    data: Object.values(estados),
+                    backgroundColor: [
+                        'rgba(40, 167, 69, 0.8)',
+                        'rgba(23, 162, 184, 0.8)',
+                        'rgba(255, 193, 7, 0.8)',
+                        'rgba(220, 53, 69, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+
+    function actualizarGraficosReportes() {
+        actualizar GraficoPolinizacion();
+actualizarGraficoViabilidad();
+actualizarGraficoPrioridades();
+actualizarGraficoEvolucion();
+}
+    function actualizarGraficoPolinizacion() {
+        const ctx = document.getElementById('chart-polinizacion');
+        if (!ctx) return;
+        
+        const porTipo = {};
+        datos.semillas.forEach(s => {
+            porTipo[s.tipo_polinizacion] = (porTipo[s.tipo_polinizacion] || 0) + 1;
+        });
+        
+        if (charts.polinizacion) charts.polinizacion.destroy();
+        
+        charts.polinizacion = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: Object.keys(porTipo),
+                datasets: [{
+                    data: Object.values(porTipo),
+                    backgroundColor: [
+                        'rgba(45, 80, 22, 0.8)',
+                        'rgba(107, 142, 35, 0.8)',
+                        'rgba(244, 164, 96, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    }
+
+    function actualizarGraficoViabilidad() {
+        const ctx = document.getElementById('chart-viabilidad');
+        if (!ctx) return;
+        
+        const rangos = {
+            '90-100%': 0,
+            '80-89%': 0,
+            '70-79%': 0,
+            '60-69%': 0,
+            '<60%': 0
+        };
+        
+        datos.semillas.forEach(s => {
+            const g = s.germinacion_inicial;
+            if (g >= 90) rangos['90-100%']++;
+            else if (g >= 80) rangos['80-89%']++;
+            else if (g >= 70) rangos['70-79%']++;
+            else if (g >= 60) rangos['60-69%']++;
+            else rangos['<60%']++;
+        });
+        
+        if (charts.viabilidad) charts.viabilidad.destroy();
+        
+        charts.viabilidad = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: Object.keys(rangos),
+                datasets: [{
+                    label: 'Número de variedades',
+                    data: Object.values(rangos),
+                    backgroundColor: [
+                        'rgba(40, 167, 69, 0.8)',
+                        'rgba(107, 142, 35, 0.8)',
+                        'rgba(255, 193, 7, 0.8)',
+                        'rgba(255, 152, 0, 0.8)',
+                        'rgba(220, 53, 69, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                }
+            }
+        });
+    }
+
+    function actualizarGraficoPrioridades() {
+        const ctx = document.getElementById('chart-prioridades');
+        if (!ctx) return;
+        
+        const prioridades = datos.semillas.map(s => ({
+            nombre: s.cultivo + ' ' + s.variedad,
+            prioridad: calcularPrioridad(s)
+        })).sort((a, b) => b.prioridad - a.prioridad).slice(0, 10);
+        
+        if (charts.prioridades) charts.prioridades.destroy();
+        
+        charts.prioridades = new Chart(ctx, {
+            type: 'horizontalBar',
+            data: {
+                labels: prioridades.map(p => p.nombre),
+                datasets: [{
+                    label: 'Prioridad de Renovación',
+                    data: prioridades.map(p => p.prioridad),
+                    backgroundColor: prioridades.map(p => 
+                        p.prioridad > 70 ? 'rgba(220, 53, 69, 0.8)' : 
+                        p.prioridad > 50 ? 'rgba(255, 193, 7, 0.8)' : 
+                        'rgba(40, 167, 69, 0.8)'
+                    )
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    }
+
+    function actualizarGraficoEvolucion() {
+        const ctx = document.getElementById('chart-evolucion');
+        if (!ctx) return;
+        
+        // Simular evolución (en aplicación real vendría de historial de pruebas)
+        const meses = ['Hace 6 meses', 'Hace 5 meses', 'Hace 4 meses', 'Hace 3 meses', 'Hace 2 meses', 'Hace 1 mes', 'Actual'];
+        
+        if (charts.evolucion) charts.evolucion.destroy();
+        
+        charts.evolucion = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: meses,
+                datasets: [{
+                    label: 'Viabilidad Promedio (%)',
+                    data: [88, 87, 86, 85, 84, 83, datos.semillas.reduce((sum, s) => sum + s.germinacion_inicial, 0) / datos.semillas.length],
+                    borderColor: 'rgba(45, 80, 22, 1)',
+                    backgroundColor: 'rgba(45, 80, 22, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: true }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 70,
+                        max: 100
+                    }
+                }
+            }
+        });
+    }
+
+    // ============================================
+    // FUNCIONES DE EXPORTACIÓN
+    // ============================================
+
+    function exportToCSV() {
+        let csv = 'Cultivo,Variedad,Familia,Tipo Polinización,Año Cosecha,Cantidad,Unidad,% Germinación,Vida Útil,Ubicación,Estado\n';
+        
+        datos.semillas.forEach(s => {
+            const estado = calcularEstado(s);
+            csv += `"${s.cultivo}","${s.variedad}","${s.familia}","${s.tipo_polinizacion}",${s.año_cosecha},${s.cantidad_actual},"${s.unidad_medida}",${s.germinacion_inicial},${s.vida_util},"${s.ubicacion}","${estado}"\n`;
+        });
+        
+        descargarArchivo(csv, 'banco_semillas_' + new Date().toISOString().split('T')[0] + '.csv', 'text/csv');
+        mostrarNotificacion('✅ Exportado a CSV exitosamente', 'success');
+    }
+
+    function exportToJSON() {
+        const json = JSON.stringify(datos, null, 2);
+        descargarArchivo(json, 'banco_semillas_backup_' + new Date().toISOString().split('T')[0] + '.json', 'application/json');
+        mostrarNotificacion('✅ Backup JSON creado exitosamente', 'success');
+    }
+
+    function exportToMarkdown() {
+        let md = `# 🌱 Banco de Semillas - Inventario\n\n`;
+        md += `**Fecha de exportación:** ${new Date().toLocaleDateString()}\n`;
+        md += `**Total de variedades:** ${datos.semillas.length}\n\n`;
+        md += `---\n\n`;
+        
+        // Agrupar por familia
+        const porFamilia = {};
+        datos.semillas.forEach(s => {
+            if (!porFamilia[s.familia]) porFamilia[s.familia] = [];
+            porFamilia[s.familia].push(s);
+        });
+        
+        Object.keys(porFamilia).forEach(familia => {
+            md += `## ${familia}\n\n`;
+            
+            porFamilia[familia].forEach(s => {
+                const vidaRestante = calcularVidaRestante(s);
+                const estado = calcularEstado(s);
+                
+                md += `### ${s.cultivo} - ${s.variedad}\n\n`;
+                md += `| Campo | Valor |\n`;
+                md += `|-------|-------|\n`;
+                md += `| **ID** | ${s.id} |\n`;
+                md += `| **Tipo Polinización** | ${s.tipo_polinizacion} |\n`;
+                md += `| **Año Cosecha** | ${s.año_cosecha} |\n`;
+                md += `| **Cantidad Actual** | ${s.cantidad_actual} ${s.unidad_medida} |\n`;
+                md += `| **% Germinación** | ${s.germinacion_inicial}% |\n`;
+                md += `| **Vida Restante** | ${vidaRestante} años |\n`;
+                md += `| **Estado** | ${estado} |\n`;
+                md += `| **Ubicación** | ${s.ubicacion} |\n`;
+                md += `| **Contenedor** | ${s.contenedor} |\n`;
+                
+                if (s.notas) {
+                    md += `\n**Notas:** ${s.notas}\n`;
+                }
+                
+                md += `\n---\n\n`;
+            });
+        });
+        
+        // Agregar sección de KPIs
+        md += `## 📊 KPIs del Banco\n\n`;
+        md += `- **Total variedades:** ${datos.semillas.length}\n`;
+        md += `- **Viabilidad promedio:** ${Math.round(datos.semillas.reduce((sum, s) => sum + s.germinacion_inicial, 0) / datos.semillas.length)}%\n`;
+        md += `- **Variedades urgentes:** ${datos.semillas.filter(s => calcularEstado(s) === 'RENOVAR URGENTE').length}\n`;
+        md += `- **Familias representadas:** ${[...new Set(datos.semillas.map(s => s.familia))].length}\n`;
+        
+        descargarArchivo(md, 'banco_semillas_' + new Date().toISOString().split('T')[0] + '.md', 'text/markdown');
+        mostrarNotificacion('✅ Exportado a Markdown (Obsidian) exitosamente', 'success');
+    }
+
+    function exportToPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Título
+        doc.setFontSize(20);
+        doc.text('🌱 Banco de Semillas - Reporte', 20, 20);
+        
+        doc.setFontSize(12);
+        doc.text(`Fecha: ${new Date().toLocaleDateString()}`, 20, 30);
+        doc.text(`Total de variedades: ${datos.semillas.length}`, 20, 37);
+        
+        // KPIs
+        doc.setFontSize(14);
+        doc.text('📊 Indicadores Principales', 20, 50);
+        
+        doc.setFontSize(10);
+        let y = 60;
+        
+        const viabilidadPromedio = Math.round(datos.semillas.reduce((sum, s) => sum + s.germinacion_inicial, 0) / datos.semillas.length);
+        const urgentes = datos.semillas.filter(s => calcularEstado(s) === 'RENOVAR URGENTE').length;
+        const familias = [...new Set(datos.semillas.map(s => s.familia))].length;
+        
+        doc.text(`• Viabilidad promedio: ${viabilidadPromedio}%`, 25, y);
+        doc.text(`• Variedades que requieren renovación urgente: ${urgentes}`, 25, y + 7);
+        doc.text(`• Diversidad genética (familias): ${familias}`, 25, y + 14);
+        
+        // Tabla de inventario
+        y += 30;
+        doc.setFontSize(14);
+        doc.text('📦 Inventario Detallado', 20, y);
+        
+        y += 10;
+        doc.setFontSize(9);
+        
+        datos.semillas.forEach((s, index) => {
+            if (y > 270) {
+                doc.addPage();
+                y = 20;
+            }
+            
+            const vidaRestante = calcularVidaRestante(s);
+            const estado = calcularEstado(s);
+            
+            doc.text(`${index + 1}. ${s.cultivo} - ${s.variedad}`, 20, y);
+            y += 5;
+            doc.text(`   Familia: ${s.familia} | Germinación: ${s.germinacion_inicial}% | Vida restante: ${vidaRestante} años`, 20, y);
+            y += 5;
+            doc.text(`   Estado: ${estado} | Ubicación: ${s.ubicacion}`, 20, y);
+            y += 8;
+        });
+        
+        // Pie de página
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= totalPages; i++) {
+            doc.setPage(i);
+            doc.setFontSize(8);
+            doc.text(`Página ${i} de ${totalPages}`, 180, 290);
+        }
+        
+        doc.save('banco_semillas_' + new Date().toISOString().split('T')[0] + '.pdf');
+        mostrarNotificacion('✅ PDF generado exitosamente', 'success');
+    }
+
+    function importFromJSON() {
+        document.getElementById('file-input-json').click();
+    }
+
+    function handleFileImport(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const importedData = JSON.parse(e.target.result);
+                
+                if (confirm('¿Deseas reemplazar todos los datos actuales con los importados? Esta acción no se puede deshacer.')) {
+                    datos = importedData;
+                    guardarDatos();
+                    
+                    // Recargar todas las vistas
+                    actualizarDashboard();
+                    renderizarTablaInventario();
+                    renderizarTablaPlantas();
+                    renderizarTablaPruebas();
+                    renderizarTablaMovimientos();
+                    
+                    mostrarNotificacion('✅ Datos importados exitosamente', 'success');
+                }
+            } catch (error) {
+                mostrarNotificacion('❌ Error al importar: Archivo JSON inválido', 'danger');
+                console.error(error);
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function descargarArchivo(contenido, nombreArchivo, tipoMime) {
+        const blob = new Blob([contenido], { type: tipoMime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = nombreArchivo;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function actualizarVistaPrevia() {
+        const preview = document.getElementById('export-preview');
+        const resumen = {
+            total_variedades: datos.semillas.length,
+            total_plantas_madre: datos.plantas_madre ? datos.plantas_madre.length : 0,
+            total_pruebas: datos.pruebas_germinacion ? datos.pruebas_germinacion.length : 0,
+            total_movimientos: datos.movimientos ? datos.movimientos.length : 0,
+            viabilidad_promedio: datos.semillas.length > 0 ? 
+                Math.round(datos.semillas.reduce((sum, s) => sum + s.germinacion_inicial, 0) / datos.semillas.length) : 0,
+            familias_unicas: [...new Set(datos.semillas.map(s => s.familia))].length
+        };
+        
+        preview.textContent = JSON.stringify(resumen, null, 2);
+    }
+
+    // ============================================
+    // FUNCIONES AUXILIARES
+    // ============================================
+
+    function mostrarNotificacion(mensaje, tipo = 'info') {
+        // Crear notificación temporal
+        const notif = document.createElement('div');
+        notif.className = `alert alert-${tipo}`;
+        notif.style.position = 'fixed';
+        notif.style.top = '20px';
+        notif.style.right = '20px';
+        notif.style.zIndex = '10000';
+        notif.style.minWidth = '300px';
+        notif.style.animation = 'slideInRight 0.3s';
+        notif.innerHTML = `<strong>${mensaje}</strong>`;
+        
+        document.body.appendChild(notif);
+        
+        setTimeout(() => {
+            notif.style.animation = 'slideOutRight 0.3s';
+            setTimeout(() => notif.remove(), 300);
+        }, 3000);
+    }
+
+    function verDetalleSemilla(id) {
+        const semilla = datos.semillas.find(s => s.id === id);
+        if (!semilla) return;
+        
+        const vidaRestante = calcularVidaRestante(semilla);
+        const vidaConsumida = calcularVidaConsumida(semilla);
+        const estado = calcularEstado(semilla);
+        const prioridad = calcularPrioridad(semilla);
+        
+        alert(`
+🌱 DETALLE DE SEMILLA
+Cultivo: ${semilla.cultivo}
+Variedad: ${semilla.variedad}
+Familia: ${semilla.familia}
+Tipo Polinización: ${semilla.tipo_polinizacion}
+📦 INVENTARIO:
+Cantidad actual: ${semilla.cantidad_actual} ${semilla.unidad_medida}
+Ubicación: ${semilla.ubicacion}
+Contenedor: ${semilla.contenedor}
+🧪 VIABILIDAD:
+% Germinación: ${semilla.germinacion_inicial}%
+Fecha última prueba: ${semilla.fecha_prueba}
+⏰ ESTADO:
+Año cosecha: ${semilla.año_cosecha}
+Vida útil esperada: ${semilla.vida_util} años
+Vida restante: ${vidaRestante} años
+Vida consumida: ${Math.round(vidaConsumida)}%
+Estado: ${estado}
+Prioridad renovación: ${Math.round(prioridad)}/100
+📝 NOTAS:
+${semilla.notas || 'Sin notas'}
+`);
+}
+    function verDetallePlanta(id) {
+        const planta = datos.plantas_madre.find(p => p.id === id);
+        if (!planta) return;
+        
+        const semilla = datos.semillas.find(s => s.id === planta.semilla_id);
+        
+        alert(`
+🌿 DETALLE DE PLANTA MADRE
+Planta #${planta.numero_planta}
+Cultivo: ${semilla ? semilla.cultivo : 'N/A'}
+Variedad: ${semilla ? semilla.variedad : 'N/A'}
+Año: ${planta.año_cultivo}
+📅 CRONOLOGÍA:
+Fecha siembra: ${planta.fecha_siembra}
+Fecha germinación: ${planta.fecha_germinacion || 'No registrada'}
+⭐ EVALUACIÓN:
+Puntaje total: ${planta.puntaje_total}/130
+Calificación: ${getCalificacionTexto(planta.puntaje_total)}
+Seleccionada: ${planta.seleccionada}
+🌟 CARACTERÍSTICAS:
+${planta.caracteristicas || 'Sin registro'}
+⚠️ PROBLEMAS:
+${planta.problemas || 'Ninguno'}
+`);
+}
+    function editarSemilla(id) {
+        mostrarNotificacion('ℹ️ Función de edición en desarrollo', 'info');
+        // TODO: Implementar modal de edición
+    }
+
+    // ============================================
+    // INTEGRACIÓN CON SIMULADOR
+    // ============================================
+
+    function sincronizarConSimulador() {
+        // Esta función permitirá sincronizar datos con el simulador del protocolo
+        const datosParaSimulador = {
+            semillas: datos.semillas.map(s => ({
+                id: s.id,
+                cultivo: s.cultivo,
+                variedad: s.variedad,
+                familia: s.familia,
+                tipo_polinizacion: s.tipo_polinizacion,
+                vida_util: s.vida_util,
+                germinacion: s.germinacion_inicial
+            })),
+            timestamp: new Date().toISOString()
+        };
+        
+        localStorage.setItem('simulador_sync_data', JSON.stringify(datosParaSimulador));
+        mostrarNotificacion('✅ Datos sincronizados con simulador', 'success');
+    }
+
+    // ============================================
+    // INICIALIZACIÓN
+    // ============================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🌱 Iniciando Sistema de Gestión de Banco de Semillas...');
+        
+        cargarDatos();
+        actualizarDashboard();
+        renderizarTablaInventario();
+        
+        console.log('✅ Sistema iniciado correctamente');
+        mostrarNotificacion('✅ Sistema cargado exitosamente', 'success');
+    });
+
+    // Guardar automáticamente cada 5 minutos
+    setInterval(guardarDatos, 300000);
+
+    // Agregar estilos de animación
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+</body>
+</html>

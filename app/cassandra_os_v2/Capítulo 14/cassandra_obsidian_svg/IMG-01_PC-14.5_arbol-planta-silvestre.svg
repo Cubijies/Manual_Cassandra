@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .rama-lbl{font-size:13px;font-weight:bold;fill:#FBF7EA;letter-spacing:0.5px}
+      .cond{font-size:10px;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">DECISIÓN ANTES DE INGERIR UNA PLANTA</text>
+  <text x="40" y="74" class="subtit">PC-14.5 · IMG-01 · 🔴 VITAL · Si dudas, RECHAZA · Una sola planta a la vez</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ ÁRBOL DE DECISIÓN ============ -->
+  <g transform="translate(40,110)">
+    <rect width="1020" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="1020" height="28" fill="#2C3338"/>
+    <text x="510" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">ÁRBOL DE DECISIÓN BOTÁNICA · SEMÁFORO</text>
+
+    <!-- ===== NODO RAÍZ: mano con planta ===== -->
+    <g transform="translate(510,120)">
+      <rect x="-100" y="-40" width="200" height="80" fill="#FBF7EA" stroke="#2C3338" stroke-width="2.5"/>
+      <!-- mano -->
+      <g transform="translate(-60,0)">
+        <path d="M -15 10 q -3 -25 15 -25 q 18 0 15 25 Z" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="-5" y1="-15" x2="-7" y2="5" stroke="#2C3338" stroke-width="0.8"/>
+        <line x1="2" y1="-18" x2="0" y2="5" stroke="#2C3338" stroke-width="0.8"/>
+        <line x1="10" y1="-15" x2="8" y2="5" stroke="#2C3338" stroke-width="0.8"/>
+      </g>
+      <!-- planta -->
+      <g transform="translate(0,-5)">
+        <line x1="0" y1="20" x2="0" y2="-25" stroke="#1E5A2E" stroke-width="2"/>
+        <ellipse cx="-8" cy="-10" rx="7" ry="4" fill="#27AE60" stroke="#1E5A2E"/>
+        <ellipse cx="8" cy="-15" rx="7" ry="4" fill="#229A4F" stroke="#1E5A2E"/>
+        <ellipse cx="0" cy="-25" rx="6" ry="4" fill="#27AE60" stroke="#1E5A2E"/>
+        <circle cx="-5" cy="-2" r="2" fill="#F1C40F"/>
+      </g>
+      <text x="50" y="-2" font-size="11" font-weight="bold" fill="#2C3338">PLANTA</text>
+      <text x="50" y="11" font-size="11" font-weight="bold" fill="#2C3338">DESCONOCIDA</text>
+      <text x="50" y="25" font-size="9" fill="#5C6770" font-style="italic">¿qué hacer?</text>
+    </g>
+
+    <!-- líneas de bifurcación 3 ramas -->
+    <line x1="510" y1="160" x2="200" y2="240" stroke="#1E8449" stroke-width="3"/>
+    <line x1="510" y1="160" x2="510" y2="240" stroke="#B9770E" stroke-width="3"/>
+    <line x1="510" y1="160" x2="820" y2="240" stroke="#B83227" stroke-width="3"/>
+
+    <!-- ===== RAMA VERDE: ACEPTAR ===== -->
+    <g transform="translate(200,300)">
+      <rect x="-180" y="-60" width="360" height="240" fill="#D5F0DE" stroke="#1E8449" stroke-width="2.5"/>
+      <rect x="-180" y="-60" width="360" height="28" fill="#1E8449"/>
+      <text x="0" y="-42" text-anchor="middle" class="rama-lbl">✓ VERDE · ACEPTAR</text>
+      <text x="0" y="-12" text-anchor="middle" font-size="10" fill="#1E8449" font-weight="bold">SOLO SI LAS 3 CONDICIONES (AND)</text>
+
+      <!-- 3 condiciones AND -->
+      <g transform="translate(-160,20)">
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✓</text>
+        <text x="30" y="11" font-size="10" font-weight="bold" fill="#2C3338">IDENTIFICADA CON CERTEZA</text>
+        <text x="30" y="23" font-size="9" fill="#5C6770">conocida por nombre y características</text>
+      </g>
+      <g transform="translate(-160,60)">
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✓</text>
+        <text x="30" y="11" font-size="10" font-weight="bold" fill="#2C3338">PARTE CORRECTA</text>
+        <text x="30" y="23" font-size="9" fill="#5C6770">hoja · fruto · raíz · NO toda la planta</text>
+      </g>
+      <g transform="translate(-160,100)">
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">✓</text>
+        <text x="30" y="11" font-size="10" font-weight="bold" fill="#2C3338">PREPARACIÓN CORRECTA</text>
+        <text x="30" y="23" font-size="9" fill="#5C6770">cruda · cocida · doble cocción</text>
+      </g>
+
+      <!-- iconos -->
+      <g transform="translate(-30,140)">
+        <!-- olla -->
+        <rect x="-12" y="0" width="24" height="16" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5"/>
+        <rect x="-15" y="-3" width="30" height="4" fill="#5C6770"/>
+        <polygon points="-3,-7 0,-13 3,-7" fill="#E74C3C"/>
+      </g>
+      <text x="-30" y="170" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">COCCIÓN</text>
+      <g transform="translate(40,140)">
+        <!-- cuaderno -->
+        <rect x="-10" y="-2" width="20" height="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="-7" y1="3" x2="7" y2="3" stroke="#2C3338" stroke-width="0.5"/>
+        <line x1="-7" y1="8" x2="7" y2="8" stroke="#2C3338" stroke-width="0.5"/>
+        <line x1="-7" y1="13" x2="7" y2="13" stroke="#2C3338" stroke-width="0.5"/>
+      </g>
+      <text x="40" y="170" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">REGISTRO</text>
+    </g>
+
+    <!-- ===== RAMA AMARILLA: PROBAR ===== -->
+    <g transform="translate(510,300)">
+      <rect x="-150" y="-60" width="300" height="240" fill="#FCF3CF" stroke="#B9770E" stroke-width="2.5"/>
+      <rect x="-150" y="-60" width="300" height="28" fill="#B9770E"/>
+      <text x="0" y="-42" text-anchor="middle" class="rama-lbl">! AMARILLO · DUDOSA</text>
+      <text x="0" y="-12" text-anchor="middle" font-size="10" fill="#B9770E" font-weight="bold">PRUEBA SOLO EN EMERGENCIA</text>
+
+      <g transform="translate(-130,20)">
+        <text x="0" y="10" font-size="10" font-weight="bold" fill="#2C3338">PROTOCOLO PRUEBA (24 h):</text>
+        <text x="0" y="28" font-size="9" fill="#5C6770">1. Frotar piel · esperar 1 h</text>
+        <text x="0" y="42" font-size="9" fill="#5C6770">2. Labio interior · 15 min</text>
+        <text x="0" y="56" font-size="9" fill="#5C6770">3. Punta de lengua · 15 min</text>
+        <text x="0" y="70" font-size="9" fill="#5C6770">4. Masticar sin tragar · 15 min</text>
+        <text x="0" y="84" font-size="9" fill="#5C6770">5. Tragar cantidad mínima</text>
+        <text x="0" y="98" font-size="9" fill="#5C6770">6. Esperar 8 horas · observar</text>
+        <text x="0" y="116" font-size="9" font-weight="bold" fill="#B83227">✕ Cualquier ardor/náusea: STOP</text>
+      </g>
+
+      <g transform="translate(0,160)">
+        <text x="0" y="0" text-anchor="middle" font-size="10" font-weight="bold" fill="#B9770E">★ UNA PLANTA A LA VEZ</text>
+      </g>
+    </g>
+
+    <!-- ===== RAMA ROJA: RECHAZAR ===== -->
+    <g transform="translate(820,300)">
+      <rect x="-180" y="-60" width="360" height="240" fill="#F5C6C0" stroke="#B83227" stroke-width="2.5"/>
+      <rect x="-180" y="-60" width="360" height="28" fill="#B83227"/>
+      <text x="0" y="-42" text-anchor="middle" class="rama-lbl">✕ ROJO · RECHAZAR</text>
+      <text x="0" y="-12" text-anchor="middle" font-size="10" fill="#B83227" font-weight="bold">CUALQUIER CRITERIO (OR) = NO</text>
+
+      <!-- 5 criterios OR -->
+      <g transform="translate(-170,15)">
+        <circle cx="10" cy="10" r="10" fill="#B83227"/>
+        <text x="10" y="14" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="25" y="10" font-size="10" font-weight="bold" fill="#2C3338">LÁTEX</text>
+        <text x="25" y="22" font-size="9" fill="#5C6770">savia lechosa al cortar</text>
+      </g>
+      <g transform="translate(-170,45)">
+        <circle cx="10" cy="10" r="10" fill="#B83227"/>
+        <text x="10" y="14" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="25" y="10" font-size="10" font-weight="bold" fill="#2C3338">OLOR FUERTE</text>
+        <text x="25" y="22" font-size="9" fill="#5C6770">almendra · químico · podrido</text>
+      </g>
+      <g transform="translate(-170,75)">
+        <circle cx="10" cy="10" r="10" fill="#B83227"/>
+        <text x="10" y="14" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="25" y="10" font-size="10" font-weight="bold" fill="#2C3338">FRUTO DESCONOCIDO</text>
+        <text x="25" y="22" font-size="9" fill="#5C6770">colores brillantes, espinas</text>
+      </g>
+      <g transform="translate(-170,105)">
+        <circle cx="10" cy="10" r="10" fill="#B83227"/>
+        <text x="10" y="14" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="25" y="10" font-size="10" font-weight="bold" fill="#2C3338">IRRITACIÓN AL TACTO</text>
+        <text x="25" y="22" font-size="9" fill="#5C6770">ardor, picor, ampolla</text>
+      </g>
+      <g transform="translate(-170,135)">
+        <circle cx="10" cy="10" r="10" fill="#B83227"/>
+        <text x="10" y="14" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">✕</text>
+        <text x="25" y="10" font-size="10" font-weight="bold" fill="#2C3338">ZONA CONTAMINADA</text>
+        <text x="25" y="22" font-size="9" fill="#5C6770">carretera, agua sucia, cadáver</text>
+      </g>
+
+      <g transform="translate(0,175)">
+        <rect x="-150" y="-12" width="300" height="20" fill="#7F2A22"/>
+        <text x="0" y="3" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">★ ANTE LA DUDA: RECHAZAR ★</text>
+      </g>
+    </g>
+
+    <!-- ===== ÍCONOS DE CRITERIOS DE RECHAZO (visuales) ===== -->
+    <g transform="translate(510,540)">
+      <rect x="-480" y="-20" width="960" height="35" fill="#FBF7EA" stroke="#2C3338"/>
+      <text x="0" y="-5" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">SEÑALES DE RECHAZO INMEDIATO</text>
+      
+      <g transform="translate(-380,5)">
+        <circle r="9" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="10" fill="#B83227">⚠</text>
+        <text x="20" y="3" font-size="9" fill="#2C3338">látex</text>
+      </g>
+      <g transform="translate(-260,5)">
+        <circle r="9" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="10" fill="#B83227">⚠</text>
+        <text x="20" y="3" font-size="9" fill="#2C3338">olor químico</text>
+      </g>
+      <g transform="translate(-110,5)">
+        <circle r="9" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="10" fill="#B83227">⚠</text>
+        <text x="20" y="3" font-size="9" fill="#2C3338">brillo/colores fuertes</text>
+      </g>
+      <g transform="translate(60,5)">
+        <circle r="9" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="10" fill="#B83227">⚠</text>
+        <text x="20" y="3" font-size="9" fill="#2C3338">irritación piel</text>
+      </g>
+      <g transform="translate(210,5)">
+        <circle r="9" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="10" fill="#B83227">⚠</text>
+        <text x="20" y="3" font-size="9" fill="#2C3338">zona contaminada</text>
+      </g>
+      <g transform="translate(370,5)">
+        <circle r="9" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="10" fill="#B83227">⚠</text>
+        <text x="20" y="3" font-size="9" fill="#2C3338">parecido a otra</text>
+      </g>
+    </g>
+  </g>
+</svg>

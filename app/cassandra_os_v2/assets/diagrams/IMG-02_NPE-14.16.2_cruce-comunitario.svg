@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CRUCE COMUNITARIO DE OBSTÁCULO</text>
+  <text x="40" y="74" class="subtit">NPE-14.16.2 · IMG-02 · 🔴 VITAL · Reagrupar antes · Cruzar por orden · Contar después</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL VERDE (cruce ordenado) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="660" height="580" fill="#F5F1DC" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="660" height="28" fill="#1E8449"/>
+    <text x="330" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ CRUCE ORDENADO POR ROLES</text>
+
+    <!-- terreno -->
+    <rect y="28" width="660" height="552" fill="#E8DCB0"/>
+    
+    <!-- arroyo en diagonal -->
+    <path d="M 220 28 L 360 580" fill="none" stroke="#5DADE2" stroke-width="60" opacity="0.5"/>
+    <path d="M 220 28 L 360 580" fill="none" stroke="#3498DB" stroke-width="2" stroke-dasharray="6,4"/>
+    <!-- ondas del agua -->
+    <g stroke="#FBF7EA" stroke-width="1" opacity="0.7" fill="none">
+      <path d="M 240 100 q 20 -3 30 5"/>
+      <path d="M 260 200 q 20 -3 30 5"/>
+      <path d="M 280 300 q 20 -3 30 5"/>
+      <path d="M 300 400 q 20 -3 30 5"/>
+      <path d="M 320 500 q 20 -3 30 5"/>
+    </g>
+    <text x="200" y="50" font-size="10" font-weight="bold" fill="#2874A6">ARROYO</text>
+
+    <!-- LADO IZQUIERDO: grupo esperando ordenadamente -->
+    <g transform="translate(110,330)">
+      <!-- 1. zona de espera marcada -->
+      <ellipse cx="0" cy="20" rx="80" ry="40" fill="#D5F0DE" opacity="0.4" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="0" y="-30" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">REAGRUPAR ANTES</text>
+
+      <!-- vulnerables esperando con cuidadores -->
+      <!-- anciano + cuidador -->
+      <g transform="translate(-40,5)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -8 -8 q 8 -2 16 0" fill="none" stroke="#FBF7EA" stroke-width="2.5"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+        <line x1="6" y1="0" x2="10" y2="22" stroke="#5C3317" stroke-width="2"/>
+        <!-- cuidador -->
+        <g transform="translate(20,3)">
+          <circle r="5" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+          <path d="M -6 4 L -8 20 L 8 20 L 6 4 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1"/>
+        </g>
+        <line x1="6" y1="2" x2="14" y2="6" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="2,1"/>
+      </g>
+      <!-- niño + cuidador -->
+      <g transform="translate(20,30)">
+        <circle r="5" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+        <path d="M -6 4 L -8 18 L 8 18 L 6 4 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1"/>
+        <g transform="translate(15,-2)">
+          <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+          <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#E67E22" stroke="#2C3338" stroke-width="1.2"/>
+        </g>
+        <line x1="6" y1="3" x2="9" y2="3" stroke="#1E8449" stroke-width="1.5"/>
+      </g>
+    </g>
+
+    <!-- ADULTOS PREPARANDO PASO con cuerda -->
+    <g transform="translate(230,300)">
+      <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- cuerda hacia el otro lado -->
+      <path d="M 8 0 q 60 -10 110 30" fill="none" stroke="#7E5109" stroke-width="3"/>
+    </g>
+    <g transform="translate(350,340)">
+      <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+    </g>
+    <text x="290" y="290" font-size="9" font-weight="bold" fill="#1E8449">CUERDA SIMPLE NO LESIVA</text>
+
+    <!-- VULNERABLE EN EL CENTRO siendo asistido -->
+    <g transform="translate(290,360)">
+      <!-- asistido (entre los dos adultos) -->
+      <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -7 5 L -9 25 L 9 25 L 7 5 Z" fill="#A569BD" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- agua hasta rodillas -->
+      <line x1="-10" y1="20" x2="10" y2="20" stroke="#5DADE2" stroke-width="3" opacity="0.7"/>
+    </g>
+    <text x="290" y="395" text-anchor="middle" font-size="9" font-weight="bold" fill="#A569BD">VULNERABLE ASISTIDO</text>
+
+    <!-- LADO DERECHO: zona de conteo después -->
+    <g transform="translate(490,330)">
+      <ellipse cx="0" cy="20" rx="80" ry="40" fill="#D5F0DE" opacity="0.4" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="0" y="-30" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">CONTAR DESPUÉS</text>
+      <!-- 2 personas ya cruzadas -->
+      <g transform="translate(-30,10)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(10,15)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <!-- adulto contando -->
+      <g transform="translate(40,5)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+        <!-- tablilla -->
+        <rect x="-3" y="0" width="10" height="12" fill="#FBF7EA" stroke="#2C3338"/>
+        <line x1="-1" y1="3" x2="5" y2="3" stroke="#2C3338" stroke-width="0.3"/>
+        <line x1="-1" y1="6" x2="5" y2="6" stroke="#2C3338" stroke-width="0.3"/>
+      </g>
+    </g>
+
+    <!-- RETAGUARDIA esperando hasta el final (atrás) -->
+    <g transform="translate(110,470)">
+      <ellipse cx="0" cy="15" rx="50" ry="25" fill="#F5C6C0" opacity="0.4" stroke="#B83227" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="0" y="-15" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">RETAGUARDIA</text>
+      <g transform="translate(-15,0)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#7F2A22" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(15,5)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#B83227" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+      <text x="0" y="50" text-anchor="middle" font-size="8" fill="#B83227" font-style="italic">no abandona</text>
+    </g>
+
+    <!-- CARGA CRÍTICA pasando con cuerda -->
+    <g transform="translate(280,260)">
+      <rect x="-12" y="-8" width="24" height="16" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="-10" y1="-4" x2="10" y2="-4" stroke="#7E5109"/>
+      <text x="0" y="-15" text-anchor="middle" font-size="9" fill="#B9770E" font-weight="bold">carga crítica</text>
+    </g>
+
+    <!-- ETIQUETAS principales -->
+    <g transform="translate(20,540)">
+      <text x="0" y="0" font-size="10" font-weight="bold" fill="#1E8449">✓ Reagrupar antes  ✓ Cruzar por orden  ✓ Contar después  ✓ Mochila liberable</text>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO ============ -->
+  <g transform="translate(720,110)">
+    <rect width="340" height="580" fill="#F5F1DC" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="340" height="28" fill="#B83227"/>
+    <text x="170" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ DISPERSIÓN MORTAL</text>
+
+    <g transform="translate(0,28)">
+      <rect width="340" height="552" fill="#E8DCB0"/>
+      <!-- arroyo central -->
+      <rect x="120" y="0" width="100" height="552" fill="#A9D8E8" opacity="0.6"/>
+      <line x1="120" y1="0" x2="120" y2="552" stroke="#3498DB" stroke-width="1.5"/>
+      <line x1="220" y1="0" x2="220" y2="552" stroke="#3498DB" stroke-width="1.5"/>
+      <g stroke="#FBF7EA" stroke-width="1" opacity="0.8" fill="none">
+        <path d="M 130 80 q 15 -3 25 5"/>
+        <path d="M 180 180 q 15 -3 25 5"/>
+        <path d="M 140 280 q 15 -3 25 5"/>
+        <path d="M 190 380 q 15 -3 25 5"/>
+        <path d="M 150 480 q 15 -3 25 5"/>
+      </g>
+
+      <!-- personas dispersas en ambos lados, sin orden -->
+      <g transform="translate(50,100)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(80,170)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#E67E22" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <!-- niño solo cruzando! -->
+      <g transform="translate(165,250)">
+        <circle r="5" fill="#F5DEB3" stroke="#B83227" stroke-width="1.5"/>
+        <path d="M -6 4 L -8 18 L 8 18 L 6 4 Z" fill="#3498DB" stroke="#B83227" stroke-width="1.5"/>
+        <line x1="-8" y1="14" x2="8" y2="14" stroke="#5DADE2" stroke-width="3"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">¡NIÑO SOLO!</text>
+      </g>
+      <!-- ya cruzados se alejan sin esperar -->
+      <g transform="translate(280,150)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.2"/>
+        <line x1="12" y1="5" x2="22" y2="0" stroke="#B83227" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <polygon points="20,-2 28,0 22,5" fill="#B83227"/>
+      </g>
+      <g transform="translate(300,80)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <!-- anciano rezagado solo en orilla -->
+      <g transform="translate(80,400)">
+        <circle r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -8 -8 q 8 -2 16 0" fill="none" stroke="#FBF7EA" stroke-width="2.5"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#7F8C8D" stroke="#B83227" stroke-width="1.5"/>
+        <line x1="6" y1="0" x2="10" y2="22" stroke="#5C3317" stroke-width="2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">¡SOLO!</text>
+      </g>
+      <!-- nadie cuenta -->
+      <g transform="translate(170,470)">
+        <text x="0" y="0" text-anchor="middle" font-size="22" font-weight="bold" fill="#B83227">?</text>
+        <text x="0" y="20" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">¿cuántos?</text>
+      </g>
+
+      <!-- símbolo prohibido grande -->
+      <g transform="translate(170,520)">
+        <circle r="20" fill="none" stroke="#B83227" stroke-width="4"/>
+        <line x1="-14" y1="-14" x2="14" y2="14" stroke="#B83227" stroke-width="4"/>
+      </g>
+    </g>
+
+    <!-- errores listados -->
+    <g transform="translate(15,560)">
+      <text x="0" y="0" font-size="9" fill="#B83227" font-weight="bold">✕ Sin reagrupar  ✕ Vulnerables solos</text>
+      <text x="0" y="14" font-size="9" fill="#B83227" font-weight="bold">✕ Cruce caótico  ✕ Nadie cuenta</text>
+    </g>
+  </g>
+</svg>

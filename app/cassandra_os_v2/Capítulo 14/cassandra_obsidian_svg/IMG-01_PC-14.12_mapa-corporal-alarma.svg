@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+      .sint{font-size:10px;fill:#5C6770}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">MAPA CORPORAL DE SEÑALES DE ALARMA</text>
+  <text x="40" y="74" class="subtit">PC-14.12 · IMG-01 · 🔴 VITAL · Verde observar · Amarillo corregir · Rojo emergencia</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ FIGURA HUMANA (izq) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="540" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="540" height="28" fill="#34495E"/>
+    <text x="270" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">FIGURA HUMANA · 7 PUNTOS DE ALARMA</text>
+
+    <!-- figura humana centrada -->
+    <g transform="translate(270,320)">
+      <!-- cabeza -->
+      <circle cx="0" cy="-205" r="36" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+      <circle cx="-12" cy="-210" r="3" fill="#2C3338"/>
+      <circle cx="12" cy="-210" r="3" fill="#2C3338"/>
+      <path d="M -10 -195 q 10 5 20 0" fill="none" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- cuello -->
+      <rect x="-9" y="-172" width="18" height="14" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+      <!-- torso -->
+      <path d="M -50 -158 Q -60 -100 -55 -40 L 55 -40 Q 60 -100 50 -158 Z" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+      <!-- brazos -->
+      <path d="M -50 -154 Q -85 -110 -100 -40 Q -105 -10 -95 25 L -82 25 Q -78 -10 -82 -40 Q -72 -100 -45 -140 Z" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+      <path d="M 50 -154 Q 85 -110 100 -40 Q 105 -10 95 25 L 82 25 Q 78 -10 82 -40 Q 72 -100 45 -140 Z" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+      <!-- manos -->
+      <ellipse cx="-89" cy="32" rx="14" ry="17" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+      <ellipse cx="89" cy="32" rx="14" ry="17" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+      <!-- piernas -->
+      <path d="M -50 -40 L -55 85 Q -55 140 -45 180 L -22 180 Q -20 140 -22 85 L -15 -40 Z" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+      <path d="M 50 -40 L 55 85 Q 55 140 45 180 L 22 180 Q 20 140 22 85 L 15 -40 Z" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+      <!-- pies -->
+      <ellipse cx="-33" cy="190" rx="22" ry="10" fill="#5C3317" stroke="#2C3338" stroke-width="2"/>
+      <ellipse cx="33" cy="190" rx="22" ry="10" fill="#5C3317" stroke="#2C3338" stroke-width="2"/>
+    </g>
+
+    <!-- ===== PUNTOS DE ALARMA ===== -->
+    <!-- 1: CABEZA -->
+    <g>
+      <circle cx="300" cy="115" r="14" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+      <text x="300" y="120" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">1</text>
+      <line x1="300" y1="115" x2="395" y2="100" stroke="#B83227" stroke-width="1.5"/>
+      <text x="400" y="98" class="lbl">CABEZA</text>
+      <text x="400" y="112" class="sint">confusión, dolor, altura</text>
+    </g>
+
+    <!-- 2: BOCA -->
+    <g>
+      <circle cx="290" cy="130" r="9" fill="#B9770E" stroke="#FBF7EA" stroke-width="2"/>
+      <text x="290" y="134" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">2</text>
+      <line x1="290" y1="130" x2="120" y2="120" stroke="#B9770E" stroke-width="1.5"/>
+      <text x="115" y="118" text-anchor="end" class="lbl">BOCA</text>
+      <text x="115" y="132" text-anchor="end" class="sint">sed, labios secos</text>
+    </g>
+
+    <!-- 3: PIEL -->
+    <g>
+      <circle cx="225" cy="240" r="14" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+      <text x="225" y="245" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">3</text>
+      <line x1="225" y1="240" x2="120" y2="225" stroke="#B83227" stroke-width="1.5"/>
+      <text x="115" y="223" text-anchor="end" class="lbl">PIEL</text>
+      <text x="115" y="237" text-anchor="end" class="sint">caliente · fría · azul</text>
+    </g>
+
+    <!-- 4: ABDOMEN -->
+    <g>
+      <circle cx="280" cy="320" r="14" fill="#B83227" stroke="#FBF7EA" stroke-width="2"/>
+      <text x="280" y="325" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">4</text>
+      <line x1="280" y1="320" x2="120" y2="335" stroke="#B83227" stroke-width="1.5"/>
+      <text x="115" y="333" text-anchor="end" class="lbl">ABDOMEN</text>
+      <text x="115" y="347" text-anchor="end" class="sint">diarrea, vómito, dolor</text>
+    </g>
+
+    <!-- 5: MANOS -->
+    <g>
+      <circle cx="362" cy="350" r="14" fill="#B9770E" stroke="#FBF7EA" stroke-width="2"/>
+      <text x="362" y="355" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">5</text>
+      <line x1="362" y1="350" x2="445" y2="335" stroke="#B9770E" stroke-width="1.5"/>
+      <text x="450" y="333" class="lbl">MANOS</text>
+      <text x="450" y="347" class="sint">torpeza, temblor</text>
+    </g>
+
+    <!-- 6: PIERNAS -->
+    <g>
+      <circle cx="245" cy="430" r="14" fill="#B9770E" stroke="#FBF7EA" stroke-width="2"/>
+      <text x="245" y="435" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">6</text>
+      <line x1="245" y1="430" x2="120" y2="445" stroke="#B9770E" stroke-width="1.5"/>
+      <text x="115" y="443" text-anchor="end" class="lbl">PIERNAS</text>
+      <text x="115" y="457" text-anchor="end" class="sint">tropiezo, debilidad</text>
+    </g>
+
+    <!-- 7: PIES -->
+    <g>
+      <circle cx="300" cy="510" r="14" fill="#1E8449" stroke="#FBF7EA" stroke-width="2"/>
+      <text x="300" y="515" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">7</text>
+      <line x1="300" y1="510" x2="445" y2="490" stroke="#1E8449" stroke-width="1.5"/>
+      <text x="450" y="488" class="lbl">PIES</text>
+      <text x="450" y="502" class="sint">ampollas, humedad</text>
+    </g>
+
+    <!-- leyenda colores -->
+    <g transform="translate(20,540)">
+      <rect width="500" height="32" fill="#FBF7EA" stroke="#2C3338"/>
+      <g transform="translate(15,8)">
+        <circle cx="8" cy="8" r="8" fill="#1E8449"/>
+        <text x="22" y="13" font-size="10" font-weight="bold" fill="#1E8449">VERDE = observar</text>
+      </g>
+      <g transform="translate(180,8)">
+        <circle cx="8" cy="8" r="8" fill="#B9770E"/>
+        <text x="22" y="13" font-size="10" font-weight="bold" fill="#B9770E">AMARILLO = corregir</text>
+      </g>
+      <g transform="translate(360,8)">
+        <circle cx="8" cy="8" r="8" fill="#B83227"/>
+        <text x="22" y="13" font-size="10" font-weight="bold" fill="#B83227">ROJO = emergencia</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ TABLA SÍNTOMA → ACCIÓN ============ -->
+  <g transform="translate(600,110)">
+    <rect width="460" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="460" height="28" fill="#34495E"/>
+    <text x="230" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">TABLA SÍNTOMA → ACCIÓN</text>
+
+    <!-- encabezado -->
+    <g transform="translate(20,45)">
+      <rect width="80" height="26" fill="#2C3338"/>
+      <text x="40" y="17" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">PUNTO</text>
+      <rect x="80" width="100" height="26" fill="#1E8449"/>
+      <text x="130" y="17" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">VERDE</text>
+      <rect x="180" width="120" height="26" fill="#B9770E"/>
+      <text x="240" y="17" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">AMARILLO</text>
+      <rect x="300" width="120" height="26" fill="#B83227"/>
+      <text x="360" y="17" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">ROJO</text>
+    </g>
+
+    <!-- filas -->
+    <g transform="translate(20,71)" font-size="9" fill="#2C3338">
+      <!-- 1 CABEZA -->
+      <g>
+        <rect width="80" height="60" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <text x="6" y="16" font-weight="bold">1. CABEZA</text>
+        <text x="6" y="32" fill="#5C6770">juicio</text>
+        <text x="6" y="46" fill="#5C6770">altura</text>
+        <rect x="80" width="100" height="60" fill="#D5F0DE"/>
+        <text x="130" y="20" text-anchor="middle">claro</text>
+        <text x="130" y="36" text-anchor="middle" font-size="8" fill="#5C6770">decisiones</text>
+        <text x="130" y="48" text-anchor="middle" font-size="8" fill="#5C6770">coherentes</text>
+        <rect x="180" width="120" height="60" fill="#FCF3CF"/>
+        <text x="240" y="20" text-anchor="middle">leve mareo</text>
+        <text x="240" y="36" text-anchor="middle" font-size="8" fill="#5C6770">→ hidratar</text>
+        <text x="240" y="48" text-anchor="middle" font-size="8" fill="#5C6770">→ bajar altura</text>
+        <rect x="300" width="120" height="60" fill="#F5C6C0"/>
+        <text x="360" y="20" text-anchor="middle" font-weight="bold">confusión</text>
+        <text x="360" y="36" text-anchor="middle" font-size="8" fill="#B83227">DETENER MARCHA</text>
+        <text x="360" y="48" text-anchor="middle" font-size="8" fill="#B83227">evacuar</text>
+      </g>
+
+      <!-- 2 BOCA -->
+      <g transform="translate(0,60)">
+        <rect width="80" height="55" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <text x="6" y="16" font-weight="bold">2. BOCA</text>
+        <text x="6" y="32" fill="#5C6770">hidratación</text>
+        <rect x="80" width="100" height="55" fill="#D5F0DE"/>
+        <text x="130" y="20" text-anchor="middle">húmeda</text>
+        <text x="130" y="34" text-anchor="middle" font-size="8" fill="#5C6770">saliva normal</text>
+        <rect x="180" width="120" height="55" fill="#FCF3CF"/>
+        <text x="240" y="20" text-anchor="middle">labios secos</text>
+        <text x="240" y="34" text-anchor="middle" font-size="8" fill="#5C6770">→ ½ L agua</text>
+        <rect x="300" width="120" height="55" fill="#F5C6C0"/>
+        <text x="360" y="20" text-anchor="middle" font-weight="bold">grietas / sed extrema</text>
+        <text x="360" y="34" text-anchor="middle" font-size="8" fill="#B83227">deshidratación</text>
+      </g>
+
+      <!-- 3 PIEL -->
+      <g transform="translate(0,115)">
+        <rect width="80" height="55" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <text x="6" y="16" font-weight="bold">3. PIEL</text>
+        <text x="6" y="32" fill="#5C6770">temperatura</text>
+        <rect x="80" width="100" height="55" fill="#D5F0DE"/>
+        <text x="130" y="20" text-anchor="middle">tibia, seca</text>
+        <text x="130" y="34" text-anchor="middle" font-size="8" fill="#5C6770">color normal</text>
+        <rect x="180" width="120" height="55" fill="#FCF3CF"/>
+        <text x="240" y="20" text-anchor="middle">sudor excesivo</text>
+        <text x="240" y="34" text-anchor="middle" font-size="8" fill="#5C6770">→ sombra · agua</text>
+        <rect x="300" width="120" height="55" fill="#F5C6C0"/>
+        <text x="360" y="20" text-anchor="middle" font-weight="bold">azul / fiebre alta</text>
+        <text x="360" y="34" text-anchor="middle" font-size="8" fill="#B83227">hipotermia / golpe calor</text>
+      </g>
+
+      <!-- 4 ABDOMEN -->
+      <g transform="translate(0,170)">
+        <rect width="80" height="55" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <text x="6" y="16" font-weight="bold">4. ABDOMEN</text>
+        <text x="6" y="32" fill="#5C6770">digestión</text>
+        <rect x="80" width="100" height="55" fill="#D5F0DE"/>
+        <text x="130" y="20" text-anchor="middle">sin molestia</text>
+        <rect x="180" width="120" height="55" fill="#FCF3CF"/>
+        <text x="240" y="20" text-anchor="middle">náusea leve</text>
+        <text x="240" y="34" text-anchor="middle" font-size="8" fill="#5C6770">→ revisar agua</text>
+        <rect x="300" width="120" height="55" fill="#F5C6C0"/>
+        <text x="360" y="20" text-anchor="middle" font-weight="bold">diarrea/vómito</text>
+        <text x="360" y="34" text-anchor="middle" font-size="8" fill="#B83227">SRO · aislar fuente</text>
+      </g>
+
+      <!-- 5 MANOS -->
+      <g transform="translate(0,225)">
+        <rect width="80" height="50" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <text x="6" y="16" font-weight="bold">5. MANOS</text>
+        <text x="6" y="32" fill="#5C6770">fuerza</text>
+        <rect x="80" width="100" height="50" fill="#D5F0DE"/>
+        <text x="130" y="20" text-anchor="middle">firmes</text>
+        <rect x="180" width="120" height="50" fill="#FCF3CF"/>
+        <text x="240" y="20" text-anchor="middle">torpeza, temblor</text>
+        <text x="240" y="33" text-anchor="middle" font-size="8" fill="#5C6770">→ no manipular filo</text>
+        <rect x="300" width="120" height="50" fill="#F5C6C0"/>
+        <text x="360" y="20" text-anchor="middle" font-weight="bold">sin fuerza</text>
+        <text x="360" y="33" text-anchor="middle" font-size="8" fill="#B83227">descartar tarea</text>
+      </g>
+
+      <!-- 6 PIERNAS -->
+      <g transform="translate(0,275)">
+        <rect width="80" height="50" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <text x="6" y="16" font-weight="bold">6. PIERNAS</text>
+        <text x="6" y="32" fill="#5C6770">marcha</text>
+        <rect x="80" width="100" height="50" fill="#D5F0DE"/>
+        <text x="130" y="20" text-anchor="middle">paso firme</text>
+        <rect x="180" width="120" height="50" fill="#FCF3CF"/>
+        <text x="240" y="20" text-anchor="middle">tropiezos</text>
+        <text x="240" y="33" text-anchor="middle" font-size="8" fill="#5C6770">→ acortar paso</text>
+        <rect x="300" width="120" height="50" fill="#F5C6C0"/>
+        <text x="360" y="20" text-anchor="middle" font-weight="bold">no sostiene</text>
+        <text x="360" y="33" text-anchor="middle" font-size="8" fill="#B83227">PARAR · evaluar</text>
+      </g>
+
+      <!-- 7 PIES -->
+      <g transform="translate(0,325)">
+        <rect width="80" height="50" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <text x="6" y="16" font-weight="bold">7. PIES</text>
+        <text x="6" y="32" fill="#5C6770">integridad</text>
+        <rect x="80" width="100" height="50" fill="#D5F0DE"/>
+        <text x="130" y="20" text-anchor="middle">secos, sanos</text>
+        <rect x="180" width="120" height="50" fill="#FCF3CF"/>
+        <text x="240" y="20" text-anchor="middle">ampolla</text>
+        <text x="240" y="33" text-anchor="middle" font-size="8" fill="#5C6770">→ secar · proteger</text>
+        <rect x="300" width="120" height="50" fill="#F5C6C0"/>
+        <text x="360" y="20" text-anchor="middle" font-weight="bold">herida abierta · hongo</text>
+        <text x="360" y="33" text-anchor="middle" font-size="8" fill="#B83227">infección</text>
+      </g>
+    </g>
+
+    <!-- regla inferior -->
+    <g transform="translate(20,470)">
+      <rect width="420" height="95" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+      <text x="210" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#B83227">REGLA DEL MAPA CORPORAL</text>
+      <line x1="10" y1="28" x2="410" y2="28" stroke="#B83227" stroke-width="0.5"/>
+      <text x="10" y="46" font-size="10" fill="#2C3338">▸ Revisar mañana y noche en el mismo orden</text>
+      <text x="10" y="60" font-size="10" fill="#2C3338">▸ El que está rojo no decide su propio estado</text>
+      <text x="10" y="74" font-size="10" fill="#2C3338">▸ Un rojo en cualquier punto = el grupo se DETIENE</text>
+      <text x="10" y="88" font-size="10" fill="#B83227" font-weight="bold">★ La fatiga miente. El mapa no.</text>
+    </g>
+  </g>
+</svg>

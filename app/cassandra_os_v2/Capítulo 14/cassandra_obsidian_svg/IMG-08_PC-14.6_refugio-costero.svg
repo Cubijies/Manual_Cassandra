@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+    <linearGradient id="cielocosta" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DAEC5"/>
+      <stop offset="1" stop-color="#D4E6F1"/>
+    </linearGradient>
+    <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3498DB"/>
+      <stop offset="1" stop-color="#A9D8E8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">REFUGIO COSTERO ELEVADO — FUERA DE MAREA</text>
+  <text x="40" y="74" class="subtit">PC-14.6 · IMG-08 · 🔴 VITAL · Reconocer línea de marea alta antes de dormir</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ ESCENA COMPLETA ============ -->
+  <g transform="translate(40,110)">
+    <rect width="1020" height="490" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="1020" height="28" fill="#2C3338"/>
+    <text x="510" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">PERFIL DE COSTA · ZONA ROJA vs ZONA VERDE</text>
+
+    <!-- cielo -->
+    <rect y="28" width="1020" height="180" fill="url(#cielocosta)"/>
+    <!-- nubes -->
+    <ellipse cx="200" cy="80" rx="50" ry="14" fill="#FBF7EA" opacity="0.8"/>
+    <ellipse cx="700" cy="100" rx="60" ry="16" fill="#FBF7EA" opacity="0.8"/>
+    <!-- sol -->
+    <circle cx="900" cy="70" r="22" fill="#F4D03F"/>
+    
+    <!-- mar -->
+    <path d="M 0 208 L 380 208 L 360 250 L 220 270 L 100 260 L 0 270 Z" fill="url(#mar)"/>
+    <!-- ondas -->
+    <path d="M 0 220 q 30 -5 60 0 t 60 0 t 60 0 t 60 0 t 60 0" fill="none" stroke="#5DADE2" stroke-width="1.5"/>
+    <path d="M 0 240 q 25 -4 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke="#5DADE2" stroke-width="1.2"/>
+    <!-- espuma -->
+    <ellipse cx="320" cy="230" rx="40" ry="3" fill="#FBF7EA" opacity="0.8"/>
+    <ellipse cx="180" cy="248" rx="50" ry="3" fill="#FBF7EA" opacity="0.7"/>
+
+    <!-- playa nivel bajo (ROJA) -->
+    <path d="M 0 270 Q 200 268 380 250 L 580 240 L 580 350 L 0 350 Z" fill="#F5DEB3"/>
+    
+    <!-- LÍNEA DE MAREA ALTA marcada con algas y restos -->
+    <g transform="translate(0,335)">
+      <line x1="0" y1="0" x2="580" y2="0" stroke="#B83227" stroke-width="2.5" stroke-dasharray="8,4"/>
+      <!-- algas -->
+      <path d="M 50 0 q -3 -8 -8 -10 q 5 5 8 0 q 4 6 8 -2" fill="#3E2723" stroke="#1B0A04"/>
+      <path d="M 150 0 q -3 -8 -8 -10 q 5 5 8 0 q 4 6 8 -2" fill="#3E2723" stroke="#1B0A04"/>
+      <path d="M 290 0 q -3 -8 -8 -10 q 5 5 8 0 q 4 6 8 -2" fill="#3E2723" stroke="#1B0A04"/>
+      <path d="M 440 0 q -3 -8 -8 -10 q 5 5 8 0 q 4 6 8 -2" fill="#3E2723" stroke="#1B0A04"/>
+      <!-- restos / conchas -->
+      <circle cx="100" cy="-3" r="3" fill="#D5D8DC"/>
+      <circle cx="220" cy="-2" r="3" fill="#FBF7EA" stroke="#7F8C8D"/>
+      <ellipse cx="350" cy="-3" rx="5" ry="2" fill="#A89070"/>
+      <circle cx="500" cy="-3" r="3" fill="#D5D8DC"/>
+      <!-- etiqueta -->
+      <rect x="200" y="10" width="180" height="22" fill="#B83227"/>
+      <text x="290" y="26" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">LÍNEA DE MAREA ALTA</text>
+    </g>
+
+    <!-- ZONA ROJA: refugio tachado bajo la línea -->
+    <g transform="translate(170,310)">
+      <!-- refugio mal puesto -->
+      <polygon points="-40,0 40,0 0,-40" fill="#8B6F47" stroke="#2C3338" stroke-width="2"/>
+      <polygon points="-40,0 40,0 30,15 -30,15" fill="#6B5638" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="-40" x2="0" y2="15" stroke="#2C3338" stroke-width="1"/>
+      <!-- tachado -->
+      <g opacity="0.9">
+        <circle r="55" fill="none" stroke="#B83227" stroke-width="8"/>
+        <line x1="-40" y1="-40" x2="40" y2="40" stroke="#B83227" stroke-width="8"/>
+      </g>
+      <text x="0" y="50" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">NO DORMIR ABAJO</text>
+    </g>
+
+    <!-- terraza/duna alta (zona VERDE) -->
+    <path d="M 580 240 Q 700 200 820 180 Q 920 165 1020 170 L 1020 350 L 580 350 Z" fill="#E8D9A8"/>
+    <path d="M 580 240 Q 700 200 820 180 Q 920 165 1020 170" fill="none" stroke="#8B6F47" stroke-width="2"/>
+    <!-- vegetación duna -->
+    <g transform="translate(620,235)">
+      <line x1="0" y1="0" x2="-3" y2="-25" stroke="#1E5A2E" stroke-width="2"/>
+      <line x1="0" y1="0" x2="3" y2="-22" stroke="#1E5A2E" stroke-width="2"/>
+      <line x1="0" y1="0" x2="0" y2="-30" stroke="#1E5A2E" stroke-width="2"/>
+    </g>
+    <g transform="translate(950,180)">
+      <line x1="0" y1="0" x2="-3" y2="-25" stroke="#1E5A2E" stroke-width="2"/>
+      <line x1="0" y1="0" x2="3" y2="-22" stroke="#1E5A2E" stroke-width="2"/>
+      <line x1="0" y1="0" x2="0" y2="-30" stroke="#1E5A2E" stroke-width="2"/>
+    </g>
+
+    <!-- REFUGIO CORRECTO (terraza alta) -->
+    <g transform="translate(800,180)">
+      <!-- pilotes anclajes -->
+      <line x1="-35" y1="0" x2="-35" y2="35" stroke="#5C3317" stroke-width="3"/>
+      <line x1="35" y1="0" x2="35" y2="35" stroke="#5C3317" stroke-width="3"/>
+      <!-- plataforma -->
+      <rect x="-45" y="-5" width="90" height="6" fill="#8B6F47" stroke="#2C3338" stroke-width="1"/>
+      <!-- estructura refugio -->
+      <polygon points="-40,-5 40,-5 0,-50" fill="#8B6F47" stroke="#2C3338" stroke-width="2"/>
+      <polygon points="-40,-5 40,-5 30,10 -30,10" fill="#6B5638" stroke="#2C3338" stroke-width="2"/>
+      <line x1="0" y1="-50" x2="0" y2="10" stroke="#2C3338" stroke-width="1"/>
+      <!-- check -->
+      <circle cx="55" cy="-50" r="14" fill="#1E8449"/>
+      <path d="M 49 -50 l 4 4 l 8 -10" fill="none" stroke="#FBF7EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="800" y="240" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">REFUGIO ELEVADO</text>
+
+    <!-- anclaje en arena (zoom) -->
+    <g transform="translate(750,260)">
+      <line x1="-50" y1="0" x2="-30" y2="-12" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="-110" y="-3" font-size="10" font-weight="bold" fill="#1E8449">anclaje firme</text>
+      <text x="-110" y="9" font-size="9" fill="#5C6770" font-style="italic">estaca enterrada profunda</text>
+    </g>
+
+    <!-- VIENTO costero -->
+    <g transform="translate(450,90)">
+      <path d="M 0 0 q 60 -10 130 0 q 80 8 160 -5" fill="none" stroke="#34495E" stroke-width="2" stroke-dasharray="5,4" opacity="0.7"/>
+      <polygon points="285,-8 295,-5 287,2" fill="#34495E" opacity="0.8"/>
+      <text x="120" y="-12" font-size="11" font-weight="bold" fill="#34495E">viento costero →</text>
+    </g>
+
+    <!-- RECIPIENTE DE LLUVIA -->
+    <g transform="translate(900,230)">
+      <rect x="-15" y="0" width="30" height="35" fill="#A9D8E8" stroke="#2C3338" stroke-width="1.5"/>
+      <rect x="-18" y="-4" width="36" height="5" fill="#5DADE2" stroke="#2C3338" stroke-width="1"/>
+      <!-- gotas -->
+      <line x1="-5" y1="-15" x2="-5" y2="-8" stroke="#5DADE2" stroke-width="2"/>
+      <line x1="5" y1="-18" x2="5" y2="-10" stroke="#5DADE2" stroke-width="2"/>
+      <text x="0" y="50" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">lluvia</text>
+    </g>
+
+    <!-- HERRAMIENTAS ELEVADAS -->
+    <g transform="translate(870,265)">
+      <!-- repisa -->
+      <line x1="-25" y1="0" x2="25" y2="0" stroke="#5C3317" stroke-width="3"/>
+      <line x1="-25" y1="0" x2="-25" y2="15" stroke="#5C3317" stroke-width="2"/>
+      <line x1="25" y1="0" x2="25" y2="15" stroke="#5C3317" stroke-width="2"/>
+      <!-- objetos -->
+      <rect x="-20" y="-12" width="10" height="12" fill="#7F8C8D"/>
+      <circle cx="0" cy="-8" r="6" fill="#5C6770"/>
+      <rect x="10" y="-15" width="10" height="15" fill="#A93226"/>
+      <text x="0" y="30" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">elevadas</text>
+    </g>
+
+    <!-- RUTA DE ESCAPE hacia altura -->
+    <g transform="translate(0,0)">
+      <path d="M 880 200 Q 950 130 1000 90" fill="none" stroke="#1E8449" stroke-width="3.5" stroke-dasharray="8,5"/>
+      <polygon points="998,88 1010,84 1006,96" fill="#1E8449"/>
+      <text x="945" y="120" font-size="11" font-weight="bold" fill="#1E8449">RUTA A ALTURA ↗</text>
+    </g>
+
+    <!-- divisiones zona roja / verde -->
+    <line x1="580" y1="240" x2="580" y2="490" stroke="#2C3338" stroke-width="1" stroke-dasharray="6,4"/>
+    
+    <!-- bandera roja zona inferior -->
+    <g transform="translate(290,400)">
+      <rect x="-260" y="-15" width="290" height="60" fill="#F5C6C0" stroke="#B83227" stroke-width="2"/>
+      <text x="-115" y="5" text-anchor="middle" font-size="12" font-weight="bold" fill="#B83227">ZONA ROJA</text>
+      <text x="-115" y="22" text-anchor="middle" font-size="10" fill="#B83227">Bajo la línea de marea alta</text>
+      <text x="-115" y="36" text-anchor="middle" font-size="10" fill="#B83227">→ Inunda de noche</text>
+    </g>
+
+    <!-- bandera verde zona alta -->
+    <g transform="translate(800,400)">
+      <rect x="-150" y="-15" width="290" height="60" fill="#C7E7D3" stroke="#1E8449" stroke-width="2"/>
+      <text x="-5" y="5" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E8449">ZONA VERDE</text>
+      <text x="-5" y="22" text-anchor="middle" font-size="10" fill="#1E8449">Terraza/duna estable arriba</text>
+      <text x="-5" y="36" text-anchor="middle" font-size="10" fill="#1E8449">→ Seca incluso en pleamar</text>
+    </g>
+  </g>
+
+  <!-- ============ REGLAS INFERIORES ============ -->
+  <g transform="translate(40,615)">
+    <rect width="1020" height="70" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="1020" height="22" fill="#34495E"/>
+    <text x="510" y="16" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">REGLAS DE INSTALACIÓN COSTERA</text>
+
+    <g transform="translate(20,35)" font-size="10" fill="#2C3338">
+      <text x="0" y="0" font-weight="bold" fill="#B83227">✕ Leer la línea de marea ANTES de instalar (algas, restos, color de arena)</text>
+      <text x="540" y="0" font-weight="bold" fill="#1E8449">✓ Refugio sobre terraza/duna estable, anclaje firme en arena</text>
+      <text x="0" y="16" font-weight="bold" fill="#B83227">✕ No dormir abajo, aunque parezca seco al atardecer</text>
+      <text x="540" y="16" font-weight="bold" fill="#1E8449">✓ Ruta de escape a altura siempre visible y libre</text>
+    </g>
+  </g>
+</svg>

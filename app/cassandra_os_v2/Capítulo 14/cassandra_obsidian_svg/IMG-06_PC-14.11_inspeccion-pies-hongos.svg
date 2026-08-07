@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:14px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">INSPECCIÓN DE PIES Y PREVENCIÓN DE HONGOS</text>
+  <text x="40" y="74" class="subtit">PC-14.11 · IMG-06 · 🔴 VITAL · señales tempranas visuales · una ampolla no atendida = caminar imposible</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- panel ✓ -->
+  <rect x="40" y="100" width="540" height="540" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="540" height="32" fill="#1E8449"/>
+  <text x="310" y="121" class="ttile" text-anchor="middle">✓ INSPECCIÓN DIARIA</text>
+
+  <!-- PIE limpio: vista lateral + planta -->
+  <!-- vista lateral del pie -->
+  <g transform="translate(80,180)">
+    <path d="M0 40 Q-5 20 10 5 Q40 -10 80 -5 Q140 0 180 10 Q200 20 195 40 Q190 60 170 60 L20 60 Q-5 60 0 40 Z"
+          fill="#F5D5B5" stroke="#2C3338" stroke-width="2"/>
+    <!-- dedos -->
+    <ellipse cx="195" cy="30" rx="9" ry="6" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.5"/>
+    <ellipse cx="183" cy="20" rx="6" ry="5" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.2"/>
+    <ellipse cx="170" cy="15" rx="5" ry="4" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.2"/>
+    <ellipse cx="157" cy="12" rx="4" ry="3" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.2"/>
+    <ellipse cx="146" cy="10" rx="3.5" ry="3" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.2"/>
+    <!-- uñas -->
+    <ellipse cx="198" cy="26" rx="4" ry="3" fill="#FBF7EA" stroke="#7E5109" stroke-width="0.6"/>
+    <!-- talón etiqueta -->
+    <line x1="20" y1="60" x2="-10" y2="80" stroke="#2C3338" stroke-width="0.8"/>
+    <text x="-30" y="84" class="ts" text-anchor="end" font-weight="bold">talón</text>
+    <line x1="100" y1="60" x2="100" y2="85" stroke="#2C3338" stroke-width="0.8"/>
+    <text x="100" y="100" class="ts" text-anchor="middle" font-weight="bold">planta</text>
+    <line x1="180" y1="22" x2="200" y2="-12" stroke="#2C3338" stroke-width="0.8"/>
+    <text x="220" y="-15" class="ts" font-weight="bold">entre dedos</text>
+  </g>
+
+  <text x="180" y="160" class="h" text-anchor="middle">VISTA LATERAL</text>
+
+  <!-- PIE planta vista superior -->
+  <g transform="translate(360,170)">
+    <!-- contorno planta -->
+    <path d="M30 0 Q60 -8 90 5 Q110 20 105 50 Q105 90 95 130 Q90 170 65 180 Q35 180 25 170 Q15 150 18 120 Q22 80 18 50 Q20 20 30 0 Z"
+          fill="#F5D5B5" stroke="#2C3338" stroke-width="2"/>
+    <!-- dedos -->
+    <ellipse cx="55" cy="-10" rx="10" ry="8" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.5"/>
+    <ellipse cx="78" cy="-2" rx="7" ry="5" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.2"/>
+    <ellipse cx="93" cy="6" rx="6" ry="4" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.2"/>
+    <ellipse cx="106" cy="18" rx="5" ry="4" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.2"/>
+    <ellipse cx="116" cy="32" rx="4" ry="3.5" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.2"/>
+
+    <!-- ZONAS DE REVISIÓN -->
+    <!-- talón -->
+    <circle cx="55" cy="160" r="20" fill="none" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="55" y="200" class="ts" text-anchor="middle" font-weight="bold" fill="#1E8449">TALÓN</text>
+    <!-- antepié -->
+    <circle cx="70" cy="20" r="22" fill="none" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <!-- entre dedos -->
+    <circle cx="95" cy="3" r="9" fill="none" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="2,1.5"/>
+    <text x="135" y="0" class="ts" font-weight="bold" fill="#1E8449">entre</text>
+    <text x="135" y="12" class="ts" font-weight="bold" fill="#1E8449">dedos</text>
+    <!-- arco -->
+    <circle cx="60" cy="100" r="18" fill="none" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <text x="60" y="110" class="ts" text-anchor="middle" fill="#1E8449">arco</text>
+  </g>
+  <text x="420" y="160" class="h" text-anchor="middle">PLANTA</text>
+
+  <!-- SIGNOS TEMPRANOS (4 viñetas pequeñas) -->
+  <text x="310" y="370" class="h" text-anchor="middle" fill="#B9770E">SEÑALES TEMPRANAS · DETECTAR Y ACTUAR</text>
+
+  <g transform="translate(70,395)">
+    <rect x="0" y="0" width="115" height="125" fill="#FBF7EA" stroke="#5C6770" stroke-width="1.5"/>
+    <!-- piel blanda blanca -->
+    <ellipse cx="57" cy="55" rx="40" ry="30" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <ellipse cx="50" cy="50" rx="20" ry="12" fill="#fff" stroke="#A9D8E8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="115" height="22" fill="#2874A6"/>
+    <text x="57" y="16" class="lbl" text-anchor="middle">PIEL BLANCA / BLANDA</text>
+    <text x="57" y="106" class="ts" text-anchor="middle">maceración por humedad</text>
+    <text x="57" y="119" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">→ SECAR AL AIRE</text>
+  </g>
+
+  <g transform="translate(200,395)">
+    <rect x="0" y="0" width="115" height="125" fill="#FBF7EA" stroke="#5C6770" stroke-width="1.5"/>
+    <ellipse cx="57" cy="55" rx="40" ry="30" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- ampolla -->
+    <ellipse cx="55" cy="50" rx="12" ry="8" fill="#FFE4B5" stroke="#B9770E" stroke-width="1.5"/>
+    <ellipse cx="55" cy="48" rx="6" ry="3" fill="#fff" opacity="0.6"/>
+    <rect x="0" y="0" width="115" height="22" fill="#B9770E"/>
+    <text x="57" y="16" class="lbl" text-anchor="middle">AMPOLLA</text>
+    <text x="57" y="106" class="ts" text-anchor="middle">roce + humedad</text>
+    <text x="57" y="119" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">→ ACOLCHAR · NO REVENTAR</text>
+  </g>
+
+  <g transform="translate(330,395)">
+    <rect x="0" y="0" width="115" height="125" fill="#FBF7EA" stroke="#5C6770" stroke-width="1.5"/>
+    <ellipse cx="57" cy="55" rx="40" ry="30" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- enrojecimiento -->
+    <ellipse cx="55" cy="50" rx="22" ry="14" fill="#E08070" opacity="0.7"/>
+    <rect x="0" y="0" width="115" height="22" fill="#E08070"/>
+    <text x="57" y="16" class="lbl" text-anchor="middle">ENROJECIMIENTO</text>
+    <text x="57" y="106" class="ts" text-anchor="middle">primer aviso de roce</text>
+    <text x="57" y="119" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">→ CAMBIAR MEDIA</text>
+  </g>
+
+  <g transform="translate(460,395)">
+    <rect x="0" y="0" width="115" height="125" fill="#FBF7EA" stroke="#5C6770" stroke-width="1.5"/>
+    <ellipse cx="57" cy="55" rx="40" ry="30" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- grietas -->
+    <path d="M40 45 L52 55 L48 70" stroke="#B83227" stroke-width="1.5" fill="none"/>
+    <path d="M65 48 L70 60 L65 72" stroke="#B83227" stroke-width="1.5" fill="none"/>
+    <rect x="0" y="0" width="115" height="22" fill="#B83227"/>
+    <text x="57" y="16" class="lbl" text-anchor="middle">GRIETA</text>
+    <text x="57" y="106" class="ts" text-anchor="middle">piel seca + frío</text>
+    <text x="57" y="119" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">→ HIDRATAR · LIMPIAR</text>
+  </g>
+
+  <!-- panel ✕ -->
+  <rect x="600" y="100" width="240" height="540" fill="#FBEFEA" stroke="#B83227" stroke-width="2"/>
+  <rect x="600" y="100" width="240" height="32" fill="#B83227"/>
+  <text x="720" y="121" class="ttile" text-anchor="middle">✕ HONGO AVANZADO</text>
+
+  <!-- bota cerrada con pie macerado -->
+  <g transform="translate(630,170)">
+    <!-- bota -->
+    <path d="M0 0 L150 0 L150 50 L130 65 L130 130 L20 130 L20 65 L0 50 Z" fill="#5C3317" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="50" x2="150" y2="50" stroke="#2C3338" stroke-width="1"/>
+    <line x1="75" y1="65" x2="75" y2="120" stroke="#2C3338" stroke-width="0.8"/>
+    <!-- gotas humedad dentro -->
+    <circle cx="50" cy="85" r="3" fill="#5DADE2" opacity="0.6"/>
+    <circle cx="100" cy="90" r="2.5" fill="#5DADE2" opacity="0.6"/>
+    <circle cx="70" cy="105" r="2" fill="#5DADE2" opacity="0.6"/>
+    <text x="75" y="150" class="ts" text-anchor="middle" font-weight="bold" fill="#B83227">bota cerrada · húmeda</text>
+  </g>
+
+  <!-- pie con hongo extraído -->
+  <g transform="translate(640,360)">
+    <path d="M30 0 Q60 -8 90 5 Q110 20 105 50 Q105 90 95 130 Q90 170 65 180 Q35 180 25 170 Q15 150 18 120 Q22 80 18 50 Q20 20 30 0 Z"
+          fill="#E8C4A0" stroke="#7A5C40" stroke-width="2"/>
+    <!-- hongo: zonas blancas y descamadas -->
+    <ellipse cx="60" cy="20" rx="12" ry="6" fill="#FBF7EA" opacity="0.8"/>
+    <ellipse cx="80" cy="40" rx="8" ry="5" fill="#FBF7EA" opacity="0.7"/>
+    <ellipse cx="50" cy="100" rx="14" ry="10" fill="#FBF7EA" opacity="0.85"/>
+    <ellipse cx="68" cy="140" rx="10" ry="7" fill="#FBF7EA" opacity="0.7"/>
+    <!-- enrojecimiento perimetral -->
+    <ellipse cx="50" cy="100" rx="18" ry="14" fill="none" stroke="#B83227" stroke-width="1.5" opacity="0.7"/>
+    <ellipse cx="60" cy="20" rx="16" ry="10" fill="none" stroke="#B83227" stroke-width="1.5" opacity="0.7"/>
+    <!-- grietas -->
+    <path d="M40 50 L45 60 L40 72" stroke="#B83227" stroke-width="1" fill="none"/>
+    <path d="M85 70 L90 82 L88 95" stroke="#B83227" stroke-width="1" fill="none"/>
+  </g>
+
+  <rect x="615" y="555" width="210" height="80" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="720" y="575" class="h" text-anchor="middle" fill="#B83227">CONSECUENCIA</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="625" y="595">✕ Dolor → no caminas</text>
+    <text x="625" y="610">✕ Infección secundaria</text>
+    <text x="625" y="625">✕ Inmovilidad = grupo paralizado</text>
+  </g>
+
+  <!-- panel derecho protocolo -->
+  <rect x="860" y="100" width="200" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="860" y="100" width="200" height="30" fill="#2C3338"/>
+  <text x="960" y="120" class="lbl" text-anchor="middle" font-size="12">PROTOCOLO DIARIO</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="875" y="155" class="h">2× POR DÍA</text>
+    <text x="875" y="172" class="ts">amanecer y atardecer</text>
+
+    <text x="875" y="200" class="h">ORDEN DE REVISIÓN</text>
+    <text x="875" y="217" class="ts">1. Talón</text>
+    <text x="875" y="232" class="ts">2. Planta + arco</text>
+    <text x="875" y="247" class="ts">3. Antepié</text>
+    <text x="875" y="262" class="ts">4. Entre cada dedo</text>
+    <text x="875" y="277" class="ts">5. Uñas (color)</text>
+
+    <text x="875" y="305" class="h">PREVENCIÓN</text>
+    <text x="875" y="322" class="ts">▸ Secar al aire 10 min</text>
+    <text x="875" y="337" class="ts">▸ Cambiar de media</text>
+    <text x="875" y="352" class="ts">▸ Ventilar calzado al sol</text>
+    <text x="875" y="367" class="ts">▸ Talcar / ceniza fina</text>
+    <text x="875" y="382" class="ts">▸ Cortar uñas rectas</text>
+  </g>
+
+  <rect x="875" y="405" width="170" height="225" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="960" y="427" class="h" text-anchor="middle" fill="#B83227">REGLA DE ORO</text>
+  <text x="960" y="452" class="t" text-anchor="middle">Si no caminas,</text>
+  <text x="960" y="468" class="t" text-anchor="middle">el grupo no avanza.</text>
+  <text x="960" y="495" class="ts" text-anchor="middle">Una ampolla mal</text>
+  <text x="960" y="509" class="ts" text-anchor="middle">atendida cuesta</text>
+  <text x="960" y="523" class="ts" text-anchor="middle">3 días de marcha.</text>
+  <text x="960" y="555" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">DETENERSE</text>
+  <text x="960" y="572" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">10 MIN HOY</text>
+  <text x="960" y="595" class="ts" text-anchor="middle">vale más que</text>
+  <text x="960" y="609" class="ts" text-anchor="middle">3 DÍAS</text>
+  <text x="960" y="623" class="ts" text-anchor="middle">SIN AVANCE</text>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">SECAR AL AIRE · CAMBIAR TELA · VENTILAR CALZADO · ACOLCHAR ROCE · DETECTAR ANTES DE QUE DUELA</text>
+</svg>

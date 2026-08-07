@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <pattern id="estera" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#D8C788"/>
+      <line x1="0" y1="0" x2="14" y2="0" stroke="#A8852E" stroke-width="0.6"/>
+      <line x1="0" y1="7" x2="14" y2="7" stroke="#A8852E" stroke-width="0.6"/>
+      <line x1="3" y1="0" x2="3" y2="14" stroke="#A8852E" stroke-width="0.4"/>
+      <line x1="10" y1="0" x2="10" y2="14" stroke="#A8852E" stroke-width="0.4"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">SECADO DE PLANTAS MEDICINALES EN SOMBRA VENTILADA</text>
+  <text x="40" y="74" class="subtit">PC-14.5 · IMG-07 · 🔴 VITAL · capa delgada · sombra · etiqueta · moho = descartar</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- escena: zona de secado bajo refugio -->
+  <rect x="40" y="100" width="780" height="540" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="780" height="32" fill="#1E8449"/>
+  <text x="430" y="121" class="lbl" text-anchor="middle" font-size="13">✓ ZONA DE SECADO CORRECTA</text>
+
+  <!-- techo del refugio (parcial) -->
+  <polygon points="40,180 60,150 800,150 820,180" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+  <g stroke="#7E5109" stroke-width="0.6">
+    <line x1="60" y1="150" x2="60" y2="180"/>
+    <line x1="180" y1="150" x2="180" y2="180"/>
+    <line x1="300" y1="150" x2="300" y2="180"/>
+    <line x1="420" y1="150" x2="420" y2="180"/>
+    <line x1="540" y1="150" x2="540" y2="180"/>
+    <line x1="660" y1="150" x2="660" y2="180"/>
+    <line x1="780" y1="150" x2="780" y2="180"/>
+  </g>
+  <text x="430" y="170" class="t" text-anchor="middle" font-weight="bold" fill="#fff">TECHO VENTILADO · SOMBRA</text>
+
+  <!-- ventilación: flechas de aire entrando por un lado y saliendo por otro -->
+  <g stroke="#5DADE2" stroke-width="2" fill="none">
+    <path d="M60 240 L160 240"/>
+    <polygon points="160,240 152,236 152,244" fill="#5DADE2"/>
+    <path d="M60 290 L160 290"/>
+    <polygon points="160,290 152,286 152,294" fill="#5DADE2"/>
+    <path d="M700 240 L800 240"/>
+    <polygon points="800,240 792,236 792,244" fill="#5DADE2"/>
+    <path d="M700 290 L800 290"/>
+    <polygon points="800,290 792,286 792,294" fill="#5DADE2"/>
+  </g>
+  <text x="50" y="225" class="ts" fill="#2874A6" font-weight="bold">aire →</text>
+  <text x="755" y="225" class="ts" fill="#2874A6" font-weight="bold">→ aire</text>
+
+  <!-- ESTERA ELEVADA con plantas extendidas -->
+  <!-- patas -->
+  <line x1="120" y1="380" x2="120" y2="500" stroke="#5C3317" stroke-width="4"/>
+  <line x1="700" y1="380" x2="700" y2="500" stroke="#5C3317" stroke-width="4"/>
+  <line x1="410" y1="380" x2="410" y2="500" stroke="#5C3317" stroke-width="3"/>
+  <!-- estera -->
+  <rect x="110" y="370" width="600" height="14" fill="url(#estera)" stroke="#5C3317" stroke-width="1.5"/>
+
+  <!-- DIVISIONES por especie (3 secciones con tablilla) -->
+  <line x1="310" y1="370" x2="310" y2="384" stroke="#5C3317" stroke-width="1.5"/>
+  <line x1="510" y1="370" x2="510" y2="384" stroke="#5C3317" stroke-width="1.5"/>
+
+  <!-- ESPECIE 1: hojas -->
+  <g transform="translate(125,330)">
+    <!-- hojas en capa delgada extendidas -->
+    <ellipse cx="20" cy="35" rx="14" ry="6" fill="#7CA86A" stroke="#5C7A48" stroke-width="0.6" transform="rotate(20 20 35)"/>
+    <ellipse cx="50" cy="32" rx="13" ry="5" fill="#A8C99B" stroke="#5C7A48" stroke-width="0.6" transform="rotate(-15 50 32)"/>
+    <ellipse cx="85" cy="38" rx="14" ry="6" fill="#7CA86A" stroke="#5C7A48" stroke-width="0.6" transform="rotate(10 85 38)"/>
+    <ellipse cx="120" cy="34" rx="13" ry="5" fill="#A8C99B" stroke="#5C7A48" stroke-width="0.6" transform="rotate(-25 120 34)"/>
+    <ellipse cx="155" cy="38" rx="14" ry="6" fill="#7CA86A" stroke="#5C7A48" stroke-width="0.6" transform="rotate(15 155 38)"/>
+
+    <!-- TABLILLA etiqueta -->
+    <rect x="40" y="-30" width="100" height="22" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="90" y="-15" font-family="Courier New, monospace" font-size="10" text-anchor="middle" fill="#2C1A09" font-weight="bold">MENTA · 12 mar</text>
+  </g>
+
+  <!-- ESPECIE 2: flores -->
+  <g transform="translate(330,330)">
+    <!-- flores -->
+    <g transform="translate(20,35)">
+      <circle r="5" fill="#F4D03F" stroke="#B9770E" stroke-width="0.6"/>
+      <circle r="2" fill="#E67E22"/>
+    </g>
+    <g transform="translate(50,32)">
+      <circle r="5" fill="#F4D03F" stroke="#B9770E" stroke-width="0.6"/>
+      <circle r="2" fill="#E67E22"/>
+    </g>
+    <g transform="translate(85,36)">
+      <circle r="5" fill="#F4D03F" stroke="#B9770E" stroke-width="0.6"/>
+      <circle r="2" fill="#E67E22"/>
+    </g>
+    <g transform="translate(120,34)">
+      <circle r="5" fill="#F4D03F" stroke="#B9770E" stroke-width="0.6"/>
+      <circle r="2" fill="#E67E22"/>
+    </g>
+    <g transform="translate(155,38)">
+      <circle r="5" fill="#F4D03F" stroke="#B9770E" stroke-width="0.6"/>
+      <circle r="2" fill="#E67E22"/>
+    </g>
+
+    <rect x="40" y="-30" width="100" height="22" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="90" y="-15" font-family="Courier New, monospace" font-size="10" text-anchor="middle" fill="#2C1A09" font-weight="bold">MANZANILLA · 12 mar</text>
+  </g>
+
+  <!-- ESPECIE 3: raíces cortadas en piezas pequeñas -->
+  <g transform="translate(530,330)">
+    <!-- raíces pequeñas -->
+    <ellipse cx="20" cy="35" rx="7" ry="3" fill="#B9770E" stroke="#7E5109" stroke-width="0.6"/>
+    <ellipse cx="38" cy="38" rx="6" ry="3" fill="#7E5109" stroke="#5C3317" stroke-width="0.6"/>
+    <ellipse cx="56" cy="36" rx="8" ry="3" fill="#B9770E" stroke="#7E5109" stroke-width="0.6"/>
+    <ellipse cx="76" cy="34" rx="6" ry="3" fill="#7E5109" stroke="#5C3317" stroke-width="0.6"/>
+    <ellipse cx="94" cy="37" rx="7" ry="3" fill="#B9770E" stroke="#7E5109" stroke-width="0.6"/>
+    <ellipse cx="112" cy="35" rx="6" ry="3" fill="#7E5109" stroke="#5C3317" stroke-width="0.6"/>
+    <ellipse cx="130" cy="38" rx="7" ry="3" fill="#B9770E" stroke="#7E5109" stroke-width="0.6"/>
+    <ellipse cx="150" cy="36" rx="6" ry="3" fill="#7E5109" stroke="#5C3317" stroke-width="0.6"/>
+
+    <rect x="40" y="-30" width="100" height="22" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="90" y="-15" font-family="Courier New, monospace" font-size="10" text-anchor="middle" fill="#2C1A09" font-weight="bold">JENGIBRE · 12 mar</text>
+  </g>
+
+  <!-- regla "capa delgada" -->
+  <line x1="120" y1="430" x2="120" y2="450" stroke="#B9770E" stroke-width="1.5"/>
+  <line x1="110" y1="430" x2="130" y2="430" stroke="#B9770E" stroke-width="1.5"/>
+  <line x1="110" y1="450" x2="130" y2="450" stroke="#B9770E" stroke-width="1.5"/>
+  <text x="100" y="475" class="ts" fill="#B9770E" font-weight="bold" text-anchor="middle">≤ 2 cm</text>
+  <text x="100" y="490" class="ts" fill="#B9770E" text-anchor="middle">capa delgada</text>
+
+  <!-- agua / lluvia siendo desviada (protección) -->
+  <g transform="translate(750,170)">
+    <ellipse cx="0" cy="0" rx="35" ry="10" fill="#5C6770"/>
+    <line x1="-15" y1="10" x2="-18" y2="20" stroke="#2874A6" stroke-width="1.5"/>
+    <line x1="0" y1="10" x2="-3" y2="20" stroke="#2874A6" stroke-width="1.5"/>
+    <line x1="15" y1="10" x2="12" y2="20" stroke="#2874A6" stroke-width="1.5"/>
+  </g>
+  <text x="755" y="115" class="ts" text-anchor="middle" font-weight="bold" fill="#5C6770">lluvia</text>
+  <text x="755" y="200" class="ts" text-anchor="middle">techo protege ✓</text>
+
+  <!-- SOL marcado fuera (no entra a la zona) -->
+  <g transform="translate(150,170)">
+    <circle r="14" fill="#F4D03F" stroke="#E67E22" stroke-width="1.5"/>
+    <line x1="-22" y1="0" x2="-30" y2="0" stroke="#E67E22" stroke-width="2"/>
+    <line x1="0" y1="-22" x2="0" y2="-30" stroke="#E67E22" stroke-width="2"/>
+  </g>
+  <text x="150" y="220" class="ts" text-anchor="middle" font-weight="bold" fill="#B83227">sol DIRECTO ✕</text>
+  <text x="150" y="234" class="ts" text-anchor="middle" fill="#B83227">destruye activos</text>
+
+  <!-- PANEL INFERIOR: MOHO = DESCARTAR -->
+  <rect x="60" y="525" width="280" height="105" fill="#FDECEA" stroke="#B83227" stroke-width="2"/>
+  <text x="200" y="546" class="h" text-anchor="middle" fill="#B83227">✕ MOHO = DESCARTAR TODO</text>
+  <!-- montón húmedo con manchas -->
+  <g transform="translate(200,580)">
+    <ellipse cx="0" cy="10" rx="50" ry="14" fill="#5C7A48" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- manchas blancas/grises de moho -->
+    <circle cx="-20" cy="5" r="5" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+    <circle cx="0" cy="2" r="4" fill="#A0A8B0" stroke="#5C6770" stroke-width="0.6"/>
+    <circle cx="18" cy="8" r="6" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+    <circle cx="-8" cy="14" r="3" fill="#A0A8B0"/>
+  </g>
+  <text x="200" y="618" class="ts" text-anchor="middle" fill="#B83227">no se salva con secado posterior</text>
+
+  <!-- panel positivo ✓ -->
+  <rect x="360" y="525" width="450" height="105" fill="#EAF4ED" stroke="#1E8449" stroke-width="2"/>
+  <text x="585" y="546" class="h" text-anchor="middle" fill="#1E8449">SEÑALES DE SECADO CORRECTO</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="375" y="568">✓ Hoja CRUJE al doblar (no se dobla flexible)</text>
+    <text x="375" y="585">✓ Color verde mate o pardo claro (no oscuro)</text>
+    <text x="375" y="602">✓ Olor concentrado · no a tierra húmeda</text>
+    <text x="375" y="619">✓ Peso 70-80% menor que en fresco</text>
+  </g>
+
+  <!-- panel derecho: reglas -->
+  <rect x="840" y="100" width="220" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="840" y="100" width="220" height="30" fill="#2C3338"/>
+  <text x="950" y="120" class="lbl" text-anchor="middle" font-size="12">5 REGLAS DEL SECADO</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="855" y="155" class="h">① SOMBRA VENTILADA</text>
+    <text x="855" y="172" class="ts">▸ NUNCA sol directo</text>
+    <text x="855" y="186" class="ts">  (destruye principios activos)</text>
+    <text x="855" y="200" class="ts">▸ Aire en movimiento constante</text>
+
+    <text x="855" y="230" class="h">② CAPA DELGADA</text>
+    <text x="855" y="247" class="ts">▸ ≤ 2 cm de espesor</text>
+    <text x="855" y="261" class="ts">▸ Hojas sin solaparse</text>
+    <text x="855" y="275" class="ts">▸ Raíces cortadas pequeñas</text>
+
+    <text x="855" y="305" class="h">③ SEPARAR ESPECIES</text>
+    <text x="855" y="322" class="ts">▸ Una zona por especie</text>
+    <text x="855" y="336" class="ts">▸ Aromáticas lejos de las que</text>
+    <text x="855" y="350" class="ts">  absorben olor</text>
+
+    <text x="855" y="380" class="h">④ ETIQUETAR</text>
+    <text x="855" y="397" class="ts">▸ Nombre + fecha</text>
+    <text x="855" y="411" class="ts">▸ Tablilla de carbón visible</text>
+    <text x="855" y="425" class="ts">▸ Sin etiqueta → DESCARTAR</text>
+
+    <text x="855" y="455" class="h">⑤ REVISAR DIARIO</text>
+    <text x="855" y="472" class="ts">▸ Voltear plantas 1×/día</text>
+    <text x="855" y="486" class="ts">▸ Verificar humedad</text>
+    <text x="855" y="500" class="ts">▸ Detectar moho temprano</text>
+  </g>
+
+  <rect x="855" y="525" width="190" height="105" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="950" y="547" class="h" text-anchor="middle" fill="#B83227">CONSERVACIÓN</text>
+  <g font-size="10" fill="#2C3338">
+    <text x="865" y="570">▸ Frasco oscuro o tubo de</text>
+    <text x="865" y="584">  bambú con tapa</text>
+    <text x="865" y="600">▸ Etiqueta con fecha</text>
+    <text x="865" y="614">▸ Dura 6-12 meses</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">SOMBRA VENTILADA · CAPA DELGADA · ETIQUETAR · NO MEZCLAR ESPECIES · MOHO = DESCARTAR</text>
+</svg>

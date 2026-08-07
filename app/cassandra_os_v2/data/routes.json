@@ -1,0 +1,497 @@
+[
+  {
+    "id": "ROUTE-KIR-00-ASSESSMENT",
+    "title": "Evaluación rápida de la situación",
+    "severity": "red",
+    "time_limit": "3 minutos",
+    "trigger": "No sabes qué hacer primero, hay pánico, accidente, desorientación o crisis inicial.",
+    "related_notes": ["KIR-00"],
+    "roles": [
+      { "id": "coordinador", "required": true },
+      { "id": "registro", "required": false }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Detenerse y respirar",
+        "instruction": "Alto. No corras. Respira tres veces. Mira alrededor antes de moverte.",
+        "time": "0-30 seg",
+        "required": true
+      },
+      {
+        "id": "s2",
+        "title": "Mirar 360 grados",
+        "instruction": "Identifica amenazas inmediatas: fuego, agua, caída, animales, personas, derrumbe, frío, violencia.",
+        "time": "30-60 seg",
+        "required": true
+      },
+      {
+        "id": "s3",
+        "title": "Contar personas",
+        "instruction": "Cuenta quién está contigo. Identifica desaparecidos, niños, ancianos, heridos o personas en shock.",
+        "time": "1-2 min",
+        "required": true
+      },
+      {
+        "id": "s4",
+        "title": "Priorizar amenaza vital",
+        "instruction": "Orden: sangre, aire, frío/calor, amenaza humana, agua, refugio, orientación.",
+        "time": "2-3 min",
+        "required": true
+      }
+    ],
+    "close_conditions": [
+      "Amenazas inmediatas identificadas",
+      "Personas contadas",
+      "Heridos graves identificados",
+      "Prioridad siguiente decidida"
+    ],
+    "report_title": "Reporte de evaluación rápida"
+  },
+  {
+    "id": "ROUTE-KIR-01-WATER",
+    "title": "Agua segura en crisis",
+    "severity": "red",
+    "time_limit": "15 minutos para decidir fuente y método",
+    "trigger": "Hay sed, no hay agua segura, el agua disponible es dudosa o el grupo puede deshidratarse.",
+    "related_notes": [
+  "KIR-01",
+  "PC-2.5",
+  "PC-2.6",
+  "NPE-2.5.1",
+  "NPE-2.5.2",
+  "NPE-2.5.3",
+  "NPE-2.5.4",
+  "NPE-2.5.5",
+  "NPE-2.5.6",
+  "NPE-2.5.7",
+  "NPE-2.5.8",
+  "NPE-2.5.9",
+"NTA-2.5.1",
+"NTA-2.5.2",
+"NTA-2.5.3",
+"NTA-2.5.4",
+"NTA-2.5.5",
+"NTR-2.5.1",
+"NTR-2.5.2",
+"NTR-2.5.3",
+"NTR-2.5.4",
+"NTR-2.5.5",
+"NTAG-2.5.1",
+"PC-14.2"
+],
+    "roles": [
+      { "id": "coordinador", "required": true },
+      { "id": "agua", "required": true },
+      { "id": "registro", "required": false }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Evaluar urgencia de hidratación",
+        "instruction": "Busca signos de deshidratación: confusión, debilidad, boca seca, orina oscura, mareo.",
+        "time": "0-2 min",
+        "required": true
+      },
+      {
+        "id": "s2",
+        "title": "Elegir la fuente menos peligrosa",
+        "instruction": "Prioriza lluvia, agua en movimiento, manantial, quebrada. Evita agua salobre, química, estancada o con animales muertos.",
+        "time": "2-5 min",
+        "required": true
+      },
+      {
+        "id": "s3",
+        "title": "Reducir turbidez",
+        "instruction": "Si el agua está turbia, filtra con tela limpia, arena, grava o decantación antes de desinfectar.",
+        "time": "5-10 min",
+        "required": true
+      },
+      {
+        "id": "s4",
+        "title": "Desinfectar",
+        "instruction": "Hervir, clorar, SODIS o el mejor método disponible. En altura, hervir más tiempo.",
+        "time": "10-15+ min",
+        "required": true
+      }
+    ],
+    "close_conditions": [
+      "Fuente elegida",
+      "Método de tratamiento definido",
+      "Agua marcada como tratada/no tratada",
+      "Ración mínima distribuida o planificada"
+    ],
+    "report_title": "Reporte de agua segura"
+  },
+  {
+    "id": "ROUTE-KIR-02-SHELTER-COLD",
+    "title": "Refugio inmediato, frío, viento o hipotermia",
+    "severity": "red",
+    "time_limit": "5 minutos para romper viento y aislar del suelo",
+    "trigger": "Hay frío, viento, lluvia, ropa mojada, temblor, páramo, noche o necesidad de refugio urgente.",
+    "related_notes": ["KIR-02", "KIR-05", "PC-14.6"],
+    "roles": [
+      { "id": "coordinador", "required": true },
+      { "id": "refugio_fuego", "required": true },
+      { "id": "sanitario", "required": false },
+      { "id": "registro", "required": false }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Salir del viento",
+        "instruction": "Busca roca, depresión, vegetación, mochila, lona o cuerpo del grupo como cortaviento. El viento roba calor primero.",
+        "time": "0-2 min",
+        "required": true
+      },
+      {
+        "id": "s2",
+        "title": "Aislar del suelo",
+        "instruction": "No sentarse sobre suelo frío o mojado. Usa ramas, mochila, hojas secas, ropa, plástico o cualquier barrera.",
+        "time": "2-5 min",
+        "required": true
+      },
+      {
+        "id": "s3",
+        "title": "Controlar humedad",
+        "instruction": "Retira o separa ropa empapada si tienes reemplazo. Si no, crea barrera y reduce evaporación.",
+        "time": "5-10 min",
+        "required": true
+      },
+      {
+        "id": "s4",
+        "title": "Evaluar hipotermia",
+        "instruction": "Temblor fuerte = alerta. Temblor que se detiene + confusión = peligro grave. Activar KIR-05 si hay deterioro.",
+        "time": "10 min",
+        "required": true
+      }
+    ],
+    "close_conditions": [
+      "Viento bloqueado",
+      "Cuerpo aislado del suelo",
+      "Humedad controlada o mitigada",
+      "Estado mental y temblor evaluados",
+      "Decisión de quedarse, moverse o evacuar tomada"
+    ],
+    "report_title": "Reporte de refugio/frío"
+  },
+  {
+    "id": "ROUTE-KIR-03-FIRE",
+    "title": "Fuego de emergencia",
+    "severity": "orange",
+    "time_limit": "10 minutos para lograr llama o decidir alternativa",
+    "trigger": "Necesitas fuego para calor, agua, comida, señalización o conservación de brasas.",
+    "related_notes": ["KIR-03", "PC-14.3"],
+    "roles": [
+      { "id": "coordinador", "required": true },
+      { "id": "refugio_fuego", "required": true },
+      { "id": "seguridad", "required": false },
+      { "id": "registro", "required": false }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Elegir lugar seguro",
+        "instruction": "Evita viento directo, vegetación seca descontrolada, interiores sin ventilación y superficies inestables.",
+        "time": "0-2 min",
+        "required": true
+      },
+      {
+        "id": "s2",
+        "title": "Preparar yesca seca",
+        "instruction": "Busca fibras secas, corteza interior, tela, papel, resina o material protegido de lluvia. La yesca decide el éxito.",
+        "time": "2-5 min",
+        "required": true
+      },
+      {
+        "id": "s3",
+        "title": "Preparar tres tamaños de combustible",
+        "instruction": "Fino como cabello, medio como lápiz, grueso como pulgar. No enciendas hasta tener combustible listo.",
+        "time": "5-8 min",
+        "required": true
+      },
+      {
+        "id": "s4",
+        "title": "Encender y proteger",
+        "instruction": "Protege llama del viento. Alimenta pequeño. No ahogues la llama con ramas grandes.",
+        "time": "8-10 min",
+        "required": true
+      },
+      {
+        "id": "s5",
+        "title": "Conservar brasas o apagar seguro",
+        "instruction": "Si necesitas moverte, conserva brasas si sabes hacerlo. Si abandonas el sitio, apaga totalmente.",
+        "time": "continuo",
+        "required": true
+      }
+    ],
+    "close_conditions": [
+      "Lugar de fuego seguro elegido",
+      "Yesca y combustible preparados",
+      "Fuego encendido o alternativa definida",
+      "Riesgo de incendio controlado",
+      "Brasas conservadas o fuego apagado"
+    ],
+    "report_title": "Reporte de fuego de emergencia"
+  },
+  {
+    "id": "ROUTE-KIR-04-FOOD",
+    "title": "Alimentación de emergencia",
+    "severity": "yellow",
+    "time_limit": "30 minutos para inventario y racionamiento inicial",
+    "trigger": "Hay hambre, escasez, marcha prolongada o necesidad de racionar sin intoxicarse.",
+    "related_notes": ["KIR-04"],
+    "roles": [
+      { "id": "coordinador", "required": true },
+      { "id": "intendente", "required": true },
+      { "id": "registro", "required": false }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Inventariar alimentos seguros",
+        "instruction": "Cuenta alimentos conocidos, secos, sellados, cocidos o claramente seguros. Separa lo dudoso.",
+        "time": "0-10 min",
+        "required": true
+      },
+      {
+        "id": "s2",
+        "title": "Priorizar agua sobre comida",
+        "instruction": "Sin agua segura, comer puede empeorar la sed. No gastes agua cocinando si compromete hidratación.",
+        "time": "10 min",
+        "required": true
+      },
+      {
+        "id": "s3",
+        "title": "Racionar",
+        "instruction": "Distribuye por vulnerabilidad, trabajo físico y duración estimada. Evita comer todo en la primera ansiedad.",
+        "time": "10-20 min",
+        "required": true
+      },
+      {
+        "id": "s4",
+        "title": "Evitar alimentos desconocidos",
+        "instruction": "No comas hongos ni plantas desconocidas por hambre. Una intoxicación en crisis destruye al grupo.",
+        "time": "continuo",
+        "required": true
+      }
+    ],
+    "close_conditions": [
+      "Inventario mínimo realizado",
+      "Alimentos dudosos separados",
+      "Ración inicial definida",
+      "Agua considerada antes de cocinar",
+      "Riesgo de intoxicación reducido"
+    ],
+    "report_title": "Reporte de alimentación de emergencia"
+  },
+  {
+    "id": "ROUTE-KIR-05-ABCDE",
+    "title": "Primeros auxilios vitales ABCDE",
+    "severity": "red",
+    "time_limit": "30 segundos para hemorragia masiva; 3 minutos para ABCDE inicial",
+    "trigger": "Hay sangre, heridos, inconsciencia, quemaduras, fracturas, shock o dificultad respiratoria.",
+    "related_notes": ["KIR-05"],
+    "roles": [
+      { "id": "coordinador", "required": true },
+      { "id": "sanitario", "required": true },
+      { "id": "registro", "required": false }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Controlar hemorragia masiva",
+        "instruction": "Presión directa fuerte. Si no basta y es extremidad, torniquete alto y apretado. Marca la hora.",
+        "time": "0-30 seg",
+        "required": true
+      },
+      {
+        "id": "s2",
+        "title": "A - Vía aérea",
+        "instruction": "Verifica si respira y si la vía aérea está libre. No mover cuello si sospechas trauma salvo necesidad vital.",
+        "time": "30-60 seg",
+        "required": true
+      },
+      {
+        "id": "s3",
+        "title": "B - Respiración",
+        "instruction": "Observa pecho, escucha respiración, siente aire. Si no respira, activar RCP según entrenamiento.",
+        "time": "1-2 min",
+        "required": true
+      },
+      {
+        "id": "s4",
+        "title": "C - Circulación y shock",
+        "instruction": "Piel fría, pálida, sudorosa, confusión o pulso débil = shock. Abriga y no dejes sobre suelo frío.",
+        "time": "2-3 min",
+        "required": true
+      },
+      {
+        "id": "s5",
+        "title": "D/E - Neurológico y exposición",
+        "instruction": "Evalúa conciencia. Busca lesiones ocultas. Protege del frío/calor después de revisar.",
+        "time": "3-5 min",
+        "required": true
+      }
+    ],
+    "close_conditions": [
+      "Hemorragia masiva controlada o descartada",
+      "Respiración evaluada",
+      "Shock evaluado",
+      "Paciente protegido de frío/calor",
+      "Evacuación o vigilancia decidida"
+    ],
+    "report_title": "Reporte ABCDE"
+  },
+  {
+    "id": "ROUTE-KIR-06-ORIENTATION",
+    "title": "Orientación si estás perdido",
+    "severity": "orange",
+    "time_limit": "5 minutos para detener deriva y fijar referencia",
+    "trigger": "No sabes dónde estás, perdiste ruta, hay niebla, selva, páramo o terreno desconocido.",
+    "related_notes": ["KIR-06"],
+    "roles": [
+      { "id": "coordinador", "required": true },
+      { "id": "seguridad", "required": false },
+      { "id": "registro", "required": false }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Detenerse",
+        "instruction": "No sigas caminando por ansiedad. Cada paso sin dirección agranda el problema.",
+        "time": "0-1 min",
+        "required": true
+      },
+      {
+        "id": "s2",
+        "title": "Marcar el punto actual",
+        "instruction": "Marca con piedras, ramas, tela, corteza o señal visible. Este será tu último punto conocido.",
+        "time": "1-3 min",
+        "required": true
+      },
+      {
+        "id": "s3",
+        "title": "Buscar referencias grandes",
+        "instruction": "Sol, pendiente, río, cresta, volcán, línea de costa, viento dominante, ruido humano o camino.",
+        "time": "3-5 min",
+        "required": true
+      },
+      {
+        "id": "s4",
+        "title": "Decidir: volver, esperar o avanzar",
+        "instruction": "Si conoces el retorno, vuelve marcado. Si no, prepara refugio/señal antes de gastar energía.",
+        "time": "5+ min",
+        "required": true
+      }
+    ],
+    "close_conditions": [
+      "Movimiento sin rumbo detenido",
+      "Último punto conocido marcado",
+      "Referencias principales identificadas",
+      "Decisión de volver, esperar o avanzar tomada"
+    ],
+    "report_title": "Reporte de orientación"
+  },
+  {
+    "id": "ROUTE-KIR-07-SECURITY",
+    "title": "Seguridad inmediata y amenaza humana",
+    "severity": "red",
+    "time_limit": "1 minuto para bajar perfil y definir salida",
+    "trigger": "Hay amenaza humana, intrusos, violencia, saqueo, persecución o riesgo de contacto hostil.",
+    "related_notes": ["KIR-07"],
+    "roles": [
+      { "id": "coordinador", "required": true },
+      { "id": "seguridad", "required": true },
+      { "id": "vulnerables", "required": false },
+      { "id": "registro", "required": false }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Bajar perfil",
+        "instruction": "Apaga luces visibles, reduce ruido, oculta recursos y evita fuego/humo si atrae atención.",
+        "time": "0-1 min",
+        "required": true
+      },
+      {
+        "id": "s2",
+        "title": "Agrupar personas vulnerables",
+        "instruction": "Niños, ancianos, heridos y personas en pánico deben quedar protegidos y silenciosos.",
+        "time": "1-3 min",
+        "required": true
+      },
+      {
+        "id": "s3",
+        "title": "Observar sin exponerse",
+        "instruction": "Identifica número, dirección, distancia, armas, intención y rutas de salida sin confrontar.",
+        "time": "3-5 min",
+        "required": true
+      },
+      {
+        "id": "s4",
+        "title": "Decidir evitar, negociar o evacuar",
+        "instruction": "La prioridad es evitar contacto. No defiendas objetos si compromete vidas.",
+        "time": "5+ min",
+        "required": true
+      }
+    ],
+    "close_conditions": [
+      "Perfil bajo establecido",
+      "Personas vulnerables protegidas",
+      "Amenaza observada sin exposición",
+      "Ruta de salida o decisión táctica definida"
+    ],
+    "report_title": "Reporte de seguridad inmediata"
+  },
+  {
+    "id": "ROUTE-KIR-08-SIGNALING",
+    "title": "Señalización y comunicación de emergencia",
+    "severity": "orange",
+    "time_limit": "10 minutos para señal clara si es seguro señalizar",
+    "trigger": "Necesitas pedir rescate, comunicar ubicación, dejar mensaje o atraer atención segura.",
+    "related_notes": ["KIR-08"],
+    "roles": [
+      { "id": "coordinador", "required": true },
+      { "id": "seguridad", "required": false },
+      { "id": "registro", "required": false }
+    ],
+    "steps": [
+      {
+        "id": "s1",
+        "title": "Decidir si señalizar es seguro",
+        "instruction": "Si hay amenaza humana, no señales de forma visible. Prioriza señales discretas o espera.",
+        "time": "0-2 min",
+        "required": true
+      },
+      {
+        "id": "s2",
+        "title": "Elegir señal universal",
+        "instruction": "Tres señales repetidas: tres fuegos, tres sonidos, tres marcas, SOS, contraste visual grande.",
+        "time": "2-5 min",
+        "required": true
+      },
+      {
+        "id": "s3",
+        "title": "Ubicar señal donde se vea",
+        "instruction": "Claro, cresta, playa, ribera, techo, zona abierta o camino. Evita exponerte innecesariamente.",
+        "time": "5-10 min",
+        "required": true
+      },
+      {
+        "id": "s4",
+        "title": "Dejar mensaje si te mueves",
+        "instruction": "Marca dirección, hora, número de personas y estado. Usa piedra, carbón, madera, papel o tela.",
+        "time": "10+ min",
+        "required": true
+      }
+    ],
+    "close_conditions": [
+      "Riesgo de señalizar evaluado",
+      "Señal universal elegida",
+      "Señal colocada o mensaje dejado",
+      "Plan de repetición o vigilancia definido"
+    ],
+    "report_title": "Reporte de señalización"
+  }
+]

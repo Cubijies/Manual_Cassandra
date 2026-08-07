@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Vermicompostaje PC-1.3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2d5016 0%, #1a2f0d 100%);
+            color: #e8f5e9;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .warning-screen {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.8);
+            border: 3px solid #ff6b6b;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .warning-screen h1 {
+            color: #ff6b6b;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255,107,107,0.5);
+        }
+
+        .warning-screen .subtitle {
+            color: #ffd700;
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+
+        .warning-box {
+            background: rgba(255,107,107,0.1);
+            border-left: 5px solid #ff6b6b;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .info-box {
+            background: rgba(76,175,80,0.1);
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .start-btn {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76,175,80,0.6);
+        }
+
+        .simulator {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #ffd700;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            background: rgba(0,0,0,0.6);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid #4caf50;
+        }
+
+        .panel h2 {
+            color: #ffd700;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #4caf50;
+            padding-bottom: 10px;
+        }
+
+        .system-visual {
+            background: rgba(139,69,19,0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            min-height: 500px;
+        }
+
+        .bucket {
+            background: linear-gradient(135deg, #666 0%, #333 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            width: 80%;
+            border: 3px solid #888;
+            position: relative;
+        }
+
+        .bedding {
+            background: linear-gradient(135deg, #8d6e63 0%, #5d4037 100%);
+            height: 200px;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .worm {
+            position: absolute;
+            width: 30px;
+            height: 3px;
+            background: #e91e63;
+            border-radius: 3px;
+            animation: wriggle 3s infinite;
+        }
+
+        @keyframes wriggle {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(5px) rotate(5deg); }
+            75% { transform: translateX(-5px) rotate(-5deg); }
+        }
+
+        .stat-bar {
+            margin: 15px 0;
+        }
+
+        .stat-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .bar {
+            background: rgba(255,255,255,0.1);
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            transition: all 0.5s;
+            background: linear-gradient(90deg, #4caf50 0%, #8bc34a 100%);
+            border-radius: 10px;
+        }
+
+        .bar-fill.warning {
+            background: linear-gradient(90deg, #ff9800 0%, #f57c00 100%);
+        }
+
+        .bar-fill.danger {
+            background: linear-gradient(90deg, #f44336 0%, #c62828 100%);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn.danger {
+            background: linear-gradient(135deg, #f44336 0%, #c62828 100%);
+        }
+
+        .log {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .log-entry {
+            margin: 5px 0;
+            padding: 5px;
+            border-left: 3px solid #4caf50;
+            padding-left: 10px;
+        }
+
+        .log-entry.warning {
+            border-left-color: #ff9800;
+            color: #ffb74d;
+        }
+
+        .log-entry.danger {
+            border-left-color: #f44336;
+            color: #ef5350;
+        }
+
+        .log-entry.success {
+            border-left-color: #4caf50;
+            color: #81c784;
+        }
+
+        .time-display {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.5em;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tips {
+            background: rgba(255,193,7,0.1);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tips h3 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1a2f0d;
+            border: 3px solid #4caf50;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .achievement {
+            background: linear-gradient(135deg, #ffd700 0%, #ffb300 100%);
+            color: #1a2f0d;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @media (max-width: 1200px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de Advertencia -->
+    <div class="warning-screen" id="warningScreen">
+        <h1>⚠️ PROTOCOLO PC-1.3 ⚠️</h1>
+        <div class="subtitle">🪱 SIMULADOR DE VERMICOMPOSTAJE PARA RESILIENCIA EXTREMA 🪱</div>
+        
+        <div class="warning-box">
+            <h2>🚨 AVISO CRÍTICO</h2>
+            <p><strong>Este simulador está diseñado para un escenario post-colapso.</strong></p>
+            <p>Simula condiciones extremas: sin electricidad, sin cadenas de suministro, necesidad de autosuficiencia total.</p>
+            <p>El conocimiento aquí es SUPERVIVENCIA, no hobby.</p>
+        </div>
+
+        <div class="info-box">
+            <h2>📋 QUÉ VAS A APRENDER</h2>
+            <ul style="list-style: none; padding-left: 0;">
+                <li>✅ Cómo establecer un sistema de vermicompostaje desde cero</li>
+                <li>✅ Gestión diaria: alimentación, humedad, temperatura</li>
+                <li>✅ Diagnóstico y solución de problemas comunes</li>
+                <li>✅ Cosecha de lixiviado y humus</li>
+                <li>✅ Toma de decisiones bajo presión</li>
+                <li>✅ Supervivencia del sistema en crisis</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h2>🎯 OBJETIVO DEL SIMULADOR</h2>
+            <p>Completar 180 días (6 meses) manteniendo un sistema saludable y productivo.</p>
+            <p><strong>Retos:</strong> Clima extremo, escasez de recursos, eventos aleatorios, toma de decisiones críticas.</p>
+            <p><strong>Éxito:</strong> Cosechar humus de alta calidad y mantener población de lombrices próspera.</p>
+        </div>
+
+        <div class="warning-box">
+            <h2>💡 ANTES DE COMENZAR</h2>
+            <p>Este simulador NO reemplaza la práctica real. Lee el protocolo completo PC-1.3 primero.</p>
+            <p>Usa esto como entrenamiento, pero la verdadera maestría viene de manos en la tierra.</p>
+        </div>
+
+        <button class="start-btn" onclick="startSimulator()">🪱 INICIAR SIMULADOR 🪱</button>
+    </div>
+
+    <!-- Simulador Principal -->
+    <div class="simulator" id="simulator">
+        <div class="header">
+            <h1>🪱 SIMULADOR DE VERMICOMPOSTAJE - PROTOCOLO PC-1.3 🪱</h1>
+            <div class="time-display" id="timeDisplay">Día 0 - Preparación</div>
+        </div>
+
+        <div class="grid">
+            <!-- Panel Izquierdo: Estadísticas -->
+            <div class="panel">
+                <h2>📊 Estado del Sistema</h2>
+                
+                <div class="stat-bar">
+                    <div class="stat-label">
+                        <span>💧 Humedad</span>
+                        <span id="humidityValue">70%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" id="humidityBar" style="width: 70%"></div>
+                    </div>
+                </div>
+
+                <div class="stat-bar">
+                    <div class="stat-label">
+                        <span>🌡️ Temperatura</span>
+                        <span id="tempValue">20°C</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" id="tempBar" style="width: 60%"></div>
+                    </div>
+                </div>
+
+                <div class="stat-bar">
+                    <div class="stat-label">
+                        <span>🪱 Población</span>
+                        <span id="popValue">300g</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" id="popBar" style="width: 30%"></div>
+                    </div>
+                </div>
+
+                <div class="stat-bar">
+                    <div class="stat-label">
+                        <span>🍽️ Alimento</span>
+                        <span id="foodValue">0%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" id="foodBar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="stat-bar">
+                    <div class="stat-label">
+                        <span>💚 Salud</span>
+                        <span id="healthValue">100%</span>
+                    </div>
+                    <div class="bar">
+                        <div class="bar-fill" id="healthBar" style="width: 100%"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 8px;">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">📦 Inventario</h3>
+                    <div style="font-size: 0.9em;">
+                        <div>💧 Lixiviado: <span id="leachateCount">0 ml</span></div>
+                        <div>🌰 Humus: <span id="humusCount">0 kg</span></div>
+                        <div>📄 Material cama: <span id="beddingCount">100%</span></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 15px; background: rgba(255,193,7,0.1); border-radius: 8px;">
+                    <h3 style="color: #ffd700; margin-bottom: 10px;">🏆 Logros</h3>
+                    <div id="achievements" style="font-size: 0.85em;">
+                        <div>🎯 Supervivencia: 0 días</div>
+                        <div>💧 Lixiviados cosechados: 0</div>
+                        <div>🌰 Humus producido: 0 kg</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Central: Visualización -->
+            <div class="panel">
+                <h2>🪣 Sistema de Vermicompostaje</h2>
+                <div class="system-visual">
+                    <div style="color: #ffd700; margin-bottom: 10px;">CUBO A - Cámara de Procesamiento</div>
+                    <div class="bucket">
+                        <div class="bedding" id="beddingVisual">
+                            <!-- Lombrices se generarán dinámicamente -->
+                        </div>
+                        <div style="text-align: center; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 5px; font-size: 0.9em;">
+                            <div id="systemStatus">✅ Sistema estable</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; font-size: 1.2em; color: #4caf50;">
+                        ↓ Drenaje ↓
+                    </div>
+                    <div style="color: #ffd700; margin: 10px 0;">CUBO B - Recolector</div>
+                    <div style="background: rgba(139,69,19,0.5); padding: 20px; border-radius: 8px; margin: 0 60px;">
+                        <div style="height: 40px; background: linear-gradient(180deg, transparent 0%, #8B4513 100%); border-radius: 5px; position: relative;">
+                            <div id="leachateLevel" style="position: absolute; bottom: 0; left: 0; right: 0; background: #654321; height: 0%; transition: height 0.5s; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Derecho: Acciones y Log -->
+            <div class="panel">
+                <h2>⚡ Acciones</h2>
+                
+                <div class="action-grid">
+                    <button class="btn" onclick="feedSystem()" id="feedBtn">
+                        🍽️ Alimentar<br><small>(1 taza)</small>
+                    </button>
+                    <button class="btn" onclick="waterSystem()" id="waterBtn">
+                        💧 Regar<br><small>(+10% humedad)</small>
+                    </button>
+                    <button class="btn" onclick="addBedding()" id="beddingBtn">
+                        📄 Añadir Cama<br><small>(cartón seco)</small>
+                    </button>
+                    <button class="btn" onclick="mixSystem()" id="mixBtn">
+                        🔄 Mezclar<br><small>(airear)</small>
+                    </button>
+                    <button class="btn" onclick="harvestLeachate()" id="harvestBtn" disabled>
+                        💧 Cosechar Lixiviado<br><small>(requiere 50ml)</small>
+                    </button>
+                    <button class="btn" onclick="harvestHumus()" id="humusBtn" disabled>
+                        🌰 Cosechar Humus<br><small>(después día 90)</small>
+                    </button>
+                    <button class="btn" onclick="inspect()" id="inspectBtn">
+                        🔍 Inspeccionar<br><small>(verificar salud)</small>
+                    </button>
+                    <button class="btn danger" onclick="advanceDay()" id="advanceBtn">
+                        ⏭️ Avanzar Día<br><small>(simular 24h)</small>
+                    </button>
+                </div>
+
+                <div class="tips" id="currentTip">
+                    <h3>💡 Consejo del Día</h3>
+                    <p>Las lombrices necesitan humedad constante. Verifica cada 2-3 días.</p>
+                </div>
+
+                <h3 style="color: #ffd700; margin: 20px 0 10px 0;">📜 Registro de Eventos</h3>
+                <div class="log" id="eventLog">
+                    <div class="log-entry success">Sistema iniciado. Día 0 - Preparación completa.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Eventos -->
+    <div class="modal" id="eventModal">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="color: #ffd700; margin-bottom: 20px;"></h2>
+            <div id="modalContent" style="margin-bottom: 20px;"></div>
+            <button class="btn" onclick="closeModal()">Entendido</button>
+        </div>
+    </div>
+
+    <script>
+        // Estado del juego
+        let gameState = {
+            day: 0,
+            humidity: 70,
+            temperature: 20,
+            population: 300,
+            food: 0,
+            health: 100,
+            leachate: 0,
+            humus: 0,
+            bedding: 100,
+            lastFed: 0,
+            lastWatered: 0,
+            achievements: {
+                daysAlive: 0,
+                leachatesHarvested: 0,
+                humusProduced: 0
+            },
+            climate: 'spring',
+            events: []
+        };
+
+        // Consejos rotativos
+        const tips = [
+            "Las lombrices necesitan humedad constante entre 70-80%. Muy seco = muerte, muy húmedo = ahogamiento.",
+            "La temperatura óptima es 15-25°C. Fuera de este rango, las lombrices se estresan.",
+            "NUNCA sobrealimentes. Es mejor poco que mucho. La comida sin comer se pudre.",
+            "Si ves moscas, significa que dejaste comida en superficie. Siempre enterrar profundo.",
+            "El lixiviado se produce naturalmente. Cosechar cada 2-3 semanas es normal.",
+            "El humus tarda 90-120 días en madurar completamente. La paciencia es esencial.",
+            "Mezclar la cama semanalmente previene anaerobiosis y distribuye lombrices.",
+            "La población se duplica cada 90 días en condiciones óptimas.",
+            "Si las lombrices intentan escapar, algo está muy mal. Diagnostica inmediatamente.",
+            "Material de cama (cartón, papel) es tan importante como el alimento."
+        ];
+
+        let currentTipIndex = 0;
+
+        function startSimulator() {
+            document.getElementById('warningScreen').style.display = 'none';
+            document.getElementById('simulator').style.display = 'block';
+            addLog('🎮 Simulación iniciada. Tu misión: sobrevivir 180 días con un sistema saludable.', 'success');
+            generateWorms();
+            updateDisplay();
+        }
+
+        function generateWorms() {
+            const bedding = document.getElementById('beddingVisual');
+            const wormCount = Math.floor(gameState.population / 50);
+            
+            for (let i = 0; i < wormCount; i++) {
+                const worm = document.createElement('div');
+                worm.className = 'worm';
+                worm.style.left = Math.random() * 90 + '%';
+                worm.style.top = Math.random() * 90 + '%';
+                worm.style.animationDelay = Math.random() * 3 + 's';
+                bedding.appendChild(worm);
+            }
+        }
+
+        function updateDisplay() {
+            // Actualizar tiempo
+            const seasons = ['🌸 Primavera', '☀️ Verano', '🍂 Otoño', '❄️ Invierno'];
+            const seasonIndex = Math.floor((gameState.day % 365) / 91);
+            document.getElementById('timeDisplay').textContent = 
+                `Día ${gameState.day} - ${seasons[seasonIndex]}`;
+
+            // Actualizar barras
+            updateBar('humidity', gameState.humidity, 60, 80);
+            updateBar('temp', gameState.temperature, 15, 25, 5, 30);
+            updateBar('pop', gameState.population, 200, 1000, 0, 1000);
+            updateBar('food', gameState.food, 10, 30, 0, 100);
+            updateBar('health', gameState.health, 70, 100);
+
+            // Actualizar valores
+            document.getElementById('humidityValue').textContent = gameState.humidity + '%';
+            document.getElementById('tempValue').textContent = gameState.temperature + '°C';
+            document.getElementById('popValue').textContent = gameState.population + 'g';
+            document.getElementById('foodValue').textContent = gameState.food + '%';
+            document.getElementById('healthValue').textContent = gameState.health + '%';
+
+            // Inventario
+            document.getElementById('leachateCount').textContent = gameState.leachate + ' ml';
+            document.getElementById('humusCount').textContent = (gameState.humus / 1000).toFixed(1) + ' kg';
+            document.getElementById('beddingCount').textContent = gameState.bedding + '%';
+
+            // Logros
+            document.getElementById('achievements').innerHTML = `
+                <div>🎯 Supervivencia: ${gameState.achievements.daysAlive} días</div>
+                <div>💧 Lixiviados: ${gameState.achievements.leachatesHarvested}</div>
+                <div>🌰 Humus: ${(gameState.achievements.humusProduced / 1000).toFixed(1)} kg</div>
+            `;
+
+            // Lixiviado visual
+            const leachatePercent = Math.min(100, (gameState.leachate / 200) * 100);
+            document.getElementById('leachateLevel').style.height = leachatePercent + '%';
+
+            // Habilitar/deshabilitar botones
+            document.getElementById('harvestBtn').disabled = gameState.leachate < 50;
+            document.getElementById('humusBtn').disabled = gameState.day < 90 || gameState.humus < 1000;
+
+            // Estado del sistema
+            updateSystemStatus();
+
+            // Regenerar lombrices si la población cambió significativamente
+            const bedding = document.getElementById('beddingVisual');
+            const currentWorms = bedding.querySelectorAll('.worm').length;
+            const expectedWorms = Math.floor(gameState.population / 50);
+            
+            if (Math.abs(currentWorms - expectedWorms) > 2) {
+                bedding.innerHTML = '';
+                generateWorms();
+            }
+        }
+
+        function updateBar(id, value, goodMin, goodMax, min = 0, max = 100) {
+            const percentage = ((value - min) / (max - min)) * 100;
+            const bar = document.getElementById(id + 'Bar');
+            bar.style.width = Math.max(0, Math.min(100, percentage)) + '%';
+            
+            if (value < goodMin || value > goodMax) {
+                if (value < goodMin - 10 || value > goodMax + 10) {
+                    bar.className = 'bar-fill danger';
+                } else {
+                    bar.className = 'bar-fill warning';
+                }
+            } else {
+                bar.className = 'bar-fill';
+            }
+        }
+
+        function updateSystemStatus() {
+            let status = '';
+            let statusClass = 'success';
+
+            if (gameState.health > 80) {
+                status = '✅ Sistema excelente';
+                statusClass = 'success';
+            } else if (gameState.health > 60) {
+                status = '⚠️ Sistema saludable con precauciones';
+                statusClass = 'warning';
+            } else if (gameState.health > 30) {
+                status = '⚠️ Sistema en riesgo';
+                statusClass = 'warning';
+            } else {
+                status = '🚨 CRISIS - Sistema crítico';
+                statusClass = 'danger';
+            }
+
+            const statusDiv = document.getElementById('systemStatus');
+            statusDiv.textContent = status;
+            statusDiv.className = statusClass;
+        }
+
+        function feedSystem() {
+            if (gameState.food > 70) {
+                addLog('⚠️ Ya hay mucho alimento. Sobrealimentar causa putrefacción.', 'warning');
+                showModal('⚠️ Advertencia', 
+                    'El sistema ya tiene suficiente alimento. Sobrealimentar es uno de los errores más comunes y puede causar:<ul><li>Putrefacción</li><li>Olor terrible</li><li>Invasión de moscas</li><li>Anaerobiosis</li></ul>');
+                return;
+            }
+
+            gameState.food += 30;
+            gameState.lastFed = gameState.day;
+            gameState.humidity += 5; // El alimento húmedo añade humedad
+            addLog('🍽️ Sistema alimentado con 1 taza de residuos vegetales.', 'success');
+            updateDisplay();
+        }
+
+        function waterSystem() {
+            if (gameState.humidity > 85) {
+                addLog('⚠️ El sistema está demasiado húmedo. Regar más causaría ahogamiento.', 'warning');
+                return;
+            }
+
+            gameState.humidity += 10;
+            gameState.lastWatered = gameState.day;
+            addLog('💧 Sistema regado. Humedad aumentada.', 'success');
+            updateDisplay();
+        }
+
+        function addBedding() {
+            if (gameState.bedding > 90) {
+                addLog('ℹ️ El material de cama está en buen estado.', 'info');
+                return;
+            }
+
+            gameState.bedding = Math.min(100, gameState.bedding + 30);
+            gameState.humidity -= 5; // El cartón seco absorbe humedad
+            addLog('📄 Añadido cartón seco como cama. Humedad reducida ligeramente.', 'success');
+            updateDisplay();
+        }
+
+        function mixSystem() {
+            addLog('🔄 Sistema mezclado. Airear previene anaerobiosis.', 'success');
+            
+            // Mezclar mejora la salud si había problemas
+            if (gameState.health < 70) {
+                gameState.health += 10;
+                addLog('✅ La mezcla mejoró las condiciones anaeróbicas.', 'success');
+            }
+            
+            updateDisplay();
+        }
+
+        function harvestLeachate() {
+            if (gameState.leachate < 50) {
+                addLog('ℹ️ No hay suficiente lixiviado para cosechar (mínimo 50ml).', 'info');
+                return;
+            }
+
+            const harvested = gameState.leachate;
+            gameState.leachate = 0;
+            gameState.achievements.leachatesHarvested++;
+            
+            addLog(`💧 Cosechados ${harvested}ml de lixiviado. Diluir 1:10 antes de usar.`, 'success');
+            showModal('🎉 Cosecha Exitosa', 
+                `Has cosechado ${harvested}ml de lixiviado de alta calidad.<br><br>
+                <strong>Uso correcto:</strong><ul>
+                <li>Diluir 1:10 con agua (1 parte lixiviado, 10 partes agua)</li>
+                <li>Aplicar en riego cada 2 semanas</li>
+                <li>Usar dentro de 1 semana (pierde microorganismos vivos)</li>
+                <li>NUNCA usar sin diluir (quema plantas)</li></ul>`);
+            
+            updateDisplay();
+        }
+
+        function harvestHumus() {
+            if (gameState.day < 90) {
+                addLog('⏳ El humus no está maduro aún. Espera al menos 90 días.', 'warning');
+                return;
+            }
+
+            if (gameState.humus < 1000) {
+                addLog('ℹ️ No hay suficiente humus para cosechar (mínimo 1kg).', 'info');
+                return;
+            }
+
+            const harvested = Math.floor(gameState.humus / 1000);
+            gameState.humus = gameState.humus % 1000;
+            gameState.achievements.humusProduced += harvested * 1000;
+            
+            // Al cosechar, la población se reduce temporalmente
+            gameState.population = Math.floor(gameState.population * 0.7);
+            
+            addLog(`🌰 Cosechados ${harvested}kg de humus de alta calidad.`, 'success');
+            showModal('🏆 ¡Humus Producido!', 
+                `Has cosechado ${harvested}kg de "oro negro".<br><br>
+                <strong>Usos:</strong><ul>
+                <li>Trasplante: 2 puñados por hoyo</li>
+                <li>Sustrato semilleros: 30% humus + 70% tierra</li>
+                <li>Mulch nutritivo: 1-2cm en superficie</li>
+                <li>Té de humus: 1kg humus + 5L agua, fermentar 24h</li></ul>
+                <br>La población de lombrices se redujo temporalmente, pero se recuperará en 4-6 semanas.`);
+            
+            updateDisplay();
+        }
+
+        function inspect() {
+            let report = '<strong>📋 Informe de Inspección:</strong><br><br>';
+            
+            // Humedad
+            if (gameState.humidity < 60) {
+                report += '⚠️ <strong>Humedad BAJA.</strong> Regar inmediatamente.<br>';
+            } else if (gameState.humidity > 85) {
+                report += '⚠️ <strong>Humedad ALTA.</strong> Añadir cartón seco.<br>';
+            } else {
+                report += '✅ Humedad óptima (70-80%).<br>';
+            }
+
+            // Temperatura
+            if (gameState.temperature < 15) {
+                report += '❄️ <strong>Temperatura BAJA.</strong> Mover a zona cálida, aislar.<br>';
+            } else if (gameState.temperature > 25) {
+                report += '🔥 <strong>Temperatura ALTA.</strong> Enfriar urgente.<br>';
+            } else {
+                report += '✅ Temperatura óptima (15-25°C).<br>';
+            }
+
+            // Población
+            if (gameState.population < 200) {
+                report += '⚠️ <strong>Población BAJA.</strong> Verificar condiciones.<br>';
+            } else if (gameState.population > 800) {
+                report += '🎉 <strong>Población excelente.</strong> Considerar división.<br>';
+            } else {
+                report += '✅ Población saludable.<br>';
+            }
+
+            // Alimento
+            if (gameState.food < 10) {
+                report += '🍽️ Alimento bajo. Alimentar en 1-2 días.<br>';
+            } else if (gameState.food > 60) {
+                report += '⚠️ <strong>Mucho alimento sin procesar.</strong> Reducir alimentación.<br>';
+            } else {
+                report += '✅ Nivel de alimento adecuado.<br>';
+            }
+
+            // Cama
+            if (gameState.bedding < 40) {
+                report += '📄 <strong>Material de cama bajo.</strong> Añadir cartón/papel.<br>';
+            } else {
+                report += '✅ Material de cama adecuado.<br>';
+            }
+
+            addLog('🔍 Inspección realizada. Ver reporte detallado.', 'info');
+            showModal('🔍 Informe de Inspección', report);
+        }
+
+        function advanceDay() {
+            gameState.day++;
+            gameState.achievements.daysAlive = gameState.day;
+
+            // Cambiar clima estacionalmente
+            updateClimate();
+
+            // Procesos naturales
+            processNaturalChanges();
+
+            // Eventos aleatorios
+            checkRandomEvents();
+
+            // Actualizar consejo
+            currentTipIndex = (currentTipIndex + 1) % tips.length;
+            document.getElementById('currentTip').innerHTML = 
+                '<h3>💡 Consejo del Día</h3><p>' + tips[currentTipIndex] + '</p>';
+
+            // Verificar condiciones de victoria/derrota
+            checkGameStatus();
+
+            updateDisplay();
+        }
+
+        function updateClimate() {
+            const dayOfYear = gameState.day % 365;
+            
+            if (dayOfYear < 91) {
+                gameState.climate = 'spring';
+                gameState.temperature = 15 + Math.random() * 10;
+            } else if (dayOfYear < 182) {
+                gameState.climate = 'summer';
+                gameState.temperature = 20 + Math.random() * 15;
+            } else if (dayOfYear < 273) {
+                gameState.climate = 'fall';
+                gameState.temperature = 12 + Math.random() * 13;
+            } else {
+                gameState.climate = 'winter';
+                gameState.temperature = 5 + Math.random() * 10;
+            }
+        }
+
+        function processNaturalChanges() {
+            // Consumo de alimento
+            if (gameState.food > 0) {
+                const consumption = Math.min(gameState.food, gameState.population / 50);
+                gameState.food = Math.max(0, gameState.food - consumption);
+                
+                // Producción de humus
+                gameState.humus += consumption * 3;
+                
+                // Producción de lixiviado (si hay humedad)
+                if (gameState.humidity > 60) {
+                    gameState.leachate += Math.random() * 3 + 1;
+                }
+            }
+
+            // Pérdida de humedad natural
+            gameState.humidity -= 2 + (gameState.temperature - 20) * 0.3;
+            gameState.humidity = Math.max(0, gameState.humidity);
+
+            // Degradación de cama
+            gameState.bedding -= 1;
+            gameState.bedding = Math.max(0, gameState.bedding);
+
+            // Crecimiento de población (si condiciones son buenas)
+            if (gameState.health > 70 && gameState.food > 20 && gameState.humidity > 60) {
+                gameState.population += Math.random() * 2;
+            }
+
+            // Calcular salud general
+            calculateHealth();
+        }
+
+        function calculateHealth() {
+            let health = 100;
+
+            // Penalizaciones por humedad
+            if (gameState.humidity < 60) health -= (60 - gameState.humidity) * 0.5;
+            if (gameState.humidity > 85) health -= (gameState.humidity - 85) * 0.8;
+
+            // Penalizaciones por temperatura
+            if (gameState.temperature < 15) health -= (15 - gameState.temperature) * 2;
+            if (gameState.temperature > 25) health -= (gameState.temperature - 25) * 2;
+
+            // Penalizaciones por alimento
+            if (gameState.food > 70) health -= (gameState.food - 70) * 0.5; // Sobrealimentación
+            if (gameState.food < 5 && gameState.day - gameState.lastFed > 7) health -= 10;
+
+            // Penalizaciones por cama
+            if (gameState.bedding < 30) health -= (30 - gameState.bedding) * 0.3;
+
+            gameState.health = Math.max(0, Math.min(100, health));
+
+            // Si la salud es muy baja, la población decrece
+            if (gameState.health < 30) {
+                gameState.population *= 0.95;
+                if (gameState.population < 50) {
+                    showModal('💀 CRISIS CRÍTICA', 
+                        'La población de lombrices está muriendo. Salud crítica.<br><br>Revisa todos los parámetros inmediatamente.');
+                }
+            }
+        }
+
+        function checkRandomEvents() {
+            // 10% de probabilidad de evento cada día
+            if (Math.random() > 0.9) {
+                const events = [
+                    {
+                        title: '🌊 Lluvia Intensa',
+                        message: 'Una tormenta intensa ha aumentado la humedad del sistema.',
+                        effect: () => { gameState.humidity += 20; }
+                    },
+                    {
+                        title: '☀️ Ola de Calor',
+                        message: 'Una ola de calor inesperada. La temperatura subió drásticamente.',
+                        effect: () => { gameState.temperature += 10; gameState.humidity -= 15; }
+                    },
+                    {
+                        title: '🪰 Moscas Detectadas',
+                        message: 'Aparecieron moscas de fruta. Probablemente dejaste alimento en superficie.',
+                        effect: () => { gameState.health -= 15; }
+                    },
+                    {
+                        title: '🐜 Hormigas Cerca',
+                        message: 'Hay hormigas merodeando. El sistema podría estar demasiado seco.',
+                        effect: () => { if (gameState.humidity < 65) gameState.health -= 10; }
+                    },
+                    {
+                        title: '📦 Material Extra',
+                        message: '¡Encontraste cartón de buena calidad en el vecindario!',
+                        effect: () => { gameState.bedding = Math.min(100, gameState.bedding + 30); }
+                    },
+                    {
+                        title: '🎉 Explosión de Población',
+                        message: 'Las lombrices se están reproduciendo rápidamente. Condiciones óptimas.',
+                        effect: () => { gameState.population *= 1.2; }
+                    }
+                ];
+
+                const event = events[Math.floor(Math.random() * events.length)];
+                event.effect();
+                addLog('🎲 Evento: ' + event.title, 'warning');
+                showModal(event.title, event.message);
+            }
+        }
+
+        function checkGameStatus() {
+            // Victoria: 180 días
+            if (gameState.day >= 180 && gameState.health > 60) {
+                showModal('🏆 ¡VICTORIA!', 
+                    `<div class="achievement">🎉 ¡HAS COMPLETADO LA SIMULACIÓN! 🎉</div>
+                    <strong>Estadísticas Finales:</strong><br>
+                    🎯 Días supervividos: ${gameState.day}<br>
+                    🪱 Población final: ${gameState.population.toFixed(0)}g<br>
+                    💧 Lixiviados cosechados: ${gameState.achievements.leachatesHarvested}<br>
+                    🌰 Humus producido: ${(gameState.achievements.humusProduced / 1000).toFixed(1)}kg<br>
+                    💚 Salud final: ${gameState.health.toFixed(0)}%<br><br>
+                    <strong>🏆 Has dominado el arte del vermicompostaje.</strong><br><br>
+                    En un escenario real, este conocimiento significaría:<br>
+                    ✅ Autosuficiencia en fertilizantes<br>
+                    ✅ Suelos regenerados<br>
+                    ✅ Cultivos prósperos<br>
+                    ✅ Supervivencia alimentaria asegurada<br><br>
+                    Ahora estás listo para aplicar esto en la vida real.`);
+                document.getElementById('advanceBtn').disabled = true;
+            }
+
+            // Derrota: población muerta o salud crítica prolongada
+            if (gameState.population < 10 || gameState.health < 5) {
+                showModal('💀 GAME OVER', 
+                    `<strong>El sistema ha colapsado.</strong><br><br>
+                    Causa probable:<br>
+                    ${gameState.population < 10 ? '☠️ Población de lombrices extinta<br>' : ''}
+                    ${gameState.health < 5 ? '💔 Salud crítica sostenida<br>' : ''}
+                    ${gameState.humidity < 40 ? '🏜️ Sequedad extrema<br>' : ''}
+                    ${gameState.humidity > 95 ? '🌊 Ahogamiento<br>' : ''}
+                    ${gameState.temperature < 5 ? '❄️ Congelación<br>' : ''}
+                    ${gameState.temperature > 35 ? '🔥 Sobrecalentamiento<br>' : ''}
+                    <br>
+                    <strong>Lecciones aprendidas:</strong><br>
+                    En la vida real, esto significaría reiniciar desde cero.
+                    La prevención y el monitoreo constante son clave.<br><br>
+                    <button class="btn" onclick="location.reload()">🔄 Intentar de Nuevo</button>`);
+                document.getElementById('advanceBtn').disabled = true;
+            }
+
+            // Hitos
+            if (gameState.day === 30 && gameState.health > 70) {
+                showModal('🎖️ Hito: 30 Días', 
+                    '¡Has sobrevivido el primer mes! La mayoría de los principiantes fallan aquí. Continúa con el buen trabajo.');
+            }
+
+            if (gameState.day === 90 && gameState.health > 60) {
+                showModal('🎖️ Hito: 90 Días', 
+                    '¡Tres meses completos! Tu sistema está maduro. Ahora puedes cosechar humus de alta calidad.');
+            }
+
+            if (gameState.achievements.leachatesHarvested === 5) {
+                showModal('🏅 Logro Desbloqueado', 
+                    '🌟 MAESTRO DEL LIXIVIADO: Has cosechado 5 lotes de lixiviado. Dominas la extracción y uso de fertilizante líquido.');
+            }
+
+            if (gameState.population > 1000) {
+                showModal('🏅 Logro Desbloqueado', 
+                    '🪱 CRIADOR EXPERTO: Tu población superó 1kg. Es momento de dividir y crear un segundo sistema.');
+            }
+        }
+
+        function addLog(message, type = 'info') {
+            const log = document.getElementById('eventLog');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry ' + type;
+            entry.textContent = `Día ${gameState.day}: ${message}`;
+            log.insertBefore(entry, log.firstChild);
+
+            // Mantener solo últimas 50 entradas
+            while (log.children.length > 50) {
+                log.removeChild(log.lastChild);
+            }
+        }
+
+        function showModal(title, content) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalContent').innerHTML = content;
+            document.getElementById('eventModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('eventModal').style.display = 'none';
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('eventModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Auto-guardar progreso cada minuto
+        setInterval(() => {
+            try {
+                localStorage.setItem('vermicompost_save', JSON.stringify(gameState));
+            } catch (e) {
+                console.log('No se puede guardar (localStorage no disponible)');
+            }
+        }, 60000);
+
+        // Cargar progreso guardado al iniciar
+        window.addEventListener('load', () => {
+            try {
+                const saved = localStorage.getItem('vermicompost_save');
+                if (saved && confirm('¿Quieres continuar tu simulación anterior?')) {
+                    gameState = JSON.parse(saved);
+                    startSimulator();
+                }
+            } catch (e) {
+                console.log('No hay datos guardados');
+            }
+        });
+
+        // Atajos de teclado
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('simulator').style.display !== 'block') return;
+            
+            switch(e.key) {
+                case 'f': feedSystem(); break;
+                case 'w': waterSystem(); break;
+                case 'b': addBedding(); break;
+                case 'm': mixSystem(); break;
+                case 'l': harvestLeachate(); break;
+                case 'h': harvestHumus(); break;
+                case 'i': inspect(); break;
+                case ' ': e.preventDefault(); advanceDay(); break;
+            }
+        });
+    </script>
+</body>
+</html>

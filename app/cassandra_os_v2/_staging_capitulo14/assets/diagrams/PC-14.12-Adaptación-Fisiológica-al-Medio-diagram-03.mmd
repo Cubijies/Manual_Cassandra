@@ -1,0 +1,17 @@
+﻿> flowchart TD
+>     A[Síntoma crítico] --> B[Detener actividad]
+>     B --> C{¿Respira y responde?}
+>     C -->|No| D[Emergencia: vía aérea, posición segura, ayuda competente]
+>     C -->|Sí| E[Identificar dominante: frío/calor/altura/agua/fatiga]
+>     E --> F{Dominante}
+>     F -->|Frío| G[Aislar, secar, calentar]
+>     F -->|Calor| H[Sombra, enfriar, reposo]
+>     F -->|Altura| I[Detener ascenso / descender si grave]
+>     F -->|Agua| J[Rehidratar con agua segura]
+>     F -->|Fatiga| K[Descanso, alimento, reducir carga]
+>     G --> L[Registrar y vigilar]
+>     H --> L
+>     I --> L
+>     J --> L
+>     K --> L
+>

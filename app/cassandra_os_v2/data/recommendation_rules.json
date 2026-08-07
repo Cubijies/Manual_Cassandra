@@ -1,0 +1,80 @@
+[
+  {
+    "id": "REC-WATER-01",
+    "title": "Reforzar sistema de agua segura",
+    "trigger_keywords": ["agua", "sed", "hervir", "cloro", "filtro", "diarrea", "fuente"],
+    "applies_to_routes": ["ROUTE-KIR-01-WATER"],
+    "recommendations": [
+      "Revisar y marcar fuentes de agua locales en el cuaderno de campo.",
+      "Preparar al menos un método redundante de potabilización: hervido, cloro o SODIS.",
+      "Añadir tela limpia, carbón, recipiente metálico y pastillas/cloro al kit.",
+      "Entrenar filtrado + desinfección esta semana."
+    ],
+    "feeds": ["inventory", "training", "local_map", "water_plan"]
+  },
+  {
+    "id": "REC-SHELTER-01",
+    "title": "Mejorar refugio, abrigo y control de humedad",
+    "trigger_keywords": ["frío", "hipotermia", "viento", "mojado", "lona", "refugio", "suelo", "temblor"],
+    "applies_to_routes": ["ROUTE-KIR-02-SHELTER-COLD"],
+    "recommendations": [
+      "Agregar manta seca, poncho o bolsa plástica grande al kit.",
+      "Practicar montaje de cortaviento en menos de 5 minutos.",
+      "Preparar una capa aislante del suelo: espuma, ramas, esterilla o saco.",
+      "Revisar regla: no caminar hasta sudar en páramo/frío."
+    ],
+    "feeds": ["inventory", "training", "shelter_plan"]
+  },
+  {
+    "id": "REC-MED-01",
+    "title": "Reforzar botiquín y entrenamiento ABCDE",
+    "trigger_keywords": ["sangre", "hemorragia", "herida", "fractura", "quemadura", "shock", "venda", "torniquete", "botiquín"],
+    "applies_to_routes": ["ROUTE-KIR-05-ABCDE"],
+    "recommendations": [
+      "Reponer vendas, guantes, gasas, desinfectante y material de inmovilización.",
+      "Practicar presión directa, empaquetado y torniquete con simulacro.",
+      "Asignar responsable sanitario del grupo.",
+      "Registrar faltantes del botiquín en inventario."
+    ],
+    "feeds": ["inventory", "training", "medical_plan"]
+  },
+  {
+    "id": "REC-FIRE-01",
+    "title": "Mejorar capacidad de fuego en humedad o frío",
+    "trigger_keywords": ["fuego", "yesca", "húmedo", "lluvia", "brasas", "leña", "encender"],
+    "applies_to_routes": ["ROUTE-KIR-03-FIRE"],
+    "recommendations": [
+      "Guardar yesca seca impermeabilizada en el kit.",
+      "Practicar fuego bajo lluvia o humedad con techo improvisado.",
+      "Añadir ferrocerio/fósforos impermeables si existen.",
+      "Entrenar conservación y transporte de brasas."
+    ],
+    "feeds": ["inventory", "training", "fire_plan"]
+  },
+  {
+    "id": "REC-ORIENT-01",
+    "title": "Reforzar orientación y marcaje de ruta",
+    "trigger_keywords": ["perdido", "orientación", "ruta", "norte", "mapa", "señal", "camino", "niebla"],
+    "applies_to_routes": ["ROUTE-KIR-06-ORIENTATION"],
+    "recommendations": [
+      "Practicar detenerse, marcar último punto conocido y regresar por marcas.",
+      "Crear croquis local de puntos de referencia.",
+      "Agregar lápiz, cuerda/cinta y mapa físico al kit.",
+      "Entrenar orientación por sol y referencias naturales."
+    ],
+    "feeds": ["training", "local_map", "fieldbook"]
+  },
+  {
+    "id": "REC-SEC-01",
+    "title": "Mejorar seguridad, perfil bajo y señales de grupo",
+    "trigger_keywords": ["amenaza", "humana", "seguridad", "intruso", "vigilancia", "perímetro", "perfil bajo", "robo"],
+    "applies_to_routes": ["ROUTE-KIR-07-SECURITY"],
+    "recommendations": [
+      "Definir señales silenciosas y punto de reunión alterno.",
+      "Practicar bajar perfil: luces, ruido, humo y exposición.",
+      "Asignar turnos de observación si el grupo permanece en lugar fijo.",
+      "Registrar rutas de escape y zonas de ocultamiento."
+    ],
+    "feeds": ["training", "security_plan", "local_map"]
+  }
+]

@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">TRAMPA DE JAULA DE SUPERVIVENCIA · ANIMAL PEQUEÑO</text>
+  <text x="40" y="74" class="subtit">PC-14.4 · IMG-04 · 🔴 VITAL · Contención · No filo · Marcada · Revisar · Desarmar al irse</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- Trampa de jaula en escena -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#5C3317"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">VISTA LATERAL · JAULA DE RAMAS Y FIBRA VEGETAL</text>
+
+    <g transform="translate(0,28)">
+      <rect width="780" height="552" fill="#E8DCB0"/>
+      <!-- bosque alrededor -->
+      <ellipse cx="100" cy="100" rx="50" ry="40" fill="#1E5A2E" opacity="0.5"/>
+      <ellipse cx="680" cy="100" rx="55" ry="42" fill="#229A4F" opacity="0.5"/>
+
+      <!-- senda animal -->
+      <path d="M 50 380 q 200 -15 350 0 q 200 15 380 -5" fill="none" stroke="#A89070" stroke-width="35" opacity="0.6"/>
+      <!-- huellas animal -->
+      <g fill="#3D2817">
+        <ellipse cx="150" cy="380" rx="4" ry="3"/>
+        <ellipse cx="250" cy="385" rx="4" ry="3"/>
+        <ellipse cx="350" cy="385" rx="4" ry="3"/>
+        <ellipse cx="500" cy="378" rx="4" ry="3"/>
+        <ellipse cx="600" cy="375" rx="4" ry="3"/>
+      </g>
+
+      <!-- SOMBRA con hojas arriba -->
+      <g transform="translate(390,250)">
+        <ellipse cx="0" cy="0" rx="120" ry="20" fill="#1E5A2E" opacity="0.3"/>
+        <ellipse cx="-30" cy="-5" rx="40" ry="14" fill="#229A4F" opacity="0.6"/>
+        <ellipse cx="30" cy="-5" rx="40" ry="14" fill="#27AE60" opacity="0.6"/>
+        <ellipse cx="0" cy="-12" rx="35" ry="12" fill="#1E5A2E" opacity="0.6"/>
+        <text x="-100" y="0" font-size="10" font-weight="bold" fill="#1E5A2E">← sombra hojas</text>
+      </g>
+
+      <!-- JAULA -->
+      <g transform="translate(390,350)">
+        <!-- estructura cubica vista 3/4 -->
+        <!-- base -->
+        <line x1="-60" y1="40" x2="60" y2="40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-60" y1="40" x2="-50" y2="50" stroke="#5C3317" stroke-width="5"/>
+        <line x1="60" y1="40" x2="70" y2="50" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-50" y1="50" x2="70" y2="50" stroke="#5C3317" stroke-width="5"/>
+        <!-- 4 postes verticales -->
+        <line x1="-60" y1="40" x2="-60" y2="-50" stroke="#5C3317" stroke-width="5"/>
+        <line x1="60" y1="40" x2="60" y2="-50" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-50" y1="50" x2="-50" y2="-40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="70" y1="50" x2="70" y2="-40" stroke="#5C3317" stroke-width="5"/>
+        <!-- techo -->
+        <line x1="-60" y1="-50" x2="60" y2="-50" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-60" y1="-50" x2="-50" y2="-40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="60" y1="-50" x2="70" y2="-40" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-50" y1="-40" x2="70" y2="-40" stroke="#5C3317" stroke-width="5"/>
+        
+        <!-- ramas horizontales (cierre) -->
+        <g stroke="#7E5109" stroke-width="2">
+          <line x1="-60" y1="-30" x2="60" y2="-30"/>
+          <line x1="-60" y1="-10" x2="60" y2="-10"/>
+          <line x1="-60" y1="10" x2="60" y2="10"/>
+          <line x1="-60" y1="20" x2="60" y2="20"/>
+        </g>
+        <!-- ramas verticales -->
+        <g stroke="#7E5109" stroke-width="2">
+          <line x1="-40" y1="-50" x2="-40" y2="40"/>
+          <line x1="-20" y1="-50" x2="-20" y2="40"/>
+          <line x1="0" y1="-50" x2="0" y2="40"/>
+          <line x1="20" y1="-50" x2="20" y2="40"/>
+          <line x1="40" y1="-50" x2="40" y2="40"/>
+        </g>
+
+        <!-- AMARRES con fibra vegetal (puntos clave) -->
+        <g fill="#7E5109">
+          <circle cx="-60" cy="-50" r="4"/>
+          <circle cx="60" cy="-50" r="4"/>
+          <circle cx="-60" cy="40" r="4"/>
+          <circle cx="60" cy="40" r="4"/>
+        </g>
+
+        <!-- PUERTA ABATIBLE simple (lateral) -->
+        <g transform="translate(60,0)">
+          <line x1="0" y1="-50" x2="0" y2="40" stroke="#5C3317" stroke-width="3"/>
+          <line x1="0" y1="-50" x2="20" y2="-65" stroke="#5C3317" stroke-width="4" stroke-dasharray="2,2"/>
+          <line x1="0" y1="40" x2="20" y2="55" stroke="#5C3317" stroke-width="4" stroke-dasharray="2,2"/>
+          <!-- mecanismo simple: palo disparador -->
+          <line x1="0" y1="-50" x2="25" y2="-70" stroke="#3D2817" stroke-width="3"/>
+          <text x="25" y="-72" font-size="9" font-weight="bold" fill="#B9770E">puerta</text>
+          <text x="25" y="-60" font-size="9" font-style="italic" fill="#5C6770">abatible</text>
+        </g>
+
+        <!-- CEBO al fondo -->
+        <g transform="translate(-20,15)">
+          <ellipse cx="0" cy="0" rx="8" ry="5" fill="#D4943C" stroke="#7E5109"/>
+          <ellipse cx="0" cy="-2" rx="6" ry="3" fill="#F1C40F"/>
+          <text x="0" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#B9770E">CEBO</text>
+        </g>
+
+        <!-- flecha de entrada -->
+        <g transform="translate(110,0)">
+          <line x1="0" y1="0" x2="-30" y2="0" stroke="#1E8449" stroke-width="2" stroke-dasharray="3,2"/>
+          <polygon points="-28,-4 -38,0 -28,4" fill="#1E8449"/>
+          <text x="0" y="0" font-size="10" font-weight="bold" fill="#1E8449">entrada</text>
+        </g>
+
+        <text x="0" y="-90" text-anchor="middle" font-size="12" font-weight="bold" fill="#2C3338">JAULA DE RAMAS · 30×30×40 cm</text>
+      </g>
+
+      <!-- SEÑAL DISCRETA en árbol cercano -->
+      <g transform="translate(150,200)">
+        <line x1="0" y1="0" x2="0" y2="-50" stroke="#5C3317" stroke-width="5"/>
+        <circle cx="0" cy="-55" r="20" fill="#1E5A2E"/>
+        <!-- marca discreta (triangulito carbón) -->
+        <polygon points="-5,-25 5,-25 0,-15" fill="#1B1B1B"/>
+        <text x="20" y="-25" font-size="9" font-weight="bold" fill="#1B1B1B">marca</text>
+        <text x="20" y="-12" font-size="8" font-style="italic" fill="#5C6770">señal del grupo</text>
+      </g>
+
+      <!-- "REVISAR" etiqueta -->
+      <g transform="translate(630,470)">
+        <rect x="-50" y="-20" width="100" height="40" fill="#F4D03F" stroke="#B9770E" stroke-width="2"/>
+        <text x="0" y="-3" text-anchor="middle" font-size="10" font-weight="bold" fill="#2C3338">REVISAR</text>
+        <text x="0" y="11" text-anchor="middle" font-size="10" font-weight="bold" fill="#2C3338">2× DÍA</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Advertencias -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#B83227"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">PROTOCOLO ÉTICO</text>
+
+    <g transform="translate(15,55)">
+      <g><circle cx="12" cy="12" r="12" fill="#5C3317"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="30" y="10" class="lbl">RAMAS + FIBRA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">NO clavos · NO púas · sin filo</text></g>
+      <g transform="translate(0,45)"><circle cx="12" cy="12" r="12" fill="#B9770E"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" class="lbl">CEBO AL FONDO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">fruto · grano · resto comida</text></g>
+      <g transform="translate(0,90)"><circle cx="12" cy="12" r="12" fill="#1E5A2E"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="30" y="10" class="lbl">SOMBRA NATURAL</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">hojas arriba · evita estrés</text></g>
+      <g transform="translate(0,135)"><circle cx="12" cy="12" r="12" fill="#1B1B1B"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" class="lbl">MARCA DISCRETA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">para humanos del grupo</text></g>
+      <g transform="translate(0,180)"><circle cx="12" cy="12" r="12" fill="#F4D03F"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">5</text>
+        <text x="30" y="10" class="lbl">REVISAR 2× DÍA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">mañana y tarde · sin falta</text></g>
+      <g transform="translate(0,225)"><circle cx="12" cy="12" r="12" fill="#B83227"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="30" y="10" class="lbl">★ DESARMAR AL IRSE</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">jamás abandonarla activa</text></g>
+
+      <g transform="translate(0,285)">
+        <rect x="-5" y="-12" width="210" height="120" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ NUNCA</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#B83227" font-weight="bold">✕ Meter dedos al colocar</text>
+        <text x="0" y="48" font-size="10" fill="#B83227" font-weight="bold">✕ En sendero humano</text>
+        <text x="0" y="64" font-size="10" fill="#B83227" font-weight="bold">✕ Cerca de niños</text>
+        <text x="0" y="80" font-size="10" fill="#B83227" font-weight="bold">✕ Con púas o filo</text>
+        <text x="0" y="96" font-size="10" fill="#B83227" font-weight="bold">✕ Animal grande/peligroso</text>
+      </g>
+
+      <g transform="translate(0,420)">
+        <rect x="-5" y="-12" width="210" height="125" fill="#FDF2E9" stroke="#7E5109" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#7E5109">★ VENTAJAS</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#7E5109" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#2C3338">▸ Contención (no daño)</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338">▸ Permite liberar si error</text>
+        <text x="0" y="64" font-size="10" fill="#2C3338">▸ Captura viva = más fresco</text>
+        <text x="0" y="80" font-size="10" fill="#2C3338">▸ Reusable cientos de veces</text>
+        <text x="0" y="100" font-size="10" fill="#1E8449" font-weight="bold">★ Mejor que lazo en muchos</text>
+        <text x="0" y="114" font-size="10" fill="#1E8449" font-weight="bold">  casos: control humano</text>
+      </g>
+    </g>
+  </g>
+</svg>

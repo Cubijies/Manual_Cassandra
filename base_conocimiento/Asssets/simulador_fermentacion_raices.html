@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Fermentación de Raíces</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .control-group select,
+        .control-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .control-group select:focus,
+        .control-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .danger-box {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .jar-container {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            margin: 20px auto;
+            height: 400px;
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .jar {
+            position: relative;
+            width: 200px;
+            height: 350px;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.8) 100%);
+            border: 4px solid #888;
+            border-radius: 10px 10px 20px 20px;
+            overflow: hidden;
+        }
+
+        .jar-lid {
+            position: absolute;
+            top: -15px;
+            left: -10px;
+            right: -10px;
+            height: 20px;
+            background: #666;
+            border-radius: 5px 5px 0 0;
+            z-index: 10;
+        }
+
+        .brine {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(200, 220, 150, 0.6);
+            transition: all 0.5s ease;
+        }
+
+        .vegetables {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            transition: all 0.5s ease;
+        }
+
+        .veggie-piece {
+            width: 30px;
+            height: 40px;
+            background: #ff8c42;
+            border-radius: 5px;
+            margin: 5px;
+            display: inline-block;
+            transition: all 0.5s ease;
+        }
+
+        .bubbles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: rise 2s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% {
+                bottom: 0;
+                opacity: 0.8;
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+            }
+        }
+
+        .mold {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 30px;
+            background: radial-gradient(circle, #2d5016 0%, #1a3009 100%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .button-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .button-secondary {
+            background: #e0e0e0;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+
+        .button-secondary:hover {
+            background: #d0d0d0;
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .day-marker {
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            background: #f0f0f0;
+            min-width: 60px;
+            transition: all 0.3s;
+        }
+
+        .day-marker.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .log-container {
+            max-height: 300px;
+            overflow-y: auto;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .log-entry {
+            padding: 10px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+            font-size: 0.9em;
+        }
+
+        .log-entry.warning {
+            border-left-color: #ff9800;
+        }
+
+        .log-entry.danger {
+            border-left-color: #f44336;
+        }
+
+        .log-entry.success {
+            border-left-color: #4caf50;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 5px;
+        }
+
+        .speed-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Simulador de Fermentación de Raíces</h1>
+            <p>Aprende sin desperdiciar comida - Experimenta con variables - Comprende el proceso</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Panel de Control -->
+            <div class="panel">
+                <h2>⚙️ Variables de Fermentación</h2>
+                
+                <div class="control-group">
+                    <label>🥕 Tipo de Vegetal:</label>
+                    <select id="vegetable">
+                        <option value="carrot">Zanahoria (dulce, fácil)</option>
+                        <option value="turnip">Nabo (suave, tolerante)</option>
+                        <option value="radish">Rábano (picante, rápido)</option>
+                        <option value="beet">Remolacha (muy dulce, viscosa)</option>
+                    </select>
+                    <div class="info-box">
+                        <span id="veggie-info">Zanahoria: Ideal para principiantes, fermentación predecible</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>🧂 Concentración de Sal:</label>
+                    <input type="range" id="salt" min="1.0" max="4.0" step="0.1" value="2.0">
+                    <div style="text-align: center; font-weight: bold; color: #667eea; font-size: 1.3em; margin-top: 5px;">
+                        <span id="salt-value">2.0</span>%
+                    </div>
+                    <div class="info-box">
+                        <span id="salt-info">Óptimo: 2.0-2.5% para principiantes</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>🌡️ Temperatura Ambiente:</label>
+                    <input type="range" id="temperature" min="5" max="35" step="1" value="20">
+                    <div style="text-align: center; font-weight: bold; color: #667eea; font-size: 1.3em; margin-top: 5px;">
+                        <span id="temp-value">20</span>°C
+                    </div>
+                    <div class="info-box">
+                        <span id="temp-info">Temperatura ideal: 18-22°C</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>⚖️ Peso sobre Vegetales:</label>
+                    <select id="weight">
+                        <option value="none">Sin peso (ERROR)</option>
+                        <option value="light">Peso ligero (insuficiente)</option>
+                        <option value="good" selected>Peso adecuado</option>
+                        <option value="heavy">Peso excesivo</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>💧 Tipo de Agua:</label>
+                    <select id="water">
+                        <option value="well" selected>Agua de pozo/manantial</option>
+                        <option value="treated">Agua clorada tratada</option>
+                        <option value="chlorinated">Agua clorada sin tratar</option>
+                        <option value="rain">Agua de lluvia hervida</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>🧂 Tipo de Sal:</label>
+                    <select id="saltType">
+                        <option value="sea" selected>Sal marina sin refinar</option>
+                        <option value="rock">Sal de roca</option>
+                        <option value="iodized">Sal yodada (ERROR)</option>
+                    </select>
+                </div>
+
+                <button class="button-primary" onclick="startSimulation()">
+                    🚀 Iniciar Fermentación
+                </button>
+
+                <button class="button-primary" style="background: #e0e0e0; color: #333; margin-top: 10px;" onclick="resetSimulation()">
+                    🔄 Reiniciar
+                </button>
+            </div>
+
+            <!-- Panel de Visualización -->
+            <div class="panel">
+                <h2>👁️ Observación del Proceso</h2>
+                
+                <div class="jar-container">
+                    <div class="jar">
+                        <div class="jar-lid"></div>
+                        <div class="mold" id="mold"></div>
+                        <div class="bubbles" id="bubbles"></div>
+                        <div class="brine" id="brine" style="height: 0%;"></div>
+                        <div class="vegetables" id="vegetables"></div>
+                    </div>
+                </div>
+
+                <div class="timeline" id="timeline">
+                    <div class="day-marker active" data-day="0">
+                        <strong>Día 0</strong>
+                        <div style="font-size: 0.8em;">Inicio</div>
+                    </div>
+                    <div class="day-marker" data-day="3">
+                        <strong>Día 3</strong>
+                    </div>
+                    <div class="day-marker" data-day="7">
+                        <strong>Día 7</strong>
+                    </div>
+                    <div class="day-marker" data-day="14">
+                        <strong>Día 14</strong>
+                    </div>
+                    <div class="day-marker" data-day="21">
+                        <strong>Día 21</strong>
+                    </div>
+                </div>
+
+                <div class="speed-controls">
+                    <button class="button-secondary" onclick="changeSpeed(0.5)">🐌 0.5x</button>
+                    <button class="button-secondary" onclick="changeSpeed(1)">▶️ 1x</button>
+                    <button class="button-secondary" onclick="changeSpeed(2)">⏩ 2x</button>
+                    <button class="button-secondary" onclick="changeSpeed(5)">⚡ 5x</button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="current-day">0</div>
+                        <div class="stat-label">Día Actual</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="ph-level">7.0</div>
+                        <div class="stat-label">pH Estimado</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="bacteria-count">0%</div>
+                        <div class="stat-label">Bacterias Buenas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="success-rate">?</div>
+                        <div class="stat-label">Probabilidad Éxito</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Log -->
+        <div style="padding: 30px;">
+            <div class="panel">
+                <h2>📝 Registro de Eventos</h2>
+                <div class="log-container" id="log">
+                    <div class="log-entry">
+                        <span class="emoji">ℹ️</span>
+                        <strong>Sistema listo.</strong> Configure las variables y presione "Iniciar Fermentación"
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>💡 Consejo:</strong> Experimenta con diferentes combinaciones para entender cómo cada variable afecta el resultado</p>
+            <p style="margin-top: 10px;">Este simulador es educativo. Los resultados reales pueden variar. Siempre sigue protocolos de seguridad.</p>
+        </div>
+    </div>
+
+    <script>
+        let simulationInterval = null;
+        let currentDay = 0;
+        let simulationSpeed = 1000; // ms per day
+        let variables = {};
+        let fermentationState = {
+            ph: 7.0,
+            bacteria: 0,
+            brine: 0,
+            hasProblems: false,
+            isFailed: false,
+            isSuccess: false
+        };
+
+        // Info texts for vegetables
+        const veggieInfo = {
+            carrot: "Zanahoria: Ideal para principiantes, fermentación predecible, puede volverse viscosa si muy dulce",
+            turnip: "Nabo: Sabor suave, muy tolerante a errores, textura excelente",
+            radish: "Rábano: Fermentación rápida, olor fuerte (azufre) es NORMAL, sabor picante se suaviza",
+            beet: "Remolacha: Muy dulce, alta probabilidad de salmuera viscosa, color intenso"
+        };
+
+        // Update info displays
+        document.getElementById('vegetable').addEventListener('change', function() {
+            document.getElementById('veggie-info').textContent = veggieInfo[this.value];
+        });
+
+        document.getElementById('salt').addEventListener('input', function() {
+            const val = parseFloat(this.value);
+            document.getElementById('salt-value').textContent = val.toFixed(1);
+            let info = '';
+            if (val < 1.5) info = '⚠️ Demasiado baja - Alto riesgo de pudrición';
+            else if (val < 2.0) info = '⚠️ Baja - Aceptable pero arriesgado';
+            else if (val <= 2.5) info = '✅ Óptimo para principiantes';
+            else if (val <= 3.0) info = '✅ Bueno para clima caliente';
+            else if (val <= 3.5) info = '⚠️ Alto - Fermentación lenta, muy salado';
+            else info = '❌ Demasiado alto - Fermentación detenida';
+            document.getElementById('salt-info').textContent = info;
+        });
+
+        document.getElementById('temperature').addEventListener('input', function() {
+            const val = parseInt(this.value);
+            document.getElementById('temp-value').textContent = val;
+            let info = '';
+            if (val < 10) info = '❄️ Muy frío - Fermentación casi detenida';
+            else if (val < 15) info = '🌡️ Frío - Fermentación MUY lenta (21-45 días)';
+            else if (val <= 22) info = '✅ Ideal - Fermentación óptima (7-14 días)';
+            else if (val <= 25) info = '🌡️ Templado - Fermentación rápida (5-10 días)';
+            else if (val <= 30) info = '🔥 Caliente - Alto riesgo, monitorear 2x/día';
+            else info = '❌ MUY CALIENTE - Peligro de bacterias malas';
+            document.getElementById('temp-info').textContent = info;
+        });
+
+        function addLog(message, type = 'info') {
+            const log = document.getElementById('log');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            
+            let emoji = 'ℹ️';
+            if (type === 'warning') emoji = '⚠️';
+            else if (type === 'danger') emoji = '❌';
+            else if (type === 'success') emoji = '✅';
+            
+            entry.innerHTML = `<span class="emoji">${emoji}</span>${message}`;
+            log.insertBefore(entry, log.firstChild);
+            
+            // Keep only last 20 entries
+            while (log.children.length > 20) {
+                log.removeChild(log.lastChild);
+            }
+        }
+
+        function updateTimeline(day) {
+            const markers = document.querySelectorAll('.day-marker');
+            markers.forEach(marker => {
+                const markerDay = parseInt(marker.dataset.day);
+                if (day >= markerDay) {
+                    marker.classList.add('active');
+                } else {
+                    marker.classList.remove('active');
+                }
+            });
+        }
+
+        function createVegetables() {
+            const container = document.getElementById('vegetables');
+            container.innerHTML = '';
+            const colors = {
+                carrot: '#ff8c42',
+                turnip: '#f5e6d3',
+                radish: '#ff6b9d',
+                beet: '#8b1538'
+            };
+            const color = colors[variables.vegetable] || '#ff8c42';
+            
+            for (let i = 0; i < 12; i++) {
+                const veggie = document.createElement('div');
+                veggie.className = 'veggie-piece';
+                veggie.style.background = color;
+                veggie.style.marginLeft = (i % 4) * 40 + 10 + 'px';
+                veggie.style.marginBottom = Math.floor(i / 4) * 45 + 10 + 'px';
+                container.appendChild(veggie);
+            }
+        }
+
+        function createBubbles() {
+            if (fermentationState.isFailed) return;
+            
+            const container = document.getElementById('bubbles');
+            const intensity = Math.min(fermentationState.bacteria / 100, 1);
+            
+            if (intensity > 0.2 && Math.random() < intensity) {
+                const bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                const size = 4 + Math.random() * 8;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = 20 + Math.random() * 60 + '%';
+                bubble.style.bottom = '0px';
+                bubble.style.animationDuration = (1.5 + Math.random()) + 's';
+                container.appendChild(bubble);
+                
+                setTimeout(() => bubble.remove(), 2000);
+            }
+        }
+
+        function calculateSuccess() {
+            let success = 100;
+            
+            // Salt factor
+            const salt = variables.salt;
+            if (salt < 1.5) success -= 60;
+            else if (salt < 2.0) success -= 20;
+            else if (salt > 3.5) success -= 40;
+            else if (salt > 3.0) success -= 15;
+            
+            // Temperature factor
+            const temp = variables.temperature;
+            if (temp < 10) success -= 50;
+            else if (temp < 15) success -= 20;
+            else if (temp > 30) success -= 60;
+            else if (temp > 25) success -= 25;
+            
+            // Weight factor
+            if (variables.weight === 'none') success -= 70;
+            else if (variables.weight === 'light') success -= 30;
+            
+            // Water factor
+            if (variables.water === 'chlorinated') success -= 50;
+            
+            // Salt type factor
+            if (variables.saltType === 'iodized') success -= 80;
+            
+            return Math.max(0, Math.min(100, success));
+        }
+
+        function simulateDay() {
+            currentDay++;
+            document.getElementById('current-day').textContent = currentDay;
+            updateTimeline(currentDay);
+            
+            const success = calculateSuccess();
+            
+            // pH changes
+            if (!fermentationState.isFailed && variables.saltType !== 'iodized' && variables.water !== 'chlorinated') {
+                const tempFactor = Math.max(0.5, Math.min(2, (variables.temperature - 10) / 15));
+                const phDrop = 0.15 * tempFactor;
+                fermentationState.ph = Math.max(3.0, fermentationState.ph - phDrop);
+            }
+            
+            // Bacteria growth
+            if (!fermentationState.isFailed && success > 30) {
+                const growth = 5 + (variables.temperature - 15) * 0.5;
+                fermentationState.bacteria = Math.min(100, fermentationState.bacteria + growth);
+            }
+            
+            // Brine turbidity
+            if (fermentationState.bacteria > 20) {
+                fermentationState.brine = Math.min(100, fermentationState.brine + 8);
+            }
+            
+            // Update display
+            document.getElementById('ph-level').textContent = fermentationState.ph.toFixed(1);
+            document.getElementById('bacteria-count').textContent = Math.round(fermentationState.bacteria) + '%';
+            document.getElementById('success-rate').textContent = Math.round(success) + '%';
+            
+            // Visual updates
+            const brineOpacity = 0.3 + (fermentationState.brine / 100) * 0.5;
+            document.getElementById('brine').style.height = '85%';
+            document.getElementById('brine').style.background = `rgba(200, 220, 150, ${brineOpacity})`;
+            
+            // Events by day
+            if (currentDay === 1) {
+                addLog('<strong>Día 1:</strong> Fermentación iniciada. Los vegetales están sumergidos en salmuera.', 'info');
+                if (variables.saltType === 'iodized') {
+                    addLog('<strong>ERROR CRÍTICO:</strong> Sal yodada detectada. El yodo matará las bacterias beneficiosas.', 'danger');
+                    fermentationState.isFailed = true;
+                }
+                if (variables.water === 'chlorinated') {
+                    addLog('<strong>ERROR:</strong> Agua clorada sin tratar. El cloro inhibirá la fermentación.', 'danger');
+                    fermentationState.isFailed = true;
+                }
+            }
+            
+            if (currentDay === 3 && !fermentationState.isFailed) {
+                if (success > 60) {
+                    addLog('<strong>Día 3:</strong> Primeros signos de fermentación. La salmuera comienza a enturbiarse.', 'success');
+                } else {
+                    addLog('<strong>Día 3:</strong> No se observan cambios significativos. Posible problema.', 'warning');
+                }
+                
+                if (variables.weight === 'none') {
+                    addLog('<strong>ADVERTENCIA:</strong> Vegetales flotando en superficie. Alto riesgo de moho.', 'warning');
+                    fermentationState.hasProblems = true;
+                }
+            }
+            
+            if (currentDay === 5 && !fermentationState.isFailed) {
+                if (fermentationState.bacteria > 30) {
+                    addLog('<strong>Día 5:</strong> Fermentación activa. Burbujas visibles, olor ácido presente.', 'success');
+                    if (variables.vegetable === 'radish') {
+                        addLog('<strong>Nota:</strong> Olor fuerte a azufre es NORMAL en rábanos. No te preocupes.', 'info');
+                    }
+                } else {
+                    addLog('<strong>Día 5:</strong> Fermentación débil o ausente. Verifica sal y agua.', 'warning');
+                }
+                
+                if (variables.weight === 'none' && Math.random() < 0.7) {
+                    addLog('<strong>¡MOHO DETECTADO!</strong> Capa verde en superficie. Lote perdido.', 'danger');
+                    fermentationState.isFailed = true;
+                    document.getElementById('mold').style.opacity = '0.8';
+                }
+            }
+            
+            if (currentDay === 7 && !fermentationState.isFailed) {
+                if (variables.vegetable === 'beet' || (variables.vegetable === 'carrot' && variables.temperature > 24)) {
+                    addLog('<strong>Día 7:</strong> Salmuera viscosa/gelatinosa detectada. Esto es común en vegetales dulces, generalmente inofensivo.', 'warning');
+                }
+                
+                if (fermentationState.ph < 4.5) {
+                    addLog('<strong>Día 7:</strong> pH bajó correctamente. Ambiente ácido = seguro.', 'success');
+                }
+            }
+            
+            if (currentDay === 10 && !fermentationState.isFailed) {
+                if (variables.temperature > 28) {
+                    addLog('<strong>Día 10:</strong> Temperatura alta aceleró fermentación. Considerar mover a lugar fresco.', 'warning');
+                }
+                
+                if (variables.weight === 'light' && Math.random() < 0.4) {
+                    addLog('<strong>ADVERTENCIA:</strong> Algunos vegetales escaparon del peso y flotaron. Pequeña mancha de moho.', 'warning');
+                    fermentationState.hasProblems = true;
+                }
+            }
+            
+            if (currentDay === 14 && !fermentationState.isFailed) {
+                if (success > 70) {
+                    addLog('<strong>Día 14:</strong> ¡Fermentación exitosa! Sabor ácido equilibrado, textura crujiente.', 'success');
+                    addLog('<strong>Resultado:</strong> Vegetales listos para consumir o continuar madurando.', 'success');
+                    fermentationState.isSuccess = true;
+                } else if (success > 50) {
+                    addLog('<strong>Día 14:</strong> Fermentación moderada. Comestible pero no óptimo.', 'warning');
+                } else {
+                    addLog('<strong>Día 14:</strong> Fermentación deficiente. Considerar descartar.', 'danger');
+                    fermentationState.isFailed = true;
+                }
+            }
+            
+            if (currentDay === 21 && !fermentationState.isFailed) {
+                if (fermentationState.isSuccess) {
+                    addLog('<strong>Día 21:</strong> Sabores plenamente desarrollados. Momento óptimo alcanzado.', 'success');
+                    addLog('<strong>Recomendación:</strong> Mover a almacenamiento frío para preservar este punto.', 'info');
+                }
+            }
+            
+            if (currentDay >= 30) {
+                stopSimulation();
+                if (fermentationState.isSuccess) {
+                    addLog('<strong>SIMULACIÓN COMPLETA:</strong> ¡Fermentación exitosa! Estudio este caso y reprodúcelo en la vida real.', 'success');
+                } else if (fermentationState.isFailed) {
+                    addLog('<strong>SIMULACIÓN COMPLETA:</strong> Fermentación fallida. Revisa los errores y ajusta variables.', 'danger');
+                } else {
+                    addLog('<strong>SIMULACIÓN COMPLETA:</strong> Resultado mixto. Analiza qué mejorar.', 'warning');
+                }
+            }
+            
+            // Create bubbles effect
+            if (currentDay >= 4 && !fermentationState.isFailed) {
+                createBubbles();
+            }
+        }
+
+        function startSimulation() {
+            if (simulationInterval) {
+                stopSimulation();
+            }
+            
+            // Gather variables
+            variables = {
+                vegetable: document.getElementById('vegetable').value,
+                salt: parseFloat(document.getElementById('salt').value),
+                temperature: parseInt(document.getElementById('temperature').value),
+                weight: document.getElementById('weight').value,
+                water: document.getElementById('water').value,
+                saltType: document.getElementById('saltType').value
+            };
+            
+            // Reset state
+            currentDay = 0;
+            fermentationState = {
+                ph: 7.0,
+                bacteria: 0,
+                brine: 0,
+                hasProblems: false,
+                isFailed: false,
+                isSuccess: false
+            };
+            
+            // Clear log
+            document.getElementById('log').innerHTML = '';
+            
+            // Setup visuals
+            createVegetables();
+            document.getElementById('mold').style.opacity = '0';
+            document.getElementById('bubbles').innerHTML = '';
+            
+            // Initial log
+            addLog('<strong>🚀 Fermentación iniciada</strong>', 'info');
+            addLog(`Vegetal: ${variables.vegetable}, Sal: ${variables.salt}%, Temp: ${variables.temperature}°C`, 'info');
+            
+            const success = calculateSuccess();
+            if (success < 50) {
+                addLog(`<strong>⚠️ ADVERTENCIA:</strong> Probabilidad de éxito baja (${success}%). Hay problemas con la configuración.`, 'warning');
+            } else if (success < 70) {
+                addLog(`<strong>ℹ️ Nota:</strong> Configuración aceptable (${success}% éxito). Puede haber desafíos.`, 'info');
+            } else {
+                addLog(`<strong>✅ Excelente:</strong> Configuración óptima (${success}% éxito). Buen pronóstico.`, 'success');
+            }
+            
+            // Start simulation
+            simulationInterval = setInterval(simulateDay, simulationSpeed);
+        }
+
+        function stopSimulation() {
+            if (simulationInterval) {
+                clearInterval(simulationInterval);
+                simulationInterval = null;
+            }
+        }
+
+        function resetSimulation() {
+            stopSimulation();
+            currentDay = 0;
+            fermentationState = {
+                ph: 7.0,
+                bacteria: 0,
+                brine: 0,
+                hasProblems: false,
+                isFailed: false,
+                isSuccess: false
+            };
+            
+            document.getElementById('current-day').textContent = '0';
+            document.getElementById('ph-level').textContent = '7.0';
+            document.getElementById('bacteria-count').textContent = '0%';
+            document.getElementById('success-rate').textContent = '?';
+            document.getElementById('brine').style.height = '0%';
+            document.getElementById('mold').style.opacity = '0';
+            document.getElementById('bubbles').innerHTML = '';
+            document.getElementById('vegetables').innerHTML = '';
+            
+            updateTimeline(0);
+            
+            document.getElementById('log').innerHTML = '<div class="log-entry"><span class="emoji">ℹ️</span><strong>Sistema reiniciado.</strong> Configure las variables y presione "Iniciar Fermentación"</div>';
+        }
+
+        function changeSpeed(multiplier) {
+            simulationSpeed = 1000 / multiplier;
+            if (simulationInterval) {
+                stopSimulation();
+                simulationInterval = setInterval(simulateDay, simulationSpeed);
+            }
+            addLog(`Velocidad de simulación ajustada a ${multiplier}x`, 'info');
+        }
+
+        // Initialize
+        document.getElementById('veggie-info').textContent = veggieInfo.carrot;
+    </script>
+</body>
+</html>

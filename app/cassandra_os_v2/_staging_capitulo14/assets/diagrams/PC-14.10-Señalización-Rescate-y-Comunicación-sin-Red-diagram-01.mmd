@@ -1,0 +1,16 @@
+﻿> flowchart TD
+>     A[Necesidad de comunicar] --> B{¿A quién va dirigida?}
+>     B -->|Grupo cercano| C[Señal sonora/manual]
+>     B -->|Aliados en ruta| D[Mensaje físico y marcas]
+>     B -->|Rescate distante| E[Señal visual/tierra-aire/humo]
+>     B -->|Amenaza o peligro| F[Marca de advertencia]
+>     C --> G{¿Hay riesgo de delatar posición?}
+>     D --> G
+>     E --> G
+>     F --> G
+>     G -->|Sí| H[Usar señal discreta o codificada simple]
+>     G -->|No| I[Usar señal visible/repetida]
+>     H --> J[Registrar en punto de reunión]
+>     I --> J
+>     J --> K[Revisar validez: hora, ruta, seguridad]
+>

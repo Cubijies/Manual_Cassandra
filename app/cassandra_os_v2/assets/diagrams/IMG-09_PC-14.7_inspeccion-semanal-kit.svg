@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:12px;font-weight:bold;fill:#fff}
+    </style>
+    <pattern id="madinsp" width="60" height="14" patternUnits="userSpaceOnUse">
+      <rect width="60" height="14" fill="#A89070"/>
+      <line x1="0" y1="7" x2="60" y2="7" stroke="#7E5109" stroke-width="0.6"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">INSPECCIÓN SEMANAL DE FALLAS DEL KIT</text>
+  <text x="40" y="74" class="subtit">PC-14.7 · IMG-09 · 🔴 VITAL · 7 fallas visibles antes de la crisis · cada una con corrección · revisar HOY</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- mesa de inspección -->
+  <rect x="40" y="100" width="1020" height="540" fill="url(#madinsp)" stroke="#5C3317" stroke-width="2"/>
+
+  <!-- título mesa -->
+  <rect x="40" y="100" width="1020" height="34" fill="#5C3317"/>
+  <text x="550" y="123" class="lbl" text-anchor="middle" font-size="13">📋 MESA DE INSPECCIÓN SEMANAL · VIERNES 18:00</text>
+
+  <!-- GRID 7 ítems (4+3) -->
+  <!-- FILA 1: 4 columnas -->
+
+  <!-- ITEM 1: CUCHILLO CON ÓXIDO -->
+  <g transform="translate(60,150)">
+    <rect x="0" y="0" width="240" height="220" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+    <rect x="0" y="0" width="240" height="26" fill="#B9770E"/>
+    <text x="120" y="18" class="ttile" text-anchor="middle">① CUCHILLO · ÓXIDO</text>
+
+    <!-- cuchillo con manchas de óxido -->
+    <g transform="translate(120,90)">
+      <rect x="-5" y="-40" width="10" height="40" fill="#5C3317" stroke="#2C1A09" stroke-width="1"/>
+      <polygon points="-5,0 -3,55 11,55 8,0" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+      <!-- manchas óxido (puntos color rojizo-naranja) -->
+      <ellipse cx="-1" cy="15" rx="3" ry="5" fill="#B9770E" opacity="0.8"/>
+      <ellipse cx="3" cy="35" rx="2.5" ry="4" fill="#B9770E" opacity="0.8"/>
+      <ellipse cx="5" cy="45" rx="2" ry="3" fill="#7E5109" opacity="0.9"/>
+    </g>
+
+    <!-- flecha -->
+    <line x1="120" y1="160" x2="120" y2="175" stroke="#1E8449" stroke-width="3"/>
+    <polygon points="120,180 115,172 125,172" fill="#1E8449"/>
+
+    <text x="120" y="195" class="h" text-anchor="middle" fill="#1E8449">LIMPIAR + ENGRASAR</text>
+    <text x="120" y="210" class="ts" text-anchor="middle">arena fina · aceite/grasa</text>
+  </g>
+
+  <!-- ITEM 2: CUERDA DESHILACHADA -->
+  <g transform="translate(310,150)">
+    <rect x="0" y="0" width="240" height="220" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+    <rect x="0" y="0" width="240" height="26" fill="#B9770E"/>
+    <text x="120" y="18" class="ttile" text-anchor="middle">② CUERDA · DESHILACHADA</text>
+
+    <!-- cuerda con fibras sueltas -->
+    <g transform="translate(50,90)">
+      <path d="M0 0 Q40 -5 80 0 Q120 5 140 0" stroke="#7E5109" stroke-width="6" fill="none"/>
+      <!-- fibras sueltas -->
+      <line x1="20" y1="-2" x2="15" y2="-12" stroke="#7E5109" stroke-width="0.8"/>
+      <line x1="50" y1="-2" x2="55" y2="-15" stroke="#7E5109" stroke-width="0.8"/>
+      <line x1="80" y1="-2" x2="75" y2="-13" stroke="#7E5109" stroke-width="0.8"/>
+      <line x1="110" y1="-2" x2="115" y2="-14" stroke="#7E5109" stroke-width="0.8"/>
+      <line x1="30" y1="4" x2="25" y2="14" stroke="#7E5109" stroke-width="0.8"/>
+      <line x1="65" y1="4" x2="70" y2="16" stroke="#7E5109" stroke-width="0.8"/>
+      <line x1="95" y1="4" x2="92" y2="14" stroke="#7E5109" stroke-width="0.8"/>
+      <line x1="125" y1="4" x2="130" y2="16" stroke="#7E5109" stroke-width="0.8"/>
+      <!-- zona crítica deshilachada -->
+      <ellipse cx="70" cy="0" rx="14" ry="10" fill="none" stroke="#B83227" stroke-width="1.5" stroke-dasharray="3,2"/>
+    </g>
+
+    <line x1="120" y1="160" x2="120" y2="175" stroke="#1E8449" stroke-width="3"/>
+    <polygon points="120,180 115,172 125,172" fill="#1E8449"/>
+
+    <text x="120" y="195" class="h" text-anchor="middle" fill="#1E8449">CORTAR + REMATE</text>
+    <text x="120" y="210" class="ts" text-anchor="middle">quemar punta · nudo testigo</text>
+  </g>
+
+  <!-- ITEM 3: YESCA HÚMEDA -->
+  <g transform="translate(560,150)">
+    <rect x="0" y="0" width="240" height="220" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+    <rect x="0" y="0" width="240" height="26" fill="#B9770E"/>
+    <text x="120" y="18" class="ttile" text-anchor="middle">③ YESCA · HÚMEDA</text>
+
+    <!-- tubo de yesca con interior húmedo -->
+    <g transform="translate(120,90)">
+      <rect x="-50" y="-15" width="100" height="30" fill="#5C3317" stroke="#2C1A09" stroke-width="2"/>
+      <!-- gotas húmedas dentro -->
+      <circle cx="-30" cy="0" r="2" fill="#5DADE2"/>
+      <circle cx="-10" cy="-2" r="2" fill="#5DADE2"/>
+      <circle cx="15" cy="2" r="2" fill="#5DADE2"/>
+      <!-- fibras de yesca -->
+      <line x1="-40" y1="-8" x2="-20" y2="-12" stroke="#7E5109" stroke-width="0.5"/>
+      <line x1="-25" y1="-5" x2="-5" y2="-10" stroke="#7E5109" stroke-width="0.5"/>
+      <line x1="0" y1="-8" x2="20" y2="-12" stroke="#7E5109" stroke-width="0.5"/>
+      <!-- intento de chispa fallida -->
+      <text x="60" y="-5" font-size="14" fill="#B83227" font-weight="bold">✕</text>
+    </g>
+
+    <line x1="120" y1="160" x2="120" y2="175" stroke="#1E8449" stroke-width="3"/>
+    <polygon points="120,180 115,172 125,172" fill="#1E8449"/>
+
+    <text x="120" y="195" class="h" text-anchor="middle" fill="#1E8449">SECAR AL SOL · REEMPLAZAR</text>
+    <text x="120" y="210" class="ts" text-anchor="middle">tubo hermético + sílice</text>
+  </g>
+
+  <!-- ITEM 4: ALIMENTO CON MOHO -->
+  <g transform="translate(810,150)">
+    <rect x="0" y="0" width="240" height="220" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+    <rect x="0" y="0" width="240" height="26" fill="#B83227"/>
+    <text x="120" y="18" class="ttile" text-anchor="middle">④ ALIMENTO · MOHO</text>
+
+    <!-- bolsa con alimento + manchas blancas/grises -->
+    <g transform="translate(120,90)">
+      <path d="M-50 -30 L50 -30 L45 30 L-45 30 Z" fill="#E67E22" stroke="#B9770E" stroke-width="2"/>
+      <rect x="-45" y="-30" width="90" height="10" fill="#B9770E"/>
+      <text x="0" y="-12" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold">ARROZ</text>
+      <!-- manchas de moho -->
+      <circle cx="-25" cy="0" r="6" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+      <circle cx="0" cy="5" r="5" fill="#A0A8B0" stroke="#5C6770" stroke-width="0.6"/>
+      <circle cx="22" cy="-3" r="7" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+      <circle cx="-10" cy="18" r="4" fill="#A0A8B0"/>
+    </g>
+
+    <line x1="120" y1="160" x2="120" y2="175" stroke="#B83227" stroke-width="3"/>
+    <polygon points="120,180 115,172 125,172" fill="#B83227"/>
+
+    <text x="120" y="195" class="h" text-anchor="middle" fill="#B83227">DESCARTAR TODO</text>
+    <text x="120" y="210" class="ts" text-anchor="middle">NO se salva · revisar otros</text>
+  </g>
+
+  <!-- FILA 2: 3 columnas -->
+  <!-- ITEM 5: MEDICINA VENCIDA -->
+  <g transform="translate(60,395)">
+    <rect x="0" y="0" width="320" height="220" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="26" fill="#B9770E"/>
+    <text x="160" y="18" class="ttile" text-anchor="middle">⑤ MEDICINA · VENCIDA</text>
+
+    <g transform="translate(160,90)">
+      <!-- caja medicina -->
+      <rect x="-50" y="-25" width="100" height="50" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+      <rect x="-50" y="-25" width="100" height="12" fill="#B83227"/>
+      <text x="0" y="-15" class="lbl" text-anchor="middle" font-size="9">AMOXIC.</text>
+      <!-- pastillas -->
+      <circle cx="-30" cy="5" r="4" fill="#FBF7EA" stroke="#5C6770" stroke-width="1"/>
+      <circle cx="-15" cy="5" r="4" fill="#FBF7EA" stroke="#5C6770" stroke-width="1"/>
+      <circle cx="0" cy="5" r="4" fill="#FBF7EA" stroke="#5C6770" stroke-width="1"/>
+      <circle cx="15" cy="5" r="4" fill="#FBF7EA" stroke="#5C6770" stroke-width="1"/>
+      <!-- fecha vencida -->
+      <text x="0" y="22" font-size="9" text-anchor="middle" fill="#B83227" font-weight="bold">VENCE 03/2025</text>
+
+      <!-- otra caja vigente -->
+      <rect x="60" y="-25" width="60" height="50" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <rect x="60" y="-25" width="60" height="12" fill="#1E8449"/>
+      <text x="90" y="-15" class="lbl" text-anchor="middle" font-size="9">PARAC.</text>
+      <circle cx="78" cy="5" r="4" fill="#FBF7EA" stroke="#5C6770" stroke-width="1"/>
+      <circle cx="102" cy="5" r="4" fill="#FBF7EA" stroke="#5C6770" stroke-width="1"/>
+      <text x="90" y="22" font-size="8" text-anchor="middle" fill="#1E8449" font-weight="bold">OK 12/2027</text>
+    </g>
+
+    <line x1="160" y1="160" x2="160" y2="175" stroke="#1E8449" stroke-width="3"/>
+    <polygon points="160,180 155,172 165,172" fill="#1E8449"/>
+
+    <text x="160" y="195" class="h" text-anchor="middle" fill="#1E8449">ROTAR · ETIQUETAR FECHA</text>
+    <text x="160" y="210" class="ts" text-anchor="middle">vencido = descartar, sustituir, registrar</text>
+  </g>
+
+  <!-- ITEM 6: PILA SULFATADA -->
+  <g transform="translate(390,395)">
+    <rect x="0" y="0" width="320" height="220" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="26" fill="#B83227"/>
+    <text x="160" y="18" class="ttile" text-anchor="middle">⑥ PILA · SULFATADA</text>
+
+    <g transform="translate(160,90)">
+      <!-- pila AA con sulfatación blanca verdosa -->
+      <rect x="-40" y="-15" width="80" height="40" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+      <rect x="-40" y="-15" width="80" height="8" fill="#2C3338"/>
+      <rect x="-12" y="-22" width="24" height="7" fill="#7E8A95" stroke="#2C3338" stroke-width="1"/>
+      <text x="0" y="5" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">AA 1.5V</text>
+      <!-- corrosión blanca/verdosa en los polos -->
+      <ellipse cx="0" cy="-22" rx="14" ry="6" fill="#FBF7EA" stroke="#1E8449" stroke-width="1" opacity="0.85"/>
+      <circle cx="-8" cy="-25" r="3" fill="#A8C99B"/>
+      <circle cx="8" cy="-25" r="3" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+      <!-- liquido escurriendo -->
+      <path d="M-15 -15 L-18 -5" stroke="#7CA86A" stroke-width="1.5"/>
+      <path d="M15 -15 L18 -5" stroke="#FBF7EA" stroke-width="1.5"/>
+    </g>
+
+    <line x1="160" y1="160" x2="160" y2="175" stroke="#B83227" stroke-width="3"/>
+    <polygon points="160,180 155,172 165,172" fill="#B83227"/>
+
+    <text x="160" y="195" class="h" text-anchor="middle" fill="#B83227">DESCARTAR (residuo peligroso)</text>
+    <text x="160" y="210" class="ts" text-anchor="middle">limpiar contactos · revisar linterna</text>
+  </g>
+
+  <!-- ITEM 7: COSTURA ROTA -->
+  <g transform="translate(720,395)">
+    <rect x="0" y="0" width="330" height="220" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+    <rect x="0" y="0" width="330" height="26" fill="#B9770E"/>
+    <text x="165" y="18" class="ttile" text-anchor="middle">⑦ COSTURA · ROTA</text>
+
+    <g transform="translate(165,90)">
+      <!-- mochila lateral -->
+      <path d="M-60 -30 L60 -30 L55 40 L-55 40 Z" fill="#5C3317" stroke="#2C1A09" stroke-width="2"/>
+      <!-- costura -->
+      <g stroke="#A89070" stroke-width="1" stroke-dasharray="2,2">
+        <line x1="-55" y1="-25" x2="55" y2="-25"/>
+        <line x1="-55" y1="35" x2="55" y2="35"/>
+        <line x1="-55" y1="-30" x2="-55" y2="40"/>
+      </g>
+      <!-- costura ROTA: zona descosida -->
+      <line x1="55" y1="-30" x2="55" y2="-5" stroke="#A89070" stroke-width="1" stroke-dasharray="2,2"/>
+      <path d="M55 -5 L65 5 L55 15 L60 25 L55 40" stroke="#B83227" stroke-width="2" fill="none"/>
+      <!-- aguja e hilo (reparación) -->
+      <line x1="80" y1="-10" x2="100" y2="-25" stroke="#7E8A95" stroke-width="1.5"/>
+      <line x1="78" y1="-12" x2="55" y2="5" stroke="#A89070" stroke-width="0.6" stroke-dasharray="3,2"/>
+    </g>
+
+    <line x1="165" y1="160" x2="165" y2="175" stroke="#1E8449" stroke-width="3"/>
+    <polygon points="165,180 160,172 170,172" fill="#1E8449"/>
+
+    <text x="165" y="195" class="h" text-anchor="middle" fill="#1E8449">COSER + REFORZAR</text>
+    <text x="165" y="210" class="ts" text-anchor="middle">hilo encerado · puntada doble</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">REVISAR ANTES DE CRISIS · MOHO = DESCARTAR · ÓXIDO = LIMPIAR+ENGRASAR · MEDICINA = ROTAR · UNA FALLA OCULTA = UNA EMERGENCIA EVITABLE</text>
+</svg>

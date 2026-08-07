@@ -1,0 +1,15 @@
+﻿> flowchart TD
+>     A[Persona no aparece] --> B[Alto general]
+>     B --> C[Conteo nominal]
+>     C --> D{¿Falta confirmada?}
+>     D -->|No| E[Reagrupar y registrar]
+>     D -->|Sí| F[Fijar punto base]
+>     F --> G[Determinar último punto visto]
+>     G --> H{¿Hay luz y terreno seguro?}
+>     H -->|No| I[Señales, refugio, búsqueda al amanecer]
+>     H -->|Sí| J[Búsqueda por parejas con hora límite]
+>     J --> K{¿Encontrado?}
+>     K -->|Sí| L[Reencuentro, revisión física, retorno]
+>     K -->|No| M[Regresar al punto base]
+>     M --> N[Ampliar búsqueda o suspender según riesgo]
+>

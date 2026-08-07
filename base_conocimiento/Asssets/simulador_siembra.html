@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Simulador PC-4.1: Siembra y Trasplante</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        .tab {
+            padding: 20px 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            font-size: 1.1em;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: rgba(46, 204, 113, 0.1);
+        }
+
+        .tab.active {
+            background: white;
+            color: #2ecc71;
+            font-weight: bold;
+            border-bottom: 3px solid #2ecc71;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tool {
+            display: none;
+        }
+
+        .tool.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 1.05em;
+        }
+
+        select, input[type="number"], input[type="text"], input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #2ecc71;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            border-left: 5px solid #2ecc71;
+        }
+
+        .result h3 {
+            color: #2ecc71;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left-color: #ff9800;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #ff9800;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #28a745;
+        }
+
+        .danger {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #dc3545;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71 0%, #27ae60 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .visual-diagram {
+            background: white;
+            padding: 20px;
+            border: 2px dashed #2ecc71;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Simulador PC-4.1</h1>
+            <p>Herramientas Interactivas para Siembra y Trasplante</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTool('profundidad')">📏 Calculadora de Profundidad</button>
+            <button class="tab" onclick="showTool('endurecimiento')">⏱️ Cronómetro Endurecimiento</button>
+            <button class="tab" onclick="showTool('calendario')">📅 Planificador</button>
+            <button class="tab" onclick="showTool('diagnostico')">🔍 Diagnóstico</button>
+            <button class="tab" onclick="showTool('temperatura')">🌡️ Guía de Temperatura</button>
+        </div>
+
+        <div class="content">
+            <!-- HERRAMIENTA 1: CALCULADORA DE PROFUNDIDAD -->
+            <div id="profundidad" class="tool active">
+                <h2>📏 Calculadora de Profundidad de Siembra</h2>
+                <p style="margin: 15px 0; color: #666;">Determina la profundidad exacta según el tamaño de tu semilla</p>
+
+                <div class="form-group">
+                    <label for="cultivo">Selecciona tu cultivo:</label>
+                    <select id="cultivo" onchange="calcularProfundidad()">
+                        <option value="">-- Elige un cultivo --</option>
+                        <option value="zanahoria">🥕 Zanahoria</option>
+                        <option value="lechuga">🥬 Lechuga</option>
+                        <option value="tomate">🍅 Tomate</option>
+                        <option value="pimiento">🌶️ Pimiento</option>
+                        <option value="frijol">🫘 Frijol</option>
+                        <option value="maiz">🌽 Maíz</option>
+                        <option value="calabaza">🎃 Calabaza</option>
+                        <option value="rabano">🔴 Rábano</option>
+                        <option value="remolacha">🟣 Remolacha</option>
+                        <option value="espinaca">🥬 Espinaca</option>
+                        <option value="brocoli">🥦 Brócoli</option>
+                        <option value="cebolla">🧅 Cebolla</option>
+                    </select>
+                </div>
+
+                <div id="resultProfundidad"></div>
+            </div>
+
+            <!-- HERRAMIENTA 2: CRONÓMETRO DE ENDURECIMIENTO -->
+            <div id="endurecimiento" class="tool">
+                <h2>⏱️ Cronómetro de Endurecimiento (14 días)</h2>
+                <p style="margin: 15px 0; color: #666;">Sigue el proceso paso a paso para endurecer tus plántulas</p>
+
+                <div class="form-group">
+                    <label for="fechaInicio">Fecha de inicio de endurecimiento:</label>
+                    <input type="date" id="fechaInicio">
+                </div>
+
+                <button class="btn" onclick="iniciarEndurecimiento()">🚀 Iniciar Protocolo</button>
+
+                <div id="resultEndurecimiento"></div>
+            </div>
+
+            <!-- HERRAMIENTA 3: PLANIFICADOR DE CALENDARIO -->
+            <div id="calendario" class="tool">
+                <h2>📅 Planificador de Siembra</h2>
+                <p style="margin: 15px 0; color: #666;">Calcula cuándo sembrar según tu fecha de trasplante deseada</p>
+
+                <div class="form-group">
+                    <label for="cultivoCalendario">Cultivo:</label>
+                    <select id="cultivoCalendario">
+                        <option value="tomate">🍅 Tomate (8 semanas antes)</option>
+                        <option value="pimiento">🌶️ Pimiento (8-10 semanas antes)</option>
+                        <option value="brocoli">🥦 Brócoli (6-7 semanas antes)</option>
+                        <option value="lechuga">🥬 Lechuga (4-5 semanas antes)</option>
+                        <option value="calabaza">🎃 Calabaza (3-4 semanas antes)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaTrasplante">Fecha deseada de trasplante:</label>
+                    <input type="date" id="fechaTrasplante">
+                </div>
+
+                <button class="btn" onclick="calcularCalendario()">📊 Calcular Fechas</button>
+
+                <div id="resultCalendario"></div>
+            </div>
+
+            <!-- HERRAMIENTA 4: DIAGNÓSTICO DE PROBLEMAS -->
+            <div id="diagnostico" class="tool">
+                <h2>🔍 Diagnóstico de Problemas</h2>
+                <p style="margin: 15px 0; color: #666;">Identifica y soluciona problemas comunes</p>
+
+                <div class="form-group">
+                    <label for="etapaProblema">¿En qué etapa está tu cultivo?</label>
+                    <select id="etapaProblema" onchange="mostrarProblemas()">
+                        <option value="">-- Selecciona --</option>
+                        <option value="semillero">🌱 Semillero (antes de germinar)</option>
+                        <option value="plantula">🌿 Plántula (después de germinar)</option>
+                        <option value="trasplante">🔄 Trasplante reciente</option>
+                        <option value="directa">🌾 Siembra directa</option>
+                    </select>
+                </div>
+
+                <div id="listaProblemas"></div>
+            </div>
+
+            <!-- HERRAMIENTA 5: GUÍA DE TEMPERATURA -->
+            <div id="temperatura" class="tool">
+                <h2>🌡️ Guía de Temperatura (Sin Termómetro)</h2>
+                <p style="margin: 15px 0; color: #666;">Aprende a estimar temperatura del suelo con tu mano</p>
+
+                <div class="form-group">
+                    <label for="sensacionTemp">¿Cómo se siente el suelo al tocarlo 30 segundos?</label>
+                    <select id="sensacionTemp" onchange="interpretarTemperatura()">
+                        <option value="">-- Selecciona --</option>
+                        <option value="helado">🥶 Helado (duele mantener la mano)</option>
+                        <option value="frio">❄️ Muy frío (incómodo pero tolerable)</option>
+                        <option value="fresco">😐 Fresco (neutro)</option>
+                        <option value="agradable">😊 Agradable (cómodo)</option>
+                        <option value="tibio">🌡️ Tibio (ligeramente cálido)</option>
+                        <option value="caliente">🔥 Caliente (muy cálido)</option>
+                    </select>
+                </div>
+
+                <div id="resultTemperatura"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de cultivos
+        const datosCultivos = {
+            zanahoria: {
+                profundidad: "0.5-1 cm",
+                diametro: "1-2 mm",
+                visual: "Grosor de 1 moneda",
+                metodo: "Mezclar con arena (1:5) y espolvorear",
+                diasGerminacion: "12-18 días",
+                cobertura: "Apenas cubrir con compost tamizado fino",
+                emoji: "🥕"
+            },
+            lechuga: {
+                profundidad: "0.5 cm",
+                diametro: "1-2 mm",
+                visual: "Grosor de 1 moneda",
+                metodo: "Sembrar en superficie y cubrir ligeramente",
+                diasGerminacion: "4-8 días",
+                cobertura: "Necesita luz - cubrir muy poco",
+                emoji: "🥬"
+            },
+            tomate: {
+                profundidad: "1.5-2.5 cm",
+                diametro: "2-3 mm",
+                visual: "Primera línea del dedo meñique",
+                metodo: "1-2 semillas por celda en semillero",
+                diasGerminacion: "5-8 días",
+                cobertura: "Cubrir con sustrato fino",
+                emoji: "🍅"
+            },
+            pimiento: {
+                profundidad: "1.5-2 cm",
+                diametro: "3-4 mm",
+                visual: "Primera línea del dedo meñique",
+                metodo: "Semillero en lugar cálido (25-30°C)",
+                diasGerminacion: "8-12 días",
+                cobertura: "Cubrir bien, mantener húmedo",
+                emoji: "🌶️"
+            },
+            frijol: {
+                profundidad: "3-5 cm",
+                diametro: "8-15 mm",
+                visual: "Segunda línea del dedo meñique",
+                metodo: "Siembra directa, presionar en fondo del surco",
+                diasGerminacion: "6-10 días",
+                cobertura: "Cubrir y apisonar firmemente",
+                emoji: "🫘"
+            },
+            maiz: {
+                profundidad: "4-5 cm",
+                diametro: "8-10 mm",
+                visual: "Segunda línea del dedo meñique",
+                metodo: "Siembra directa cuando suelo esté tibio",
+                diasGerminacion: "5-12 días",
+                cobertura: "Cubrir bien, tierra debe estar cálida",
+                emoji: "🌽"
+            },
+            calabaza: {
+                profundidad: "4-6 cm",
+                diametro: "10-15 mm",
+                visual: "Grosor de dos dedos",
+                metodo: "Sembrar 3-4 semillas por golpe",
+                diasGerminacion: "6-10 días",
+                cobertura: "Cubrir y formar depresión para agua",
+                emoji: "🎃"
+            },
+            rabano: {
+                profundidad: "1-2 cm",
+                diametro: "3-4 mm",
+                visual: "Grosor de 2 monedas apiladas",
+                metodo: "Siembra directa cada 2-3 cm",
+                diasGerminacion: "4-6 días",
+                cobertura: "Cubrir ligeramente y apisonar",
+                emoji: "🔴"
+            },
+            remolacha: {
+                profundidad: "2 cm",
+                diametro: "4-5 mm",
+                visual: "Grosor de 2 monedas apiladas",
+                metodo: "Siembra directa, semilla produce 2-3 plántulas",
+                diasGerminacion: "7-14 días",
+                cobertura: "Cubrir y mantener húmedo",
+                emoji: "🟣"
+            },
+            espinaca: {
+                profundidad: "1.5 cm",
+                diametro: "2-3 mm",
+                visual: "Grosor de 1-2 monedas",
+                metodo: "Siembra directa o a voleo",
+                diasGerminacion: "7-14 días",
+                cobertura: "Cubrir y mantener fresco",
+                emoji: "🥬"
+            },
+            brocoli: {
+                profundidad: "1.5-2 cm",
+                diametro: "2-3 mm",
+                visual: "Primera línea del dedo meñique",
+                metodo: "Semillero, trasplantar en 6-7 semanas",
+                diasGerminacion: "5-10 días",
+                cobertura: "Cubrir con sustrato fino",
+                emoji: "🥦"
+            },
+            cebolla: {
+                profundidad: "1-2 cm",
+                diametro: "2-3 mm",
+                visual: "Grosor de 1-2 monedas",
+                metodo: "Semillero, ciclo muy largo",
+                diasGerminacion: "7-12 días",
+                cobertura: "Cubrir ligeramente",
+                emoji: "🧅"
+            }
+        };
+
+        // Función para cambiar de herramienta
+        function showTool(toolId) {
+            document.querySelectorAll('.tool').forEach(tool => tool.classList.remove('active'));
+            document.getElementById(toolId).classList.add('active');
+            
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // HERRAMIENTA 1: Calculadora de profundidad
+        function calcularProfundidad() {
+            const cultivo = document.getElementById('cultivo').value;
+            const resultado = document.getElementById('resultProfundidad');
+
+            if (!cultivo) {
+                resultado.innerHTML = '';
+                return;
+            }
+
+            const datos = datosCultivos[cultivo];
+            
+            resultado.innerHTML = `
+                <div class="result">
+                    <h3>${datos.emoji} ${cultivo.charAt(0).toUpperCase() + cultivo.slice(1)}</h3>
+                    
+                    <div class="info-card">
+                        <h4>📏 Profundidad de Siembra</h4>
+                        <p style="font-size: 1.5em; font-weight: bold; color: #2ecc71; margin: 10px 0;">
+                            ${datos.profundidad}
+                        </p>
+                        <p><strong>Diámetro de semilla:</strong> ${datos.diametro}</p>
+                        <p><strong>Medida sin regla:</strong> ${datos.visual}</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>🌱 Método de Siembra</h4>
+                        <p>${datos.metodo}</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>⏱️ Tiempo de Germinación</h4>
+                        <p>${datos.diasGerminacion}</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>🎯 Cobertura</h4>
+                        <p>${datos.cobertura}</p>
+                    </div>
+
+                    <div class="visual-diagram">
+DIAGRAMA VISUAL (Vista lateral del surco):
+
+Superficie del suelo
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+        ↓ ${datos.profundidad}
+        ● ← Semilla aquí
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+                    </div>
+
+                    <div class="success">
+                        <strong>✅ Consejo Pro:</strong> Después de sembrar, apisonar suavemente para asegurar contacto semilla-tierra. Regar con rosa fina para no desplazar las semillas.
+                    </div>
+                </div>
+            `;
+        }
+
+        // HERRAMIENTA 2: Endurecimiento
+        function iniciarEndurecimiento() {
+            const fechaInicio = document.getElementById('fechaInicio').value;
+            if (!fechaInicio) {
+                alert('Por favor selecciona una fecha de inicio');
+                return;
+            }
+
+            const inicio = new Date(fechaInicio);
+            const resultado = document.getElementById('resultEndurecimiento');
+            
+            let html = '<div class="result"><h3>📋 Protocolo de Endurecimiento de 14 Días</h3>';
+            
+            const protocolo = [
+                { dias: '1-3', actividad: 'Exterior 2 horas, sombra total, sin viento', duracion: 2, sol: 0 },
+                { dias: '4-6', actividad: 'Exterior 4 horas, sombra parcial, 1h sol suave', duracion: 4, sol: 1 },
+                { dias: '7-9', actividad: 'Exterior 6-8 horas, 2-3h sol directo', duracion: 7, sol: 2.5 },
+                { dias: '10-11', actividad: 'Exterior todo el día, sol completo', duracion: 12, sol: 6 },
+                { dias: '12-14', actividad: 'Exterior 24h (día y noche si no hay heladas)', duracion: 24, sol: 8 }
+            ];
+
+            protocolo.forEach((fase, index) => {
+                const diasArr = fase.dias.split('-');
+                const diaInicioFase = parseInt(diasArr[0]);
+                const fechaFase = new Date(inicio);
+                fechaFase.setDate(fechaFase.getDate() + diaInicioFase - 1);
+
+                html += `
+                    <div class="info-card">
+                        <h4>📅 Días ${fase.dias} - ${fechaFase.toLocaleDateString('es')}</h4>
+                        <p><strong>Actividad:</strong> ${fase.actividad}</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${(index + 1) * 20}%">
+                                ${(index + 1) * 20}% completo
+                            </div>
+                        </div>
+                        <p>🕐 Duración al exterior: ${fase.duracion} horas</p>
+                        <p>☀️ Exposición solar: ${fase.sol} horas</p>
+                    </div>
+                `;
+            });
+
+            const fechaFinal = new Date(inicio);
+            fechaFinal.setDate(fechaFinal.getDate() + 14);
+
+            html += `
+                <div class="success">
+                    <h4>🎉 Fecha de Trasplante</h4>
+                    <p style="font-size: 1.3em;"><strong>${fechaFinal.toLocaleDateString('es', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</strong></p>
+                    <p>Tus plántulas estarán listas para trasplantar después de completar este protocolo.</p>
+                </div>
+
+                <div class="warning">
+                    <strong>⚠️ Importante:</strong> Si hay riesgo de heladas nocturnas, NO dejar las plántulas fuera durante la noche hasta el día 12.
+                </div>
+            `;
+
+            html += '</div>';
+            resultado.innerHTML = html;
+        }
+
+        // HERRAMIENTA 3: Calendario
+        function calcularCalendario() {
+            const cultivo = document.getElementById('cultivoCalendario').value;
+            const fechaTrasplante = document.getElementById('fechaTrasplante').value;
+
+            if (!fechaTrasplante) {
+                alert('Por favor selecciona una fecha de trasplante');
+                return;
+            }
+
+            const semanasAntes = {
+                tomate: 8,
+                pimiento: 9,
+                brocoli: 6.5,
+                lechuga: 4.5,
+                calabaza: 3.5
+            };
+
+            const fechaTras = new Date(fechaTrasplante);
+            const diasAntes = semanasAntes[cultivo] * 7;
+            const fechaSiembra = new Date(fechaTras);
+            fechaSiembra.setDate(fechaSiembra.getDate() - diasAntes);
+
+            const fechaEndureci = new Date(fechaTras);
+            fechaEndureci.setDate(fechaEndureci.getDate() - 14);
+
+            const resultado = document.getElementById('resultCalendario');
+
+            resultado.innerHTML = `
+                <div class="result">
+                    <h3>📅 Calendario de ${cultivo.charAt(0).toUpperCase() + cultivo.slice(1)}</h3>
+
+                    <div class="info-card">
+                        <h4>🌱 Siembra en Semillero</h4>
+                        <p style="font-size: 1.3em; font-weight: bold;">${fechaSiembra.toLocaleDateString('es', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>⏱️ Inicio Endurecimiento</h4>
+                        <p style="font-size: 1.3em; font-weight: bold;">${fechaEndureci.toLocaleDateString('es', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>🔄 Trasplante al Bancal</h4>
+                        <p style="font-size: 1.3em; font-weight: bold;">${fechaTras.toLocaleDateString('es', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>📋 Resumen</h4>
+                        <p><strong>Tiempo total en semillero:</strong> ${Math.round(diasAntes)} días (${semanasAntes[cultivo]} semanas)</p>
+                    </div>
+
+                    <div class="success">
+                        <h4>✅ Tareas Clave</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Preparar sustrato 1-2 días antes de la siembra</li>
+                            <li>Etiquetar bandejas inmediatamente después de sembrar</li>
+                            <li>Mantener registro de tasa de germinación</li>
+                            <li>Preparar bancal 1 semana antes del trasplante</li>
+                            <li>Verificar clima para día de trasplante (ideal: nublado)</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        // HERRAMIENTA 4: Diagnóstico
+        function mostrarProblemas() {
+            const etapa = document.getElementById('etapaProblema').value;
+            const lista = document.getElementById('listaProblemas');
+
+            if (!etapa) {
+                lista.innerHTML = '';
+                return;
+            }
+
+            const problemas = {
+                semillero: [
+                    {
+                        sintoma: '❌ No germinan (>2 semanas)',
+                        causas: ['Semillas viejas/muertas', 'Temperatura incorrecta', 'Sembradas muy profundo'],
+                        soluciones: ['Hacer test de viabilidad', 'Verificar temperatura', 'Resembrar a profundidad correcta']
+                    },
+                    {
+                        sintoma: '🍄 Plántulas se caen (tallo negro)',
+                        causas: ['Damping off (hongo)', 'Exceso de humedad'],
+                        soluciones: ['Desechar sustrato infectado', 'Reducir riego', 'Mejorar ventilación']
+                    }
+                ],
+                plantula: [
+                    {
+                        sintoma: '💛 Hojas amarillas',
+                        causas: ['Déficit de nitrógeno', 'Exceso de agua', 'Sustrato agotado'],
+                        soluciones: ['Aplicar té de compost', 'Reducir frecuencia de riego', 'Trasplantar a contenedor mayor']
+                    },
+                    {
+                        sintoma: '⏸️ No crecen',
+                        causas: ['Frío excesivo', 'Contenedor muy pequeño', 'Falta de nutrientes'],
+                        soluciones: ['Mover a lugar más cálido', 'Trasplantar a maceta mayor', 'Alimentar']
+                    }
+                ],
+                trasplante: [
+                    {
+                        sintoma: '🥀 Marchitez severa',
+                        causas: ['Shock de trasplante', 'Trasplante a pleno sol', 'No endurecidas'],
+                        soluciones: ['Regar copiosamente', 'Sombrear 3-5 días', 'Proteger del viento']
+                    },
+                    {
+                        sintoma: '💀 Muerte súbita (3-5 días después)',
+                        causas: ['Gusano cortador', 'Raíces completamente rotas', 'Enfermedad'],
+                        soluciones: ['Revisar base del tallo', 'Instalar collares protectores', 'Búsqueda nocturna de plagas']
+                    }
+                ],
+                directa: [
+                    {
+                        sintoma: '🔍 Emergencia irregular',
+                        causas: ['Costra superficial', 'Semillas lavadas por riego', 'Pájaros'],
+                        soluciones: ['Romper costra con rastrillo', 'Regar más suave', 'Instalar protección']
+                    },
+                    {
+                        sintoma: '✂️ Plántulas cortadas a ras',
+                        causas: ['Gusano cortador (activo de noche)'],
+                        soluciones: ['Instalar collares', 'Búsqueda manual nocturna', 'Barrera de ceniza']
+                    }
+                ]
+            };
+
+            let html = '<div class="result"><h3>🔍 Problemas Comunes y Soluciones</h3>';
+            
+            problemas[etapa].forEach(problema => {
+                html += `
+                    <div class="danger">
+                        <h4>${problema.sintoma}</h4>
+                        <p><strong>Causas probables:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            ${problema.causas.map(c => `<li>${c}</li>`).join('')}
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>✅ Soluciones:</strong></p>
+                        <ul style="margin-left: 20px;">
+                            ${problema.soluciones.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+            lista.innerHTML = html;
+        }
+
+        // HERRAMIENTA 5: Temperatura
+        function interpretarTemperatura() {
+            const sensacion = document.getElementById('sensacionTemp').value;
+            const resultado = document.getElementById('resultTemperatura');
+
+            if (!sensacion) {
+                resultado.innerHTML = '';
+                return;
+            }
+
+            const interpretaciones = {
+                helado: {
+                    temp: '<5°C',
+                    cultivos: '❌ No sembrar nada. Esperar.',
+                    accion: 'El suelo está demasiado frío. Las semillas no germinarán o se pudrirán.',
+                    color: 'danger'
+                },
+                frio: {
+                    temp: '5-10°C',
+                    cultivos: '✅ Guisantes, habas, espinacas',
+                    accion: 'Temperatura adecuada solo para cultivos de clima muy frío.',
+                    color: 'warning'
+                },
+                fresco: {
+                    temp: '10-15°C',
+                    cultivos: '✅ Lechuga, zanahoria, remolacha, cebolla, rábano',
+                    accion: 'Buena temperatura para cultivos de temporada fría. Aún frío para tomates y pimientos.',
+                    color: 'warning'
+                },
+                agradable: {
+                    temp: '15-20°C',
+                    cultivos: '✅✅ La mayoría de hortalizas (brócoli, repollo, acelga, etc.)',
+                    accion: 'Temperatura ideal para la mayoría de cultivos. Puedes sembrar casi todo excepto cultivos tropicales.',
+                    color: 'success'
+                },
+                tibio: {
+                    temp: '20-25°C',
+                    cultivos: '✅✅✅ Tomate, pimiento, berenjena, frijol, maíz',
+                    accion: 'Perfecto para cultivos de temporada cálida. Germinación rápida y vigorosa.',
+                    color: 'success'
+                },
+                caliente: {
+                    temp: '>25°C',
+                    cultivos: '✅ Melón, sandía, calabaza, okra',
+                    accion: 'Ideal para cultivos tropicales y subtropicales. Demasiado caliente para lechugas y espinacas.',
+                    color: 'success'
+                }
+            };
+
+            const info = interpretaciones[sensacion];
+
+            resultado.innerHTML = `
+                <div class="${info.color}">
+                    <h3>🌡️ Interpretación</h3>
+                    <p><strong>Temperatura estimada:</strong> ${info.temp}</p>
+                    <p><strong>Cultivos recomendados:</strong> ${info.cultivos}</p>
+                    <p>${info.accion}</p>
+                </div>
+
+                <div class="info-card" style="margin-top: 20px;">
+                    <h4>💡 Cómo hacer el test correctamente</h4>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Clava tu mano 10cm en el suelo</li>
+                        <li>Mantén la mano ahí durante 30 segundos</li>
+                        <li>Evalúa la sensación térmica</li>
+                        <li>Repite en diferentes partes del bancal (puede variar)</li>
+                    </ol>
+                    <p style="margin-top: 15px;"><strong>Mejor momento:</strong> Media mañana (10-11 AM) para temperatura real del día</p>
+                </div>
+
+                <div class="visual-diagram">
+TABLA DE REFERENCIA RÁPIDA:
+
+🥶 Helado (<5°C)      → Esperar
+❄️  Muy frío (5-10°C)  → Guisantes, habas
+😐 Fresco (10-15°C)    → Lechuga, zanahoria
+😊 Agradable (15-20°C) → Mayoría de cultivos
+🌡️ Tibio (20-25°C)     → Tomate, pimiento
+🔥 Caliente (>25°C)    → Melón, sandía
+                </div>
+            `;
+        }
+
+        // Inicializar con fecha de hoy
+        document.addEventListener('DOMContentLoaded', function() {
+            const hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('fechaInicio').value = hoy;
+            document.getElementById('fechaTrasplante').value = hoy;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">CÓDIGO VISUAL DE MARCAS DE RUTA</text>
+  <text x="40" y="74" class="subtit">PC-14.10 · IMG-04 · 🔴 VITAL · Simples · Visibles al regresar · No confundir con azar natural</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- Sendero con marcas -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="350" fill="#F5F1DC" stroke="#1E8449" stroke-width="2"/>
+    <rect width="780" height="28" fill="#1E8449"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">SENDERO CON 5 MARCAS CASSANDRA · CÓDIGO ESTÁNDAR</text>
+    
+    <g transform="translate(0,28)">
+      <rect width="780" height="322" fill="#E8DCB0"/>
+      <!-- camino curvo -->
+      <path d="M 30 250 Q 200 230 380 250 Q 550 270 750 240" fill="none" stroke="#A89070" stroke-width="50" opacity="0.6"/>
+      <!-- bosque alrededor -->
+      <ellipse cx="100" cy="80" rx="50" ry="40" fill="#1E5A2E" opacity="0.5"/>
+      <ellipse cx="400" cy="80" rx="55" ry="42" fill="#229A4F" opacity="0.5"/>
+      <ellipse cx="700" cy="80" rx="50" ry="40" fill="#27AE60" opacity="0.5"/>
+
+      <!-- 1. FLECHA DE RAMAS (dirección) -->
+      <g transform="translate(110,250)">
+        <line x1="0" y1="0" x2="35" y2="0" stroke="#5C3317" stroke-width="6"/>
+        <line x1="30" y1="-10" x2="35" y2="0" stroke="#5C3317" stroke-width="6"/>
+        <line x1="30" y1="10" x2="35" y2="0" stroke="#5C3317" stroke-width="6"/>
+        <text x="15" y="-25" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">→ DIRECCIÓN</text>
+        <text x="15" y="40" text-anchor="middle" font-size="9" font-style="italic" fill="#5C6770">flecha de ramas</text>
+      </g>
+
+      <!-- 2. X DE PIEDRAS (peligro) -->
+      <g transform="translate(265,260)">
+        <line x1="-15" y1="-15" x2="15" y2="15" stroke="#7F8C8D" stroke-width="6"/>
+        <line x1="15" y1="-15" x2="-15" y2="15" stroke="#7F8C8D" stroke-width="6"/>
+        <circle cx="-15" cy="-15" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="15" cy="-15" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="-15" cy="15" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="15" cy="15" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <text x="0" y="-30" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">✕ PELIGRO</text>
+        <text x="0" y="40" text-anchor="middle" font-size="9" font-style="italic" fill="#5C6770">X de piedras</text>
+      </g>
+
+      <!-- 3. CÍRCULO DE PIEDRAS (reunión) -->
+      <g transform="translate(400,250)">
+        <ellipse cx="0" cy="0" rx="22" ry="14" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5" stroke-dasharray="2,1"/>
+        <circle cx="-20" cy="0" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="-12" cy="-12" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="0" cy="-15" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="12" cy="-12" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="20" cy="0" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="12" cy="12" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="0" cy="15" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="-12" cy="12" r="4" fill="#7F8C8D" stroke="#2C3338"/>
+        <text x="0" y="-30" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">O REUNIÓN</text>
+        <text x="0" y="40" text-anchor="middle" font-size="9" font-style="italic" fill="#5C6770">círculo cerrado</text>
+      </g>
+
+      <!-- 4. SÍMBOLO AGUA cerca de quebrada -->
+      <g transform="translate(545,260)">
+        <!-- mini quebrada -->
+        <path d="M -20 8 q 8 -3 20 0 t 20 0" fill="none" stroke="#5DADE2" stroke-width="3"/>
+        <!-- símbolo agua: ondas/letras "W" -->
+        <path d="M -15 -10 l 5 8 l 5 -8 l 5 8 l 5 -8" stroke="#2874A6" stroke-width="3" fill="none"/>
+        <text x="0" y="-25" text-anchor="middle" font-size="10" font-weight="bold" fill="#2874A6">~ AGUA</text>
+        <text x="0" y="40" text-anchor="middle" font-size="9" font-style="italic" fill="#5C6770">cerca de quebrada</text>
+      </g>
+
+      <!-- 5. TRES PIEDRAS APILADAS (señal humana) -->
+      <g transform="translate(680,260)">
+        <ellipse cx="0" cy="8" rx="14" ry="5" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5"/>
+        <ellipse cx="0" cy="0" rx="11" ry="4" fill="#95A5A6" stroke="#2C3338" stroke-width="1.5"/>
+        <ellipse cx="0" cy="-7" rx="8" ry="3.5" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5"/>
+        <text x="0" y="-22" text-anchor="middle" font-size="10" font-weight="bold" fill="#5C3317">▲ HUMANO</text>
+        <text x="0" y="40" text-anchor="middle" font-size="9" font-style="italic" fill="#5C6770">3 piedras apiladas</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Panel ERRORES -->
+  <g transform="translate(40,475)">
+    <rect width="780" height="215" fill="#F5F1DC" stroke="#B83227" stroke-width="2"/>
+    <rect width="780" height="28" fill="#B83227"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ ERRORES COMUNES</text>
+
+    <g transform="translate(0,28)">
+      <rect width="780" height="187" fill="#E8DCB0"/>
+      
+      <!-- Error 1: flecha ambigua -->
+      <g transform="translate(140,80)">
+        <line x1="-20" y1="0" x2="20" y2="0" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-25" y1="-8" x2="-20" y2="0" stroke="#5C3317" stroke-width="5"/>
+        <line x1="25" y1="8" x2="20" y2="0" stroke="#5C3317" stroke-width="5"/>
+        <text x="0" y="-25" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">¿hacia dónde?</text>
+        <text x="0" y="35" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">flecha AMBIGUA</text>
+        <text x="0" y="50" text-anchor="middle" font-size="9" fill="#5C6770" font-style="italic">2 puntas confunden</text>
+      </g>
+
+      <!-- Error 2: marca en zona de agua -->
+      <g transform="translate(390,80)">
+        <!-- río arriba -->
+        <path d="M -40 -20 q 30 -5 80 0" fill="none" stroke="#5DADE2" stroke-width="15" opacity="0.7"/>
+        <!-- marca en suelo expuesta -->
+        <circle cx="0" cy="20" r="6" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="-12" cy="20" r="6" fill="#7F8C8D" stroke="#2C3338"/>
+        <circle cx="12" cy="20" r="6" fill="#7F8C8D" stroke="#2C3338"/>
+        <!-- onda borrando -->
+        <path d="M -25 25 q 25 -5 50 0 t 50 0" fill="none" stroke="#3498DB" stroke-width="2" stroke-dasharray="3,2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">se BORRA con lluvia</text>
+        <text x="0" y="60" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">marca en CAUCE</text>
+      </g>
+
+      <!-- Error 3: confusión con naturaleza -->
+      <g transform="translate(640,80)">
+        <!-- piedras "naturales" amontonadas casualmente -->
+        <ellipse cx="-15" cy="5" rx="9" ry="4" fill="#95A5A6" stroke="#2C3338"/>
+        <ellipse cx="5" cy="8" rx="11" ry="5" fill="#7F8C8D" stroke="#2C3338"/>
+        <ellipse cx="20" cy="3" rx="9" ry="4" fill="#95A5A6" stroke="#2C3338"/>
+        <ellipse cx="-5" cy="-3" rx="8" ry="3" fill="#7F8C8D" stroke="#2C3338"/>
+        <text x="0" y="-20" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">¿azar o señal?</text>
+        <text x="0" y="40" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">CONFUSIÓN natural</text>
+        <text x="0" y="55" text-anchor="middle" font-size="9" fill="#5C6770" font-style="italic">3 piedras sí, 4 azar</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Reglas (derecha) -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#1E8449"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">REGLAS DE MARCAS</text>
+
+    <g transform="translate(15,55)">
+      <g><circle cx="12" cy="12" r="12" fill="#1E8449"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="30" y="10" class="lbl">VISIBLE AL REGRESAR</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">poner mirando dirección vuelta</text></g>
+      <g transform="translate(0,45)"><circle cx="12" cy="12" r="12" fill="#1E8449"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" class="lbl">CÓDIGO SIMPLE</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">5 símbolos máximo</text></g>
+      <g transform="translate(0,90)"><circle cx="12" cy="12" r="12" fill="#1E8449"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="30" y="10" class="lbl">NO CAMBIAR SÍMBOLOS</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">mismos para TODO el grupo</text></g>
+      <g transform="translate(0,135)"><circle cx="12" cy="12" r="12" fill="#B83227"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" class="lbl">EVITAR CAUCES</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">la lluvia borra todo</text></g>
+      <g transform="translate(0,180)"><circle cx="12" cy="12" r="12" fill="#B9770E"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="30" y="10" class="lbl">DOBLE MARCA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">para confirmar (no azar)</text></g>
+      <g transform="translate(0,225)"><circle cx="12" cy="12" r="12" fill="#5C3317"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="30" y="10" class="lbl">BORRAR AL DESARMAR</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">si abandonan campamento</text></g>
+
+      <g transform="translate(0,290)">
+        <rect x="-5" y="-12" width="210" height="220" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">★ CÓDIGO CASSANDRA</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#1E8449" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#2C3338"><tspan font-weight="bold">→</tspan> Flecha de ramas = dirección</text>
+        <text x="0" y="50" font-size="10" fill="#2C3338"><tspan font-weight="bold">✕</tspan> X de piedras = peligro</text>
+        <text x="0" y="68" font-size="10" fill="#2C3338"><tspan font-weight="bold">O</tspan> Círculo cerrado = reunión</text>
+        <text x="0" y="86" font-size="10" fill="#2C3338"><tspan font-weight="bold">~</tspan> Ondas = agua cerca</text>
+        <text x="0" y="104" font-size="10" fill="#2C3338"><tspan font-weight="bold">▲</tspan> 3 piedras = humano pasó</text>
+        <text x="0" y="130" font-size="10" fill="#B83227" font-weight="bold">★ Mismos símbolos para</text>
+        <text x="0" y="144" font-size="10" fill="#B83227" font-weight="bold">  toda la comunidad</text>
+        <text x="0" y="170" font-size="9" fill="#5C6770" font-style="italic">El que cambia símbolos</text>
+        <text x="0" y="184" font-size="9" fill="#5C6770" font-style="italic">pierde a los suyos.</text>
+      </g>
+    </g>
+  </g>
+</svg>

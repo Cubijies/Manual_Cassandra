@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador: Protocolo Chucrut Post-Guerra</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .alert-banner {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 20px 30px;
+            border-left: 6px solid #922b21;
+            margin: 20px;
+            border-radius: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .alert-banner h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-banner p {
+            line-height: 1.6;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .simulator-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .simulator-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .result-box {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid #2ecc71;
+        }
+
+        .result-box h3 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-item .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .result-item .value {
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .danger-box {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .progress-tracker::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .progress-step.active .progress-step-circle {
+            background: #3498db;
+            transform: scale(1.2);
+        }
+
+        .progress-step.completed .progress-step-circle {
+            background: #2ecc71;
+        }
+
+        .jar-visual {
+            width: 200px;
+            height: 300px;
+            margin: 20px auto;
+            position: relative;
+            border: 4px solid #95a5a6;
+            border-radius: 0 0 20px 20px;
+            background: linear-gradient(to bottom, transparent 0%, #ecf0f1 100%);
+            overflow: hidden;
+        }
+
+        .jar-liquid {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to bottom, #d4e6f1 0%, #85c1e9 100%);
+            transition: height 1s ease;
+        }
+
+        .jar-cabbage {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            right: 10px;
+            height: 60%;
+            background: repeating-linear-gradient(
+                45deg,
+                #a9dfbf,
+                #a9dfbf 10px,
+                #82e0aa 10px,
+                #82e0aa 20px
+            );
+            border-radius: 10px;
+        }
+
+        .jar-label {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .timeline {
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .timeline-day {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+            min-width: 80px;
+        }
+
+        .timeline-content h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            color: #7f8c8d;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tab.active {
+            color: #3498db;
+            font-weight: bold;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #3498db;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .progress-tracker {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .progress-tracker::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥬 Simulador: Protocolo de Chucrut Post-Guerra</h1>
+            <p>Herramienta interactiva para planificar tu producción sin tecnología</p>
+        </div>
+
+        <div class="alert-banner">
+            <h3>⚠️ AVISO IMPORTANTE PARA PROTOCOLO COMPLETO</h3>
+            <p><strong>Este simulador es complementario al protocolo completo en formato Markdown.</strong></p>
+            <p>📄 Para acceder al documento completo con instrucciones detalladas paso a paso, troubleshooting exhaustivo, consejos de seguridad y el caso práctico completo, consulta el archivo: <strong>"Protocolo Completo: Chucrut Básico Post-Guerra (Sin Tecnología).md"</strong></p>
+            <p>🔴 Este HTML simula cálculos y procesos, pero <strong>NO reemplaza</strong> el protocolo completo. Úsalo como calculadora y visualizador, lee el Markdown para instrucciones detalladas.</p>
+        </div>
+
+        <div class="content">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('calculator')">📊 Calculadora</button>
+                <button class="tab" onclick="switchTab('simulator')">🧪 Simulador Temporal</button>
+                <button class="tab" onclick="switchTab('troubleshoot')">🔧 Diagnóstico</button>
+            </div>
+
+            <!-- TAB 1: CALCULADORA -->
+            <div id="calculator" class="tab-content active">
+                <div class="simulator-section">
+                    <h2>📏 Calculadora de Sal y Recursos</h2>
+                    
+                    <div class="input-group">
+                        <label for="cabbageWeight">🥬 Peso del repollo (gramos):</label>
+                        <input type="number" id="cabbageWeight" placeholder="Ejemplo: 1000" min="100" max="10000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="hasScale">¿Tienes balanza?</label>
+                        <select id="hasScale" onchange="toggleScaleMethod()">
+                            <option value="yes">Sí, tengo balanza</option>
+                            <option value="no">No, usaré método volumétrico</option>
+                        </select>
+                    </div>
+
+                    <div id="volumetricHelp" style="display: none;" class="warning-box">
+                        <strong>Método volumétrico:</strong>
+                        <p>• 1 taza de repollo rallado compactado ≈ 75-80g</p>
+                        <p>• 1 puñado pequeño de sal (dedos índice+pulgar) ≈ 5g</p>
+                        <p>• Para 1000g repollo → aproximadamente 12-13 tazas</p>
+                    </div>
+
+                    <button class="btn" onclick="calculateSalt()">Calcular Cantidad de Sal</button>
+
+                    <div id="saltResults"></div>
+                </div>
+
+                <div class="simulator-section">
+                    <h2>👨‍👩‍👧‍👦 Planificador Familiar</h2>
+                    
+                    <div class="input-group">
+                        <label for="familySize">Número de personas en la familia:</label>
+                        <input type="number" id="familySize" value="4" min="1" max="20">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="consumptionRate">Consumo diario por persona (gramos):</label>
+                        <input type="number" id="consumptionRate" value="15" min="5" max="50">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="planDuration">Planificar para (meses):</label>
+                        <input type="number" id="planDuration" value="6" min="1" max="24">
+                    </div>
+
+                    <button class="btn" onclick="calculateFamilyNeeds()">Calcular Necesidades</button>
+
+                    <div id="familyResults"></div>
+                </div>
+            </div>
+
+            <!-- TAB 2: SIMULADOR TEMPORAL -->
+            <div id="simulator" class="tab-content">
+                <div class="simulator-section">
+                    <h2>⏱️ Simulador de Fermentación en el Tiempo</h2>
+                    
+                    <div class="input-group">
+                        <label for="temperature">🌡️ Temperatura ambiente (°C):</label>
+                        <input type="number" id="temperature" value="20" min="5" max="35">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="simulationDay">📅 Día de fermentación (1-30):</label>
+                        <input type="range" id="simulationDay" min="1" max="30" value="1" oninput="updateSimulation()">
+                        <div style="text-align: center; font-size: 1.2em; font-weight: bold; margin-top: 10px;">
+                            Día <span id="dayDisplay">1</span>
+                        </div>
+                    </div>
+
+                    <div class="jar-visual">
+                        <div class="jar-cabbage"></div>
+                        <div class="jar-liquid" id="jarLiquid"></div>
+                    </div>
+                    <div class="jar-label" id="jarLabel">Iniciando fermentación...</div>
+
+                    <div id="simulationResults"></div>
+                </div>
+
+                <div class="simulator-section">
+                    <h2>📆 Línea de Tiempo de Fermentación</h2>
+                    <div class="timeline" id="timeline"></div>
+                </div>
+            </div>
+
+            <!-- TAB 3: TROUBLESHOOTING -->
+            <div id="troubleshoot" class="tab-content">
+                <div class="simulator-section">
+                    <h2>🔍 Diagnóstico de Problemas</h2>
+                    
+                    <div class="input-group">
+                        <label for="problem">¿Qué problema observas?</label>
+                        <select id="problem" onchange="showSolution()">
+                            <option value="">Selecciona un problema...</option>
+                            <option value="mold">Moho verde/negro/peludo en superficie</option>
+                            <option value="kahm">Película blanca arrugada</option>
+                            <option value="soft">Chucrut blando y pastoso</option>
+                            <option value="pink">Color rosado o rojizo</option>
+                            <option value="smell">Olor pútrido o de muerte</option>
+                            <option value="salty">Muy salado (inaceptable)</option>
+                            <option value="nosalt">No hay suficiente salmuera</option>
+                            <option value="slow">Fermentación muy lenta o sin burbujas</option>
+                        </select>
+                    </div>
+
+                    <div id="solutionBox"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function toggleScaleMethod() {
+            const hasScale = document.getElementById('hasScale').value;
+            const volumetricHelp = document.getElementById('volumetricHelp');
+            volumetricHelp.style.display = hasScale === 'no' ? 'block' : 'none';
+        }
+
+        function calculateSalt() {
+            const weight = parseFloat(document.getElementById('cabbageWeight').value);
+            
+            if (!weight || weight < 100) {
+                alert('Por favor ingresa un peso válido (mínimo 100g)');
+                return;
+            }
+
+            const idealSalt = weight * 0.02;
+            const minSalt = weight * 0.018;
+            const maxSalt = weight * 0.022;
+            const handfuls = Math.round(idealSalt / 5);
+
+            const resultHTML = `
+                <div class="result-box">
+                    <h3>✅ Resultados del Cálculo</h3>
+                    <div class="result-item">
+                        <span class="label">Peso del repollo:</span>
+                        <span class="value">${weight}g</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Sal ideal (2.0%):</span>
+                        <span class="value" style="color: #27ae60; font-weight: bold;">${idealSalt.toFixed(1)}g</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Rango seguro:</span>
+                        <span class="value">${minSalt.toFixed(1)}g - ${maxSalt.toFixed(1)}g</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Puñados pequeños (≈5g):</span>
+                        <span class="value">${handfuls} puñados</span>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <strong>🎯 Recomendación:</strong> Usa exactamente <strong>${idealSalt.toFixed(1)}g de sal</strong> para este lote.
+                    ${document.getElementById('hasScale').value === 'no' ? 
+                        `<br><br>Sin balanza: aproximadamente <strong>${handfuls} puñados pequeños</strong> (dedos índice + pulgar).` : ''}
+                </div>
+            `;
+
+            document.getElementById('saltResults').innerHTML = resultHTML;
+        }
+
+        function calculateFamilyNeeds() {
+            const familySize = parseInt(document.getElementById('familySize').value);
+            const consumptionRate = parseFloat(document.getElementById('consumptionRate').value);
+            const planDuration = parseInt(document.getElementById('planDuration').value);
+
+            const dailyTotal = familySize * consumptionRate;
+            const monthlyTotal = dailyTotal * 30;
+            const totalNeeded = monthlyTotal * planDuration;
+            const jarsNeeded = Math.ceil(totalNeeded / 1000);
+            const cabbageNeeded = totalNeeded;
+            const batchesNeeded = Math.ceil(jarsNeeded / 3);
+
+            const resultHTML = `
+                <div class="result-box">
+                    <h3>📊 Plan de Producción Familiar</h3>
+                    <div class="result-item">
+                        <span class="label">Consumo diario familiar:</span>
+                        <span class="value">${dailyTotal}g/día</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Consumo mensual:</span>
+                        <span class="value">${monthlyTotal.toFixed(0)}g (${(monthlyTotal/1000).toFixed(1)}kg)</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Total para ${planDuration} meses:</span>
+                        <span class="value" style="color: #e74c3c; font-weight: bold;">${(totalNeeded/1000).toFixed(1)}kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Frascos de 1L necesarios:</span>
+                        <span class="value">${jarsNeeded} frascos</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Repollo fresco necesario:</span>
+                        <span class="value">${(cabbageNeeded/1000).toFixed(1)}kg</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="label">Tandas de producción:</span>
+                        <span class="value">${batchesNeeded} tandas (cada 2 meses)</span>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <strong>💡 Estrategia recomendada:</strong>
+                    <ul style="margin-top: 10px; line-height: 1.8;">
+                        <li>Produce <strong>${Math.ceil(jarsNeeded/batchesNeeded)} frascos</strong> cada tanda</li>
+                        <li>Mantén <strong>2-3 frascos de reserva</strong> sin abrir</li>
+                        <li>Planta <strong>${Math.ceil(cabbageNeeded/1000/3)} repollos</strong> cada estación</li>
+                        <li>Produce más en <strong>otoño</strong> (mejor conservación)</li>
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('familyResults').innerHTML = resultHTML;
+        }
+
+        function updateSimulation() {
+            const day = parseInt(document.getElementById('simulationDay').value);
+            const temp = parseFloat(document.getElementById('temperature').value);
+            
+            document.getElementById('dayDisplay').textContent = day;
+
+            let status = '';
+            let liquidHeight = 30;
+            let description = '';
+            let color = '';
+
+            if (day <= 3) {
+                status = 'Etapa temprana';
+                liquidHeight = 30 + (day * 5);
+                description = 'Poco cambio visible. Las bacterias están comenzando a multiplicarse.';
+                color = '#d4e6f1';
+            } else if (day <= 7) {
+                status = 'Fermentación activa';
+                liquidHeight = 50 + (day * 3);
+                description = 'Burbujas visibles, salmuera turbia, aroma ácido. ¡Fermentación en pleno apogeo!';
+                color = '#85c1e9';
+            } else if (day <= 14) {
+                status = 'Maduración';
+                liquidHeight = 70;
+                description = 'Fermentación ralentizándose. Sabor desarrollándose, probióticos en máximo nivel.';
+                color = '#5dade2';
+            } else if (day <= 30) {
+                status = 'Chucrut maduro';
+                liquidHeight = 75;
+                description = 'Completamente fermentado. Sabor profundo y complejo. Listo para almacenaje largo.';
+                color = '#3498db';
+            }
+
+            const jarLiquid = document.getElementById('jarLiquid');
+            jarLiquid.style.height = liquidHeight + '%';
+            jarLiquid.style.background = `linear-gradient(to bottom, ${color} 0%, ${adjustBrightness(color, -20)} 100%)`;
+
+            document.getElementById('jarLabel').textContent = status;
+
+            let tempWarning = '';
+            if (temp < 15) {
+                tempWarning = '<div class="warning-box"><strong>⚠️ Temperatura baja:</strong> La fermentación será MUY lenta. Puede tardar el doble.</div>';
+            } else if (temp > 24) {
+                tempWarning = '<div class="danger-box"><strong>🔥 Temperatura alta:</strong> Riesgo de fermentación muy rápida y textura blanda. Mueve a lugar más frío.</div>';
+            }
+
+            const resultHTML = `
+                <div class="result-box">
+                    <h3>Estado Actual: ${status}</h3>
+                    <p><strong>Día:</strong> ${day} de fermentación</p>
+                    <p><strong>Temperatura:</strong> ${temp}°C</p>
+                    <p style="margin-top: 15px; line-height: 1.6;">${description}</p>
+                </div>
+                ${tempWarning}
+            `;
+
+            document.getElementById('simulationResults').innerHTML = resultHTML;
+
+            updateTimeline(day, temp);
+        }
+
+        function adjustBrightness(color, percent) {
+            const num = parseInt(color.replace("#",""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 + (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255)).toString(16).slice(1);
+        }
+
+        function updateTimeline(currentDay, temp) {
+            const timeline = document.getElementById('timeline');
+            const events = [
+                { day: 1, title: 'Día 1: Inicio', desc: 'Repollo fresco mezclado con sal. Sin cambios visibles.' },
+                { day: 3, title: 'Día 3: Primeras burbujas', desc: 'Comienzan a aparecer pequeñas burbujas. Salmuera se vuelve turbia.' },
+                { day: 5, title: 'Día 5: Fermentación activa', desc: 'Muchas burbujas, aroma ácido pronunciado. Si usas tela, eructa diariamente.' },
+                { day: 7, title: 'Día 7: Chucrut joven', desc: 'Primera oportunidad de probar. Sabor suave pero ácido.' },
+                { day: 14, title: 'Día 14: Sabor desarrollado', desc: 'Sabor complejo y profundo. Excelente momento para consumir.' },
+                { day: 21, title: 'Día 21: Maduración avanzada', desc: 'Muy ácido, máximo nivel de probióticos.' },
+                { day: 30, title: 'Día 30+: Almacenaje largo', desc: 'Trasladar a lugar frío. Puede durar 6-12 meses.' }
+            ];
+
+            const relevantEvents = events.filter(e => e.day <= currentDay);
+            
+            timeline.innerHTML = relevantEvents.map(event => `
+                <div class="timeline-item" style="${event.day === currentDay ? 'border-left-color: #e74c3c; background: #fff5f5;' : ''}">
+                    <div class="timeline-day">Día ${event.day}</div>
+                    <div class="timeline-content">
+                        <h4>${event.title}</h4>
+                        <p>${event.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showSolution() {
+            const problem = document.getElementById('problem').value;
+            const solutionBox = document.getElementById('solutionBox');
+
+            const solutions = {
+                mold: {
+                    type: 'danger',
+                    title: '🚨 MOHO - PELIGRO ALTO',
+                    content: `
+                        <strong>Acción inmediata: DESECHAR EL LOTE COMPLETO</strong>
+                        <p>El moho verde, negro o peludo puede liberar toxinas peligrosas. NO intentes salvarlo.</p>
+                        <p><strong>Causa:</strong> Exposición al oxígeno. Repollo no completamente sumergido.</p>
+                        <p><strong>Para próximo intento:</strong></p>
+                        <ul>
+                            <li>Verifica que TODO esté bajo salmuera (2-3cm arriba)</li>
+                            <li>Usa hoja de cobertura + peso adecuado</li>
+                            <li>Si usas tela, cámbiala cada 3 días</li>
+                        </ul>
+                    `
+                },
+                kahm: {
+                    type: 'warning',
+                    title: '⚠️ LEVADURA KAHM - Riesgo Bajo',
+                    content: `
+                        <strong>Acción: Retirar y ajustar</strong>
+                        <p>La película blanca arrugada (Kahm) es una levadura inofensiva, pero afecta el sabor.</p>
+                        <p><strong>Qué hacer:</strong></p>
+                        <ul>
+                            <li>Retira la película con cuchara limpia</li>
+                            <li>Verifica que el peso mantenga todo sumergido</li>
+                            <li>Asegura que la hoja de cobertura esté bien colocada</li>
+                            <li>El chucrut debajo es seguro para consumir</li>
+                        </ul>
+                        <p><strong>Prevención:</strong> Mejora la anaerobiosis (menos exposición al oxígeno)</p>
+                    `
+                },
+                soft: {
+                    type: 'warning',
+                    title: '🥴 CHUCRUT BLANDO - Textura Inaceptable',
+                    content: `
+                        <strong>Causas posibles:</strong>
+                        <ol>
+                            <li><strong>Temperatura muy alta (>24°C):</strong> Acelera descomposición de células</li>
+                            <li><strong>Poca sal:</strong> Fermentación descontrolada</li>
+                        </ol>
+                        <p><strong>Para este lote:</strong> No se puede rescatar si está muy blando, pero es seguro consumir.</p>
+                        <p><strong>Para próximo intento:</strong></p>
+                        <ul>
+                            <li>Fermenta en lugar más frío (18-22°C)</li>
+                            <li>Pesa SIEMPRE la sal (mínimo 1.8% del peso del repollo)</li>
+                            <li>Si es verano, entierra el frasco 30cm profundo</li>
+                        </ul>
+                    `
+                },
+                pink: {
+                    type: 'warning',
+                    title: '🌸 COLOR ROSADO - Evaluar',
+                    content: `
+                        <strong>Causa:</strong> Ciertas levaduras salvajes o pigmentos naturales del repollo morado.
+                        <p><strong>Evaluación:</strong></p>
+                        <ol>
+                            <li><strong>Prueba de olor:</strong> ¿Huele ácido/agrio o pútrido?</li>
+                            <li>Si huele ácido: probablemente seguro</li>
+                            <li>Si huele pútrido: DESCARTAR</li>
+                        </ol>
+                        <p><strong>Prueba de sabor:</strong> Si el olor es ácido, prueba una pequeña cantidad. Si el sabor es normal (ácido, fermentado), es seguro.</p>
+                        <p><strong>Prevención:</strong> Mantén temperatura estable 18-22°C, no excedas 2.0% de sal.</p>
+                    `
+                },
+                smell: {
+                    type: 'danger',
+                    title: '💀 OLOR PÚTRIDO - PELIGRO CRÍTICO',
+                    content: `
+                        <strong>Acción inmediata: DESECHAR COMPLETAMENTE</strong>
+                        <p>Un olor nauseabundo (como carne podrida o huevos podres) indica contaminación bacteriana peligrosa.</p>
+                        <p><strong>Qué hacer:</strong></p>
+                        <ul>
+                            <li>NO abras más de lo necesario</li>
+                            <li>Vierte lejos de áreas de vivienda</li>
+                            <li>Lava el frasco con agua hirviendo</li>
+                        </ul>
+                        <p><strong>Causas probables:</strong></p>
+                        <ul>
+                            <li>Equipo sucio al inicio</li>
+                            <li>Repollo viejo o contaminado</li>
+                            <li>Sal con yodo o aditivos</li>
+                            <li>Exposición excesiva al aire</li>
+                        </ul>
+                    `
+                },
+                salty: {
+                    type: 'success',
+                    title: '🧂 MUY SALADO - Rescatable',
+                    content: `
+                        <strong>Solución: Enjuague rápido</strong>
+                        <p><strong>Procedimiento:</strong></p>
+                        <ol>
+                            <li>Cuela el chucrut en colador</li>
+                            <li>Pasa por agua fría (máximo 30 segundos)</li>
+                            <li>Escurre bien</li>
+                            <li>Deja reposar 1-2 días (los sabores se equilibran)</li>
+                        </ol>
+                        <p><strong>Nota:</strong> Perderás algunos probióticos, pero el chucrut seguirá siendo nutritivo.</p>
+                        <p><strong>Para próximo lote:</strong> Pesa EXACTAMENTE la sal. Ratio: 2.0% ± 0.2%</p>
+                    `
+                },
+                nosalt: {
+                    type: 'warning',
+                    title: '💧 INSUFICIENTE SALMUERA',
+                    content: `
+                        <strong>Causa:</strong> Repollo viejo/seco o masaje insuficiente.
+                        <p><strong>Solución de emergencia:</strong></p>
+                        <ol>
+                            <li>Prepara salmuera adicional: <strong>20g sal + 1 litro agua pura</strong></li>
+                            <li>Agrégala lentamente hasta cubrir TODO el repollo</li>
+                            <li>Debe haber 2-3cm de líquido ARRIBA del repollo</li>
+                        </ol>
+                        <p><strong>Prevención:</strong></p>
+                        <ul>
+                            <li>Usa repollo fresco y pesado</li>
+                            <li>Masajea durante 10-15 minutos completos</li>
+                            <li>No apresures el proceso de extracción de jugo</li>
+                        </ul>
+                    `
+                },
+                slow: {
+                    type: 'success',
+                    title: '🐌 FERMENTACIÓN LENTA',
+                    content: `
+                        <strong>Causa probable:</strong> Temperatura muy baja (<15°C).
+                        <p><strong>¿Es un problema?</strong> NO. La fermentación lenta es segura, solo tarda más tiempo.</p>
+                        <p><strong>Qué esperar:</strong></p>
+                        <ul>
+                            <li>A 12-15°C: puede tardar 2-3 semanas en fermentar activamente</li>
+                            <li>A 18-22°C: fermentación en 5-10 días</li>
+                            <li>A >24°C: fermentación rápida en 3-5 días (pero textura más blanda)</li>
+                        </ul>
+                        <p><strong>Acción:</strong></p>
+                        <ul>
+                            <li>Ten paciencia, la fermentación ocurrirá</li>
+                            <li>O mueve a lugar más cálido (18-22°C)</li>
+                            <li>Verifica que usaste suficiente sal (2.0%)</li>
+                        </ul>
+                    `
+                }
+            };
+
+            if (!problem) {
+                solutionBox.innerHTML = '';
+                return;
+            }
+
+            const solution = solutions[problem];
+            const boxClass = solution.type === 'danger' ? 'danger-box' : 
+                             solution.type === 'warning' ? 'warning-box' : 'success-box';
+
+            solutionBox.innerHTML = `
+                <div class="${boxClass}">
+                    <h3>${solution.title}</h3>
+                    ${solution.content}
+                </div>
+            `;
+        }
+
+        // Inicializar simulación al cargar
+        window.onload = function() {
+            updateSimulation();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="arroyo" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#A9D8E8"/>
+      <stop offset="1" stop-color="#5DADE2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">NASA DE PESCA CON EMBUDO</text>
+  <text x="40" y="74" class="subtit">PC-14.4 · IMG-05 · 🔴 VITAL · vista lateral + corte parcial · entrar fácil, salir difícil</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- escena principal -->
+  <rect x="40" y="100" width="780" height="540" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- riberas -->
+  <path d="M40 100 L820 100 L820 200 Q420 230 40 210 Z" fill="#A8C99B" stroke="#5C7A48" stroke-width="1"/>
+  <path d="M40 500 Q420 520 820 490 L820 640 L40 640 Z" fill="#A8C99B" stroke="#5C7A48" stroke-width="1"/>
+  <!-- vegetación -->
+  <circle cx="120" cy="180" r="12" fill="#7CA86A"/>
+  <circle cx="700" cy="185" r="14" fill="#5C7A48"/>
+  <circle cx="180" cy="520" r="12" fill="#7CA86A"/>
+  <circle cx="650" cy="525" r="13" fill="#5C7A48"/>
+
+  <!-- arroyo -->
+  <rect x="40" y="210" width="780" height="290" fill="url(#arroyo)"/>
+
+  <!-- ondas corriente -->
+  <g stroke="#fff" stroke-width="1.5" fill="none" opacity="0.6">
+    <path d="M40 260 Q120 252 200 260 T360 260 T520 260 T680 260 T820 260"/>
+    <path d="M40 320 Q120 312 200 320 T360 320 T520 320 T680 320 T820 320"/>
+    <path d="M40 380 Q120 372 200 380 T360 380 T520 380 T680 380 T820 380"/>
+    <path d="M40 440 Q120 432 200 440 T360 440 T520 440 T680 440 T820 440"/>
+  </g>
+
+  <!-- dirección de corriente -->
+  <g transform="translate(80,250)">
+    <rect x="-5" y="-12" width="80" height="22" fill="#fff" opacity="0.85" stroke="#2874A6" stroke-width="1"/>
+    <text x="35" y="3" font-size="11" fill="#2874A6" font-weight="bold" text-anchor="middle">CORRIENTE</text>
+  </g>
+  <g stroke="#2874A6" stroke-width="3" fill="none">
+    <path d="M80 290 L200 290"/>
+    <polygon points="200,290 192,286 192,294" fill="#2874A6"/>
+    <path d="M80 330 L200 330"/>
+    <polygon points="200,330 192,326 192,334" fill="#2874A6"/>
+    <path d="M80 410 L200 410"/>
+    <polygon points="200,410 192,406 192,414" fill="#2874A6"/>
+  </g>
+
+  <!-- NASA cuerpo cilíndrico (corte parcial) -->
+  <g transform="translate(280,300)">
+    <!-- contorno cilindro -->
+    <ellipse cx="0" cy="60" rx="50" ry="60" fill="#FBF7EA" stroke="#5C3317" stroke-width="2"/>
+    <ellipse cx="0" cy="60" rx="50" ry="60" fill="none" stroke="#5C3317" stroke-width="2"/>
+    <rect x="-50" y="60" width="400" height="0.1" fill="none"/>
+    <path d="M-50 60 L350 60" stroke="none"/>
+    <!-- cuerpo lateral -->
+    <path d="M0 0 L350 0 L350 120 L0 120 L0 0" fill="#FBF7EA" stroke="none"/>
+    <path d="M0 0 L350 0" stroke="#5C3317" stroke-width="2"/>
+    <path d="M0 120 L350 120" stroke="#5C3317" stroke-width="2"/>
+    <ellipse cx="350" cy="60" rx="20" ry="60" fill="#FBF7EA" stroke="#5C3317" stroke-width="2"/>
+
+    <!-- listones de bambú longitudinales -->
+    <g stroke="#7E5109" stroke-width="1.5">
+      <line x1="0" y1="10" x2="350" y2="10"/>
+      <line x1="0" y1="25" x2="350" y2="25"/>
+      <line x1="0" y1="40" x2="350" y2="40"/>
+      <line x1="0" y1="55" x2="350" y2="55"/>
+      <line x1="0" y1="70" x2="350" y2="70"/>
+      <line x1="0" y1="85" x2="350" y2="85"/>
+      <line x1="0" y1="100" x2="350" y2="100"/>
+      <line x1="0" y1="115" x2="350" y2="115"/>
+    </g>
+    <!-- aros fibra vegetal -->
+    <g stroke="#5C3317" stroke-width="2" fill="none">
+      <ellipse cx="100" cy="60" rx="10" ry="60"/>
+      <ellipse cx="200" cy="60" rx="10" ry="60"/>
+      <ellipse cx="280" cy="60" rx="10" ry="60"/>
+    </g>
+
+    <!-- EMBUDO de entrada (corte revela) -->
+    <g>
+      <!-- cono embudo apuntando hacia adentro -->
+      <path d="M0 0 L80 50 L80 70 L0 120 Z" fill="#A89070" opacity="0.4" stroke="#7E5109" stroke-width="1.5"/>
+      <!-- listones embudo -->
+      <line x1="0" y1="0" x2="80" y2="50" stroke="#7E5109" stroke-width="1.5"/>
+      <line x1="0" y1="12" x2="80" y2="54" stroke="#7E5109" stroke-width="1"/>
+      <line x1="0" y1="30" x2="80" y2="58" stroke="#7E5109" stroke-width="1"/>
+      <line x1="0" y1="50" x2="80" y2="62" stroke="#7E5109" stroke-width="1"/>
+      <line x1="0" y1="70" x2="80" y2="66" stroke="#7E5109" stroke-width="1"/>
+      <line x1="0" y1="90" x2="80" y2="70" stroke="#7E5109" stroke-width="1"/>
+      <line x1="0" y1="108" x2="80" y2="66" stroke="#7E5109" stroke-width="1"/>
+      <line x1="0" y1="120" x2="80" y2="70" stroke="#7E5109" stroke-width="1.5"/>
+      <!-- abertura interior pequeña -->
+      <ellipse cx="80" cy="60" rx="6" ry="12" fill="#2874A6" stroke="#2C3338" stroke-width="1.5"/>
+    </g>
+
+    <!-- peces dentro -->
+    <g transform="translate(200,55)">
+      <ellipse cx="0" cy="0" rx="12" ry="5" fill="#5C6770"/>
+      <polygon points="-12,0 -18,-5 -18,5" fill="#5C6770"/>
+      <circle cx="6" cy="-1" r="1.2" fill="#fff"/>
+    </g>
+    <g transform="translate(240,75)">
+      <ellipse cx="0" cy="0" rx="10" ry="4" fill="#5C6770"/>
+      <polygon points="-10,0 -16,-4 -16,4" fill="#5C6770"/>
+      <circle cx="5" cy="-1" r="1" fill="#fff"/>
+    </g>
+    <g transform="translate(160,80)">
+      <ellipse cx="0" cy="0" rx="11" ry="5" fill="#5C6770"/>
+      <polygon points="-11,0 -17,-5 -17,5" fill="#5C6770"/>
+      <circle cx="5" cy="-1" r="1.2" fill="#fff"/>
+    </g>
+
+    <!-- pez entrando por boca -->
+    <g transform="translate(-30,60)">
+      <ellipse cx="0" cy="0" rx="10" ry="4" fill="#1E8449"/>
+      <polygon points="-10,0 -16,-4 -16,4" fill="#1E8449"/>
+      <circle cx="5" cy="-1" r="1.2" fill="#fff"/>
+    </g>
+
+    <!-- flecha entrada -->
+    <path d="M-65 60 L-12 60" stroke="#1E8449" stroke-width="3" fill="none"/>
+    <polygon points="-12,60 -20,56 -20,64" fill="#1E8449"/>
+
+    <!-- corte parcial: línea -->
+    <path d="M0 0 L0 120" stroke="#B83227" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="-66" y="-10" class="ts" fill="#B83227" font-weight="bold">corte</text>
+  </g>
+
+  <!-- ANCLAJE: piedras -->
+  <g transform="translate(290,490)">
+    <ellipse cx="0" cy="0" rx="22" ry="10" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+    <ellipse cx="-12" cy="-5" rx="10" ry="5" fill="#7E8A95"/>
+  </g>
+  <g transform="translate(380,495)">
+    <ellipse cx="0" cy="0" rx="25" ry="11" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+    <ellipse cx="10" cy="-6" rx="10" ry="5" fill="#7E8A95"/>
+  </g>
+  <g transform="translate(490,490)">
+    <ellipse cx="0" cy="0" rx="22" ry="10" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+    <ellipse cx="-10" cy="-5" rx="10" ry="5" fill="#7E8A95"/>
+  </g>
+  <g transform="translate(580,495)">
+    <ellipse cx="0" cy="0" rx="20" ry="9" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+    <ellipse cx="-8" cy="-4" rx="8" ry="4" fill="#7E8A95"/>
+  </g>
+  <!-- cuerda anclaje -->
+  <path d="M380 488 L400 420 L450 410 L490 480" fill="none" stroke="#7E5109" stroke-width="2"/>
+
+  <text x="430" y="540" class="ts" text-anchor="middle" font-weight="bold">piedras de anclaje (contra corriente)</text>
+
+  <!-- etiquetas embudo y orientación -->
+  <line x1="280" y1="345" x2="160" y2="340" stroke="#2C3338" stroke-width="1"/>
+  <text x="100" y="335" class="t" font-weight="bold">EMBUDO</text>
+  <text x="100" y="350" class="ts">de entrada</text>
+
+  <line x1="360" y1="360" x2="450" y2="345" stroke="#2C3338" stroke-width="1"/>
+  <text x="455" y="340" class="t" font-weight="bold">salida</text>
+  <text x="455" y="355" class="ts">difícil</text>
+
+  <line x1="200" y1="290" x2="220" y2="280" stroke="#2C3338" stroke-width="1"/>
+  <text x="120" y="285" class="ts" font-weight="bold" fill="#1E8449">boca contra</text>
+  <text x="120" y="298" class="ts" fill="#1E8449">la corriente</text>
+
+  <!-- panel derecho -->
+  <rect x="840" y="100" width="220" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="840" y="100" width="220" height="30" fill="#2C3338"/>
+  <text x="950" y="120" class="lbl" text-anchor="middle" font-size="12">GEOMETRÍA CRÍTICA</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="855" y="155" class="h">EMBUDO INTERNO</text>
+    <text x="855" y="172" class="ts">cono que se estrecha</text>
+    <text x="855" y="186" class="ts">hacia adentro: el pez</text>
+    <text x="855" y="200" class="ts">entra siguiendo el</text>
+    <text x="855" y="214" class="ts">flujo, no encuentra</text>
+    <text x="855" y="228" class="ts">la abertura al volver</text>
+
+    <text x="855" y="258" class="h">ORIENTACIÓN</text>
+    <text x="855" y="275" class="ts">boca CONTRA corriente</text>
+    <text x="855" y="289" class="ts">(el pez nada río arriba</text>
+    <text x="855" y="303" class="ts">y entra por arrastre)</text>
+
+    <text x="855" y="333" class="h">ANCLAJE</text>
+    <text x="855" y="350" class="ts">piedras pesadas +</text>
+    <text x="855" y="364" class="ts">cuerda doble a ribera</text>
+    <text x="855" y="378" class="ts">(perderla = trampa</text>
+    <text x="855" y="392" class="ts">fantasma)</text>
+
+    <text x="855" y="422" class="h">REVISIÓN</text>
+    <text x="855" y="439" class="ts">cada 4–6 h</text>
+    <text x="855" y="453" class="ts">pez muerto pudre</text>
+    <text x="855" y="467" class="ts">y ahuyenta</text>
+  </g>
+
+  <rect x="855" y="490" width="190" height="140" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="950" y="512" class="h" text-anchor="middle" fill="#B83227">REGLA ÉTICA</text>
+  <text x="950" y="538" class="t" text-anchor="middle">RETIRAR la nasa</text>
+  <text x="950" y="554" class="t" text-anchor="middle">al abandonar el sitio.</text>
+  <text x="950" y="580" class="ts" text-anchor="middle">Una trampa olvidada</text>
+  <text x="950" y="594" class="ts" text-anchor="middle">sigue matando peces</text>
+  <text x="950" y="608" class="ts" text-anchor="middle">por meses sin que</text>
+  <text x="950" y="622" class="ts" text-anchor="middle">nadie los aproveche.</text>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">EMBUDO DE ENTRADA · SALIDA DIFÍCIL · ANCLAR CONTRA CORRIENTE · REVISAR · RETIRAR AL ABANDONAR</text>
+</svg>

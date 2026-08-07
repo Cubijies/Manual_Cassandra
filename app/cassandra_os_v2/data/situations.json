@@ -1,0 +1,92 @@
+[
+  {
+    "id": "SIT-ASSESSMENT",
+    "button": "🟥 Evaluar situación",
+    "title": "No sé qué hacer primero",
+    "severity": "red",
+    "mode": "crisis",
+    "route": "ROUTE-KIR-00-ASSESSMENT",
+    "notes": ["KIR-00"],
+    "keywords": ["pánico", "desorientación", "primer minuto", "evaluar", "prioridad"]
+  },
+  {
+    "id": "SIT-WATER",
+    "button": "💧 Agua",
+    "title": "Necesito agua o el agua no es segura",
+    "severity": "red",
+    "mode": "crisis",
+    "route": "ROUTE-KIR-01-WATER",
+    "notes": ["KIR-01"],
+    "keywords": ["sed", "agua", "potabilizar", "hervir", "filtrar", "deshidratación"]
+  },
+  {
+    "id": "SIT-SHELTER-COLD",
+    "button": "🏠 Refugio / Frío",
+    "title": "Tengo frío, viento, lluvia o necesito refugio",
+    "severity": "red",
+    "mode": "crisis",
+    "route": "ROUTE-KIR-02-SHELTER-COLD",
+    "notes": ["KIR-02", "KIR-05"],
+    "keywords": ["frío", "hipotermia", "refugio", "viento", "páramo", "lluvia", "mojado"]
+  },
+  {
+    "id": "SIT-FIRE",
+    "button": "🔥 Fuego",
+    "title": "Necesito encender o mantener fuego",
+    "severity": "orange",
+    "mode": "crisis",
+    "route": "ROUTE-KIR-03-FIRE",
+    "notes": ["KIR-03"],
+    "keywords": ["fuego", "yesca", "brasas", "frío", "cocinar", "hervir"]
+  },
+  {
+    "id": "SIT-FOOD",
+    "button": "🍽️ Comida",
+    "title": "Necesito alimentarme sin arriesgar intoxicación",
+    "severity": "yellow",
+    "mode": "crisis",
+    "route": "ROUTE-KIR-04-FOOD",
+    "notes": ["KIR-04"],
+    "keywords": ["hambre", "comida", "raciones", "plantas", "insectos", "inanición"]
+  },
+  {
+    "id": "SIT-INJURY",
+    "button": "🩸 Heridos / ABCDE",
+    "title": "Hay heridos, sangre, quemaduras, shock o fracturas",
+    "severity": "red",
+    "mode": "crisis",
+    "route": "ROUTE-KIR-05-ABCDE",
+    "notes": ["KIR-05"],
+    "keywords": ["sangre", "hemorragia", "herida", "quemadura", "fractura", "shock", "ABCDE", "RCP"]
+  },
+  {
+    "id": "SIT-LOST",
+    "button": "🧭 Perdido",
+    "title": "Estoy perdido o no sé hacia dónde moverme",
+    "severity": "orange",
+    "mode": "crisis",
+    "route": "ROUTE-KIR-06-ORIENTATION",
+    "notes": ["KIR-06"],
+    "keywords": ["perdido", "orientación", "norte", "camino", "mapa", "sol", "estrellas"]
+  },
+  {
+    "id": "SIT-THREAT",
+    "button": "🛡️ Amenaza humana",
+    "title": "Hay amenaza humana, inseguridad o riesgo de contacto",
+    "severity": "red",
+    "mode": "crisis",
+    "route": "ROUTE-KIR-07-SECURITY",
+    "notes": ["KIR-07"],
+    "keywords": ["amenaza", "seguridad", "perímetro", "vigilancia", "intruso", "perfil bajo"]
+  },
+  {
+    "id": "SIT-SIGNAL",
+    "button": "📡 Señalizar",
+    "title": "Necesito comunicarme o pedir rescate",
+    "severity": "orange",
+    "mode": "crisis",
+    "route": "ROUTE-KIR-08-SIGNALING",
+    "notes": ["KIR-08"],
+    "keywords": ["señal", "SOS", "humo", "espejo", "rescate", "mensaje", "comunicación"]
+  }
+]

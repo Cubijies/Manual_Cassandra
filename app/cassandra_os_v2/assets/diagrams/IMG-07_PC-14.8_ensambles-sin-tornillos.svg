@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:13px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">ENSAMBLES SIN TORNILLOS · AMARRE · TARUGO · CUÑA</text>
+  <text x="40" y="74" class="subtit">PC-14.8 · IMG-07 · 🔴 VITAL · madera apoya en madera · amarre evita salida · si la cuerda carga todo, falla</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- PANEL 1: AMARRE CRUZADO -->
+  <rect x="40" y="100" width="335" height="540" fill="#FBF7EA" stroke="#7E5109" stroke-width="2"/>
+  <rect x="40" y="100" width="335" height="34" fill="#7E5109"/>
+  <text x="207" y="123" class="ttile" text-anchor="middle">① AMARRE CRUZADO</text>
+
+  <!-- 2 varas cruzadas -->
+  <g transform="translate(207,290)">
+    <!-- vara vertical -->
+    <rect x="-10" y="-110" width="20" height="220" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <!-- vetas -->
+    <line x1="-8" y1="-100" x2="-8" y2="100" stroke="#7E5109" stroke-width="0.5"/>
+    <line x1="0" y1="-100" x2="0" y2="100" stroke="#7E5109" stroke-width="0.5"/>
+    <line x1="8" y1="-100" x2="8" y2="100" stroke="#7E5109" stroke-width="0.5"/>
+
+    <!-- vara horizontal -->
+    <rect x="-120" y="-10" width="240" height="20" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <line x1="-120" y1="-8" x2="120" y2="-8" stroke="#7E5109" stroke-width="0.5"/>
+    <line x1="-120" y1="0" x2="120" y2="0" stroke="#7E5109" stroke-width="0.5"/>
+    <line x1="-120" y1="8" x2="120" y2="8" stroke="#7E5109" stroke-width="0.5"/>
+
+    <!-- AMARRE (vueltas de cuerda diagonal y de freno) -->
+    <g stroke="#5C3317" stroke-width="2.5" fill="none">
+      <!-- vueltas diagonales -->
+      <path d="M-15 -15 L15 15"/>
+      <path d="M-15 -10 L15 20"/>
+      <path d="M-15 -5 L15 25"/>
+      <path d="M-15 0 L15 30"/>
+      <path d="M15 -15 L-15 15"/>
+      <path d="M15 -10 L-15 20"/>
+      <path d="M15 -5 L-15 25"/>
+      <path d="M15 0 L-15 30"/>
+      <!-- vueltas de freno (perpendiculares en el centro) -->
+      <ellipse cx="0" cy="5" rx="20" ry="6" fill="none"/>
+      <ellipse cx="0" cy="10" rx="20" ry="6" fill="none"/>
+    </g>
+  </g>
+
+  <text x="207" y="190" class="ts" text-anchor="middle">vara A (vertical)</text>
+  <text x="207" y="420" class="ts" text-anchor="middle">vara B (horizontal)</text>
+
+  <!-- vectores de carga -->
+  <g stroke="#B83227" stroke-width="2.5" fill="none">
+    <line x1="207" y1="160" x2="207" y2="135"/>
+    <polygon points="207,135 203,142 211,142" fill="#B83227"/>
+  </g>
+  <text x="217" y="155" class="ts" fill="#B83227" font-weight="bold">carga ↑</text>
+
+  <!-- panel principio -->
+  <rect x="55" y="455" width="305" height="175" fill="#FCF8E8" stroke="#7E5109" stroke-width="1.5"/>
+  <text x="207" y="475" class="h" text-anchor="middle" fill="#7E5109">CÓMO FUNCIONA</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="65" y="495">▸ Vueltas diagonales aprietan</text>
+    <text x="65" y="510">  ambas varas entre sí</text>
+    <text x="65" y="528">▸ Vueltas de FRENO (perpend.)</text>
+    <text x="65" y="543">  cierran el amarre y evitan</text>
+    <text x="65" y="558">  que se afloje</text>
+    <text x="65" y="578" font-weight="bold" fill="#1E8449">▸ Nudo final cuadrado</text>
+    <text x="65" y="595" font-weight="bold" fill="#B83227">▸ La carga NO va por la cuerda:</text>
+    <text x="65" y="612" font-weight="bold" fill="#B83227">  va por contacto madera-madera</text>
+  </g>
+
+  <!-- PANEL 2: MUESCA + HORQUETA -->
+  <rect x="385" y="100" width="335" height="540" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="385" y="100" width="335" height="34" fill="#1E8449"/>
+  <text x="552" y="123" class="ttile" text-anchor="middle">② MUESCA + HORQUETA</text>
+
+  <!-- HORQUETA en Y -->
+  <g transform="translate(552,330)">
+    <!-- tronco principal -->
+    <rect x="-12" y="-50" width="24" height="180" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <!-- rama izquierda de la Y -->
+    <polygon points="-12,-50 -12,-30 -50,-90 -42,-95" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <!-- rama derecha de la Y -->
+    <polygon points="12,-50 12,-30 50,-90 42,-95" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <!-- MUESCA en el centro de la Y -->
+    <path d="M-12 -50 L0 -45 L12 -50" fill="#5C3317" stroke="#2C1A09" stroke-width="1.5"/>
+    <text x="-78" y="-50" class="ts" font-weight="bold" fill="#5C3317">horqueta Y</text>
+    <text x="-78" y="-36" class="ts" fill="#5C3317">natural o tallada</text>
+
+    <!-- VIGA apoyada -->
+    <rect x="-100" y="-66" width="200" height="16" fill="#8B6F47" stroke="#5C3317" stroke-width="2"/>
+    <line x1="-95" y1="-62" x2="95" y2="-62" stroke="#7E5109" stroke-width="0.5"/>
+    <line x1="-95" y1="-54" x2="95" y2="-54" stroke="#7E5109" stroke-width="0.5"/>
+
+    <!-- AMARRE SECUNDARIO (solo evita salida lateral) -->
+    <g stroke="#5C3317" stroke-width="2" fill="none">
+      <ellipse cx="0" cy="-58" rx="16" ry="20"/>
+      <ellipse cx="0" cy="-58" rx="14" ry="22"/>
+    </g>
+    <text x="22" y="-78" class="ts" font-weight="bold" fill="#5C3317">amarre 2°</text>
+    <text x="22" y="-65" class="ts" fill="#5C3317">(antisalida)</text>
+
+    <!-- vector de carga BAJA por la muesca, NO por la cuerda -->
+    <g stroke="#B83227" stroke-width="2.5" fill="none">
+      <line x1="0" y1="-90" x2="0" y2="-70"/>
+      <polygon points="0,-70 -4,-78 4,-78" fill="#B83227"/>
+    </g>
+    <text x="14" y="-80" class="ts" fill="#B83227" font-weight="bold">↓ carga</text>
+
+    <!-- vector flecha que muestra que la madera apoya en madera -->
+    <g stroke="#1E8449" stroke-width="2" fill="none">
+      <line x1="-22" y1="-50" x2="-22" y2="-30"/>
+      <polygon points="-22,-30 -26,-38 -18,-38" fill="#1E8449"/>
+    </g>
+    <text x="-50" y="-32" class="ts" font-weight="bold" fill="#1E8449">apoyo en muesca ↓</text>
+  </g>
+
+  <rect x="400" y="455" width="305" height="175" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="552" y="475" class="h" text-anchor="middle" fill="#1E8449">PRINCIPIO ESTRUCTURAL</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="410" y="495">▸ La carga baja por la MUESCA</text>
+    <text x="410" y="510">  (madera apoyando en madera)</text>
+    <text x="410" y="528">▸ La cuerda SÓLO evita que la</text>
+    <text x="410" y="543">  viga se mueva lateral o gire</text>
+    <text x="410" y="563" font-weight="bold" fill="#1E8449">▸ Talla profunda 1/3 del diámetro</text>
+    <text x="410" y="580" font-weight="bold" fill="#1E8449">▸ Encaje sin holgura</text>
+    <text x="410" y="600" font-weight="bold" fill="#B83227">▸ Si quitas la cuerda, debe</text>
+    <text x="410" y="615" font-weight="bold" fill="#B83227">  seguir aguantando peso</text>
+  </g>
+
+  <!-- PANEL 3: TARUGO + CUÑA -->
+  <rect x="730" y="100" width="330" height="540" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+  <rect x="730" y="100" width="330" height="34" fill="#B9770E"/>
+  <text x="895" y="123" class="ttile" text-anchor="middle">③ TARUGO + CUÑA</text>
+
+  <!-- 2 maderas unidas por tarugo -->
+  <g transform="translate(895,310)">
+    <!-- pieza A (izq) -->
+    <rect x="-90" y="-30" width="80" height="60" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <!-- pieza B (der) -->
+    <rect x="10" y="-30" width="80" height="60" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <!-- gap pequeño -->
+    <rect x="-10" y="-30" width="20" height="60" fill="#FBF7EA" stroke="none"/>
+
+    <!-- TARUGO atravesándolas -->
+    <rect x="-80" y="-6" width="160" height="12" fill="#7E5109" stroke="#3A2A1A" stroke-width="2"/>
+    <!-- veta tarugo -->
+    <line x1="-78" y1="-2" x2="78" y2="-2" stroke="#5C3317" stroke-width="0.5"/>
+    <line x1="-78" y1="2" x2="78" y2="2" stroke="#5C3317" stroke-width="0.5"/>
+    <text x="-100" y="0" class="ts" font-weight="bold" fill="#5C3317" text-anchor="end">tarugo →</text>
+
+    <!-- CUÑA insertada en el extremo del tarugo (lo expande) -->
+    <polygon points="78,-6 88,-2 88,2 78,6" fill="#5C3317" stroke="#2C1A09" stroke-width="1.5"/>
+    <line x1="88" y1="-2" x2="92" y2="-2" stroke="#1E8449" stroke-width="2"/>
+    <polygon points="92,-2 88,-5 88,1" fill="#1E8449"/>
+    <text x="100" y="-2" class="ts" font-weight="bold" fill="#1E8449">cuña</text>
+
+    <!-- vector intentando separar (tarugo bloquea) -->
+    <g stroke="#B83227" stroke-width="2" fill="none">
+      <line x1="-90" y1="40" x2="-110" y2="40"/>
+      <polygon points="-110,40 -103,37 -103,43" fill="#B83227"/>
+      <line x1="90" y1="40" x2="110" y2="40"/>
+      <polygon points="110,40 103,37 103,43" fill="#B83227"/>
+    </g>
+    <text x="0" y="58" class="ts" text-anchor="middle" fill="#B83227" font-weight="bold">← tensión que separa →</text>
+    <text x="0" y="78" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">tarugo + cuña BLOQUEAN ✓</text>
+  </g>
+
+  <!-- detalle cuña inserción -->
+  <g transform="translate(895,200)">
+    <rect x="-40" y="-10" width="80" height="20" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="-50" y="2" class="ts" text-anchor="end">tarugo</text>
+    <!-- cuña que entra al final -->
+    <g transform="translate(40,0)">
+      <polygon points="0,-10 0,10 30,5 30,-5" fill="#5C3317" stroke="#2C1A09" stroke-width="1.5"/>
+      <text x="35" y="3" class="ts">cuña</text>
+    </g>
+    <text x="0" y="-22" class="ts" text-anchor="middle" font-weight="bold">CUÑA EXPANDE EL TARUGO</text>
+  </g>
+
+  <!-- vectores de carga -->
+  <g stroke="#B83227" stroke-width="2.5" fill="none" transform="translate(895,400)">
+    <line x1="0" y1="0" x2="0" y2="30"/>
+    <polygon points="0,30 -4,22 4,22" fill="#B83227"/>
+  </g>
+  <text x="905" y="425" class="ts" fill="#B83227" font-weight="bold">tracción</text>
+
+  <rect x="745" y="455" width="305" height="175" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5"/>
+  <text x="895" y="475" class="h" text-anchor="middle" fill="#B9770E">COMPUERTAS</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="755" y="495">▸ TARUGO bloquea movimiento</text>
+    <text x="755" y="509" class="ts">  perpendicular al eje</text>
+    <text x="755" y="528">▸ CUÑA ajusta y compensa</text>
+    <text x="755" y="542" class="ts">  holguras (madera se encoge)</text>
+    <text x="755" y="561" font-weight="bold" fill="#1E8449">▸ Madera SECA siempre</text>
+    <text x="755" y="578" font-weight="bold" fill="#1E8449">▸ Fibra LONGITUDINAL</text>
+    <text x="755" y="597" font-weight="bold" fill="#B83227">▸ PROBAR CARGA antes de uso</text>
+    <text x="755" y="614" class="ts">  (carga doble durante 1 min)</text>
+  </g>
+
+  <!-- banda inferior -->
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">MADERA APOYA EN MADERA · AMARRE EVITA SALIDA · CUÑA AJUSTA · TARUGO BLOQUEA · PROBAR CARGA</text>
+</svg>

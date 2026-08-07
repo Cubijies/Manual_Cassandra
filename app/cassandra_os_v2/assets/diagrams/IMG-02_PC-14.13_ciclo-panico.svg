@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .nodo-lbl{font-size:11px;font-weight:bold;fill:#FBF7EA}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CICLO DEL PÁNICO Y RUPTURA POR RUTINA</text>
+  <text x="40" y="74" class="subtit">PC-14.13 · IMG-02 · 🔴 VITAL · El pánico se auto-alimenta · Una tarea simple lo rompe</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ CICLO CIRCULAR (izq) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="660" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="660" height="28" fill="#2C3338"/>
+    <text x="330" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CICLO AUTOALIMENTADO · CON PUNTO DE RUPTURA</text>
+
+    <!-- ===== CIRCULO CICLO ===== -->
+    <g transform="translate(330,330)">
+      <!-- círculo de fondo (pánico) -->
+      <circle r="200" fill="#B83227" opacity="0.08"/>
+      <!-- arcos del ciclo -->
+      <circle r="180" fill="none" stroke="#B83227" stroke-width="3" stroke-dasharray="10,5"/>
+      
+      <!-- Arrow indicating cycle direction -->
+      <path d="M -200 -10 A 200 200 0 0 1 -180 -90" fill="none" stroke="#B83227" stroke-width="3"/>
+      <polygon points="-178,-93 -170,-103 -174,-85" fill="#B83227"/>
+
+      <!-- 5 NODOS del ciclo (pentágono) -->
+      <!-- 1. AMENAZA (arriba) -->
+      <g transform="translate(0,-180)">
+        <rect x="-65" y="-22" width="130" height="44" fill="#B83227" stroke="#7F2A22" stroke-width="2"/>
+        <text x="0" y="-2" text-anchor="middle" class="nodo-lbl">⚠ AMENAZA</text>
+        <text x="0" y="14" text-anchor="middle" font-size="9" fill="#FBF7EA">evento crítico ocurre</text>
+      </g>
+
+      <!-- 2. INCERTIDUMBRE (sup-derecha) -->
+      <g transform="translate(170,-55)">
+        <rect x="-65" y="-22" width="130" height="44" fill="#B83227" stroke="#7F2A22" stroke-width="2"/>
+        <text x="0" y="-2" text-anchor="middle" class="nodo-lbl">❓ INCERTIDUMBRE</text>
+        <text x="0" y="14" text-anchor="middle" font-size="9" fill="#FBF7EA">"¿qué hago?"</text>
+      </g>
+
+      <!-- 3. PÁNICO (inf-derecha) -->
+      <g transform="translate(105,145)">
+        <rect x="-65" y="-22" width="130" height="44" fill="#7F2A22" stroke="#5C0F0F" stroke-width="2"/>
+        <text x="0" y="-2" text-anchor="middle" class="nodo-lbl">😱 PÁNICO</text>
+        <text x="0" y="14" text-anchor="middle" font-size="9" fill="#FBF7EA">corazón, respiración</text>
+      </g>
+
+      <!-- 4. ACCIÓN CAÓTICA (inf-izquierda) -->
+      <g transform="translate(-105,145)">
+        <rect x="-65" y="-22" width="130" height="44" fill="#7F2A22" stroke="#5C0F0F" stroke-width="2"/>
+        <text x="0" y="-2" text-anchor="middle" class="nodo-lbl">⚡ ACCIÓN CAÓTICA</text>
+        <text x="0" y="14" text-anchor="middle" font-size="9" fill="#FBF7EA">correr · gritar · romper</text>
+      </g>
+
+      <!-- 5. MÁS PELIGRO (sup-izquierda) -->
+      <g transform="translate(-170,-55)">
+        <rect x="-65" y="-22" width="130" height="44" fill="#B83227" stroke="#7F2A22" stroke-width="2"/>
+        <text x="0" y="-2" text-anchor="middle" class="nodo-lbl">💥 MÁS PELIGRO</text>
+        <text x="0" y="14" text-anchor="middle" font-size="9" fill="#FBF7EA">caída · lesión · disgregación</text>
+      </g>
+
+      <!-- flechas curvas entre nodos -->
+      <g stroke="#B83227" stroke-width="2.5" fill="none">
+        <path d="M 50 -170 q 80 50 110 90"/>
+        <polygon points="155,-78 162,-68 152,-65" fill="#B83227"/>
+        
+        <path d="M 150 -25 q 0 100 -40 145"/>
+        <polygon points="108,123 115,135 102,135" fill="#B83227"/>
+        
+        <path d="M 50 150 q -50 10 -130 0"/>
+        <polygon points="-82,148 -75,138 -70,150" fill="#B83227"/>
+        
+        <path d="M -150 120 q -50 -90 -10 -150"/>
+        <polygon points="-165,-30 -175,-35 -163,-42" fill="#B83227"/>
+        
+        <path d="M -150 -75 q 50 -90 130 -100"/>
+        <polygon points="-22,-178 -10,-182 -15,-170" fill="#B83227"/>
+      </g>
+
+      <!-- ===== PUNTO DE RUPTURA (al centro) ===== -->
+      <g>
+        <!-- estrella -->
+        <polygon points="0,-50 12,-15 50,-15 20,8 32,45 0,22 -32,45 -20,8 -50,-15 -12,-15" 
+                 fill="#F4D03F" stroke="#1E8449" stroke-width="3"/>
+        <text x="0" y="0" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">RUPTURA</text>
+        <text x="0" y="13" text-anchor="middle" font-size="8" fill="#2C3338">por rutina</text>
+      </g>
+
+      <!-- 4 acciones que rompen el ciclo (flechas radiales hacia adentro) -->
+      <g>
+        <!-- RESPIRAR (a la derecha de la ruptura) -->
+        <g transform="translate(80,-110)">
+          <rect x="-40" y="-14" width="80" height="28" fill="#1E8449" stroke="#0E5A2E" stroke-width="1.5"/>
+          <text x="0" y="6" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">RESPIRAR</text>
+        </g>
+        <path d="M 50 -100 q -30 30 -45 60" fill="none" stroke="#1E8449" stroke-width="2" stroke-dasharray="3,2"/>
+        <polygon points="4,-43 0,-32 14,-37" fill="#1E8449"/>
+
+        <!-- NOMBRAR REALIDAD -->
+        <g transform="translate(140,-30)">
+          <rect x="-55" y="-14" width="110" height="28" fill="#1E8449" stroke="#0E5A2E" stroke-width="1.5"/>
+          <text x="0" y="6" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">NOMBRAR REALIDAD</text>
+        </g>
+        <path d="M 100 -25 q -50 20 -75 25" fill="none" stroke="#1E8449" stroke-width="2" stroke-dasharray="3,2"/>
+        <polygon points="22,-3 30,8 14,10" fill="#1E8449"/>
+
+        <!-- TAREA SIMPLE -->
+        <g transform="translate(80,110)">
+          <rect x="-40" y="-14" width="80" height="28" fill="#1E8449" stroke="#0E5A2E" stroke-width="1.5"/>
+          <text x="0" y="6" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">TAREA SIMPLE</text>
+        </g>
+        <path d="M 50 100 q -30 -30 -40 -65" fill="none" stroke="#1E8449" stroke-width="2" stroke-dasharray="3,2"/>
+        <polygon points="6,38 13,28 18,40" fill="#1E8449"/>
+
+        <!-- RUTINA -->
+        <g transform="translate(-80,-110)">
+          <rect x="-35" y="-14" width="70" height="28" fill="#1E8449" stroke="#0E5A2E" stroke-width="1.5"/>
+          <text x="0" y="6" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">RUTINA</text>
+        </g>
+        <path d="M -50 -100 q 30 30 45 60" fill="none" stroke="#1E8449" stroke-width="2" stroke-dasharray="3,2"/>
+        <polygon points="-4,-43 -14,-37 0,-32" fill="#1E8449"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ EJEMPLO LATERAL: GRUPO + TAREA (derecha) ============ -->
+  <g transform="translate(720,110)">
+    <rect width="340" height="580" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+    <rect width="340" height="28" fill="#1E8449"/>
+    <text x="170" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">EJEMPLO · TAREA QUE ROMPE</text>
+
+    <!-- escena grupo pequeño -->
+    <g transform="translate(0,40)">
+      <rect width="340" height="280" fill="#E8DCB0"/>
+      <!-- refugio -->
+      <g transform="translate(60,160)">
+        <polygon points="-30,30 30,30 0,-10" fill="#8B6F47" stroke="#2C3338" stroke-width="1.5"/>
+        <polygon points="-30,30 30,30 28,40 -28,40" fill="#6B5638" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+
+      <!-- PERSONA ANSIOSA (recibe tarea) -->
+      <g transform="translate(170,200)">
+        <circle cx="0" cy="-25" r="11" fill="#F5DEB3" stroke="#B83227" stroke-width="1.5"/>
+        <!-- expresión ansiosa -->
+        <line x1="-5" y1="-28" x2="-2" y2="-30" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="2" y1="-30" x2="5" y2="-28" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -4 -20 q 4 -3 8 0" fill="none" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- torso -->
+        <path d="M -13 -13 L -15 28 L 15 28 L 13 -13 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- brazos sosteniendo lona -->
+        <line x1="-13" y1="-5" x2="-30" y2="0" stroke="#F5DEB3" stroke-width="5" stroke-linecap="round"/>
+        <line x1="13" y1="-5" x2="30" y2="0" stroke="#F5DEB3" stroke-width="5" stroke-linecap="round"/>
+        <!-- lona -->
+        <path d="M -32 -2 L -50 -25 M 32 -2 L 50 -25" stroke="#5C6770" stroke-width="2"/>
+        <rect x="-30" y="-15" width="60" height="20" fill="#34495E" opacity="0.7"/>
+      </g>
+      <text x="170" y="245" text-anchor="middle" font-size="10" font-weight="bold" fill="#3498DB">"sostén la lona"</text>
+
+      <!-- PERSONA HIRVIENDO AGUA -->
+      <g transform="translate(280,200)">
+        <circle cx="0" cy="-22" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -12 -10 L -14 25 L 14 25 L 12 -10 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- brazo agarrando olla -->
+        <line x1="-12" y1="0" x2="-22" y2="15" stroke="#F5DEB3" stroke-width="4"/>
+        <!-- olla -->
+        <rect x="-30" y="15" width="16" height="14" fill="#5D6D7E" stroke="#2C3338" stroke-width="1"/>
+        <rect x="-32" y="13" width="20" height="3" fill="#3D4F5C"/>
+        <!-- vapor -->
+        <path d="M -25 8 q -2 -5 2 -8" fill="none" stroke="#7F8C8D" stroke-width="1.5"/>
+        <!-- fuego abajo -->
+        <polygon points="-26,32 -22,28 -18,32" fill="#E74C3C"/>
+      </g>
+      <text x="280" y="245" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">hierve agua</text>
+    </g>
+
+    <!-- nodo central explicación -->
+    <g transform="translate(170,360)">
+      <rect x="-150" y="-25" width="300" height="80" fill="#D5F0DE" stroke="#1E8449" stroke-width="2"/>
+      <text x="0" y="-5" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">LA TAREA SIMPLE</text>
+      <text x="0" y="10" text-anchor="middle" font-size="10" fill="#2C3338">Sacar a la persona ansiosa</text>
+      <text x="0" y="22" text-anchor="middle" font-size="10" fill="#2C3338">del ciclo mental devolviéndole</text>
+      <text x="0" y="34" text-anchor="middle" font-size="10" fill="#2C3338">CONTROL del CUERPO.</text>
+      <text x="0" y="50" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">★ Sostener · agarrar · contar</text>
+    </g>
+
+    <!-- principios -->
+    <g transform="translate(20,460)">
+      <text x="0" y="0" font-size="11" font-weight="bold" fill="#2C3338">PRINCIPIOS DE LA RUPTURA</text>
+      <line x1="0" y1="6" x2="300" y2="6" stroke="#2C3338" stroke-width="0.5"/>
+      <g transform="translate(0,20)">
+        <text x="0" y="0" font-size="10" fill="#1E8449" font-weight="bold">✓ TAREA física, no mental</text>
+        <text x="0" y="16" font-size="10" fill="#1E8449" font-weight="bold">✓ FÁCIL de cumplir (≥ 80% éxito)</text>
+        <text x="0" y="32" font-size="10" fill="#1E8449" font-weight="bold">✓ ÚTIL (no inventada)</text>
+        <text x="0" y="48" font-size="10" fill="#1E8449" font-weight="bold">✓ Junto a otro (no aislado)</text>
+        <text x="0" y="64" font-size="10" fill="#1E8449" font-weight="bold">✓ Repetir cada 5 min</text>
+        <text x="0" y="84" font-size="10" fill="#B83227" font-weight="bold">✕ NO razonar con quien grita</text>
+        <text x="0" y="98" font-size="10" fill="#B83227" font-weight="bold">✕ NO dejar solo "para que se calme"</text>
+      </g>
+    </g>
+  </g>
+</svg>

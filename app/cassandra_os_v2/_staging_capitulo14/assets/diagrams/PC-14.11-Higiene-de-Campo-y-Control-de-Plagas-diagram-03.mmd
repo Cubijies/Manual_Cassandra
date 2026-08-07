@@ -1,0 +1,12 @@
+﻿> flowchart TD
+>     A[Diarrea detectada] --> B[Aislar utensilios del enfermo]
+>     B --> C[Revisar agua]
+>     C --> D[Revisar manos]
+>     D --> E[Revisar letrina]
+>     E --> F[Revisar comida y basura]
+>     F --> G{¿Fuente probable encontrada?}
+>     G -->|Sí| H[Corregir sistema y registrar]
+>     G -->|No| I[Elevar nivel: hervir todo, reforzar higiene, vigilar grupo]
+>     H --> J[Rehidratación y observación]
+>     I --> J
+>

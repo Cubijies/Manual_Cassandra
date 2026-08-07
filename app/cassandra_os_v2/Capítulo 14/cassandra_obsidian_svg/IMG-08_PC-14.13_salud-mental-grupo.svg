@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .ind{font-size:11px;font-weight:bold;fill:#2C3338}
+      .regla{font-size:11px;fill:#1E8449;font-weight:bold}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">CHECKLIST DE SALUD MENTAL DEL GRUPO</text>
+  <text x="40" y="74" class="subtit">PC-14.13 · IMG-08 · 🔴 VITAL · Revisar sin humillar, antes de la ruptura</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ TABLERO INDICADORES (izquierda) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="640" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="640" height="28" fill="#5D6D7E"/>
+    <text x="320" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">TABLERO DE INDICADORES DEL CAMPAMENTO</text>
+
+    <!-- 10 indicadores en grid 2x5 -->
+    <g transform="translate(20,50)" font-family="Helvetica">
+      <!-- helper: cada ficha 290x95 -->
+      <!-- 1 SUEÑO -->
+      <g transform="translate(0,0)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#F1C40F"/>
+        <text x="20" y="22" class="ind">😴 SUEÑO</text>
+        <circle cx="240" cy="20" r="9" fill="#1E8449"/>
+        <circle cx="258" cy="20" r="9" fill="#F1C40F" stroke="#2C3338" stroke-width="1.5"/>
+        <circle cx="276" cy="20" r="9" fill="#B83227" opacity="0.3"/>
+        <text x="20" y="42" font-size="10" fill="#5C6770">¿alguien sin dormir 2 noches?</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: descansados</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: 1 noche perdida</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: insomnio crónico</text>
+      </g>
+      <!-- 2 AGUA/COMIDA -->
+      <g transform="translate(310,0)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#1E8449"/>
+        <text x="20" y="22" class="ind">💧 AGUA / COMIDA</text>
+        <circle cx="240" cy="20" r="9" fill="#1E8449"/>
+        <circle cx="258" cy="20" r="9" fill="#F1C40F" opacity="0.3"/>
+        <circle cx="276" cy="20" r="9" fill="#B83227" opacity="0.3"/>
+        <text x="20" y="42" font-size="10" fill="#5C6770">¿cubierto hoy?</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: ración completa</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: ración reducida</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: hambre o sed</text>
+      </g>
+      <!-- 3 CONFLICTO -->
+      <g transform="translate(0,105)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#F1C40F"/>
+        <text x="20" y="22" class="ind">⚡ CONFLICTO</text>
+        <circle cx="240" cy="20" r="9" fill="#1E8449" opacity="0.3"/>
+        <circle cx="258" cy="20" r="9" fill="#F1C40F" stroke="#2C3338" stroke-width="1.5"/>
+        <circle cx="276" cy="20" r="9" fill="#B83227" opacity="0.3"/>
+        <text x="20" y="42" font-size="10" fill="#5C6770">¿discusiones repetidas?</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: diferencias dialogadas</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: tensión persistente</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: gritos o amenazas</text>
+      </g>
+      <!-- 4 AISLAMIENTO -->
+      <g transform="translate(310,105)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#B83227"/>
+        <text x="20" y="22" class="ind">🚶 AISLAMIENTO</text>
+        <circle cx="240" cy="20" r="9" fill="#1E8449" opacity="0.3"/>
+        <circle cx="258" cy="20" r="9" fill="#F1C40F" opacity="0.3"/>
+        <circle cx="276" cy="20" r="9" fill="#B83227"/>
+        <text x="20" y="42" font-size="10" fill="#5C6770">¿alguien evita al grupo?</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: participa en tareas</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: se aparta a ratos</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: silencio prolongado</text>
+      </g>
+      <!-- 5 LLANTO -->
+      <g transform="translate(0,210)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#F1C40F"/>
+        <text x="20" y="22" class="ind">💧 LLANTO</text>
+        <text x="20" y="42" font-size="10" fill="#5C6770">no estigmatizar</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: descarga breve</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: crisis aislada</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: bloqueo sostenido</text>
+      </g>
+      <!-- 6 IRA -->
+      <g transform="translate(310,210)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#B83227"/>
+        <text x="20" y="22" class="ind">🔥 IRA</text>
+        <text x="20" y="42" font-size="10" fill="#5C6770">¿explosiones súbitas?</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: contenida y dicha</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: estalla sin causa</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: rompe cosas/personas</text>
+      </g>
+      <!-- 7 NIÑOS -->
+      <g transform="translate(0,315)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#1E8449"/>
+        <text x="20" y="22" class="ind">👶 NIÑOS</text>
+        <text x="20" y="42" font-size="10" fill="#5C6770">¿ánimo, juego, sueño?</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: juegan y comen</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: callados, pegados</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: pesadillas, regresión</text>
+      </g>
+      <!-- 8 TURNOS -->
+      <g transform="translate(310,315)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#1E8449"/>
+        <text x="20" y="22" class="ind">⏱ TURNOS</text>
+        <text x="20" y="42" font-size="10" fill="#5C6770">¿se cumplen?</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: todos cumplen</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: alguien se zafa</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: anarquía de turnos</text>
+      </g>
+      <!-- 9 RUMORES -->
+      <g transform="translate(0,420)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#B83227"/>
+        <text x="20" y="22" class="ind">💬 RUMORES</text>
+        <text x="20" y="42" font-size="10" fill="#5C6770">verificar antes de creer</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: solo hechos comprobados</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: rumor circula sin verificar</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: pánico colectivo</text>
+      </g>
+      <!-- 10 ESPERANZA -->
+      <g transform="translate(310,420)">
+        <rect width="290" height="95" fill="#FBF7EA" stroke="#D9CFB4" stroke-width="1.5"/>
+        <rect width="8" height="95" fill="#1E8449"/>
+        <text x="20" y="22" class="ind">★ ESPERANZA OPERATIVA</text>
+        <text x="20" y="42" font-size="10" fill="#5C6770">¿hay próximo objetivo?</text>
+        <text x="20" y="58" font-size="10" fill="#1E8449">v: meta clara hoy</text>
+        <text x="20" y="72" font-size="10" fill="#B9770E">a: tareas sin sentido</text>
+        <text x="20" y="86" font-size="10" fill="#B83227">r: nadie sabe a dónde</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ ESCENA REUNIÓN AMANECER (derecha) ============ -->
+  <g transform="translate(700,110)">
+    <rect width="360" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="360" height="28" fill="#5D6D7E"/>
+    <text x="180" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">REUNIÓN BREVE AL AMANECER</text>
+
+    <!-- amanecer -->
+    <g transform="translate(0,28)">
+      <defs>
+        <linearGradient id="amanecer" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F39C12"/>
+          <stop offset="0.5" stop-color="#F5CBA7"/>
+          <stop offset="1" stop-color="#FBF7EA"/>
+        </linearGradient>
+      </defs>
+      <rect width="360" height="160" fill="url(#amanecer)"/>
+      <circle cx="180" cy="155" r="35" fill="#F1C40F" opacity="0.9"/>
+      <!-- montañas silueta -->
+      <polygon points="0,160 80,110 140,140 220,90 290,130 360,100 360,160" fill="#5D6D7E"/>
+      <rect y="155" width="360" height="5" fill="#5D6D7E"/>
+    </g>
+
+    <!-- grupo de figuras en círculo -->
+    <g transform="translate(180,330)">
+      <!-- coordinador centro -->
+      <g>
+        <circle cx="0" cy="-30" r="14" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -15 -15 L -20 30 L 20 30 L 15 -15 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- brazo señalando tarea -->
+        <line x1="15" y1="-5" x2="40" y2="-15" stroke="#F5DEB3" stroke-width="6" stroke-linecap="round"/>
+        <line x1="15" y1="-5" x2="40" y2="-15" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <!-- 4 personas alrededor -->
+      <g transform="translate(-100,10)">
+        <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 -12 L -13 25 L 13 25 L 10 -12 Z" fill="#B83227" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(-60,55)">
+        <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 -12 L -13 25 L 13 25 L 10 -12 Z" fill="#5D6D7E" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(60,55)">
+        <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 -12 L -13 25 L 13 25 L 10 -12 Z" fill="#8B6F47" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <g transform="translate(100,10)">
+        <circle cx="0" cy="-25" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -10 -12 L -13 25 L 13 25 L 10 -12 Z" fill="#F1C40F" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+    </g>
+
+    <!-- pizarra de tareas -->
+    <g transform="translate(240,250)">
+      <rect width="100" height="80" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <text x="50" y="14" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3338">TAREAS HOY</text>
+      <line x1="5" y1="20" x2="95" y2="20" stroke="#2C3338"/>
+      <text x="8" y="33" font-size="8" fill="#1E8449">□ agua</text>
+      <text x="8" y="46" font-size="8" fill="#1E8449">□ leña</text>
+      <text x="8" y="59" font-size="8" fill="#1E8449">□ vigilia</text>
+      <text x="8" y="72" font-size="8" fill="#1E8449">□ niños</text>
+    </g>
+
+    <!-- reglas operativas -->
+    <g transform="translate(20,420)">
+      <rect width="320" height="150" fill="#E8F5EC" stroke="#1E8449" stroke-width="1.5"/>
+      <text x="10" y="20" font-size="12" font-weight="bold" fill="#1E8449">REGLAS DE LA REUNIÓN</text>
+      <line x1="10" y1="26" x2="310" y2="26" stroke="#1E8449" stroke-width="0.5"/>
+      <text x="10" y="44" class="regla">✓ Revisar sin humillar</text>
+      <text x="10" y="62" class="regla">✓ Agua y abrigo ANTES de discutir</text>
+      <text x="10" y="80" class="regla">✓ Una tarea simple por persona</text>
+      <text x="10" y="98" class="regla">✓ Rumor: se verifica, no se repite</text>
+      <text x="10" y="116" class="regla">✓ Reunión breve: 5–10 minutos</text>
+      <text x="10" y="138" font-size="10" fill="#B83227" font-weight="bold">★ Detectar ROJO antes de la ruptura.</text>
+    </g>
+  </g>
+</svg>

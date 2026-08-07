@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">RASGOS BOTÁNICOS MÍNIMOS PARA IDENTIFICACIÓN</text>
+  <text x="40" y="74" class="subtit">PC-14.5 · IMG-02 · 🔴 VITAL · Una sola característica NO basta · Identificar por conjunto</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PLANTA GENÉRICA ETIQUETADA ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#1E5A2E"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">PLANTA GENÉRICA · 11 RASGOS DE INSPECCIÓN</text>
+
+    <!-- planta centrada -->
+    <g transform="translate(400,330)">
+      <!-- SUELO -->
+      <ellipse cx="0" cy="220" rx="160" ry="20" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+      
+      <!-- RAÍZ (bajo tierra) -->
+      <g transform="translate(0,225)">
+        <line x1="0" y1="0" x2="-20" y2="50" stroke="#5C3317" stroke-width="4"/>
+        <line x1="0" y1="0" x2="20" y2="55" stroke="#5C3317" stroke-width="4"/>
+        <line x1="0" y1="0" x2="0" y2="60" stroke="#5C3317" stroke-width="5"/>
+        <line x1="-20" y1="50" x2="-30" y2="65" stroke="#5C3317" stroke-width="2"/>
+        <line x1="20" y1="55" x2="30" y2="70" stroke="#5C3317" stroke-width="2"/>
+        <line x1="-5" y1="40" x2="-15" y2="55" stroke="#5C3317" stroke-width="2"/>
+        <line x1="5" y1="45" x2="15" y2="60" stroke="#5C3317" stroke-width="2"/>
+      </g>
+      <!-- línea suelo -->
+      <line x1="-160" y1="220" x2="160" y2="220" stroke="#5C3317" stroke-width="2"/>
+      
+      <!-- TALLO -->
+      <line x1="0" y1="220" x2="0" y2="-150" stroke="#1E5A2E" stroke-width="6"/>
+      <!-- NUDOS (marcas en el tallo donde nacen hojas) -->
+      <ellipse cx="0" cy="150" rx="6" ry="2" fill="#7E5109" stroke="#5C3317"/>
+      <ellipse cx="0" cy="50" rx="6" ry="2" fill="#7E5109" stroke="#5C3317"/>
+      <ellipse cx="0" cy="-50" rx="6" ry="2" fill="#7E5109" stroke="#5C3317"/>
+      <ellipse cx="0" cy="-130" rx="5" ry="2" fill="#7E5109" stroke="#5C3317"/>
+      
+      <!-- HOJAS opuestas (par 1) -->
+      <g transform="translate(0,150)">
+        <ellipse cx="-50" cy="0" rx="40" ry="14" fill="#27AE60" stroke="#1E5A2E" stroke-width="1.5" transform="rotate(-15 -50 0)"/>
+        <ellipse cx="50" cy="0" rx="40" ry="14" fill="#229A4F" stroke="#1E5A2E" stroke-width="1.5" transform="rotate(15 50 0)"/>
+        <!-- nervaduras -->
+        <line x1="-80" y1="0" x2="-15" y2="0" stroke="#1E5A2E" stroke-width="1.5"/>
+        <line x1="-70" y1="-5" x2="-30" y2="-3" stroke="#1E5A2E" stroke-width="0.6"/>
+        <line x1="-70" y1="5" x2="-30" y2="3" stroke="#1E5A2E" stroke-width="0.6"/>
+        <line x1="-50" y1="-8" x2="-20" y2="-3" stroke="#1E5A2E" stroke-width="0.6"/>
+        <line x1="-50" y1="8" x2="-20" y2="3" stroke="#1E5A2E" stroke-width="0.6"/>
+      </g>
+      
+      <!-- HOJAS alternas (par 2) -->
+      <g transform="translate(0,50)">
+        <ellipse cx="-50" cy="-10" rx="35" ry="12" fill="#229A4F" stroke="#1E5A2E" stroke-width="1.5" transform="rotate(-20 -50 -10)"/>
+        <ellipse cx="50" cy="10" rx="35" ry="12" fill="#27AE60" stroke="#1E5A2E" stroke-width="1.5" transform="rotate(20 50 10)"/>
+      </g>
+      
+      <!-- HOJAS arriba (par 3) -->
+      <g transform="translate(0,-50)">
+        <ellipse cx="-45" cy="0" rx="32" ry="11" fill="#27AE60" stroke="#1E5A2E" stroke-width="1.5" transform="rotate(-15 -45 0)"/>
+        <ellipse cx="45" cy="0" rx="32" ry="11" fill="#229A4F" stroke="#1E5A2E" stroke-width="1.5" transform="rotate(15 45 0)"/>
+      </g>
+      
+      <!-- FLOR arriba -->
+      <g transform="translate(0,-150)">
+        <!-- pétalos -->
+        <circle cx="0" cy="-15" r="8" fill="#E74C3C" stroke="#7F2A22" stroke-width="1"/>
+        <circle cx="-12" cy="-8" r="8" fill="#E74C3C" stroke="#7F2A22" stroke-width="1"/>
+        <circle cx="12" cy="-8" r="8" fill="#E74C3C" stroke="#7F2A22" stroke-width="1"/>
+        <circle cx="-10" cy="8" r="8" fill="#E74C3C" stroke="#7F2A22" stroke-width="1"/>
+        <circle cx="10" cy="8" r="8" fill="#E74C3C" stroke="#7F2A22" stroke-width="1"/>
+        <!-- centro -->
+        <circle r="6" fill="#F4D03F" stroke="#B9770E" stroke-width="1.5"/>
+      </g>
+      
+      <!-- FRUTO al lado -->
+      <g transform="translate(50,-130)">
+        <ellipse cx="0" cy="0" rx="10" ry="13" fill="#A569BD" stroke="#7D3C98" stroke-width="1.5"/>
+        <line x1="0" y1="-13" x2="0" y2="-18" stroke="#5C3317" stroke-width="2"/>
+      </g>
+      
+      <!-- SEMILLA cortada lateral -->
+      <g transform="translate(-90,-100)">
+        <ellipse cx="0" cy="0" rx="14" ry="9" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+        <line x1="-14" y1="0" x2="14" y2="0" stroke="#5C3317" stroke-width="0.5" stroke-dasharray="2,1"/>
+        <circle r="3" fill="#3D2817"/>
+      </g>
+      
+      <!-- BORDE de hoja (zoom abajo izq) -->
+      <g transform="translate(-130,180)">
+        <ellipse cx="0" cy="0" rx="20" ry="8" fill="#27AE60" stroke="#1E5A2E" stroke-width="1.5"/>
+        <!-- borde dentado -->
+        <path d="M -18 8 l 3 3 l 3 -3 l 3 3 l 3 -3 l 3 3 l 3 -3 l 3 3 l 3 -3 l 3 3" fill="none" stroke="#1E5A2E" stroke-width="1"/>
+        <text x="0" y="22" text-anchor="middle" font-size="8" fill="#1E5A2E" font-weight="bold">borde dentado</text>
+      </g>
+      
+      <!-- LÁTEX/SAVIA goteando -->
+      <g transform="translate(-30,200)">
+        <line x1="0" y1="0" x2="-2" y2="10" stroke="#1E5A2E" stroke-width="2"/>
+        <ellipse cx="-2" cy="13" rx="2" ry="3" fill="#FBF7EA" stroke="#7F8C8D"/>
+        <text x="-25" y="22" font-size="8" fill="#7F8C8D" font-weight="bold">látex</text>
+      </g>
+    </g>
+
+    <!-- ===== ETIQUETAS NUMERADAS con líneas guía ===== -->
+    <g font-size="10" font-weight="bold" fill="#2C3338">
+      <!-- 1 HOJA -->
+      <circle cx="200" cy="480" r="13" fill="#1E5A2E"/>
+      <text x="200" y="484" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+      <line x1="213" y1="480" x2="340" y2="480" stroke="#1E5A2E" stroke-width="1"/>
+      <text x="120" y="478">HOJA</text>
+      <text x="120" y="490" font-size="9" fill="#5C6770">forma, tamaño</text>
+
+      <!-- 2 BORDE -->
+      <circle cx="200" cy="510" r="13" fill="#1E5A2E"/>
+      <text x="200" y="514" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+      <line x1="213" y1="510" x2="265" y2="510" stroke="#1E5A2E" stroke-width="1"/>
+      <text x="120" y="508">BORDE</text>
+      <text x="120" y="520" font-size="9" fill="#5C6770">liso · dentado · ondulado</text>
+
+      <!-- 3 NERVADURA -->
+      <circle cx="100" cy="380" r="13" fill="#1E5A2E"/>
+      <text x="100" y="384" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+      <line x1="113" y1="380" x2="325" y2="480" stroke="#1E5A2E" stroke-width="1"/>
+      <text x="20" y="378">NERVADURA</text>
+      <text x="20" y="390" font-size="9" fill="#5C6770">paralela · pinnada · palmada</text>
+
+      <!-- 4 DISPOSICIÓN -->
+      <circle cx="100" cy="430" r="13" fill="#1E5A2E"/>
+      <text x="100" y="434" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+      <line x1="113" y1="430" x2="350" y2="460" stroke="#1E5A2E" stroke-width="1"/>
+      <text x="20" y="428">DISPOSICIÓN</text>
+      <text x="20" y="440" font-size="9" fill="#5C6770">opuesta · alterna · verticilada</text>
+
+      <!-- 5 TALLO -->
+      <circle cx="100" cy="330" r="13" fill="#27AE60"/>
+      <text x="100" y="334" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+      <line x1="113" y1="330" x2="395" y2="330" stroke="#27AE60" stroke-width="1"/>
+      <text x="20" y="328">TALLO</text>
+      <text x="20" y="340" font-size="9" fill="#5C6770">redondo · cuadrado · espinoso</text>
+
+      <!-- 6 NUDO -->
+      <circle cx="100" cy="280" r="13" fill="#27AE60"/>
+      <text x="100" y="284" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+      <line x1="113" y1="280" x2="394" y2="280" stroke="#27AE60" stroke-width="1"/>
+      <text x="20" y="278">NUDO</text>
+      <text x="20" y="290" font-size="9" fill="#5C6770">punto de inserción de hoja</text>
+
+      <!-- 7 FLOR -->
+      <circle cx="600" cy="180" r="13" fill="#E74C3C"/>
+      <text x="600" y="184" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">7</text>
+      <line x1="587" y1="180" x2="410" y2="180" stroke="#E74C3C" stroke-width="1"/>
+      <text x="620" y="178">FLOR</text>
+      <text x="620" y="190" font-size="9" fill="#5C6770">color, n° pétalos, simetría</text>
+
+      <!-- 8 FRUTO -->
+      <circle cx="600" cy="210" r="13" fill="#A569BD"/>
+      <text x="600" y="214" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">8</text>
+      <line x1="587" y1="210" x2="465" y2="200" stroke="#A569BD" stroke-width="1"/>
+      <text x="620" y="208">FRUTO</text>
+      <text x="620" y="220" font-size="9" fill="#5C6770">forma, color, tamaño</text>
+
+      <!-- 9 SEMILLA -->
+      <circle cx="600" cy="240" r="13" fill="#7E5109"/>
+      <text x="600" y="244" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">9</text>
+      <line x1="587" y1="240" x2="320" y2="230" stroke="#7E5109" stroke-width="1"/>
+      <text x="620" y="238">SEMILLA</text>
+      <text x="620" y="250" font-size="9" fill="#5C6770">forma, interior, n° por fruto</text>
+
+      <!-- 10 RAÍZ -->
+      <circle cx="600" cy="540" r="13" fill="#5C3317"/>
+      <text x="600" y="544" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">10</text>
+      <line x1="587" y1="540" x2="410" y2="555" stroke="#5C3317" stroke-width="1"/>
+      <text x="620" y="538">RAÍZ</text>
+      <text x="620" y="550" font-size="9" fill="#5C6770">pivotante · fibrosa · tubérculo</text>
+
+      <!-- 11 LÁTEX -->
+      <circle cx="600" cy="510" r="13" fill="#FBF7EA" stroke="#7F8C8D" stroke-width="2"/>
+      <text x="600" y="514" text-anchor="middle" font-size="11" font-weight="bold" fill="#7F8C8D">11</text>
+      <line x1="587" y1="510" x2="375" y2="540" stroke="#7F8C8D" stroke-width="1"/>
+      <text x="620" y="508">LÁTEX / SAVIA</text>
+      <text x="620" y="520" font-size="9" fill="#B83227" font-weight="bold">color, olor → ALERTA</text>
+    </g>
+
+    <!-- lupa + cuaderno -->
+    <g transform="translate(60,80)">
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#5D6D7E" stroke-width="3"/>
+      <line x1="33" y1="33" x2="48" y2="48" stroke="#5D6D7E" stroke-width="4"/>
+      <text x="60" y="25" font-size="10" font-weight="bold" fill="#5D6D7E">LUPA</text>
+    </g>
+    <g transform="translate(660,80)">
+      <rect x="0" y="0" width="35" height="40" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="4" y1="8" x2="31" y2="8" stroke="#2C3338" stroke-width="0.4"/>
+      <line x1="4" y1="16" x2="31" y2="16" stroke="#2C3338" stroke-width="0.4"/>
+      <line x1="4" y1="24" x2="31" y2="24" stroke="#2C3338" stroke-width="0.4"/>
+      <line x1="4" y1="32" x2="31" y2="32" stroke="#2C3338" stroke-width="0.4"/>
+      <text x="50" y="25" font-size="10" font-weight="bold" fill="#2C3338">REGISTRO</text>
+    </g>
+  </g>
+
+  <!-- ============ ADVERTENCIA + REGLAS (derecha) ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#B83227"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">REGLAS DE IDENTIFICACIÓN</text>
+
+    <g transform="translate(15,55)">
+      <!-- advertencia central grande -->
+      <g transform="translate(95,55)">
+        <polygon points="0,-40 45,40 -45,40" fill="#F4D03F" stroke="#2C3338" stroke-width="3"/>
+        <text x="0" y="28" text-anchor="middle" font-size="40" font-weight="bold" fill="#2C3338">!</text>
+      </g>
+      <text x="95" y="120" text-anchor="middle" font-size="12" font-weight="bold" fill="#B83227">UNA SOLA</text>
+      <text x="95" y="135" text-anchor="middle" font-size="12" font-weight="bold" fill="#B83227">CARACTERÍSTICA</text>
+      <text x="95" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="#B83227">NO BASTA</text>
+
+      <!-- 4 reglas -->
+      <g transform="translate(0,180)">
+        <g>
+          <circle cx="12" cy="12" r="12" fill="#B83227"/>
+          <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+          <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">VERIFICAR 5+ RASGOS</text>
+          <text x="30" y="22" font-size="9" fill="#5C6770">hoja + flor + tallo + raíz + olor</text>
+        </g>
+        <g transform="translate(0,48)">
+          <circle cx="12" cy="12" r="12" fill="#B9770E"/>
+          <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+          <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">REGISTRAR EN CUADERNO</text>
+          <text x="30" y="22" font-size="9" fill="#5C6770">dibujo + ubicación + fecha</text>
+        </g>
+        <g transform="translate(0,96)">
+          <circle cx="12" cy="12" r="12" fill="#A569BD"/>
+          <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+          <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">"PARECIDO" = SOSPECHA</text>
+          <text x="30" y="22" font-size="9" fill="#5C6770">no asumir nunca, comprobar</text>
+        </g>
+        <g transform="translate(0,144)">
+          <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+          <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+          <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">SI DUDAS: RECHAZA</text>
+          <text x="30" y="22" font-size="9" fill="#5C6770">ver IMG-01 PC-14.5</text>
+        </g>
+      </g>
+
+      <!-- doctrina -->
+      <g transform="translate(0,355)">
+        <rect x="-5" y="-12" width="200" height="135" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="95" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">★ ERROR LETAL CLÁSICO</text>
+        <line x1="0" y1="15" x2="190" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#2C3338" font-style="italic">"La hoja se parecía a</text>
+        <text x="0" y="46" font-size="10" fill="#2C3338" font-style="italic">la espinaca silvestre"</text>
+        <text x="0" y="68" font-size="10" fill="#B83227" font-weight="bold">→ INTOXICACIÓN</text>
+        <text x="0" y="82" font-size="10" fill="#B83227" font-weight="bold">→ MUERTE EN 12 H</text>
+        <text x="0" y="105" font-size="9" fill="#5C6770" font-style="italic">El parecido visual es la</text>
+        <text x="0" y="117" font-size="9" fill="#5C6770" font-style="italic">causa #1 de envenenamiento</text>
+      </g>
+    </g>
+  </g>
+</svg>

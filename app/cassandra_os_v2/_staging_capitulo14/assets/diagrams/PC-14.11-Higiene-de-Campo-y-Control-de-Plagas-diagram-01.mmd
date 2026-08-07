@@ -1,0 +1,19 @@
+﻿> flowchart TD
+>     A[Campamento] --> B[Zona limpia]
+>     A --> C[Zona sucia]
+>     B --> D[Agua tratada]
+>     B --> E[Comida lista]
+>     B --> F[Botiquín / heridas]
+>     B --> G[Zona de sueño]
+>     C --> H[Letrina]
+>     C --> I[Basura]
+>     C --> J[Restos de comida / vísceras]
+>     C --> K[Agua cruda]
+>     C --> L[Lavado de objetos sucios]
+>     H --> M{¿Separación suficiente?}
+>     I --> M
+>     J --> M
+>     K --> M
+>     M -->|Sí| N[Riesgo reducido]
+>     M -->|No| O[Diarrea, plagas, infección]
+>

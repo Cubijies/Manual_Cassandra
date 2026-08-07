@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl-rojo{font-size:11px;font-weight:bold;fill:#B83227}
+      .lbl-verde{font-size:11px;font-weight:bold;fill:#1E8449}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">SITIO SEGURO vs SITIO MORTAL · REFUGIO</text>
+  <text x="40" y="74" class="subtit">PC-14.6 · IMG-01 · 🔴 VITAL · Leer el terreno ANTES de construir</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL ROJO (izq) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="500" height="580" fill="#FBF7EA" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#B83227"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ NO CONSTRUIR</text>
+
+    <!-- escena -->
+    <g transform="translate(0,28)">
+      <!-- cielo nublado -->
+      <rect width="500" height="180" fill="#7F8C8D" opacity="0.4"/>
+      <!-- nube tormentosa -->
+      <ellipse cx="200" cy="60" rx="80" ry="20" fill="#5C6770" opacity="0.7"/>
+      <ellipse cx="320" cy="50" rx="70" ry="18" fill="#5C6770" opacity="0.7"/>
+      <line x1="200" y1="80" x2="195" y2="100" stroke="#5DADE2" stroke-width="2"/>
+      <line x1="250" y1="80" x2="245" y2="100" stroke="#5DADE2" stroke-width="2"/>
+      <line x1="300" y1="75" x2="295" y2="95" stroke="#5DADE2" stroke-width="2"/>
+
+      <!-- TALUD EROSIONADO (atrás, inestable) -->
+      <path d="M 0 180 L 500 130 L 500 280 L 0 250 Z" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+      <!-- grietas en talud -->
+      <line x1="100" y1="180" x2="120" y2="250" stroke="#3D2817" stroke-width="2" stroke-dasharray="4,3"/>
+      <line x1="220" y1="170" x2="230" y2="245" stroke="#3D2817" stroke-width="2" stroke-dasharray="4,3"/>
+      <line x1="380" y1="160" x2="385" y2="240" stroke="#3D2817" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="40" y="220" font-size="9" font-weight="bold" fill="#3D2817">talud erosionado</text>
+
+      <!-- ÁRBOL MUERTO -->
+      <g transform="translate(380,250)">
+        <line x1="0" y1="0" x2="-20" y2="-60" stroke="#3D2817" stroke-width="6"/>
+        <line x1="-20" y1="-60" x2="-40" y2="-90" stroke="#3D2817" stroke-width="3"/>
+        <line x1="-20" y1="-60" x2="0" y2="-95" stroke="#3D2817" stroke-width="3"/>
+        <line x1="-20" y1="-60" x2="-35" y2="-50" stroke="#3D2817" stroke-width="3"/>
+        <text x="-30" y="20" font-size="9" font-weight="bold" fill="#B83227">árbol muerto</text>
+        <text x="-30" y="32" font-size="9" font-style="italic" fill="#B83227">cae con viento</text>
+      </g>
+
+      <!-- CAUCE SECO (zona baja) con marca de crecida -->
+      <path d="M 0 360 Q 100 350 200 365 Q 300 380 400 365 Q 450 360 500 370 L 500 460 L 0 460 Z" fill="#C9B98E" stroke="#5C3317" stroke-width="2"/>
+      <!-- piedras del cauce -->
+      <ellipse cx="80" cy="410" rx="12" ry="6" fill="#7F8C8D"/>
+      <ellipse cx="160" cy="430" rx="14" ry="7" fill="#95A5A6"/>
+      <ellipse cx="280" cy="415" rx="13" ry="6" fill="#7F8C8D"/>
+      <ellipse cx="380" cy="435" rx="15" ry="7" fill="#95A5A6"/>
+      
+      <!-- línea de crecida (marca roja) -->
+      <line x1="0" y1="345" x2="500" y2="335" stroke="#B83227" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="20" y="333" font-size="10" font-weight="bold" fill="#B83227">— línea de crecida histórica</text>
+
+      <!-- escorrentía entrando (flecha azul) -->
+      <g transform="translate(50,300)">
+        <path d="M 0 0 Q 30 30 60 50" fill="none" stroke="#3498DB" stroke-width="4" opacity="0.7"/>
+        <polygon points="58,48 68,52 62,58" fill="#3498DB"/>
+        <text x="0" y="-5" font-size="9" font-weight="bold" fill="#3498DB">escorrentía →</text>
+      </g>
+
+      <!-- REFUGIO MAL UBICADO (en el cauce) -->
+      <g transform="translate(230,410)">
+        <polygon points="-30,0 30,0 0,-30" fill="#8B6F47" stroke="#2C3338" stroke-width="2"/>
+        <polygon points="-30,0 30,0 25,10 -25,10" fill="#6B5638" stroke="#2C3338" stroke-width="2"/>
+        <!-- ramas colgantes peligrosas encima -->
+        <line x1="-15" y1="-30" x2="-5" y2="-50" stroke="#5C3317" stroke-width="2"/>
+        <line x1="0" y1="-30" x2="10" y2="-50" stroke="#5C3317" stroke-width="2"/>
+        <!-- tachado -->
+        <circle r="38" fill="none" stroke="#B83227" stroke-width="5"/>
+        <line x1="-25" y1="-25" x2="25" y2="25" stroke="#B83227" stroke-width="5"/>
+      </g>
+    </g>
+
+    <!-- listado errores -->
+    <g transform="translate(20,520)">
+      <text x="0" y="0" font-size="11" font-weight="bold" fill="#B83227">★ ERRORES DETECTADOS:</text>
+      <g transform="translate(0,15)" font-size="9">
+        <text x="0" y="0" fill="#B83227" font-weight="bold">✕ Cauce seco (inunda en lluvia)</text>
+        <text x="0" y="14" fill="#B83227" font-weight="bold">✕ Bajo talud erosionado (colapso)</text>
+        <text x="240" y="0" fill="#B83227" font-weight="bold">✕ Árbol muerto encima (caída)</text>
+        <text x="240" y="14" fill="#B83227" font-weight="bold">✕ Escorrentía entrando al refugio</text>
+        <text x="0" y="32" fill="#B83227" font-weight="bold">✕ Ramas colgantes muertas</text>
+        <text x="240" y="32" fill="#B83227" font-weight="bold">✕ Sin ruta de escape rápida</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ PANEL VERDE (der) ============ -->
+  <g transform="translate(560,110)">
+    <rect width="500" height="580" fill="#FBF7EA" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#1E8449"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ SITIO MEJOR</text>
+
+    <g transform="translate(0,28)">
+      <!-- cielo claro -->
+      <rect width="500" height="180" fill="#D5E5EA"/>
+      <circle cx="430" cy="50" r="22" fill="#F4D03F"/>
+      <!-- nubes amables -->
+      <ellipse cx="120" cy="60" rx="40" ry="12" fill="#FBF7EA" opacity="0.8"/>
+
+      <!-- TERRAZA ELEVADA (zona segura) -->
+      <path d="M 0 180 Q 150 160 280 165 Q 380 170 500 165 L 500 350 L 0 320 Z" fill="#E8DCB0"/>
+      <path d="M 0 180 Q 150 160 280 165 Q 380 170 500 165" fill="none" stroke="#8B6F47" stroke-width="2"/>
+      <!-- talud frontal -->
+      <path d="M 0 320 L 0 460 L 80 460 L 100 350 Z" fill="#A89070"/>
+      
+      <!-- vegetación sana (árboles) -->
+      <g transform="translate(60,180)">
+        <line x1="0" y1="0" x2="0" y2="-40" stroke="#5C3317" stroke-width="4"/>
+        <circle cx="0" cy="-45" r="22" fill="#1E5A2E"/>
+        <circle cx="-10" cy="-40" r="14" fill="#229A4F"/>
+        <circle cx="10" cy="-40" r="14" fill="#27AE60"/>
+      </g>
+      <g transform="translate(420,170)">
+        <line x1="0" y1="0" x2="0" y2="-50" stroke="#5C3317" stroke-width="4"/>
+        <circle cx="0" cy="-55" r="25" fill="#1E5A2E"/>
+        <circle cx="-12" cy="-50" r="16" fill="#229A4F"/>
+        <circle cx="12" cy="-50" r="16" fill="#27AE60"/>
+      </g>
+
+      <!-- REFUGIO BIEN UBICADO en terraza -->
+      <g transform="translate(250,210)">
+        <!-- pilares anclaje -->
+        <line x1="-30" y1="0" x2="-30" y2="20" stroke="#5C3317" stroke-width="3"/>
+        <line x1="30" y1="0" x2="30" y2="20" stroke="#5C3317" stroke-width="3"/>
+        <!-- plataforma -->
+        <rect x="-40" y="-3" width="80" height="6" fill="#8B6F47" stroke="#2C3338" stroke-width="1"/>
+        <!-- refugio -->
+        <polygon points="-35,-3 35,-3 0,-45" fill="#8B6F47" stroke="#2C3338" stroke-width="2"/>
+        <polygon points="-35,-3 35,-3 30,8 -30,8" fill="#6B5638" stroke="#2C3338" stroke-width="2"/>
+        <!-- check -->
+        <circle cx="50" cy="-45" r="14" fill="#1E8449"/>
+        <path d="M 44 -45 l 4 4 l 8 -10" fill="none" stroke="#FBF7EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <!-- río a distancia prudente (abajo) -->
+      <path d="M 80 410 Q 200 400 300 415 Q 400 425 500 415" fill="none" stroke="#5DADE2" stroke-width="14" opacity="0.7"/>
+      <text x="120" y="395" font-size="9" font-weight="bold" fill="#2874A6">río · distancia prudente</text>
+
+      <!-- DRENAJE LATERAL -->
+      <g transform="translate(360,260)">
+        <path d="M 0 0 Q 40 30 80 60" fill="none" stroke="#3498DB" stroke-width="3" stroke-dasharray="4,3"/>
+        <polygon points="78,58 88,62 82,68" fill="#3498DB"/>
+        <text x="0" y="-5" font-size="9" font-weight="bold" fill="#1E8449">drenaje lateral ↘</text>
+      </g>
+
+      <!-- RUTA DE ESCAPE (flecha verde) -->
+      <g transform="translate(0,200)">
+        <path d="M 250 50 Q 350 0 480 -50" fill="none" stroke="#1E8449" stroke-width="3" stroke-dasharray="6,4"/>
+        <polygon points="478,-52 488,-50 482,-42" fill="#1E8449"/>
+        <text x="380" y="-30" font-size="10" font-weight="bold" fill="#1E8449">RUTA DE ESCAPE ↗</text>
+      </g>
+
+      <!-- barrera viento (arbustos) -->
+      <g transform="translate(50,260)">
+        <ellipse cx="0" cy="0" rx="15" ry="20" fill="#229A4F" stroke="#1E5A2E" stroke-width="1.5"/>
+        <ellipse cx="30" cy="-5" rx="18" ry="25" fill="#27AE60" stroke="#1E5A2E" stroke-width="1.5"/>
+        <ellipse cx="60" cy="0" rx="14" ry="18" fill="#229A4F" stroke="#1E5A2E" stroke-width="1.5"/>
+        <text x="20" y="40" font-size="9" font-weight="bold" fill="#1E8449">barrera viento natural</text>
+      </g>
+    </g>
+
+    <!-- listado criterios verde -->
+    <g transform="translate(20,520)">
+      <text x="0" y="0" font-size="11" font-weight="bold" fill="#1E8449">★ CRITERIOS CUMPLIDOS:</text>
+      <g transform="translate(0,15)" font-size="9">
+        <text x="0" y="0" fill="#1E8449" font-weight="bold">✓ Terraza elevada y estable</text>
+        <text x="0" y="14" fill="#1E8449" font-weight="bold">✓ Drenaje lateral (no entra agua)</text>
+        <text x="240" y="0" fill="#1E8449" font-weight="bold">✓ Árboles sanos (no muertos)</text>
+        <text x="240" y="14" fill="#1E8449" font-weight="bold">✓ Distancia prudente al agua</text>
+        <text x="0" y="32" fill="#1E8449" font-weight="bold">✓ Ruta de escape clara a altura</text>
+        <text x="240" y="32" fill="#1E8449" font-weight="bold">✓ Barrera natural contra viento</text>
+      </g>
+    </g>
+  </g>
+</svg>

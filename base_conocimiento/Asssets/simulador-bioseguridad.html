@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Bioseguridad Animal - Post-Crisis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .alert-box h2 {
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-box ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .alert-box li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .tab:hover {
+            background: #d0d0d0;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scenario-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .scenario-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .option-group {
+            margin: 20px 0;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e0e0e0;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #e7eaf6;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        .feedback.success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+
+        .feedback.error {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h4 {
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #667eea;
+        }
+
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% - 10px);
+            background: #e0e0e0;
+        }
+
+        .timeline-item:last-child:after {
+            display: none;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checklist li:hover {
+            background: #e9ecef;
+        }
+
+        .checklist li.checked {
+            background: #d4edda;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .emergency-alert {
+            background: #dc3545;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .resource-meter {
+            margin: 20px 0;
+        }
+
+        .resource-meter .label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .resource-meter .bar {
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .resource-meter .fill {
+            height: 100%;
+            transition: all 0.3s;
+        }
+
+        .resource-meter .fill.high {
+            background: #28a745;
+        }
+
+        .resource-meter .fill.medium {
+            background: #ffc107;
+        }
+
+        .resource-meter .fill.low {
+            background: #dc3545;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Simulador de Bioseguridad Animal</h1>
+            <p>Sistema de Entrenamiento para Escenarios Post-Crisis</p>
+        </div>
+
+        <div class="alert-box">
+            <h2>⚠️ AVISO IMPORTANTE - LEA ANTES DE COMENZAR</h2>
+            <ul>
+                <li><strong>Este simulador es una herramienta de entrenamiento</strong> para prepararse ante escenarios post-crisis sin acceso a infraestructura veterinaria.</li>
+                <li><strong>NO sustituye formación profesional veterinaria</strong> en circunstancias normales. Si tiene acceso a veterinarios, consúltelos siempre.</li>
+                <li><strong>Las decisiones simuladas pueden ser difíciles</strong> (incluyen sacrificio humanitario). Esto refleja la realidad de supervivencia sin recursos.</li>
+                <li><strong>La bioseguridad salva rebaños completos.</strong> Una enfermedad evitada = 30+ animales salvados. Una enfermedad permitida = pérdida total probable.</li>
+                <li><strong>Practique estos protocolos ANTES de la crisis.</strong> En emergencia real, no habrá tiempo para aprender.</li>
+                <li><strong>Comparta este conocimiento</strong> con su comunidad. La bioseguridad comunitaria protege a todos.</li>
+                <li><strong>Los tres pilares (Aislamiento, Control de Tráfico, Saneamiento) deben trabajar juntos.</strong> Ninguno es opcional.</li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('escenarios')">📋 Escenarios</button>
+                <button class="tab" onclick="switchTab('cuarentena')">🔒 Cuarentena</button>
+                <button class="tab" onclick="switchTab('crisis')">🚨 Gestión de Crisis</button>
+                <button class="tab" onclick="switchTab('recursos')">📊 Recursos</button>
+                <button class="tab" onclick="switchTab('checklist')">✅ Checklist Diario</button>
+            </div>
+
+            <!-- TAB: ESCENARIOS -->
+            <div id="escenarios" class="tab-content active">
+                <h2>🎯 Escenarios de Entrenamiento</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <h4>Escenarios Completados</h4>
+                        <div class="value" id="scenariosCompleted">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Decisiones Correctas</h4>
+                        <div class="value" id="correctDecisions">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Animales Salvados</h4>
+                        <div class="value" id="animalsSaved">0</div>
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>Escenario 1: Nueva Gallina en el Rebaño</h3>
+                    <p><strong>Situación:</strong> Un vecino te ofrece 5 gallinas jóvenes. Tienes un rebaño de 20 gallinas productoras que están sanas. El vecino menciona que "algunas de sus aves murieron hace 2 semanas pero estas están bien".</p>
+                    
+                    <div class="option-group" id="scenario1">
+                        <div class="option" onclick="selectOption(1, 1, false)">
+                            <strong>A)</strong> Las acepto inmediatamente y las meto con mis gallinas. Son pocas y están sanas.
+                        </div>
+                        <div class="option" onclick="selectOption(1, 2, false)">
+                            <strong>B)</strong> Las acepto pero las pongo en cuarentena 7 días antes de integrarlas.
+                        </div>
+                        <div class="option" onclick="selectOption(1, 3, true)">
+                            <strong>C)</strong> RECHAZO la oferta. La muerte de aves hace 2 semanas es una señal de alerta de enfermedad contagiosa. No vale el riesgo.
+                        </div>
+                        <div class="option" onclick="selectOption(1, 4, false)">
+                            <strong>D)</strong> Las acepto pero las mantengo en cuarentena 21 días antes de integrar.
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback1"></div>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>Escenario 2: Diarrea en Cabra Lechera</h3>
+                    <p><strong>Situación:</strong> Tu mejor cabra lechera (3 años, alta productora) tiene diarrea acuosa desde ayer. Come normal pero está algo apagada. Tienes 10 cabras más que están sanas.</p>
+                    
+                    <div class="option-group" id="scenario2">
+                        <div class="option" onclick="selectOption(2, 1, false)">
+                            <strong>A)</strong> La dejo con las demás pero vigilo. Puede ser algo temporal.
+                        </div>
+                        <div class="option" onclick="selectOption(2, 2, true)">
+                            <strong>B)</strong> La aíslo inmediatamente a 80m de distancia, establezco equipo dedicado, y observo 5 días. Si no mejora, considero sacrificio.
+                        </div>
+                        <div class="option" onclick="selectOption(2, 3, false)">
+                            <strong>C)</strong> La aíslo y le doy antibióticos que tengo guardados.
+                        </div>
+                        <div class="option" onclick="selectOption(2, 4, false)">
+                            <strong>D)</strong> La sacrifico inmediatamente para evitar contagio.
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback2"></div>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>Escenario 3: Pediluvio Sucio</h3>
+                    <p><strong>Situación:</strong> Es lunes por la mañana. Tu pediluvio tiene 7 días de uso, está visiblemente sucio con estiércol y plumas, el líquido es gris turbio. Tienes que entrar al gallinero.</p>
+                    
+                    <div class="option-group" id="scenario3">
+                        <div class="option" onclick="selectOption(3, 1, false)">
+                            <strong>A)</strong> Lo uso igual. Algo es mejor que nada.
+                        </div>
+                        <div class="option" onclick="selectOption(3, 2, true)">
+                            <strong>B)</strong> Lo vacío completamente, limpio la bandeja con cepillo, y preparo solución nueva de cal viva antes de entrar.
+                        </div>
+                        <div class="option" onclick="selectOption(3, 3, false)">
+                            <strong>C)</strong> Solo agrego más cal encima del líquido sucio.
+                        </div>
+                        <div class="option" onclick="selectOption(3, 4, false)">
+                            <strong>D)</strong> Entro sin usarlo esta vez. Total es solo una vez.
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback3"></div>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>Escenario 4: Múltiples Muertes Súbitas</h3>
+                    <p><strong>Situación CRÍTICA:</strong> Amaneces y encuentras 4 gallinas muertas. Ayer estaban normales. Otras 6 gallinas están postradas, con plumas erizadas y respiración dificultosa. Tienes 20 gallinas en total.</p>
+                    
+                    <div class="option-group" id="scenario4">
+                        <div class="option" onclick="selectOption(4, 1, false)">
+                            <strong>A)</strong> Aíslo las 6 enfermas y espero a ver qué pasa.
+                        </div>
+                        <div class="option" onclick="selectOption(4, 2, false)">
+                            <strong>B)</strong> Les doy agua con sal y azúcar a las enfermas.
+                        </div>
+                        <div class="option" onclick="selectOption(4, 3, true)">
+                            <strong>C)</strong> EMERGENCIA MÁXIMA: Sacrifico las 6 enfermas inmediatamente, entierro profundo todos los cadáveres con cal, aíslo completamente las 10 sanas, limpieza profunda total del gallinero, cuarentena estricta 21 días. Posible gripe aviar.
+                        </div>
+                        <div class="option" onclick="selectOption(4, 4, false)">
+                            <strong>D)</strong> Sacrifico todo el rebaño para evitar propagación.
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback4"></div>
+                </div>
+            </div>
+
+            <!-- TAB: CUARENTENA -->
+            <div id="cuarentena" class="tab-content">
+                <h2>🔒 Simulador de Cuarentena</h2>
+                
+                <div class="scenario-card">
+                    <h3>Configuración de Cuarentena</h3>
+                    <p>Vas a poner en cuarentena un nuevo animal. Sigue la línea de tiempo y marca cada paso completado:</p>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>Día -2: Preparación</h4>
+                            <ul class="checklist">
+                                <li onclick="toggleCheck(this)">☐ Corral de cuarentena limpio (60m+ de distancia)</li>
+                                <li onclick="toggleCheck(this)">☐ Comedero y bebedero dedicados</li>
+                                <li onclick="toggleCheck(this)">☐ Cama fresca instalada</li>
+                                <li onclick="toggleCheck(this)">☐ Herramientas dedicadas apartadas</li>
+                                <li onclick="toggleCheck(this)">☐ Pediluvio funcional en entrada</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h4>Día 0: Llegada del Animal</h4>
+                            <ul class="checklist">
+                                <li onclick="toggleCheck(this)">☐ Inspección visual inicial (ojos, nariz, comportamiento)</li>
+                                <li onclick="toggleCheck(this)">☐ Colocación en corral SIN contacto con otros</li>
+                                <li onclick="toggleCheck(this)">☐ Agua limpia y alimento de calidad</li>
+                                <li onclick="toggleCheck(this)">☐ Observación 2 horas post-llegada</li>
+                                <li onclick="toggleCheck(this)">☐ Registro: Fecha, hora, condición inicial</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h4>Días 1-7: Vigilancia Intensiva</h4>
+                            <ul class="checklist">
+                                <li onclick="toggleCheck(this)">☐ Inspección mañana (5 min): Comportamiento, apetito</li>
+                                <li onclick="toggleCheck(this)">☐ Inspección tarde (10 min): Detallada, deposiciones</li>
+                                <li onclick="toggleCheck(this)">☐ Buscar signos: Letargo, ojos apagados, nariz mocosa</li>
+                                <li onclick="toggleCheck(this)">☐ Registro diario de observaciones</li>
+                                <li onclick="toggleCheck(this)">☐ Cambio de ropa antes de tocar otros animales</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h4>Días 8-21: Observación Continua</h4>
+                            <ul class="checklist">
+                                <li onclick="toggleCheck(this)">☐ Inspección diaria (1 vez)</li>
+                                <li onclick="toggleCheck(this)">☐ Sin signos de enfermedad</li>
+                                <li onclick="toggleCheck(this)">☐ Apetito y comportamiento normales</li>
+                                <li onclick="toggleCheck(this)">☐ Deposiciones normales</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h4>Día 22+: Reintegración</h4>
+                            <ul class="checklist">
+                                <li onclick="toggleCheck(this)">☐ Sin síntomas durante TODO el período</li>
+                                <li onclick="toggleCheck(this)">☐ Contacto visual sin contacto físico (3 días)</li>
+                                <li onclick="toggleCheck(this)">☐ Pequeño grupo de prueba (5 días)</li>
+                                <li onclick="toggleCheck(this)">☐ Vigilancia adicional 7 días</li>
+                                <li onclick="toggleCheck(this)">☐ Integración completa al rebaño</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quarantineProgress" style="width: 0%">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: CRISIS -->
+            <div id="crisis" class="tab-content">
+                <h2>🚨 Simulador de Gestión de Crisis</h2>
+
+                <div class="emergency-alert" id="crisisAlert" style="display: none;">
+                    <h3>⚠️ CRISIS ACTIVA</h3>
+                    <p id="crisisMessage"></p>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>Simulación de Brote de Enfermedad</h3>
+                    <p>Selecciona un escenario de crisis para entrenar tu respuesta:</p>
+
+                    <button class="btn btn-primary" onclick="startCrisis('respiratory')" style="margin: 10px;">
+                        🫁 Crisis Respiratoria (Aves)
+                    </button>
+                    <button class="btn btn-primary" onclick="startCrisis('digestive')" style="margin: 10px;">
+                        💩 Crisis Digestiva (Cabras)
+                    </button>
+                    <button class="btn btn-primary" onclick="startCrisis('sudden')" style="margin: 10px;">
+                        ⚡ Muertes Súbitas (Múltiple)
+                    </button>
+
+                    <div id="crisisSimulation" style="display: none; margin-top: 30px;">
+                        <h3 id="crisisTitle"></h3>
+                        <p id="crisisDescription"></p>
+
+                        <div class="resource-meter">
+                            <div class="label">
+                                <span>🐔 Animales Sanos</span>
+                                <span id="healthyCount">20</span>
+                            </div>
+                            <div class="bar">
+                                <div class="fill high" id="healthyBar" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <div class="resource-meter">
+                            <div class="label">
+                                <span>🤒 Animales Enfermos</span>
+                                <span id="sickCount">0</span>
+                            </div>
+                            <div class="bar">
+                                <div class="fill medium" id="sickBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="resource-meter">
+                            <div class="label">
+                                <span>⏰ Tiempo Transcurrido</span>
+                                <span id="timeElapsed">0 horas</span>
+                            </div>
+                            <div class="bar">
+                                <div class="fill low" id="timeBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <h4 style="margin-top: 30px;">¿Qué acción tomas?</h4>
+                        <div id="crisisOptions"></div>
+
+                        <div class="feedback" id="crisisFeedback"></div>
+
+                        <button class="btn btn-secondary" onclick="resetCrisis()" style="margin-top: 20px;">
+                            🔄 Reiniciar Crisis
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: RECURSOS -->
+            <div id="recursos" class="tab-content">
+                <h2>📊 Gestión de Recursos</h2>
+
+                <div class="scenario-card">
+                    <h3>Inventario de Bioseguridad</h3>
+                    <p>Simula el estado de tus recursos para mantener un sistema de bioseguridad efectivo:</p>
+
+                    <div class="resource-meter">
+                        <div class="label">
+                            <span>🧪 Cal Viva</span>
+                            <span id="calVivaAmount">50 kg</span>
+                        </div>
+                        <div class="bar">
+                            <div class="fill high" id="calVivaBar" style="width: 100%"></div>
+                        </div>
+                        <button class="btn btn-primary" onclick="useResource('calViva', 2)" style="margin-top: 10px;">
+                            Usar 2kg (Pediluvio)
+                        </button>
+                    </div>
+
+                    <div class="resource-meter">
+                        <div class="label">
+                            <span>🧹 Cama Limpia (Virutas/Paja)</span>
+                            <span id="camaAmount">100 kg</span>
+                        </div>
+                        <div class="bar">
+                            <div class="fill high" id="camaBar" style="width: 100%"></div>
+                        </div>
+                        <button class="btn btn-primary" onclick="useResource('cama', 10)" style="margin-top: 10px;">
+                            Usar 10kg (Limpieza Semanal)
+                        </button>
+                    </div>
+
+                    <div class="resource-meter">
+                        <div class="label">
+                            <span>💧 Agua Limpia</span>
+                            <span id="aguaAmount">500 L</span>
+                        </div>
+                        <div class="bar">
+                            <div class="fill high" id="aguaBar" style="width: 100%"></div>
+                        </div>
+                        <button class="btn btn-primary" onclick="useResource('agua', 20)" style="margin-top: 10px;">
+                            Usar 20L (Limpieza Profunda)
+                        </button>
+                    </div>
+
+                    <div class="resource-meter">
+                        <div class="label">
+                            <span>⏰ Tiempo Disponible (Horas/Semana)</span>
+                            <span id="tiempoAmount">40 hrs</span>
+                        </div>
+                        <div class="bar">
+                            <div class="fill high" id="tiempoBar" style="width: 100%"></div>
+                        </div>
+                        <button class="btn btn-primary" onclick="useResource('tiempo', 8)" style="margin-top: 10px;">
+                            Usar 8hrs (Cuarentena Semanal)
+                        </button>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="resetResources()" style="margin-top: 30px;">
+                        🔄 Reabastecimiento Semanal
+                    </button>
+
+                    <div class="feedback success show" style="margin-top: 20px;">
+                        <strong>💡 Consejo:</strong> Monitorea tus recursos constantemente. Cuando la cal viva baja de 10kg, es momento de reabastecerse. Los recursos críticos no deben llegar a cero.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: CHECKLIST -->
+            <div id="checklist" class="tab-content">
+                <h2>✅ Checklist Diario de Bioseguridad</h2>
+
+                <div class="scenario-card">
+                    <h3>📅 Rutina Matutina</h3>
+                    <ul class="checklist">
+                        <li onclick="toggleCheck(this)">☐ Revisar pediluvio (¿sucio? ¿nivel bajo?)</li>
+                        <li onclick="toggleCheck(this)">☐ Cambiar ropa si es necesario</li>
+                        <li onclick="toggleCheck(this)">☐ Verificar herramientas en sus lugares</li>
+                        <li onclick="toggleCheck(this)">☐ Preparar agua desinfectante (cal/lejía)</li>
+                    </ul>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>🔄 Orden de Trabajo</h3>
+                    <ul class="checklist">
+                        <li onclick="toggleCheck(this)">☐ 1° Animales sanos bajo riesgo (adultos)</li>
+                        <li onclick="toggleCheck(this)">☐ 2° Animales riesgo moderado (jóvenes)</li>
+                        <li onclick="toggleCheck(this)">☐ 3° Animales alto riesgo (madres, gestantes)</li>
+                        <li onclick="toggleCheck(this)">☐ 4° Desinfectar herramientas y manos</li>
+                        <li onclick="toggleCheck(this)">☐ 5° Animales enfermos/cuarentena (ÚLTIMO)</li>
+                    </ul>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>🐔 Aves - Inspección Diaria</h3>
+                    <ul class="checklist">
+                        <li onclick="toggleCheck(this)">☐ Inspeccionar 10-15 aves (¿signos enfermedad?)</li>
+                        <li onclick="toggleCheck(this)">☐ Limpieza cama (¿mojada? ¿sucia?)</li>
+                        <li onclick="toggleCheck(this)">☐ Bebedero limpio (sin algas)</li>
+                        <li onclick="toggleCheck(this)">☐ Comedero limpio (sin moho)</li>
+                    </ul>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>🐐 Caprinos - Inspección Diaria</h3>
+                    <ul class="checklist">
+                        <li onclick="toggleCheck(this)">☐ Inspección de ubres (¿inflamación?)</li>
+                        <li onclick="toggleCheck(this)">☐ Revisión deposiciones (¿consistencia?)</li>
+                        <li onclick="toggleCheck(this)">☐ Revisión de patas (¿cojera?)</li>
+                        <li onclick="toggleCheck(this)">☐ Bebedero sin suciedad</li>
+                    </ul>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>🐷 Porcinos - Inspección Diaria</h3>
+                    <ul class="checklist">
+                        <li onclick="toggleCheck(this)">☐ Inspeccionar estiércol (¿sangre? ¿anormal?)</li>
+                        <li onclick="toggleCheck(this)">☐ Revisar respiración (¿anormal?)</li>
+                        <li onclick="toggleCheck(this)">☐ Observar apetito (¿rechazo?)</li>
+                        <li onclick="toggleCheck(this)">☐ Área de baño funcionando</li>
+                    </ul>
+                </div>
+
+                <div class="scenario-card">
+                    <h3>🌅 Revisión Vespertina</h3>
+                    <ul class="checklist">
+                        <li onclick="toggleCheck(this)">☐ Equipo limpio y guardado</li>
+                        <li onclick="toggleCheck(this)">☐ Manos lavadas completamente</li>
+                        <li onclick="toggleCheck(this)">☐ Ropa separada (si estuvo en aislamiento)</li>
+                        <li onclick="toggleCheck(this)">☐ Registrar cambios/anormalidades</li>
+                        <li onclick="toggleCheck(this)">☐ Cambio de ropa antes de entrar a vivienda</li>
+                    </ul>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="checklistProgress" style="width: 0%">0%</div>
+                </div>
+
+                <button class="btn btn-secondary" onclick="resetChecklist()" style="margin-top: 20px;">
+                    🔄 Reiniciar Checklist (Nuevo Día)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado global
+        let state = {
+            scenariosCompleted: 0,
+            correctDecisions: 0,
+            animalsSaved: 0,
+            resources: {
+                calViva: 50,
+                cama: 100,
+                agua: 500,
+                tiempo: 40
+            },
+            crisis: {
+                healthy: 20,
+                sick: 0,
+                time: 0,
+                active: false
+            }
+        };
+
+        // Cambiar de tab
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // Seleccionar opción en escenarios
+        function selectOption(scenario, option, isCorrect) {
+            const optionGroup = document.getElementById(`scenario${scenario}`);
+            const feedback = document.getElementById(`feedback${scenario}`);
+            const options = optionGroup.querySelectorAll('.option');
+            
+            options.forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+                opt.style.pointerEvents = 'none';
+            });
+            
+            const selectedOption = options[option - 1];
+            selectedOption.classList.add('selected');
+            
+            if (isCorrect) {
+                selectedOption.classList.add('correct');
+                feedback.className = 'feedback success show';
+                state.correctDecisions++;
+                state.scenariosCompleted++;
+                
+                const animalsSaved = getAnimalsSaved(scenario);
+                state.animalsSaved += animalsSaved;
+                
+                feedback.innerHTML = `
+                    <strong>✅ ¡CORRECTO!</strong><br>
+                    ${getFeedbackMessage(scenario, true)}<br>
+                    <strong>Animales salvados: +${animalsSaved}</strong>
+                `;
+            } else {
+                selectedOption.classList.add('incorrect');
+                feedback.className = 'feedback error show';
+                state.scenariosCompleted++;
+                
+                feedback.innerHTML = `
+                    <strong>❌ INCORRECTO</strong><br>
+                    ${getFeedbackMessage(scenario, false)}<br>
+                    <strong>Esta decisión podría costar vidas.</strong>
+                `;
+            }
+            
+            updateStats();
+        }
+
+        function getAnimalsSaved(scenario) {
+            const savings = {1: 25, 2: 10, 3: 20, 4: 10};
+            return savings[scenario] || 0;
+        }
+
+        function getFeedbackMessage(scenario, correct) {
+            const messages = {
+                1: {
+                    true: "Excelente decisión. La muerte de aves hace 2 semanas es una bandera roja enorme. Podrían ser portadoras asintomáticas de gripe aviar u otra enfermedad letal. NO VALE el riesgo de perder tu rebaño completo por 5 gallinas.",
+                    false: "Grave error. Las muertes recientes indican enfermedad contagiosa probable. La cuarentena estándar (7 o 21 días) no detecta portadores asintomáticos. La única opción segura es RECHAZAR."
+                },
+                2: {
+                    true: "Perfecto protocolo. Aislamiento inmediato + observación permite evaluar si es algo temporal o grave. Una cabra lechera productiva vale intentar recuperarla con precauciones extremas.",
+                    false: "Error de protocolo. La diarrea puede ser altamente contagiosa. Dejar con el rebaño = riesgo de brote masivo. Sacrificio inmediato es excesivo sin observación. Los antibióticos sin diagnóstico no funcionan."
+                },
+                3: {
+                    true: "Excelente higiene. Un pediluvio sucio es peor que nada - los patógenos se protegen en la materia orgánica. Limpiar y renovar es la única opción efectiva.",
+                    false: "Error crítico de higiene. Pediluvio sucio = transporte activo de patógenos. Usarlo sucio o no usarlo = misma contaminación. Agregar más cal no ayuda si hay materia orgánica."
+                },
+                4: {
+                    true: "Respuesta de emergencia perfecta. Múltiples muertes súbitas + signos respiratorios = posible gripe aviar (mortalidad 100%). Sacrificio inmediato de enfermas + contención total = única opción de salvar las 10 sanas restantes.",
+                    false: "Error catastrófico. Este patrón es gripe aviar o enfermedad letal similar. Esperar o tratar = muerte de todo el rebaño en 3-7 días. Sacrificio total es excesivo, solo las enfermas deben irse."
+                }
+            };
+            return messages[scenario][correct ? 'true' : 'false'];
+        }
+
+        function updateStats() {
+            document.getElementById('scenariosCompleted').textContent = state.scenariosCompleted;
+            document.getElementById('correctDecisions').textContent = state.correctDecisions;
+            document.getElementById('animalsSaved').textContent = state.animalsSaved;
+        }
+
+        // Toggle checklist
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            updateChecklistProgress();
+        }
+
+        function updateChecklistProgress() {
+            const allItems = document.querySelectorAll('.checklist li');
+            const checkedItems = document.querySelectorAll('.checklist li.checked');
+            const progress = (checkedItems.length / allItems.length) * 100;
+            
+            const progressBar = document.getElementById('checklistProgress');
+            if (progressBar) {
+                progressBar.style.width = progress + '%';
+                progressBar.textContent = Math.round(progress) + '%';
+            }
+
+            const quarantineItems = document.querySelectorAll('.timeline .checklist li');
+            const quarantineChecked = document.querySelectorAll('.timeline .checklist li.checked');
+            const quarantineProgress = (quarantineChecked.length / quarantineItems.length) * 100;
+            
+            const quarantineBar = document.getElementById('quarantineProgress');
+            if (quarantineBar) {
+                quarantineBar.style.width = quarantineProgress + '%';
+                quarantineBar.textContent = Math.round(quarantineProgress) + '%';
+            }
+        }
+
+        function resetChecklist() {
+            document.querySelectorAll('.checklist li').forEach(item => {
+                item.classList.remove('checked');
+            });
+            updateChecklistProgress();
+        }
+
+        // Gestión de recursos
+        function useResource(type, amount) {
+            if (state.resources[type] >= amount) {
+                state.resources[type] -= amount;
+                updateResourceDisplay(type);
+            } else {
+                alert(`⚠️ No tienes suficiente ${getResourceName(type)}. Necesitas reabastecerte.`);
+            }
+        }
+
+        function getResourceName(type) {
+            const names = {
+                calViva: 'cal viva',
+                cama: 'cama limpia',
+                agua: 'agua limpia',
+                tiempo: 'tiempo disponible'
+            };
+            return names[type];
+        }
+
+        function updateResourceDisplay(type) {
+            const maxValues = {calViva: 50, cama: 100, agua: 500, tiempo: 40};
+            const percentage = (state.resources[type] / maxValues[type]) * 100;
+            
+            const amountElement = document.getElementById(`${type}Amount`);
+            const barElement = document.getElementById(`${type}Bar`);
+            
+            if (amountElement && barElement) {
+                const units = {calViva: 'kg', cama: 'kg', agua: 'L', tiempo: 'hrs'};
+                amountElement.textContent = state.resources[type] + ' ' + units[type];
+                barElement.style.width = percentage + '%';
+                
+                if (percentage > 50) {
+                    barElement.className = 'fill high';
+                } else if (percentage > 20) {
+                    barElement.className = 'fill medium';
+                } else {
+                    barElement.className = 'fill low';
+                }
+            }
+        }
+
+        function resetResources() {
+            state.resources = {calViva: 50, cama: 100, agua: 500, tiempo: 40};
+            ['calViva', 'cama', 'agua', 'tiempo'].forEach(updateResourceDisplay);
+            alert('✅ Recursos reabastecidos. Nuevo ciclo semanal.');
+        }
+
+        // Gestión de crisis
+        function startCrisis(type) {
+            const crisisData = {
+                respiratory: {
+                    title: '🫁 Crisis Respiratoria en Aves',
+                    description: 'Son las 6am. Encuentras 3 gallinas con respiración dificultosa, toces y letargo. Las otras 17 están normales. Hace 5 días integraste 2 gallinas nuevas después de 21 días de cuarentena.',
+                    options: [
+                        {text: 'A) Aislar las 3 enfermas y observar 3 días', correct: false, feedback: 'Error. En aves, enfermedad respiratoria se propaga en horas. Observar = permitir contagio masivo.'},
+                        {text: 'B) Sacrificar las 3 enfermas inmediatamente + limpiar gallinero + vigilancia extrema 14 días', correct: true, feedback: '✅ Correcto. Cortas la transmisión de inmediato. Las 17 sanas tienen buena probabilidad de sobrevivir. +17 animales salvados.', saved: 17},
+                        {text: 'C) Darles agua con miel y esperar', correct: false, feedback: 'Grave error. Enfermedad respiratoria aviar no se trata con remedios caseros. Probablemente pierdas las 20 gallinas.'},
+                        {text: 'D) Sacrificar todo el rebaño', correct: false, feedback: 'Excesivo. Las 17 sanas pueden salvarse con protocolo correcto. Solo sacrificas las enfermas.'}
+                    ]
+                },
+                digestive: {
+                    title: '💩 Crisis Digestiva en Cabras',
+                    description: 'Es mediodía. Tu rebaño de 12 cabras muestra 4 con diarrea severa, 2 con diarrea leve. Las otras 6 están normales. Todas comieron el mismo pasto hace 2 días.',
+                    options: [
+                        {text: 'A) Aislar las 6 enfermas + observación intensiva + cambiar fuente de alimento', correct: true, feedback: '✅ Correcto. Posible intoxicación por pasto/alimento. Aislamiento previene propagación si es infeccioso. Cambiar alimento corta la fuente. +6 animales pueden recuperarse.', saved: 6},
+                        {text: 'B) Seguir igual y vigilar', correct: false, feedback: 'Error. Si es infeccioso, contaminarás a las 6 sanas. Si es intoxicación, seguirán comiendo lo mismo.'},
+                        {text: 'C) Sacrificar las 4 con diarrea severa solamente', correct: false, feedback: 'Apresurado. Primero aisla y observa. Diarrea digestiva puede recuperarse en 3-5 días con agua limpia.'},
+                        {text: 'D) Darles antibióticos a todas', correct: false, feedback: 'Inefectivo. Sin diagnóstico, los antibióticos son desperdicio. Probablemente es intoxicación alimentaria, no bacterial.'}
+                    ]
+                },
+                sudden: {
+                    title: '⚡ Muertes Súbitas Múltiples',
+                    description: '¡EMERGENCIA! Amaneces y encuentras 5 cerdos muertos (de 15 total). Ayer estaban completamente normales. Los 10 restantes tienen fiebre visible y letargo extremo.',
+                    options: [
+                        {text: 'A) Aislar los 10 enfermos y esperar', correct: false, feedback: 'Fatal error. Muerte súbita masiva = enfermedad letal como peste porcina. Todos morirán en 24-48h.'},
+                        {text: 'B) SACRIFICIO MASIVO: Eliminar los 10 enfermos + entierro profundo + desinfección total + NO repoblar en 60 días', correct: true, feedback: '✅ Decisión correcta pero dolorosa. Peste porcina = 100% mortalidad. No hay tratamiento. Sacrificio inmediato previene propagación a cerdos vecinos. Has salvado otros rebaños de la zona.', saved: 0},
+                        {text: 'C) Llamar al veterinario', correct: false, feedback: 'No hay veterinarios disponibles (escenario post-crisis). Debes decidir YA.'},
+                        {text: 'D) Separarlos en grupos pequeños', correct: false, feedback: 'Inútil. Todos están infectados ya. Solo retrasas lo inevitable mientras propaga más.'}
+                    ]
+                }
+            };
+
+            const crisis = crisisData[type];
+            state.crisis = {healthy: 20, sick: 0, time: 0, active: true};
+
+            document.getElementById('crisisAlert').style.display = 'block';
+            document.getElementById('crisisMessage').textContent = '¡Tienes una crisis activa! Toma decisiones rápido.';
+            document.getElementById('crisisSimulation').style.display = 'block';
+            document.getElementById('crisisTitle').textContent = crisis.title;
+            document.getElementById('crisisDescription').textContent = crisis.description;
+
+            updateCrisisDisplay();
+
+            const optionsHtml = crisis.options.map((opt, idx) => 
+                `<div class="option" onclick="selectCrisisOption(${idx}, '${type}')">${opt.text}</div>`
+            ).join('');
+            
+            document.getElementById('crisisOptions').innerHTML = optionsHtml;
+            document.getElementById('crisisFeedback').innerHTML = '';
+            document.getElementById('crisisFeedback').classList.remove('show');
+        }
+
+        function selectCrisisOption(optionIdx, type) {
+            const crisisData = {
+                respiratory: {
+                    options: [
+                        {correct: false, saved: 0},
+                        {correct: true, saved: 17},
+                        {correct: false, saved: 0},
+                        {correct: false, saved: 0}
+                    ]
+                },
+                digestive: {
+                    options: [
+                        {correct: true, saved: 6},
+                        {correct: false, saved: 0},
+                        {correct: false, saved: 0},
+                        {correct: false, saved: 0}
+                    ]
+                },
+                sudden: {
+                    options: [
+                        {correct: false, saved: 0},
+                        {correct: true, saved: 0},
+                        {correct: false, saved: 0},
+                        {correct: false, saved: 0}
+                    ]
+                }
+            };
+
+            const allOptionsData = {
+                respiratory: [
+                    {correct: false, feedback: 'Error. En aves, enfermedad respiratoria se propaga en horas. Observar = permitir contagio masivo.', saved: 0},
+                    {correct: true, feedback: '✅ Correcto. Cortas la transmisión de inmediato. Las 17 sanas tienen buena probabilidad de sobrevivir.', saved: 17},
+                    {correct: false, feedback: 'Grave error. Enfermedad respiratoria aviar no se trata con remedios caseros. Probablemente pierdas las 20 gallinas.', saved: 0},
+                    {correct: false, feedback: 'Excesivo. Las 17 sanas pueden salvarse con protocolo correcto. Solo sacrificas las enfermas.', saved: 0}
+                ],
+                digestive: [
+                    {correct: true, feedback: '✅ Correcto. Posible intoxicación por pasto/alimento. Aislamiento previene propagación si es infeccioso. Cambiar alimento corta la fuente.', saved: 6},
+                    {correct: false, feedback: 'Error. Si es infeccioso, contaminarás a las 6 sanas. Si es intoxicación, seguirán comiendo lo mismo.', saved: 0},
+                    {correct: false, feedback: 'Apresurado. Primero aisla y observa. Diarrea digestiva puede recuperarse en 3-5 días con agua limpia.', saved: 0},
+                    {correct: false, feedback: 'Inefectivo. Sin diagnóstico, los antibióticos son desperdicio. Probablemente es intoxicación alimentaria, no bacterial.', saved: 0}
+                ],
+                sudden: [
+                    {correct: false, feedback: 'Fatal error. Muerte súbita masiva = enfermedad letal como peste porcina. Todos morirán en 24-48h.', saved: 0},
+                    {correct: true, feedback: '✅ Decisión correcta pero dolorosa. Peste porcina = 100% mortalidad. No hay tratamiento. Sacrificio inmediato previene propagación a cerdos vecinos. Has salvado otros rebaños de la zona.', saved: 0},
+                    {correct: false, feedback: 'No hay veterinarios disponibles (escenario post-crisis). Debes decidir YA.', saved: 0},
+                    {correct: false, feedback: 'Inútil. Todos están infectados ya. Solo retrasas lo inevitable mientras propaga más.', saved: 0}
+                ]
+            };
+
+            const selectedOption = allOptionsData[type][optionIdx];
+            const options = document.querySelectorAll('#crisisOptions .option');
+            
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+                opt.classList.remove('selected');
+            });
+            
+            options[optionIdx].classList.add('selected');
+            
+            const feedback = document.getElementById('crisisFeedback');
+            
+            if (selectedOption.correct) {
+                options[optionIdx].classList.add('correct');
+                feedback.className = 'feedback success show';
+                state.animalsSaved += selectedOption.saved;
+                state.correctDecisions++;
+                
+                feedback.innerHTML = `
+                    <strong>✅ DECISIÓN CORRECTA</strong><br>
+                    ${selectedOption.feedback}<br>
+                    <strong>Animales salvados: +${selectedOption.saved}</strong>
+                `;
+            } else {
+                options[optionIdx].classList.add('incorrect');
+                feedback.className = 'feedback error show';
+                
+                feedback.innerHTML = `
+                    <strong>❌ DECISIÓN INCORRECTA</strong><br>
+                    ${selectedOption.feedback}<br>
+                    <strong>Esta decisión costará vidas.</strong>
+                `;
+            }
+            
+            state.scenariosCompleted++;
+            updateStats();
+        }
+
+        function updateCrisisDisplay() {
+            document.getElementById('healthyCount').textContent = state.crisis.healthy;
+            document.getElementById('sickCount').textContent = state.crisis.sick;
+            document.getElementById('timeElapsed').textContent = state.crisis.time + ' horas';
+            
+            document.getElementById('healthyBar').style.width = (state.crisis.healthy / 20 * 100) + '%';
+            document.getElementById('sickBar').style.width = (state.crisis.sick / 20 * 100) + '%';
+            document.getElementById('timeBar').style.width = (state.crisis.time / 48 * 100) + '%';
+        }
+
+        function resetCrisis() {
+            document.getElementById('crisisAlert').style.display = 'none';
+            document.getElementById('crisisSimulation').style.display = 'none';
+            state.crisis = {healthy: 20, sick: 0, time: 0, active: false};
+        }
+
+        // Inicialización
+        updateStats();
+        updateChecklistProgress();
+    </script>
+</body>
+</html>

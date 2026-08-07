@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .zlab{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+    <pattern id="suelocamp" width="22" height="22" patternUnits="userSpaceOnUse">
+      <rect width="22" height="22" fill="#E8E0C9"/>
+      <circle cx="5" cy="5" r="1" fill="#A89070"/>
+      <circle cx="14" cy="14" r="1.2" fill="#A89070"/>
+    </pattern>
+    <pattern id="agua10" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#5DADE2"/>
+      <path d="M0 10 Q5 6 10 10 T20 10" stroke="#2874A6" stroke-width="0.7" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">ZONIFICACIÓN DE CAMPAMENTO SEMIPERMANENTE</text>
+  <text x="40" y="74" class="subtit">PC-14.6 · IMG-10 · 🔴 VITAL · vista cenital · separación sueño/cocina/letrina/agua/basura previene enfermedad</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- MAPA principal cenital -->
+  <rect x="40" y="100" width="780" height="540" fill="url(#suelocamp)" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- FUENTE DE AGUA (río cuesta arriba — al fondo izquierdo) -->
+  <path d="M40 110 Q150 130 250 140 Q340 145 380 180" fill="none" stroke="#2874A6" stroke-width="20"/>
+  <path d="M40 110 Q150 130 250 140 Q340 145 380 180" fill="none" stroke="url(#agua10)" stroke-width="16"/>
+  <text x="80" y="100" class="zlab" font-weight="bold" fill="#2874A6">RÍO ↓ (cuesta arriba)</text>
+
+  <!-- flecha dirección general del agua (pendiente del terreno) -->
+  <g stroke="#5C6770" stroke-width="1.5" fill="none" stroke-dasharray="4,3">
+    <line x1="120" y1="170" x2="120" y2="610"/>
+    <polygon points="120,610 115,602 125,602" fill="#5C6770"/>
+  </g>
+  <text x="135" y="600" class="ts" font-weight="bold" fill="#5C6770">↓ pendiente</text>
+
+  <!-- ZONA 1: AGUA TRATADA TAPADA (cerca cocina, NO al lado del río) -->
+  <g transform="translate(280,260)">
+    <circle r="32" fill="#A9D8E8" stroke="#2874A6" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <rect x="-12" y="-12" width="24" height="24" fill="#5DADE2" stroke="#2874A6" stroke-width="1.5"/>
+    <rect x="-15" y="-18" width="30" height="6" fill="#8B6F47" stroke="#5C3317" stroke-width="1"/>
+    <text x="0" y="-40" class="zlab" text-anchor="middle">① AGUA TRATADA</text>
+    <text x="0" y="50" class="ts" text-anchor="middle">tapada · cerca cocina</text>
+  </g>
+
+  <!-- ZONA 2: COCINA VENTILADA -->
+  <g transform="translate(420,290)">
+    <circle r="38" fill="#FBF7EA" stroke="#E67E22" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <!-- fogón -->
+    <ellipse cx="0" cy="0" rx="14" ry="4" fill="#3A2A1A"/>
+    <polygon points="-8,0 8,0 6,-12 -6,-12" fill="#E67E22"/>
+    <polygon points="-4,-6 4,-6 3,-18 -3,-18" fill="#F4D03F"/>
+    <!-- mesa -->
+    <rect x="-20" y="14" width="40" height="6" fill="#A89070" stroke="#5C3317" stroke-width="1"/>
+    <text x="0" y="-46" class="zlab" text-anchor="middle">② COCINA</text>
+    <text x="0" y="55" class="ts" text-anchor="middle">ventilada · lejos del sueño</text>
+  </g>
+
+  <!-- ZONA 3: SUEÑO ELEVADO (refugio principal) -->
+  <g transform="translate(580,300)">
+    <rect x="-50" y="-35" width="100" height="70" fill="#A89070" stroke="#5C3317" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <!-- refugio -->
+    <polygon points="-40,-20 0,-40 40,-20" fill="#7E5109" stroke="#5C3317" stroke-width="2"/>
+    <rect x="-30" y="-20" width="60" height="40" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- camas marcadas -->
+    <rect x="-25" y="-10" width="20" height="14" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+    <rect x="5" y="-10" width="20" height="14" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+    <rect x="-15" y="6" width="30" height="10" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+    <text x="0" y="-50" class="zlab" text-anchor="middle">③ SUEÑO (elevado)</text>
+    <text x="0" y="52" class="ts" text-anchor="middle">refugio principal</text>
+  </g>
+
+  <!-- ZONA 4: AGUA CRUDA (separada de tratada) -->
+  <g transform="translate(200,400)">
+    <circle r="28" fill="#7E5109" fill-opacity="0.3" stroke="#7E5109" stroke-width="2" stroke-dasharray="4,3"/>
+    <!-- recipiente sin tapa -->
+    <rect x="-10" y="-10" width="20" height="20" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="0" cy="-10" rx="10" ry="3" fill="#5C3317"/>
+    <text x="0" y="-38" class="zlab" text-anchor="middle">④ AGUA CRUDA</text>
+    <text x="0" y="46" class="ts" text-anchor="middle">por tratar · separada</text>
+  </g>
+
+  <!-- ZONA 5: TALLER -->
+  <g transform="translate(700,420)">
+    <circle r="32" fill="#FCF8E8" stroke="#7E5109" stroke-width="2" stroke-dasharray="4,3"/>
+    <!-- mesa con herramientas -->
+    <rect x="-22" y="-2" width="44" height="6" fill="#A89070" stroke="#5C3317" stroke-width="1"/>
+    <!-- herramientas -->
+    <line x1="-15" y1="-4" x2="-15" y2="-20" stroke="#5C3317" stroke-width="2"/>
+    <polygon points="-18,-20 -12,-20 -15,-26" fill="#7E8A95" stroke="#2C3338" stroke-width="0.8"/>
+    <line x1="0" y1="-4" x2="0" y2="-20" stroke="#5C3317" stroke-width="2"/>
+    <rect x="-3" y="-20" width="6" height="8" fill="#A89070" stroke="#2C3338" stroke-width="0.8"/>
+    <line x1="15" y1="-4" x2="15" y2="-20" stroke="#5C3317" stroke-width="2"/>
+    <polygon points="12,-20 18,-20 15,-30" fill="#7E8A95" stroke="#2C3338" stroke-width="0.8"/>
+    <text x="0" y="-42" class="zlab" text-anchor="middle">⑤ TALLER</text>
+    <text x="0" y="52" class="ts" text-anchor="middle">reparación · mantenimiento</text>
+  </g>
+
+  <!-- ZONA 6: SECADERO -->
+  <g transform="translate(560,180)">
+    <rect x="-35" y="-15" width="70" height="30" fill="#D8C788" stroke="#A8852E" stroke-width="2" stroke-dasharray="4,3"/>
+    <!-- cuerdas con ropa/plantas -->
+    <line x1="-30" y1="-10" x2="30" y2="-10" stroke="#5C3317" stroke-width="0.8"/>
+    <rect x="-22" y="-10" width="8" height="12" fill="#A9D8E8"/>
+    <rect x="-8" y="-10" width="8" height="14" fill="#E67E22"/>
+    <rect x="8" y="-10" width="8" height="12" fill="#7E5109"/>
+    <text x="0" y="-25" class="zlab" text-anchor="middle">⑥ SECADERO</text>
+    <text x="0" y="32" class="ts" text-anchor="middle">ropa · plantas medic.</text>
+  </g>
+
+  <!-- ZONA 7: LETRINA (cuesta abajo, lejos del agua, ≥15 m) -->
+  <g transform="translate(200,580)">
+    <circle r="28" fill="#FBEFEA" stroke="#B83227" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <!-- letrina cabina -->
+    <rect x="-12" y="-12" width="24" height="24" fill="#8B6F47" stroke="#5C3317" stroke-width="1.5"/>
+    <polygon points="-15,-12 0,-22 15,-12" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="0" y="-38" class="zlab" text-anchor="middle">⑦ LETRINA</text>
+    <text x="0" y="46" class="ts" text-anchor="middle" fill="#B83227">cuesta abajo · ≥ 15 m del agua</text>
+  </g>
+
+  <!-- ZONA 8: BASURA (lejos, perímetro) -->
+  <g transform="translate(700,580)">
+    <circle r="28" fill="#3A2A1A" fill-opacity="0.4" stroke="#2C1A09" stroke-width="2.5" stroke-dasharray="4,3"/>
+    <!-- 4 contenedores mini -->
+    <rect x="-15" y="-8" width="8" height="14" fill="#7E5109" stroke="#5C3317" stroke-width="0.6"/>
+    <rect x="-4" y="-8" width="8" height="14" fill="#B83227" stroke="#7A1F17" stroke-width="0.6"/>
+    <rect x="7" y="-8" width="8" height="14" fill="#1E8449" stroke="#0E5C2E" stroke-width="0.6"/>
+    <text x="0" y="-38" class="zlab" text-anchor="middle">⑧ BASURA</text>
+    <text x="0" y="46" class="ts" text-anchor="middle">4 categorías · lejos</text>
+  </g>
+
+  <!-- ZONA 9: PUNTO DE REUNIÓN -->
+  <g transform="translate(420,500)">
+    <circle r="26" fill="none" stroke="#1E8449" stroke-width="3"/>
+    <text x="0" y="6" font-size="20" text-anchor="middle" font-weight="bold" fill="#1E8449">R</text>
+    <text x="0" y="-36" class="zlab" text-anchor="middle">⑨ REUNIÓN</text>
+    <text x="0" y="44" class="ts" text-anchor="middle">centro visible</text>
+  </g>
+
+  <!-- ZONA 10: RUTA DE ESCAPE -->
+  <path d="M580 540 Q700 600 800 605" fill="none" stroke="#1E8449" stroke-width="5" stroke-dasharray="10,5"/>
+  <polygon points="800,605 790,600 790,610" fill="#1E8449"/>
+  <text x="700" y="640" class="zlab" font-weight="bold" fill="#1E8449">⑩ RUTA DE ESCAPE →</text>
+
+  <!-- distancias / verificaciones -->
+  <line x1="280" y1="280" x2="200" y2="380" stroke="#1E8449" stroke-width="1" stroke-dasharray="2,2"/>
+  <line x1="280" y1="290" x2="200" y2="555" stroke="#B83227" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="120" y="490" class="ts" font-weight="bold" fill="#B83227" transform="rotate(-72 120 490)">≥ 15 m agua-letrina</text>
+
+  <!-- rosa de los vientos -->
+  <g transform="translate(770,170)">
+    <circle r="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <polygon points="0,-18 5,0 0,18 -5,0" fill="#B83227" stroke="#2C3338" stroke-width="1"/>
+    <text y="-26" font-size="10" text-anchor="middle" font-weight="bold" fill="#2C3338">N</text>
+  </g>
+
+  <!-- panel derecho leyenda + reglas topológicas -->
+  <rect x="840" y="100" width="220" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="840" y="100" width="220" height="30" fill="#2C3338"/>
+  <text x="950" y="120" class="lbl" text-anchor="middle" font-size="12">REGLAS TOPOLÓGICAS</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="855" y="155" class="h">DISTANCIAS MÍNIMAS</text>
+    <text x="855" y="172" class="ts">▸ Letrina ↔ fuente agua</text>
+    <text x="855" y="186" class="ts">  ≥ 15 m + cuesta abajo</text>
+    <text x="855" y="204" class="ts">▸ Basura ↔ cocina</text>
+    <text x="855" y="218" class="ts">  ≥ 10 m</text>
+    <text x="855" y="236" class="ts">▸ Cocina ↔ sueño</text>
+    <text x="855" y="250" class="ts">  ≥ 3 m (humo)</text>
+    <text x="855" y="268" class="ts">▸ Agua cruda ↔ tratada</text>
+    <text x="855" y="282" class="ts">  separadas físicamente</text>
+
+    <text x="855" y="312" class="h">DIRECCIONES</text>
+    <text x="855" y="329" class="ts">▸ Letrina · basura</text>
+    <text x="855" y="343" class="ts">  CUESTA ABAJO del refugio</text>
+    <text x="855" y="361" class="ts">▸ Cocina A FAVOR del viento</text>
+    <text x="855" y="375" class="ts">  (humo se aleja del sueño)</text>
+    <text x="855" y="393" class="ts">▸ Drenaje SIEMPRE fuera</text>
+
+    <text x="855" y="423" class="h">SIEMPRE VISIBLE</text>
+    <text x="855" y="440" class="ts">▸ Punto de reunión central</text>
+    <text x="855" y="454" class="ts">▸ Ruta de escape marcada</text>
+    <text x="855" y="468" class="ts">▸ Señal SOS / bandera</text>
+  </g>
+
+  <rect x="855" y="495" width="190" height="135" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="950" y="517" class="h" text-anchor="middle" fill="#B83227">SI VIOLAS UNA REGLA</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="865" y="540">✕ Letrina arriba del agua</text>
+    <text x="865" y="555" class="ts">  → diarrea de todo el grupo</text>
+    <text x="865" y="575">✕ Basura cerca cocina</text>
+    <text x="865" y="590" class="ts">  → ratas, moscas, enfermedad</text>
+    <text x="865" y="610">✕ Cocina dentro de sueño</text>
+    <text x="865" y="625" class="ts">  → CO silencioso, asfixia</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">SUEÑO · COCINA · AGUA TRATADA · AGUA CRUDA · LETRINA LEJOS · BASURA APARTE · TALLER · SECADERO · REUNIÓN · ESCAPE</text>
+</svg>

@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">MOVIMIENTO EN MANGLAR Y LODO · VARA DE SONDEO</text>
+  <text x="40" y="74" class="subtit">PC-14.9 · IMG-03 · 🔴 VITAL · Sondear antes · Pie lateral · Salida visible · Marea manda</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL VERDE: CON VARA + RUTA SEGURA ============ -->
+  <g transform="translate(40,110)">
+    <rect width="500" height="580" fill="#F5F1DC" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#1E8449"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ SONDEAR · RUTA POR PUNTOS FIRMES</text>
+
+    <g transform="translate(0,28)">
+      <rect width="500" height="552" fill="#A89070" opacity="0.4"/>
+
+      <!-- raíces grandes del manglar (vistas como islas) -->
+      <g fill="#5C3317" stroke="#3D2817" stroke-width="2">
+        <ellipse cx="100" cy="200" rx="40" ry="18"/>
+        <ellipse cx="220" cy="280" rx="45" ry="20"/>
+        <ellipse cx="350" cy="350" rx="50" ry="22"/>
+        <ellipse cx="450" cy="430" rx="55" ry="25"/>
+      </g>
+      <!-- raíces "patas de araña" del mangle -->
+      <g stroke="#3D2817" stroke-width="3" fill="none">
+        <path d="M 100 200 L 70 240 M 100 200 L 130 240"/>
+        <path d="M 220 280 L 195 320 M 220 280 L 250 320"/>
+        <path d="M 350 350 L 320 390 M 350 350 L 380 390"/>
+      </g>
+      <!-- mangle por encima -->
+      <g transform="translate(180,150)">
+        <line x1="0" y1="0" x2="0" y2="-30" stroke="#5C3317" stroke-width="4"/>
+        <ellipse cx="0" cy="-40" rx="22" ry="20" fill="#1E5A2E"/>
+      </g>
+      <g transform="translate(400,180)">
+        <line x1="0" y1="0" x2="0" y2="-35" stroke="#5C3317" stroke-width="4"/>
+        <ellipse cx="0" cy="-40" rx="25" ry="22" fill="#229A4F"/>
+      </g>
+
+      <!-- lodo entre raíces -->
+      <g fill="#7E5109" opacity="0.6">
+        <path d="M 0 250 Q 100 240 200 260 Q 280 275 360 270 Q 440 265 500 280 L 500 552 L 0 552 Z"/>
+      </g>
+      <!-- ondas lodo -->
+      <path d="M 50 280 q 30 -5 50 0 t 50 0" fill="none" stroke="#5C3317" stroke-width="0.8"/>
+      <path d="M 200 320 q 30 -5 50 0 t 50 0" fill="none" stroke="#5C3317" stroke-width="0.8"/>
+
+      <!-- ===== RUTA SEGURA marcada por puntos firmes ===== -->
+      <g>
+        <path d="M 100 200 Q 160 240 220 280 Q 285 315 350 350 Q 400 390 450 430" 
+              fill="none" stroke="#1E8449" stroke-width="3" stroke-dasharray="6,4"/>
+        <text x="250" y="270" font-size="10" font-weight="bold" fill="#1E8449">RUTA POR ISLAS FIRMES →</text>
+      </g>
+
+      <!-- PERSONA usando VARA larga para sondear -->
+      <g transform="translate(220,260)">
+        <!-- piernas firmes en raíz -->
+        <ellipse cx="0" cy="40" rx="20" ry="6" fill="#5C3317" opacity="0.5"/>
+        <line x1="-5" y1="15" x2="-7" y2="38" stroke="#34495E" stroke-width="6"/>
+        <line x1="5" y1="15" x2="7" y2="38" stroke="#34495E" stroke-width="6"/>
+        <!-- torso erguido -->
+        <path d="M -16 -10 L -18 18 L 18 18 L 16 -10 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- cabeza -->
+        <circle cx="0" cy="-22" r="11" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- VARA LARGA (sondea adelante) -->
+        <line x1="10" y1="-5" x2="80" y2="40" stroke="#5C3317" stroke-width="5" stroke-linecap="round"/>
+        <!-- mano sosteniendo -->
+        <circle cx="12" cy="-3" r="5" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- punta de la vara hundiéndose -->
+        <ellipse cx="78" cy="42" rx="6" ry="3" fill="#3D2817"/>
+        <text x="50" y="-20" font-size="10" font-weight="bold" fill="#5C3317">VARA LARGA</text>
+        <text x="50" y="-8" font-size="9" font-style="italic" fill="#5C6770">sondear antes de pisar</text>
+      </g>
+
+      <!-- SALIDA visible a tierra firme -->
+      <g transform="translate(440,450)">
+        <rect x="-15" y="-15" width="30" height="30" fill="#82E0AA" stroke="#1E8449" stroke-width="2"/>
+        <text x="0" y="35" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">SALIDA</text>
+        <text x="0" y="47" text-anchor="middle" font-size="9" fill="#1E8449" font-style="italic">tierra firme</text>
+        <!-- bandera/marca verde -->
+        <line x1="0" y1="-15" x2="0" y2="-30" stroke="#1E8449" stroke-width="2"/>
+        <polygon points="0,-30 12,-26 0,-22" fill="#1E8449"/>
+      </g>
+
+      <!-- marea baja (referencia) -->
+      <g transform="translate(60,500)">
+        <text x="0" y="0" font-size="10" font-weight="bold" fill="#2874A6">MAREA BAJA ✓</text>
+        <text x="0" y="14" font-size="9" font-style="italic" fill="#5C6770">tiempo seguro: 4 h</text>
+      </g>
+    </g>
+
+    <!-- listado -->
+    <g transform="translate(20,545)">
+      <text x="0" y="0" font-size="10" font-weight="bold" fill="#1E8449">✓ Vara larga sonda  ✓ Pie lateral, no vertical  ✓ Salida visible  ✓ Marea baja</text>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO: HUNDIDO ============ -->
+  <g transform="translate(560,110)">
+    <rect width="500" height="580" fill="#F5F1DC" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#B83227"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ HUNDIDO · MAREA SUBIENDO</text>
+
+    <g transform="translate(0,28)">
+      <rect width="500" height="552" fill="#7E5109" opacity="0.7"/>
+      
+      <!-- agua subiendo (marea) -->
+      <rect y="200" width="500" height="352" fill="#5DADE2" opacity="0.5"/>
+      <!-- ondas marea subiendo -->
+      <g stroke="#3498DB" stroke-width="1.5" fill="none">
+        <path d="M 0 220 q 30 -3 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0"/>
+        <path d="M 0 260 q 30 -3 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0"/>
+      </g>
+      <!-- flecha marea -->
+      <g transform="translate(50,220)">
+        <line x1="0" y1="0" x2="0" y2="-30" stroke="#B83227" stroke-width="3"/>
+        <polygon points="-5,-25 0,-35 5,-25" fill="#B83227"/>
+        <text x="15" y="-15" font-size="10" font-weight="bold" fill="#B83227">MAREA ↑</text>
+      </g>
+
+      <!-- raíces parciales sumergidas -->
+      <ellipse cx="200" cy="190" rx="35" ry="10" fill="#5C3317" opacity="0.7"/>
+      <ellipse cx="400" cy="200" rx="35" ry="10" fill="#5C3317" opacity="0.7"/>
+
+      <!-- PERSONA HUNDIDA hasta la rodilla -->
+      <g transform="translate(300,280)">
+        <!-- piernas hundidas en lodo -->
+        <line x1="-5" y1="15" x2="-7" y2="60" stroke="#34495E" stroke-width="6"/>
+        <line x1="5" y1="15" x2="7" y2="60" stroke="#34495E" stroke-width="6"/>
+        <!-- lodo agarrando piernas -->
+        <ellipse cx="0" cy="55" rx="22" ry="12" fill="#3D2817" stroke="#1B1006" stroke-width="2"/>
+        <text x="-30" y="65" font-size="9" font-weight="bold" fill="#B83227">¡atrapado!</text>
+        <!-- torso desesperado -->
+        <g transform="rotate(-10)">
+          <path d="M -16 -10 L -18 18 L 18 18 L 16 -10 Z" fill="#7F2A22" stroke="#B83227" stroke-width="1.5"/>
+          <circle cx="0" cy="-25" r="11" fill="#F5DEB3" stroke="#B83227" stroke-width="1.5"/>
+          <!-- ojos asustados -->
+          <circle cx="-4" cy="-27" r="2" fill="#FBF7EA"/>
+          <circle cx="4" cy="-27" r="2" fill="#FBF7EA"/>
+          <circle cx="-4" cy="-27" r="1" fill="#2C3338"/>
+          <circle cx="4" cy="-27" r="1" fill="#2C3338"/>
+          <!-- boca grito -->
+          <ellipse cx="0" cy="-19" rx="4" ry="3" fill="#2C3338"/>
+        </g>
+        <!-- brazos braceando -->
+        <line x1="-15" y1="-5" x2="-35" y2="-25" stroke="#7F2A22" stroke-width="5"/>
+        <line x1="15" y1="-5" x2="35" y2="-25" stroke="#7F2A22" stroke-width="5"/>
+        
+        <!-- TIRANDO VERTICALMENTE (mal) → succión aumenta -->
+        <g transform="translate(0,80)">
+          <line x1="0" y1="0" x2="0" y2="15" stroke="#B83227" stroke-width="3" stroke-dasharray="3,2"/>
+          <polygon points="-4,12 0,18 4,12" fill="#B83227"/>
+          <text x="0" y="35" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">tira vertical = succión</text>
+        </g>
+      </g>
+
+      <!-- calzado perdido flotando -->
+      <g transform="translate(250,360)">
+        <ellipse cx="0" cy="0" rx="14" ry="6" fill="#3D2817" stroke="#2C3338" stroke-width="1.5"/>
+        <text x="0" y="-15" font-size="9" font-weight="bold" fill="#B83227">¡perdió calzado!</text>
+      </g>
+
+      <!-- símbolo prohibido -->
+      <g transform="translate(300,320)">
+        <circle r="80" fill="none" stroke="#B83227" stroke-width="6" opacity="0.5"/>
+        <line x1="-56" y1="-56" x2="56" y2="56" stroke="#B83227" stroke-width="6" opacity="0.5"/>
+      </g>
+    </g>
+
+    <!-- errores -->
+    <g transform="translate(15,540)">
+      <text x="0" y="0" font-size="10" font-weight="bold" fill="#B83227">✕ Sin vara · Pie vertical · Marea subiendo</text>
+      <text x="0" y="14" font-size="10" font-weight="bold" fill="#B83227">✕ Sin salida visible · Tira recto · Atrapado</text>
+    </g>
+  </g>
+</svg>

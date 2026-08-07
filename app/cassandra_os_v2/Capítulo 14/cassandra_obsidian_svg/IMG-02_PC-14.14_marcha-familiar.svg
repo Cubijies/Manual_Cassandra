@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .rol-lbl{font-size:10px;font-weight:bold;fill:#FBF7EA}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">ORGANIZACIÓN DE MARCHA FAMILIAR · VULNERABLES EN CENTRO</text>
+  <text x="40" y="74" class="subtit">PC-14.14 · IMG-02 · 🔴 VITAL · Nadie queda atrás · Ritmo del más vulnerable</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ VISTA DE LA COLUMNA FAMILIAR ============ -->
+  <g transform="translate(40,110)">
+    <rect width="1020" height="430" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="1020" height="28" fill="#2C3338"/>
+    <text x="510" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">FAMILIA / COMUNIDAD EN MARCHA · POSICIÓN POR ROL</text>
+
+    <!-- terreno -->
+    <rect y="28" width="1020" height="402" fill="#E8DCB0"/>
+    <!-- senda -->
+    <path d="M 0 230 Q 200 215 500 225 Q 700 235 1020 225" fill="none" stroke="#A89070" stroke-width="80" opacity="0.5"/>
+    <path d="M 0 235 Q 200 220 500 230 Q 700 240 1020 230" fill="none" stroke="#8B6F47" stroke-width="1" stroke-dasharray="6,4"/>
+    
+    <!-- vegetación -->
+    <g fill="#82E0AA" opacity="0.5">
+      <ellipse cx="100" cy="100" rx="40" ry="22"/>
+      <ellipse cx="400" cy="110" rx="35" ry="20"/>
+      <ellipse cx="800" cy="120" rx="40" ry="22"/>
+      <ellipse cx="200" cy="370" rx="35" ry="20"/>
+      <ellipse cx="600" cy="380" rx="40" ry="22"/>
+      <ellipse cx="900" cy="370" rx="35" ry="20"/>
+    </g>
+
+    <!-- ====== POSICIONES en la columna (de izquierda hacia derecha = sentido marcha) ====== -->
+
+    <!-- ## 1. GUÍA ADELANTE -->
+    <g transform="translate(960,220)">
+      <!-- halo verde -->
+      <circle r="40" fill="#1E8449" opacity="0.15"/>
+      <!-- figura -->
+      <circle cx="0" cy="-15" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -12 -3 L -14 30 L 14 30 L 12 -3 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-8" cy="33" rx="9" ry="3" fill="#5C3317"/>
+      <ellipse cx="8" cy="33" rx="9" ry="3" fill="#5C3317"/>
+      <!-- bastón guía -->
+      <line x1="12" y1="-3" x2="22" y2="-30" stroke="#5C3317" stroke-width="2.5"/>
+      <!-- flecha avance -->
+      <polygon points="30,5 50,5 50,15 30,15" fill="none"/>
+      <line x1="20" y1="10" x2="42" y2="10" stroke="#1E8449" stroke-width="3"/>
+      <polygon points="40,5 48,10 40,15" fill="#1E8449"/>
+      <!-- etiqueta -->
+      <rect x="-45" y="50" width="90" height="22" fill="#1E8449"/>
+      <text x="0" y="65" text-anchor="middle" class="rol-lbl">GUÍA</text>
+    </g>
+
+    <!-- 2. NIÑO con silbato + ADULTO -->
+    <g transform="translate(820,235)">
+      <circle r="45" fill="#3498DB" opacity="0.1"/>
+      <!-- niño -->
+      <g>
+        <circle cx="0" cy="-13" r="7" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -8 -3 L -10 20 L 10 20 L 8 -3 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1.2"/>
+        <ellipse cx="-5" cy="22" rx="7" ry="2" fill="#5C3317"/>
+        <ellipse cx="5" cy="22" rx="7" ry="2" fill="#5C3317"/>
+        <!-- silbato -->
+        <circle cx="3" cy="-2" r="3" fill="#F4D03F" stroke="#2C3338"/>
+      </g>
+      <!-- adulto cuidador junto -->
+      <g transform="translate(22,-3)">
+        <circle cx="0" cy="-13" r="9" fill="#F5DEB3" stroke="#1E8449" stroke-width="1.5"/>
+        <path d="M -11 -3 L -13 25 L 13 25 L 11 -3 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+        <text x="0" y="-25" text-anchor="middle" font-size="14" fill="#1E8449" font-weight="bold">★</text>
+      </g>
+      <line x1="7" y1="0" x2="13" y2="0" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="2,1"/>
+      <rect x="-25" y="40" width="70" height="22" fill="#3498DB"/>
+      <text x="10" y="55" text-anchor="middle" class="rol-lbl">NIÑO + ADULTO</text>
+    </g>
+
+    <!-- 3. ANCIANO con bastón -->
+    <g transform="translate(640,238)">
+      <circle r="45" fill="#7F8C8D" opacity="0.15"/>
+      <circle cx="0" cy="-13" r="9" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -10 -20 q 10 -2 20 0" fill="none" stroke="#FBF7EA" stroke-width="3"/>
+      <path d="M -11 -3 L -13 25 L 13 25 L 11 -3 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+      <line x1="9" y1="0" x2="15" y2="27" stroke="#5C3317" stroke-width="2.5"/>
+      <!-- cuidador detrás -->
+      <g transform="translate(-20,2)">
+        <circle r="7" fill="#F5DEB3" stroke="#1E8449" stroke-width="1.5"/>
+        <path d="M -8 5 L -10 24 L 10 24 L 8 5 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="11" fill="#1E8449" font-weight="bold">★</text>
+      </g>
+      <rect x="-30" y="40" width="65" height="22" fill="#7F8C8D"/>
+      <text x="2" y="55" text-anchor="middle" class="rol-lbl">ANCIANO</text>
+    </g>
+
+    <!-- 4. HERIDO ASISTIDO POR 2 -->
+    <g transform="translate(450,240)">
+      <circle r="55" fill="#B83227" opacity="0.12"/>
+      <!-- herido en centro -->
+      <g>
+        <circle cx="0" cy="-13" r="9" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <!-- vendaje cabeza -->
+        <rect x="-10" y="-20" width="20" height="4" fill="#FBF7EA" stroke="#B83227"/>
+        <path d="M -10 -3 L -12 25 L 12 25 L 10 -3 Z" fill="#A89070" stroke="#2C3338" stroke-width="1.2"/>
+      </g>
+      <!-- asistente izq -->
+      <g transform="translate(-22,3)">
+        <circle r="7" fill="#F5DEB3" stroke="#1E8449" stroke-width="1.5"/>
+        <path d="M -8 5 L -10 23 L 10 23 L 8 5 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="11" fill="#1E8449" font-weight="bold">★</text>
+      </g>
+      <!-- asistente der -->
+      <g transform="translate(22,3)">
+        <circle r="7" fill="#F5DEB3" stroke="#1E8449" stroke-width="1.5"/>
+        <path d="M -8 5 L -10 23 L 10 23 L 8 5 Z" fill="#27AE60" stroke="#2C3338" stroke-width="1.2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="11" fill="#1E8449" font-weight="bold">★</text>
+      </g>
+      <!-- líneas de apoyo -->
+      <line x1="-12" y1="5" x2="-15" y2="5" stroke="#1E8449" stroke-width="1.5"/>
+      <line x1="12" y1="5" x2="15" y2="5" stroke="#1E8449" stroke-width="1.5"/>
+      <rect x="-40" y="45" width="80" height="22" fill="#B83227"/>
+      <text x="0" y="60" text-anchor="middle" class="rol-lbl">HERIDO + 2</text>
+    </g>
+
+    <!-- 5. CUIDADOR SUPLENTE -->
+    <g transform="translate(300,240)">
+      <circle r="40" fill="#5C6770" opacity="0.15"/>
+      <circle cx="0" cy="-15" r="9" fill="#F5DEB3" stroke="#5C6770" stroke-width="1.5"/>
+      <path d="M -11 -3 L -13 25 L 13 25 L 11 -3 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.2"/>
+      <ellipse cx="-8" cy="27" rx="9" ry="3" fill="#5C3317"/>
+      <ellipse cx="8" cy="27" rx="9" ry="3" fill="#5C3317"/>
+      <!-- mochila pequeña -->
+      <rect x="-6" y="-10" width="12" height="16" fill="#3D2817" stroke="#2C3338" stroke-width="1"/>
+      <text x="0" y="-22" text-anchor="middle" font-size="11" fill="#5C6770" font-weight="bold">SUP</text>
+      <rect x="-40" y="42" width="80" height="22" fill="#5C6770"/>
+      <text x="0" y="57" text-anchor="middle" class="rol-lbl">CUIDADOR SUP.</text>
+    </g>
+
+    <!-- 6. ADULTOS CON CARGA REDISTRIBUIDA -->
+    <g transform="translate(170,238)">
+      <circle r="50" fill="#7E5109" opacity="0.15"/>
+      <g transform="translate(-20,0)">
+        <circle cx="0" cy="-15" r="9" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -11 -3 L -13 25 L 13 25 L 11 -3 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.2"/>
+        <rect x="-7" y="-10" width="14" height="16" fill="#5C3317" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <g transform="translate(20,3)">
+        <circle cx="0" cy="-15" r="9" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+        <path d="M -11 -3 L -13 25 L 13 25 L 11 -3 Z" fill="#5D6D7E" stroke="#2C3338" stroke-width="1.2"/>
+        <rect x="-7" y="-10" width="14" height="16" fill="#A93226" stroke="#2C3338" stroke-width="1"/>
+      </g>
+      <rect x="-40" y="45" width="80" height="22" fill="#7E5109"/>
+      <text x="0" y="60" text-anchor="middle" class="rol-lbl">CARGA REPARTIDA</text>
+    </g>
+
+    <!-- 7. ADULTO DE CIERRE (retaguardia) -->
+    <g transform="translate(60,235)">
+      <circle r="40" fill="#B83227" opacity="0.15"/>
+      <circle cx="0" cy="-15" r="9" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -11 -3 L -13 25 L 13 25 L 11 -3 Z" fill="#7F2A22" stroke="#2C3338" stroke-width="1.2"/>
+      <ellipse cx="-8" cy="27" rx="9" ry="3" fill="#5C3317"/>
+      <ellipse cx="8" cy="27" rx="9" ry="3" fill="#5C3317"/>
+      <!-- mirando atrás -->
+      <text x="-20" y="-15" font-size="13" fill="#B83227">👁</text>
+      <rect x="-35" y="42" width="70" height="22" fill="#B83227"/>
+      <text x="0" y="57" text-anchor="middle" class="rol-lbl">CIERRE</text>
+    </g>
+
+    <!-- flecha enorme de sentido marcha -->
+    <g transform="translate(510,90)">
+      <line x1="-450" y1="0" x2="440" y2="0" stroke="#34495E" stroke-width="2" stroke-dasharray="10,5" opacity="0.5"/>
+      <polygon points="435,-8 455,0 435,8" fill="#34495E" opacity="0.7"/>
+      <text x="0" y="-8" text-anchor="middle" font-size="11" font-weight="bold" fill="#34495E" opacity="0.8">SENTIDO DE LA MARCHA →</text>
+    </g>
+
+    <!-- distancias -->
+    <g transform="translate(510,360)">
+      <text x="0" y="0" text-anchor="middle" font-size="10" font-style="italic" fill="#5C6770">▸ Posición visible · vínculos asignados · cuidador a la vista ◂</text>
+    </g>
+  </g>
+
+  <!-- ============ REGLAS Y PRINCIPIOS (inferior) ============ -->
+  <g transform="translate(40,555)">
+    <rect width="1020" height="130" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+    <rect width="1020" height="26" fill="#1E8449"/>
+    <text x="510" y="18" text-anchor="middle" font-size="12" font-weight="bold" fill="#FBF7EA">REGLAS DE LA MARCHA FAMILIAR</text>
+    
+    <g transform="translate(20,40)">
+      <g>
+        <circle cx="14" cy="14" r="14" fill="#3498DB"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="38" y="14" font-size="11" font-weight="bold" fill="#2C3338">VULNERABLES EN CENTRO</text>
+        <text x="38" y="28" font-size="9" fill="#5C6770">Niños, ancianos, heridos: en el medio</text>
+        <text x="38" y="42" font-size="9" fill="#5C6770">protegidos por vanguardia y retaguardia</text>
+      </g>
+      <g transform="translate(330,0)">
+        <circle cx="14" cy="14" r="14" fill="#1E8449"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="38" y="14" font-size="11" font-weight="bold" fill="#2C3338">ADULTO ASIGNADO</text>
+        <text x="38" y="28" font-size="9" fill="#5C6770">Cada vulnerable tiene SU adulto (★)</text>
+        <text x="38" y="42" font-size="9" fill="#5C6770">+ un SUPLENTE conocido</text>
+      </g>
+      <g transform="translate(660,0)">
+        <circle cx="14" cy="14" r="14" fill="#B83227"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="38" y="14" font-size="11" font-weight="bold" fill="#2C3338">NADIE QUEDA ATRÁS</text>
+        <text x="38" y="28" font-size="9" fill="#5C6770">Cierre cuenta hacia atrás</text>
+        <text x="38" y="42" font-size="9" fill="#5C6770">y comunica con vanguardia</text>
+      </g>
+      <g transform="translate(0,60)">
+        <circle cx="14" cy="14" r="14" fill="#B9770E"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="38" y="14" font-size="11" font-weight="bold" fill="#2C3338">RITMO DEL MÁS VULNERABLE</text>
+        <text x="38" y="28" font-size="9" fill="#5C6770">Velocidad de quien más lento</text>
+      </g>
+      <g transform="translate(330,60)">
+        <circle cx="14" cy="14" r="14" fill="#7E5109"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="38" y="14" font-size="11" font-weight="bold" fill="#2C3338">CARGA REDISTRIBUIDA</text>
+        <text x="38" y="28" font-size="9" fill="#5C6770">Vulnerables descargados, adultos cargan</text>
+      </g>
+      <g transform="translate(660,60)">
+        <circle cx="14" cy="14" r="14" fill="#34495E"/>
+        <text x="14" y="19" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="38" y="14" font-size="11" font-weight="bold" fill="#2C3338">PAUSAS POR TRAMOS</text>
+        <text x="38" y="28" font-size="9" fill="#5C6770">Conteo en cada pausa · todos visibles</text>
+      </g>
+    </g>
+  </g>
+</svg>

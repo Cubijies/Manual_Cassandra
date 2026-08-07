@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🥛 Sistema Lácteo v5.0</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 20px; 
+            overflow: hidden; 
+        }
+        .header { 
+            background: #2c3e50; 
+            color: white; 
+            padding: 30px; 
+            text-align: center; 
+        }
+        .tabs { 
+            display: flex; 
+            gap: 5px; 
+            border-bottom: 2px solid #e0e0e0; 
+            padding: 0 20px;
+            background: #f8f9fa;
+        }
+        .tab { 
+            padding: 15px 20px; 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+            font-weight: 600; 
+            color: #666;
+            border-bottom: 3px solid transparent;
+        }
+        .tab.active { 
+            color: #667eea; 
+            border-bottom-color: #667eea; 
+        }
+        .tab:hover { 
+            background: rgba(102, 126, 234, 0.1); 
+        }
+        .content { 
+            padding: 30px; 
+        }
+        .tab-content { 
+            display: none; 
+        }
+        .tab-content.active { 
+            display: block; 
+        }
+        .card { 
+            background: white; 
+            border: 1px solid #e0e0e0; 
+            border-radius: 10px; 
+            padding: 20px; 
+            margin-bottom: 20px; 
+        }
+        .form-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+        }
+        .form-group { 
+            display: flex; 
+            flex-direction: column; 
+        }
+        .form-group label { 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+        }
+        .form-group input, .form-group select { 
+            padding: 10px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 5px; 
+        }
+        .btn { 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: 600; 
+            cursor: pointer; 
+            margin: 5px;
+        }
+        .btn-success { 
+            background: #28a745; 
+            color: white; 
+        }
+        .btn-primary { 
+            background: #667eea; 
+            color: white; 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 20px 0; 
+        }
+        th, td { 
+            padding: 12px; 
+            text-align: left; 
+            border-bottom: 1px solid #e0e0e0; 
+        }
+        th { 
+            background: #f8f9fa; 
+            font-weight: 600; 
+        }
+        .alert { 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin: 10px 0; 
+        }
+        .alert-success { 
+            background: #d4edda; 
+            color: #155724; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🥛 Sistema Lácteo Integral v5.0</h1>
+            <p>Gestión completa de producción y productos NPE 6.7.1 - 6.7.6</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="cambiarTab('dashboard', this)">📊 Dashboard</button>
+            <button class="tab" onclick="cambiarTab('registro', this)">📝 Registro</button>
+            <button class="tab" onclick="cambiarTab('inventario', this)">📦 Inventario</button>
+            <button class="tab" onclick="cambiarTab('historial', this)">📅 Historial</button>
+        </div>
+        
+        <div class="content">
+            <!-- TAB DASHBOARD -->
+            <div id="tab-dashboard" class="tab-content active">
+                <div class="card">
+                    <h2>📊 Dashboard General</h2>
+                    <div id="dashboard-info">
+                        <p>Total de registros: <strong id="total-registros">0</strong></p>
+                        <p>Litros producidos: <strong id="total-litros">0</strong></p>
+                        <p>Productos en inventario: <strong id="total-inventario">0</strong></p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- TAB REGISTRO -->
+            <div id="tab-registro" class="tab-content">
+                <div class="card">
+                    <h2>📝 Nuevo Registro de Producción</h2>
+                    <form onsubmit="guardarRegistro(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>📅 Fecha:</label>
+                                <input type="date" id="reg-fecha" required>
+                            </div>
+                            <div class="form-group">
+                                <label>🐐 Animal ID:</label>
+                                <input type="text" id="reg-animal" required>
+                            </div>
+                            <div class="form-group">
+                                <label>🥛 Litros Mañana:</label>
+                                <input type="number" id="reg-manana" step="0.1" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>🥛 Litros Tarde:</label>
+                                <input type="number" id="reg-tarde" step="0.1" min="0">
+                            </div>
+                        </div>
+                        
+                        <h3>🏭 Productos Elaborados (NPEs)</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>🥛 Yogur (NPE-6.7.1) L:</label>
+                                <input type="number" id="reg-yogur" step="0.1" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label>🧈 Mantequilla (NPE-6.7.2) kg:</label>
+                                <input type="number" id="reg-mantequilla" step="0.01" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label>🧀 Queso Fresco (NPE-6.7.3) kg:</label>
+                                <input type="number" id="reg-queso-fresco" step="0.01" min="0" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label>🧀 Queso Curado (NPE-6.7.4) kg:</label>
+                                <input type="number" id="reg-queso-curado" step="0.01" min="0" value="0">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success">✅ Guardar Registro</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- TAB INVENTARIO -->
+            <div id="tab-inventario" class="tab-content">
+                <div class="card">
+                    <h2>📦 Inventario de Productos</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>NPE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-inventario">
+                            <tr><td colspan="4">Sin productos en inventario</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- TAB HISTORIAL -->
+            <div id="tab-historial" class="tab-content">
+                <div class="card">
+                    <h2>📅 Historial de Producción</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Animal</th>
+                                <th>Mañana</th>
+                                <th>Tarde</th>
+                                <th>Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-historial">
+                            <tr><td colspan="6">Sin registros</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // SISTEMA DE ALMACENAMIENTO
+        // ==========================================
+        
+        var registros = [];
+        var inventario = [];
+        
+        // Cargar datos de localStorage
+        function cargarDatos() {
+            var datosGuardados = localStorage.getItem('lacteos_registros');
+            if (datosGuardados) {
+                registros = JSON.parse(datosGuardados);
+            }
+            
+            var inventarioGuardado = localStorage.getItem('lacteos_inventario');
+            if (inventarioGuardado) {
+                inventario = JSON.parse(inventarioGuardado);
+            }
+        }
+        
+        // Guardar datos en localStorage
+        function guardarDatos() {
+            localStorage.setItem('lacteos_registros', JSON.stringify(registros));
+            localStorage.setItem('lacteos_inventario', JSON.stringify(inventario));
+        }
+        
+        // ==========================================
+        // NAVEGACIÓN DE TABS
+        // ==========================================
+        
+        function cambiarTab(nombreTab, boton) {
+            console.log('Cambiando a tab:', nombreTab);
+            
+            // Ocultar todos los contenidos
+            var contenidos = document.querySelectorAll('.tab-content');
+            for (var i = 0; i < contenidos.length; i++) {
+                contenidos[i].classList.remove('active');
+            }
+            
+            // Desactivar todos los botones
+            var botones = document.querySelectorAll('.tab');
+            for (var i = 0; i < botones.length; i++) {
+                botones[i].classList.remove('active');
+            }
+            
+            // Activar el tab seleccionado
+            var tabActivo = document.getElementById('tab-' + nombreTab);
+            if (tabActivo) {
+                tabActivo.classList.add('active');
+            }
+            
+            // Activar el botón
+            if (boton) {
+                boton.classList.add('active');
+            }
+            
+            // Actualizar datos
+            if (nombreTab === 'dashboard') {
+                actualizarDashboard();
+            } else if (nombreTab === 'historial') {
+                actualizarHistorial();
+            } else if (nombreTab === 'inventario') {
+                actualizarInventario();
+            }
+        }
+        
+        // ==========================================
+        // GUARDAR REGISTRO
+        // ==========================================
+        
+        function guardarRegistro(event) {
+            event.preventDefault();
+            
+            var fecha = document.getElementById('reg-fecha').value;
+            var animal = document.getElementById('reg-animal').value;
+            var manana = parseFloat(document.getElementById('reg-manana').value) || 0;
+            var tarde = parseFloat(document.getElementById('reg-tarde').value) || 0;
+            
+            var yogur = parseFloat(document.getElementById('reg-yogur').value) || 0;
+            var mantequilla = parseFloat(document.getElementById('reg-mantequilla').value) || 0;
+            var quesoFresco = parseFloat(document.getElementById('reg-queso-fresco').value) || 0;
+            var quesoCurado = parseFloat(document.getElementById('reg-queso-curado').value) || 0;
+            
+            var registro = {
+                id: Date.now(),
+                fecha: fecha,
+                animal: animal,
+                manana: manana,
+                tarde: tarde,
+                total: manana + tarde,
+                productos: {
+                    yogur: yogur,
+                    mantequilla: mantequilla,
+                    quesoFresco: quesoFresco,
+                    quesoCurado: quesoCurado
+                }
+            };
+            
+            registros.push(registro);
+            
+            // Añadir productos al inventario
+            if (yogur > 0) {
+                inventario.push({
+                    fecha: fecha,
+                    producto: 'Yogur',
+                    cantidad: yogur + ' L',
+                    npe: 'NPE-6.7.1'
+                });
+            }
+            
+            if (mantequilla > 0) {
+                inventario.push({
+                    fecha: fecha,
+                    producto: 'Mantequilla',
+                    cantidad: mantequilla + ' kg',
+                    npe: 'NPE-6.7.2'
+                });
+            }
+            
+            if (quesoFresco > 0) {
+                inventario.push({
+                    fecha: fecha,
+                    producto: 'Queso Fresco',
+                    cantidad: quesoFresco + ' kg',
+                    npe: 'NPE-6.7.3'
+                });
+            }
+            
+            if (quesoCurado > 0) {
+                inventario.push({
+                    fecha: fecha,
+                    producto: 'Queso Curado',
+                    cantidad: quesoCurado + ' kg',
+                    npe: 'NPE-6.7.4'
+                });
+            }
+            
+            guardarDatos();
+            
+            // Limpiar formulario
+            document.getElementById('reg-fecha').value = '';
+            document.getElementById('reg-animal').value = '';
+            document.getElementById('reg-manana').value = '';
+            document.getElementById('reg-tarde').value = '';
+            document.getElementById('reg-yogur').value = '0';
+            document.getElementById('reg-mantequilla').value = '0';
+            document.getElementById('reg-queso-fresco').value = '0';
+            document.getElementById('reg-queso-curado').value = '0';
+            
+            mostrarAlerta('✅ Registro guardado correctamente');
+            actualizarDashboard();
+        }
+        
+        // ==========================================
+        // ACTUALIZAR DASHBOARD
+        // ==========================================
+        
+        function actualizarDashboard() {
+            document.getElementById('total-registros').textContent = registros.length;
+            
+            var totalLitros = 0;
+            for (var i = 0; i < registros.length; i++) {
+                totalLitros += registros[i].total;
+            }
+            document.getElementById('total-litros').textContent = totalLitros.toFixed(1);
+            
+            document.getElementById('total-inventario').textContent = inventario.length;
+        }
+        
+        // ==========================================
+        // ACTUALIZAR HISTORIAL
+        // ==========================================
+        
+        function actualizarHistorial() {
+            var tabla = document.getElementById('tabla-historial');
+            
+            if (registros.length === 0) {
+                tabla.innerHTML = '<tr><td colspan="6">Sin registros</td></tr>';
+                return;
+            }
+            
+            var html = '';
+            for (var i = registros.length - 1; i >= 0; i--) {
+                var reg = registros[i];
+                html += '<tr>';
+                html += '<td>' + reg.fecha + '</td>';
+                html += '<td>' + reg.animal + '</td>';
+                html += '<td>' + reg.manana.toFixed(1) + ' L</td>';
+                html += '<td>' + reg.tarde.toFixed(1) + ' L</td>';
+                html += '<td><strong>' + reg.total.toFixed(1) + ' L</strong></td>';
+                html += '<td><button class="btn btn-danger btn-sm" onclick="eliminarRegistro(' + reg.id + ')">🗑️</button></td>';
+                html += '</tr>';
+            }
+            
+            tabla.innerHTML = html;
+        }
+        
+        // ==========================================
+        // ACTUALIZAR INVENTARIO
+        // ==========================================
+        
+        function actualizarInventario() {
+            var tabla = document.getElementById('tabla-inventario');
+            
+            if (inventario.length === 0) {
+                tabla.innerHTML = '<tr><td colspan="4">Sin productos en inventario</td></tr>';
+                return;
+            }
+            
+            var html = '';
+            for (var i = inventario.length - 1; i >= 0; i--) {
+                var item = inventario[i];
+                html += '<tr>';
+                html += '<td>' + item.fecha + '</td>';
+                html += '<td>' + item.producto + '</td>';
+                html += '<td>' + item.cantidad + '</td>';
+                html += '<td>' + item.npe + '</td>';
+                html += '</tr>';
+            }
+            
+            tabla.innerHTML = html;
+        }
+        
+        // ==========================================
+        // ELIMINAR REGISTRO
+        // ==========================================
+        
+        function eliminarRegistro(id) {
+            if (confirm('¿Eliminar este registro?')) {
+                for (var i = 0; i < registros.length; i++) {
+                    if (registros[i].id === id) {
+                        registros.splice(i, 1);
+                        break;
+                    }
+                }
+                guardarDatos();
+                actualizarHistorial();
+                actualizarDashboard();
+            }
+        }
+        
+        // ==========================================
+        // MOSTRAR ALERTA
+        // ==========================================
+        
+        function mostrarAlerta(mensaje) {
+            var alerta = document.createElement('div');
+            alerta.className = 'alert alert-success';
+            alerta.textContent = mensaje;
+            
+            var content = document.querySelector('.content');
+            content.insertBefore(alerta, content.firstChild);
+            
+            setTimeout(function() {
+                alerta.remove();
+            }, 3000);
+        }
+        
+        // ==========================================
+        // INICIALIZACIÓN
+        // ==========================================
+        
+        window.addEventListener('load', function() {
+            console.log('✅ Sistema iniciado correctamente');
+            cargarDatos();
+            actualizarDashboard();
+            
+            // Establecer fecha de hoy
+            var hoy = new Date().toISOString().split('T')[0];
+            document.getElementById('reg-fecha').value = hoy;
+        });
+    </script>
+</body>
+</html>

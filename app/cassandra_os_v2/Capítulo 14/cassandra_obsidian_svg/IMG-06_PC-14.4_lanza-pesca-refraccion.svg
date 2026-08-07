@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="aguaclr" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#A9D8E8"/>
+      <stop offset="1" stop-color="#5DADE2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">LANZA DE PESCA Y ERROR DE REFRACCIÓN</text>
+  <text x="40" y="74" class="subtit">PC-14.4 · IMG-06 · 🔴 VITAL · el agua dobla la luz · el pez REAL está más bajo que el aparente · apuntar BAJO</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- escena -->
+  <rect x="40" y="100" width="780" height="540" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- aire (parte superior) -->
+  <rect x="40" y="100" width="780" height="240" fill="#F6F1E4"/>
+  <text x="80" y="160" class="ts" font-weight="bold" fill="#5C6770">AIRE (n=1.00)</text>
+
+  <!-- agua -->
+  <rect x="40" y="340" width="780" height="300" fill="url(#aguaclr)"/>
+  <text x="80" y="370" class="ts" font-weight="bold" fill="#fff">AGUA (n=1.33)</text>
+
+  <!-- interfaz aire/agua -->
+  <line x1="40" y1="340" x2="820" y2="340" stroke="#2874A6" stroke-width="2"/>
+  <!-- ondas superficie -->
+  <g stroke="#fff" stroke-width="1.5" fill="none" opacity="0.6">
+    <path d="M40 348 Q120 343 200 348 T360 348 T520 348 T680 348 T820 348"/>
+  </g>
+
+  <!-- orilla -->
+  <path d="M40 260 L160 260 L180 340 L40 340 Z" fill="#A8C99B" stroke="#5C7A48" stroke-width="1.5"/>
+  <path d="M50 290 Q70 285 90 290" fill="none" stroke="#5C7A48" stroke-width="0.8"/>
+  <circle cx="100" cy="285" r="3" fill="#7CA86A"/>
+  <circle cx="60" cy="278" r="3" fill="#5C7A48"/>
+
+  <!-- PERSONA en orilla con lanza -->
+  <g transform="translate(110,180)">
+    <!-- cabeza -->
+    <circle cx="0" cy="0" r="13" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- ojo -->
+    <circle cx="6" cy="-2" r="2" fill="#2C3338"/>
+    <!-- cuerpo -->
+    <line x1="0" y1="13" x2="0" y2="60" stroke="#2C3338" stroke-width="2.5"/>
+    <!-- brazos sosteniendo lanza -->
+    <line x1="0" y1="25" x2="22" y2="20" stroke="#2C3338" stroke-width="2.2"/>
+    <line x1="0" y1="40" x2="22" y2="38" stroke="#2C3338" stroke-width="2.2"/>
+    <!-- piernas -->
+    <line x1="0" y1="60" x2="-7" y2="80" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="60" x2="7" y2="80" stroke="#2C3338" stroke-width="2"/>
+  </g>
+
+  <!-- LANZA -->
+  <line x1="135" y1="200" x2="500" y2="430" stroke="#7E5109" stroke-width="4"/>
+  <polygon points="500,430 488,420 484,430 484,438 494,440" fill="#7E8A95" stroke="#2C3338" stroke-width="1.5"/>
+  <text x="290" y="290" class="ts" font-weight="bold" fill="#7E5109" transform="rotate(32 290 290)">LANZA (apunta BAJO)</text>
+
+  <!-- LÍNEA DE VISIÓN (desde ojo) que se DOBLA -->
+  <!-- segmento aire -->
+  <line x1="116" y1="178" x2="450" y2="340" stroke="#B83227" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <!-- segmento agua (recto si no se doblara) -->
+  <line x1="450" y1="340" x2="700" y2="460" stroke="#B83227" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.5"/>
+  <!-- segmento agua real (doblado hacia más vertical) -->
+  <line x1="450" y1="340" x2="540" y2="500" stroke="#B83227" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <text x="320" y="240" class="ts" fill="#B83227" font-weight="bold">línea de visión</text>
+
+  <!-- normal a la superficie -->
+  <line x1="450" y1="310" x2="450" y2="380" stroke="#2C3338" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <text x="455" y="320" class="ts">normal</text>
+
+  <!-- ángulos -->
+  <path d="M 450 340 Q 458 332 462 327" fill="none" stroke="#5C6770" stroke-width="1"/>
+  <text x="475" y="328" font-size="10" fill="#5C6770">θ aire</text>
+  <path d="M 450 340 Q 445 353 442 360" fill="none" stroke="#5C6770" stroke-width="1"/>
+  <text x="425" y="368" font-size="10" fill="#5C6770">θ agua</text>
+
+  <!-- PEZ APARENTE (donde el ojo "lo ve" - extrapolación recta) -->
+  <g transform="translate(700,460)">
+    <ellipse cx="0" cy="0" rx="22" ry="10" fill="none" stroke="#B83227" stroke-width="2" stroke-dasharray="3,2"/>
+    <polygon points="-22,0 -32,-8 -32,8" fill="none" stroke="#B83227" stroke-width="2" stroke-dasharray="3,2"/>
+    <circle cx="10" cy="-2" r="2" fill="none" stroke="#B83227" stroke-width="1"/>
+    <text x="0" y="-22" class="t" text-anchor="middle" font-weight="bold" fill="#B83227">PEZ APARENTE</text>
+    <text x="0" y="32" class="ts" text-anchor="middle" fill="#B83227">(donde parece estar)</text>
+  </g>
+
+  <!-- PEZ REAL (más profundo, donde realmente está) -->
+  <g transform="translate(540,500)">
+    <ellipse cx="0" cy="0" rx="22" ry="10" fill="#5C6770" stroke="#2C3338" stroke-width="2"/>
+    <polygon points="-22,0 -32,-8 -32,8" fill="#5C6770" stroke="#2C3338" stroke-width="2"/>
+    <circle cx="10" cy="-2" r="2" fill="#fff"/>
+    <!-- escamas -->
+    <path d="M-5 -4 Q0 -2 5 -4" stroke="#2C3338" stroke-width="0.6" fill="none"/>
+    <path d="M-5 0 Q0 2 5 0" stroke="#2C3338" stroke-width="0.6" fill="none"/>
+    <text x="0" y="28" class="t" text-anchor="middle" font-weight="bold" fill="#1E8449">PEZ REAL</text>
+    <text x="0" y="44" class="ts" text-anchor="middle" fill="#1E8449">(donde realmente está)</text>
+  </g>
+
+  <!-- diferencia vertical -->
+  <line x1="700" y1="460" x2="700" y2="500" stroke="#B9770E" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="690" y1="460" x2="710" y2="460" stroke="#B9770E" stroke-width="2"/>
+  <line x1="690" y1="500" x2="710" y2="500" stroke="#B9770E" stroke-width="2"/>
+  <text x="720" y="485" class="ts" fill="#B9770E" font-weight="bold">∆h</text>
+
+  <!-- corrección: flecha de la punta de la lanza al pez real -->
+  <path d="M 500 430 Q 520 480 540 500" stroke="#1E8449" stroke-width="2.5" fill="none"/>
+  <polygon points="540,500 532,494 530,502" fill="#1E8449"/>
+  <text x="475" y="490" class="t" font-weight="bold" fill="#1E8449">apuntar al real</text>
+
+  <!-- profundidad cota -->
+  <line x1="40" y1="340" x2="40" y2="500" stroke="#2C3338" stroke-width="0.8"/>
+  <line x1="36" y1="340" x2="44" y2="340" stroke="#2C3338" stroke-width="1"/>
+  <line x1="36" y1="500" x2="44" y2="500" stroke="#2C3338" stroke-width="1"/>
+  <text x="50" y="420" font-size="10" fill="#2C3338" transform="rotate(-90 50 420)">profundidad</text>
+
+  <!-- inserto: regla del tercio -->
+  <g transform="translate(600,160)">
+    <rect x="0" y="0" width="200" height="100" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+    <text x="100" y="20" class="h" text-anchor="middle" fill="#1E8449">REGLA PRÁCTICA</text>
+    <text x="100" y="44" class="t" text-anchor="middle">apuntar a</text>
+    <text x="100" y="64" class="t" text-anchor="middle" font-size="16" font-weight="bold" fill="#1E8449">~ 1/3 BAJO</text>
+    <text x="100" y="84" class="t" text-anchor="middle">la posición aparente</text>
+  </g>
+
+  <!-- panel derecho -->
+  <rect x="840" y="100" width="220" height="540" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="840" y="100" width="220" height="30" fill="#2C3338"/>
+  <text x="950" y="120" class="lbl" text-anchor="middle" font-size="12">CONDICIONES DE USO</text>
+
+  <g font-size="11" fill="#2C3338">
+    <text x="855" y="155" class="h">CUÁNDO USAR LANZA</text>
+    <text x="855" y="172" class="ts">▸ Agua CLARA (ves el fondo)</text>
+    <text x="855" y="186" class="ts">▸ Agua SOMERA (≤ 50 cm)</text>
+    <text x="855" y="200" class="ts">▸ Pez quieto o lento</text>
+    <text x="855" y="214" class="ts">▸ Luz desde tu espalda</text>
+    <text x="855" y="228" class="ts">  (no contraluz)</text>
+
+    <text x="855" y="258" class="h">POSTURA</text>
+    <text x="855" y="275" class="ts">▸ Pies firmes en orilla</text>
+    <text x="855" y="289" class="ts">▸ Cuerpo inmóvil</text>
+    <text x="855" y="303" class="ts">▸ Lanza ya en posición</text>
+    <text x="855" y="317" class="ts">▸ Apuntar al fondo, no al pez</text>
+
+    <text x="855" y="347" class="h">LANZA</text>
+    <text x="855" y="364" class="ts">▸ Recta, sin nudos</text>
+    <text x="855" y="378" class="ts">▸ Punta dentada (no se sale)</text>
+    <text x="855" y="392" class="ts">▸ Largo: 2× profundidad</text>
+
+    <text x="855" y="422" class="h">SI FALLAS</text>
+    <text x="855" y="439" class="ts">▸ NO mover el agua</text>
+    <text x="855" y="453" class="ts">▸ Esperar 2 min</text>
+    <text x="855" y="467" class="ts">▸ Intentar de nuevo</text>
+  </g>
+
+  <rect x="855" y="490" width="190" height="140" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="950" y="512" class="h" text-anchor="middle" fill="#B83227">NO USAR EN</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="865" y="535">✕ Agua turbia (no se ve)</text>
+    <text x="865" y="552">✕ Agua profunda</text>
+    <text x="865" y="569">✕ Corriente fuerte</text>
+    <text x="865" y="586">✕ Río con piedras filosas</text>
+    <text x="865" y="603">✕ Pez grande (peligro)</text>
+    <text x="865" y="620">✕ Cocodrilo / serpiente cerca</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">POSICIÓN APARENTE ≠ POSICIÓN REAL · APUNTAR BAJO · SOLO AGUA CLARA Y SOMERA · LUZ DE ESPALDA</text>
+</svg>

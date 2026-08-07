@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC-4.3 Integrado: Simulador + Registros</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        /* INDICADOR DE MODO */
+        .mode-indicator {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        .mode-indicator.simulation {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            box-shadow: 0 0 20px rgba(66, 153, 225, 0.5);
+        }
+        
+        .mode-indicator.real {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            box-shadow: 0 0 20px rgba(72, 187, 120, 0.5);
+        }
+        
+        .mode-indicator.hybrid {
+            background: linear-gradient(135deg, #9f7aea 0%, #805ad5 100%);
+            box-shadow: 0 0 20px rgba(159, 122, 234, 0.5);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+        
+        /* TABS PRINCIPALES */
+        .main-tabs {
+            display: flex;
+            background: #f7fafc;
+            border-bottom: 3px solid #e2e8f0;
+        }
+        
+        .main-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #4a5568;
+            border-bottom: 4px solid transparent;
+        }
+        
+        .main-tab:hover {
+            background: #edf2f7;
+        }
+        
+        .main-tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 4px solid #667eea;
+        }
+        
+        /* SUB-TABS */
+        .sub-tabs {
+            display: flex;
+            background: #edf2f7;
+            border-bottom: 2px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+        
+        .sub-tab {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 0.95em;
+        }
+        
+        .sub-tab:hover {
+            background: #e2e8f0;
+        }
+        
+        .sub-tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .content {
+            padding: 30px;
+            min-height: 500px;
+        }
+        
+        .main-content, .sub-content {
+            display: none;
+        }
+        
+        .main-content.active, .sub-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* FORMULARIOS */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 5px;
+            display: inline-block;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .button.secondary {
+            background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+        }
+        
+        .button.success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+        
+        .button.danger {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+        }
+        
+        /* CAJAS DE RESULTADOS */
+        .result-box {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .result-box h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+        
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .stat:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            color: #4a5568;
+            font-weight: 500;
+        }
+        
+        .stat-value {
+            color: #2d3748;
+            font-weight: 700;
+        }
+        
+        .warning {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .success {
+            background: #f0fff4;
+            border-left: 4px solid #48bb78;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        .info {
+            background: #ebf8ff;
+            border-left: 4px solid #4299e1;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        
+        /* GRID DE CULTIVOS */
+        .crop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .crop-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .crop-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .crop-card h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        /* TABLAS */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        th {
+            background: #f7fafc;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        tr:hover {
+            background: #f7fafc;
+        }
+        
+        /* DASHBOARD KPIs */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .kpi-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .kpi-value {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        
+        .kpi-label {
+            color: #718096;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .kpi-change {
+            font-size: 0.85em;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+        
+        .kpi-change.positive {
+            color: #48bb78;
+        }
+        
+        .kpi-change.negative {
+            color: #f56565;
+        }
+        
+        /* MODO SYNC */
+        .sync-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .mode-option {
+            flex: 1;
+            max-width: 300px;
+            padding: 30px;
+            border: 3px solid #e2e8f0;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .mode-option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .mode-option.selected {
+            border-color: #667eea;
+            background: #f7fafc;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .mode-option.simulation.selected {
+            border-color: #4299e1;
+            background: #ebf8ff;
+        }
+        
+        .mode-option.real.selected {
+            border-color: #48bb78;
+            background: #f0fff4;
+        }
+        
+        .mode-option.hybrid.selected {
+            border-color: #9f7aea;
+            background: #faf5ff;
+        }
+        
+        .mode-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .mode-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #2d3748;
+        }
+        
+        .mode-description {
+            color: #718096;
+            font-size: 0.95em;
+        }
+        
+        /* DATA MAPPING */
+        .mapping-container {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+        
+        .mapping-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .mapping-source, .mapping-target {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .mapping-arrow {
+            font-size: 2em;
+            color: #667eea;
+            margin: 0 20px;
+        }
+        
+        .mapping-label {
+            font-size: 0.85em;
+            color: #718096;
+            margin-bottom: 5px;
+        }
+        
+        .mapping-value {
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        /* GRÁFICO COMPARATIVO */
+        .comparison-chart {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .chart-label {
+            width: 150px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .chart-bars {
+            flex: 1;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .bar {
+            height: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85em;
+            transition: width 0.5s ease;
+        }
+        
+        .bar.simulated {
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+        }
+        
+        .bar.real {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+        
+        /* REGISTRO DIARIO */
+        .daily-entry {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .daily-entry:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+        
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .entry-date {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        .entry-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .icon-button {
+            background: none;
+            border: none;
+            font-size: 1.3em;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .icon-button:hover {
+            background: #f7fafc;
+        }
+        
+        .icon-button.edit:hover {
+            color: #4299e1;
+        }
+        
+        .icon-button.delete:hover {
+            color: #f56565;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-tab, .sub-tab {
+                font-size: 0.9em;
+                padding: 15px 10px;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sync-selector {
+                flex-direction: column;
+            }
+            
+            .mode-option {
+                max-width: 100%;
+            }
+            
+            .mapping-row {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .mapping-arrow {
+                transform: rotate(90deg);
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🌾 Sistema Integrado PC-4.3</h1>
+            <p>Simulador + Registros con Sincronización Bidireccional</p>
+            <div class="mode-indicator simulation" id="modeIndicator">
+                <span id="modeIcon">🔵</span>
+                <span id="modeText">Modo Simulación</span>
+            </div>
+        </div>
+        
+        <!-- TABS PRINCIPALES -->
+        <div class="main-tabs">
+            <div class="main-tab active" onclick="switchMainTab('simulador')">🎯 Simulador</div>
+            <div class="main-tab" onclick="switchMainTab('registros')">📊 Registros</div>
+            <div class="main-tab" onclick="switchMainTab('sincronizacion')">🔗 Sincronización</div>
+        </div>
+        
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="content">
+            <!-- ========== TAB PRINCIPAL: SIMULADOR ========== -->
+            <div id="simulador" class="main-content active">
+                <div class="sub-tabs">
+                    <div class="sub-tab active" onclick="switchSubTab('simulador', 'calculadora')">📊 Calculadora</div>
+                    <div class="sub-tab" onclick="switchSubTab('simulador', 'planificador')">🗺️ Planificador</div>
+                    <div class="sub-tab" onclick="switchSubTab('simulador', 'emergencias')">🚨 Emergencias</div>
+                    <div class="sub-tab" onclick="switchSubTab('simulador', 'calendario')">📅 Calendario</div>
+                </div>
+                
+                <!-- SUB-TAB: Calculadora -->
+                <div id="simulador-calculadora" class="sub-content active">
+                    <h2>Calculadora de Autosuficiencia</h2>
+                    <p style="color: #4a5568; margin: 15px 0;">Calcula cuánta superficie necesitas para tu familia</p>
+                    
+                    <div class="form-group">
+                        <label>👨‍👩‍👧‍👦 Número de personas en la familia:</label>
+                        <input type="number" id="sim_familySize" value="4" min="1" max="20" onchange="saveSimulatorData()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>🍽️ Calorías necesarias por persona/día:</label>
+                        <input type="number" id="sim_caloriesPerPerson" value="2000" min="1500" max="3000" step="100" onchange="saveSimulatorData()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>📊 Nivel de experiencia:</label>
+                        <select id="sim_experienceLevel" onchange="saveSimulatorData()">
+                            <option value="0.5">Novato (50% rendimiento)</option>
+                            <option value="0.75" selected>Competente (75% rendimiento)</option>
+                            <option value="0.95">Experto (95% rendimiento)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>⚠️ Factor de pérdidas/contingencia:</label>
+                        <select id="sim_lossFactor" onchange="saveSimulatorData()">
+                            <option value="1.15">Optimista (15% pérdidas)</option>
+                            <option value="1.25" selected>Realista (25% pérdidas)</option>
+                            <option value="1.40">Pesimista (40% pérdidas)</option>
+                        </select>
+                    </div>
+                    
+                    <button class="button" onclick="calculateSufficiency()">Calcular Superficie Necesaria</button>
+                    
+                    <div id="calcResults"></div>
+                </div>
+                
+                <!-- SUB-TAB: Planificador -->
+                <div id="simulador-planificador" class="sub-content">
+                    <h2>Planificador de Huerto</h2>
+                    <p style="color: #4a5568; margin: 15px 0;">Diseña tu huerto y calcula rendimientos esperados</p>
+                    
+                    <div class="form-group">
+                        <label>📏 Superficie total disponible (m²):</label>
+                        <input type="number" id="sim_totalArea" value="100" min="10" max="10000" onchange="saveSimulatorData()">
+                    </div>
+                    
+                    <h3 style="margin: 20px 0;">Distribución de Cultivos</h3>
+                    <div class="crop-grid" id="cropGrid"></div>
+                    
+                    <button class="button" onclick="calculateYield()">Calcular Rendimiento Total</button>
+                    
+                    <div id="yieldResults"></div>
+                </div>
+                
+                <!-- SUB-TAB: Emergencias -->
+                <div id="simulador-emergencias" class="sub-content">
+                    <h2>Protocolo de Emergencias</h2>
+                    <p style="color: #4a5568; margin: 15px 0;">Prioridades de cosecha en situaciones críticas</p>
+                    
+                    <div class="form-group">
+                        <label>🚨 Tipo de emergencia:</label>
+                        <select id="sim_emergencyType" onchange="showEmergencyProtocol()">
+                            <option value="">Selecciona un escenario</option>
+                            <option value="conflict">Conflicto armado / Asedio</option>
+                            <option value="weather">Clima extremo (helada/tormenta inminente)</option>
+                            <option value="illness">Enfermedad del operador principal</option>
+                            <option value="disaster">Post-desastre (daño al huerto)</option>
+                        </select>
+                    </div>
+                    
+                    <div id="emergencyProtocol"></div>
+                </div>
+                
+                <!-- SUB-TAB: Calendario -->
+                <div id="simulador-calendario" class="sub-content">
+                    <h2>Calendario de Cosecha</h2>
+                    <p style="color: #4a5568; margin: 15px 0;">Planifica tus cosechas a lo largo del año</p>
+                    
+                    <div class="form-group">
+                        <label>🌍 Tu ubicación (hemisferio):</label>
+                        <select id="sim_hemisphere" onchange="saveSimulatorData()">
+                            <option value="north" selected>Hemisferio Norte</option>
+                            <option value="south">Hemisferio Sur</option>
+                        </select>
+                    </div>
+                    
+                    <button class="button" onclick="generateCalendar()">Generar Calendario</button>
+                    
+                    <div id="calendarResults"></div>
+                </div>
+            </div>
+            
+            <!-- ========== TAB PRINCIPAL: REGISTROS ========== -->
+            <div id="registros" class="main-content">
+                <div class="sub-tabs">
+                    <div class="sub-tab active" onclick="switchSubTab('registros', 'dashboard')">📈 Dashboard</div>
+                    <div class="sub-tab" onclick="switchSubTab('registros', 'diario')">📝 Registro Diario</div>
+                    <div class="sub-tab" onclick="switchSubTab('registros', 'analisis')">📊 Análisis</div>
+                    <div class="sub-tab" onclick="switchSubTab('registros', 'plantillas')">📋 Plantillas</div>
+                    <div class="sub-tab" onclick="switchSubTab('registros', 'exportar')">💾 Exportar</div>
+                </div>
+                
+                <!-- SUB-TAB: Dashboard -->
+                <div id="registros-dashboard" class="sub-content active">
+                    <h2>Dashboard de Rendimiento</h2>
+                    <p style="color: #4a5568; margin: 15px 0;">KPIs en tiempo real basados en tus registros históricos</p>
+                    
+                    <div class="kpi-grid" id="kpiGrid">
+                        <!-- KPIs se generarán dinámicamente -->
+                    </div>
+                    
+                    <div class="result-box" style="margin-top: 30px;">
+                        <h3>📊 Resumen de Últimos 30 Días</h3>
+                        <div id="monthSummary"></div>
+                    </div>
+                </div>
+                
+                <!-- SUB-TAB: Registro Diario -->
+                <div id="registros-diario" class="sub-content">
+                    <h2>Registro Diario de Cosecha</h2>
+                    <p style="color: #4a5568; margin: 15px 0;">Añade y edita tus registros de cosecha</p>
+                    
+                    <div class="result-box">
+                        <h3>✏️ Nuevo Registro</h3>
+                        <div class="form-group">
+                            <label>📅 Fecha:</label>
+                            <input type="date" id="reg_date" value="" onchange="saveRegistryData()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>🌱 Cultivo:</label>
+                            <select id="reg_crop" onchange="saveRegistryData()">
+                                <option value="">Selecciona un cultivo</option>
+                                <!-- Opciones se generarán dinámicamente -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>⚖️ Cantidad cosechada (kg):</label>
+                            <input type="number" id="reg_amount" value="0" min="0" step="0.1" onchange="saveRegistryData()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>📝 Notas:</label>
+                            <textarea id="reg_notes" rows="3" placeholder="Observaciones, condiciones, problemas..."></textarea>
+                        </div>
+                        
+                        <button class="button" onclick="addDailyEntry()">Añadir Registro</button>
+                    </div>
+                    
+                    <h3 style="margin: 30px 0 15px 0;">📋 Registros Recientes</h3>
+                    <div id="dailyEntries"></div>
+                </div>
+                
+                <!-- SUB-TAB: Análisis -->
+                <div id="registros-analisis" class="sub-content">
+                    <h2>Análisis Avanzado</h2>
+                    <p style="color: #4a5568; margin: 15px 0;">Comparativa de rendimientos y tendencias</p>
+                    
+                    <div class="form-group">
+                        <label>📆 Período de análisis:</label>
+                        <select id="analysis_period" onchange="generateAnalysis()">
+                            <option value="7">Últimos 7 días</option>
+                            <option value="30" selected>Últimos 30 días</option>
+                            <option value="90">Últimos 90 días</option>
+                            <option value="365">Último año</option>
+                        </select>
+                    </div>
+                    
+                    <button class="button" onclick="generateAnalysis()">Generar Análisis</button>
+                    
+                    <div id="analysisResults"></div>
+                </div>
+                
+                <!-- SUB-TAB: Plantillas -->
+                <div id="registros-plantillas" class="sub-content">
+                    <h2>Plantillas Descargables</h2>
+                    <p style="color: #4a5568; margin: 15px 0;">Genera plantillas PDF o imprimibles</p>
+                    
+                    <div class="result-box">
+                        <h3>📋 Plantillas Disponibles</h3>
+                        <button class="button" onclick="downloadTemplate('daily')">Registro Diario (PDF)</button>
+                        <button class="button" onclick="downloadTemplate('weekly')">Registro Semanal (PDF)</button>
+                        <button class="button" onclick="downloadTemplate('annual')">Análisis Anual (PDF)</button>
+                        <button class="button secondary" onclick="downloadTemplate('blank')">Plantilla en Blanco (TXT)</button>
+                    </div>
+                    
+                    <div class="result-box" style="margin-top: 20px;">
+                        <h3>📐 Fórmulas Documentadas</h3>
+                        <div id="formulas"></div>
+                    </div>
+                </div>
+                
+                <!-- SUB-TAB: Exportar -->
+                <div id="registros-exportar " class="sub-content">
+<h2>Exportación de Datos</h2>
+<p style="color: #4a5568; margin: 15px 0;">Descarga tus datos en múltiples formatos</p>
+                <div class="result-box">
+                    <h3>💾 Formatos de Exportación</h3>
+                    <div style="margin-top: 20px;">
+                        <button class="button" onclick="exportData('json')">
+                            📄 JSON (Backup completo)
+                        </button>
+                        <button class="button" onclick="exportData('csv')">
+                            📊 CSV (Excel/Sheets)
+                        </button>
+                        <button class="button" onclick="exportData('txt')">
+                            📝 TXT (Texto plano)
+                        </button>
+                        <button class="button secondary" onclick="exportData('html')">
+                            🌐 HTML (Informe web)
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="result-box" style="margin-top: 20px;">
+                    <h3>📥 Importar Datos</h3>
+                    <div style="margin-top: 15px;">
+                        <input type="file" id="importFile" accept=".json,.csv,.txt" style="display: none;" onchange="importData()">
+                        <button class="button success" onclick="document.getElementById('importFile').click()">
+                            Seleccionar Archivo
+                        </button>
+                        <p style="color: #718096; margin-top: 10px; font-size: 0.9em;">
+                            Soporta archivos JSON, CSV y TXT exportados previamente
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="warning" style="margin-top: 20px;">
+                    <strong>⚠️ Importante:</strong> Haz backups regulares de tus datos. 
+                    Recomendamos exportar en formato JSON al menos una vez por semana.
+                </div>
+            </div>
+        </div>
+        
+        <!-- ========== TAB PRINCIPAL: SINCRONIZACIÓN ========== -->
+        <div id="sincronizacion" class="main-content">
+            <h2>Centro de Sincronización</h2>
+            <p style="color: #4a5568; margin: 15px 0;">Conecta el simulador con tus datos reales para proyecciones precisas</p>
+            
+            <!-- SELECTOR DE MODO -->
+            <div class="sync-selector">
+                <div class="mode-option simulation selected" onclick="setMode('simulation')">
+                    <div class="mode-icon">🔵</div>
+                    <div class="mode-title">Modo Simulación</div>
+                    <div class="mode-description">
+                        Usa datos teóricos ingresados manualmente. Ideal para planificación inicial.
+                    </div>
+                </div>
+                
+                <div class="mode-option real" onclick="setMode('real')">
+                    <div class="mode-icon">🟢</div>
+                    <div class="mode-title">Modo Real</div>
+                    <div class="mode-description">
+                        Alimenta el simulador con promedios de tus registros históricos.
+                    </div>
+                </div>
+                
+                <div class="mode-option hybrid" onclick="setMode('hybrid')">
+                    <div class="mode-icon">🟣</div>
+                    <div class="mode-title">Modo Híbrido</div>
+                    <div class="mode-description">
+                        Combina datos reales con ajustes manuales para escenarios personalizados.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ESTADO DE SINCRONIZACIÓN -->
+            <div class="result-box" id="syncStatus">
+                <h3>📊 Estado de Datos</h3>
+                <div class="stat">
+                    <span class="stat-label">Registros históricos:</span>
+                    <span class="stat-value" id="totalRecords">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Días con datos:</span>
+                    <span class="stat-value" id="daysWithData">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Cultivos registrados:</span>
+                    <span class="stat-value" id="uniqueCrops">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Suficiencia de datos:</span>
+                    <span class="stat-value" id="dataSufficiency">--</span>
+                </div>
+            </div>
+            
+            <!-- MAPEO DE DATOS -->
+            <div class="mapping-container" id="dataMapping" style="display: none;">
+                <h3 style="margin-bottom: 20px;">🔗 Mapeo de Datos: Registros → Simulador</h3>
+                <div id="mappingRows"></div>
+            </div>
+            
+            <!-- ACCIONES DE SINCRONIZACIÓN -->
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="button success" onclick="syncDataToSimulator()" id="syncButton" disabled>
+                    🔄 Actualizar Simulador con Datos Reales
+                </button>
+                <button class="button" onclick="compareSimulatedVsReal()">
+                    📊 Comparar: Simulado vs Real
+                </button>
+                <button class="button secondary" onclick="resetSync()">
+                    🔄 Resetear Sincronización
+                </button>
+            </div>
+            
+            <!-- COMPARACIÓN -->
+            <div class="comparison-chart" id="comparisonChart" style="display: none;">
+                <h3>📊 Comparativa: Proyección vs Realidad</h3>
+                <div id="comparisonBars"></div>
+            </div>
+            
+            <!-- ADVERTENCIAS -->
+            <div id="syncWarnings"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== DATOS GLOBALES ==========
+    const CROPS = {
+        papa: { name: 'Papa', icon: '🥔', yieldLow: 5, yieldMid: 7, yieldHigh: 9, kcalPerKg: 770, priority: 1 },
+        batata: { name: 'Batata', icon: '🍠', yieldLow: 5, yieldMid: 8, yieldHigh: 12, kcalPerKg: 860, priority: 1 },
+        maizSeco: { name: 'Maíz (seco)', icon: '🌽', yieldLow: 0.4, yieldMid: 0.6, yieldHigh: 0.9, kcalPerKg: 3650, priority: 1 },
+        frijolSeco: { name: 'Frijol (seco)', icon: '🫘', yieldLow: 0.3, yieldMid: 0.5, yieldHigh: 0.7, kcalPerKg: 3410, priority: 1 },
+        tomate: { name: 'Tomate', icon: '🍅', yieldLow: 8, yieldMid: 12, yieldHigh: 18, kcalPerKg: 180, priority: 3 },
+        zanahoria: { name: 'Zanahoria', icon: '🥕', yieldLow: 3, yieldMid: 5, yieldHigh: 8, kcalPerKg: 410, priority: 2 },
+        calabacin: { name: 'Calabacín', icon: '🥒', yieldLow: 6, yieldMid: 9, yieldHigh: 13, kcalPerKg: 170, priority: 3 },
+        ajo: { name: 'Ajo', icon: '🧄', yieldLow: 1.2, yieldMid: 2, yieldHigh: 3, kcalPerKg: 1490, priority: 2 },
+        cebolla: { name: 'Cebolla', icon: '🧅', yieldLow: 3, yieldMid: 5, yieldHigh: 8, kcalPerKg: 400, priority: 2 },
+        lechuga: { name: 'Lechuga', icon: '🥬', yieldLow: 2, yieldMid: 3, yieldHigh: 4.5, kcalPerKg: 150, priority: 3 },
+        calabaza: { name: 'Calabaza', icon: '🎃', yieldLow: 4, yieldMid: 6, yieldHigh: 12, kcalPerKg: 260, priority: 2 }
+    };
+    
+    let currentMode = 'simulation';
+    
+    // ========== INICIALIZACIÓN ==========
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeApp();
+    });
+    
+    function initializeApp() {
+        // Cargar modo guardado
+        const savedMode = localStorage.getItem('sync_mode') || 'simulation';
+        currentMode = savedMode;
+        updateModeIndicator();
+        
+        // Inicializar fecha actual en registro
+        document.getElementById('reg_date').valueAsDate = new Date();
+        
+        // Inicializar grids
+        initializeCropGrid();
+        initializeCropSelector();
+        
+        // Cargar datos del simulador
+        loadSimulatorData();
+        
+        // Actualizar dashboard
+        updateDashboard();
+        
+        // Actualizar estado de sincronización
+        updateSyncStatus();
+        
+        // Generar fórmulas
+        generateFormulas();
+    }
+    
+    // ========== NAVEGACIÓN ==========
+    function switchMainTab(tabName) {
+        // Ocultar todos los tabs principales
+        document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.main-content').forEach(c => c.classList.remove('active'));
+        
+        // Activar tab seleccionado
+        event.target.classList.add('active');
+        document.getElementById(tabName).classList.add('active');
+        
+        // Actualizar contenido específico
+        if (tabName === 'registros') {
+            updateDashboard();
+        } else if (tabName === 'sincronizacion') {
+            updateSyncStatus();
+        }
+    }
+    
+    function switchSubTab(parentTab, subTabName) {
+        // Ocultar todos los sub-tabs del parent
+        const parent = document.getElementById(parentTab);
+        parent.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+        parent.querySelectorAll('.sub-content').forEach(c => c.classList.remove('active'));
+        
+        // Activar sub-tab seleccionado
+        event.target.classList.add('active');
+        document.getElementById(`${parentTab}-${subTabName}`).classList.add('active');
+        
+        // Actualizar contenido específico
+        if (subTabName === 'dashboard') {
+            updateDashboard();
+        } else if (subTabName === 'diario') {
+            loadDailyEntries();
+        }
+    }
+    
+    // ========== SISTEMA DE MODOS ==========
+    function setMode(mode) {
+        currentMode = mode;
+        localStorage.setItem('sync_mode', mode);
+        
+        // Actualizar UI
+        document.querySelectorAll('.mode-option').forEach(opt => {
+            opt.classList.remove('selected');
+        });
+        document.querySelector(`.mode-option.${mode}`).classList.add('selected');
+        
+        updateModeIndicator();
+        updateSyncStatus();
+        
+        // Si cambiamos a modo real o híbrido, sincronizar automáticamente
+        if (mode === 'real' || mode === 'hybrid') {
+            syncDataToSimulator();
+        }
+    }
+    
+    function updateModeIndicator() {
+        const indicator = document.getElementById('modeIndicator');
+        const icon = document.getElementById('modeIcon');
+        const text = document.getElementById('modeText');
+        
+        indicator.className = 'mode-indicator';
+        
+        if (currentMode === 'simulation') {
+            indicator.classList.add('simulation');
+            icon.textContent = '🔵';
+            text.textContent = 'Modo Simulación';
+        } else if (currentMode === 'real') {
+            indicator.classList.add('real');
+            icon.textContent = '🟢';
+            text.textContent = 'Modo Real';
+        } else if (currentMode === 'hybrid') {
+            indicator.classList.add('hybrid');
+            icon.textContent = '🟣';
+            text.textContent = 'Modo Híbrido';
+        }
+    }
+    
+    // ========== PERSISTENCIA DE DATOS ==========
+    function saveSimulatorData() {
+        const data = {
+            familySize: document.getElementById('sim_familySize').value,
+            caloriesPerPerson: document.getElementById('sim_caloriesPerPerson').value,
+            experienceLevel: document.getElementById('sim_experienceLevel').value,
+            lossFactor: document.getElementById('sim_lossFactor').value,
+            totalArea: document.getElementById('sim_totalArea').value,
+            hemisphere: document.getElementById('sim_hemisphere').value
+        };
+        
+        // Guardar áreas de cultivos
+        for (let key of Object.keys(CROPS)) {
+            const areaInput = document.getElementById(`area_${key}`);
+            if (areaInput) {
+                data[`area_${key}`] = areaInput.value;
+            }
+        }
+        
+        localStorage.setItem('simulador_data', JSON.stringify(data));
+    }
+    
+    function loadSimulatorData() {
+        const saved = localStorage.getItem('simulador_data');
+        if (!saved) return;
+        
+        const data = JSON.parse(saved);
+        
+        if (data.familySize) document.getElementById('sim_familySize').value = data.familySize;
+        if (data.caloriesPerPerson) document.getElementById('sim_caloriesPerPerson').value = data.caloriesPerPerson;
+        if (data.experienceLevel) document.getElementById('sim_experienceLevel').value = data.experienceLevel;
+        if (data.lossFactor) document.getElementById('sim_lossFactor').value = data.lossFactor;
+        if (data.totalArea) document.getElementById('sim_totalArea').value = data.totalArea;
+        if (data.hemisphere) document.getElementById('sim_hemisphere').value = data.hemisphere;
+        
+        // Cargar áreas de cultivos
+        for (let key of Object.keys(CROPS)) {
+            if (data[`area_${key}`]) {
+                const areaInput = document.getElementById(`area_${key}`);
+                if (areaInput) {
+                    areaInput.value = data[`area_${key}`];
+                }
+            }
+        }
+    }
+    
+    function saveRegistryData() {
+        // Los registros se guardan individualmente al añadir cada entrada
+    }
+    
+    function getRegistries() {
+        const saved = localStorage.getItem('registros_entries');
+        return saved ? JSON.parse(saved) : [];
+    }
+    
+    function saveRegistries(registries) {
+        localStorage.setItem('registros_entries', JSON.stringify(registries));
+    }
+    
+    // ========== SIMULADOR: CALCULADORA ==========
+    function calculateSufficiency() {
+        const familySize = parseInt(document.getElementById('sim_familySize').value);
+        const caloriesPerPerson = parseInt(document.getElementById('sim_caloriesPerPerson').value);
+        const experience = parseFloat(document.getElementById('sim_experienceLevel').value);
+        const lossFactor = parseFloat(document.getElementById('sim_lossFactor').value);
+        
+        const dailyNeeds = familySize * caloriesPerPerson;
+        const annualNeeds = dailyNeeds * 365;
+        
+        // Distribución modelo mixto balanceado
+        const distribution = {
+            papa: 0.40,
+            maizSeco: 0.25,
+            frijolSeco: 0.15,
+            zanahoria: 0.08,
+            tomate: 0.07,
+            otros: 0.05
+        };
+        
+        let totalArea = 0;
+        let results = {};
+        
+        for (let [crop, percent] of Object.entries(distribution)) {
+            if (crop === 'otros') continue;
+            
+            const cropData = CROPS[crop];
+            const targetCalories = annualNeeds * percent;
+            const yieldPerM2 = cropData.yieldMid * experience;
+            const kcalPerM2 = yieldPerM2 * cropData.kcalPerKg;
+            const areaNeeded = (targetCalories / kcalPerM2) * lossFactor;
+            
+            totalArea += areaNeeded;
+            results[crop] = {
+                area: areaNeeded,
+                yield: yieldPerM2 * areaNeeded,
+                calories: kcalPerM2 * areaNeeded
+            };
+        }
+        
+        // Mostrar resultados
+        let html = `
+            <div class="result-box">
+                <h3>📊 Resultados del Cálculo</h3>
+                <div class="stat">
+                    <span class="stat-label">Necesidad diaria familiar:</span>
+                    <span class="stat-value">${dailyNeeds.toLocaleString()} kcal/día</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Necesidad anual:</span>
+                    <span class="stat-value">${annualNeeds.toLocaleString()} kcal/año</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label"><strong>Superficie total necesaria:</strong></span>
+                    <span class="stat-value" style="color: #667eea; font-size: 1.3em;">${Math.ceil(totalArea)} m²</span>
+                </div>
+            </div>
+            
+            <div class="result-box" style="margin-top: 20px;">
+                <h3>🗺️ Distribución Recomendada</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cultivo</th>
+                            <th>Superficie (m²)</th>
+                            <th>Rendimiento (kg)</th>
+                            <th>Calorías</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        
+        for (let [crop, data] of Object.entries(results)) {
+            const cropData = CROPS[crop];
+            html += `
+                <tr>
+                    <td>${cropData.icon} ${cropData.name}</td>
+                    <td>${Math.ceil(data.area)} m²</td>
+                    <td>${data.yield.toFixed(1)} kg</td>
+                    <td>${Math.round(data.calories).toLocaleString()} kcal</td>
+                </tr>
+            `;
+        }
+        
+        html += `</tbody></table></div>`;
+        
+        const totalCalories = Object.values(results).reduce((sum, r) => sum + r.calories, 0);
+        const daysOfSufficiency = totalCalories / dailyNeeds;
+        
+        if (daysOfSufficiency < 90) {
+            html += `
+                <div class="warning">
+                    <strong>⚠️ Advertencia:</strong> Esta configuración solo proporciona ${Math.round(daysOfSufficiency)} días de autosuficiencia. 
+                    Para mayor seguridad, considera expandir el huerto o mejorar técnicas de cultivo.
+                </div>
+            `;
+        } else {
+            html += `
+                <div class="success">
+                    <strong>✅ Excelente:</strong> Esta configuración proporciona ${Math.round(daysOfSufficiency)} días de autosuficiencia anual (${(daysOfSufficiency/365*100).toFixed(1)}%).
+                </div>
+            `;
+        }
+        
+        document.getElementById('calcResults').innerHTML = html;
+    }
+    
+    // ========== SIMULADOR: PLANIFICADOR ==========
+    function initializeCropGrid() {
+        const grid = document.getElementById('cropGrid');
+        if (!grid) return;
+        
+        grid.innerHTML = '';
+        
+        for (let [key, crop] of Object.entries(CROPS)) {
+            grid.innerHTML += `
+                <div class="crop-card">
+                    <h4>${crop.icon} ${crop.name}</h4>
+                    <div class="crop-input">
+                        <label style="font-size: 0.9em; color: #4a5568;">Superficie (m²):</label>
+                        <input type="number" id="area_${key}" value="0" min="0" max="1000" 
+                               style="margin-top: 5px;" onchange="saveSimulatorData()">
+                    </div>
+                    <div style="margin-top: 10px; font-size: 0.85em; color: #718096;">
+                        <div>Rendimiento: ${crop.yieldLow}-${crop.yieldHigh} kg/m²</div>
+                        <div>${crop.kcalPerKg} kcal/kg</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Cargar valores guardados
+        loadSimulatorData();
+    }
+    
+    function calculateYield() {
+        let totalCalories = 0;
+        let totalWeight = 0;
+        let cropDetails = [];
+        
+        for (let [key, crop] of Object.entries(CROPS)) {
+            const area = parseFloat(document.getElementById(`area_${key}`).value) || 0;
+            if (area > 0) {
+                const yieldKg = area * crop.yieldMid;
+                const calories = yieldKg * crop.kcalPerKg;
+                
+                totalCalories += calories;
+                totalWeight += yieldKg;
+                
+                cropDetails.push({
+                    name: crop.name,
+                    icon: crop.icon,
+                    area: area,
+                    yield: yieldKg,
+                    calories: calories
+                });
+            }
+        }
+        
+        const familySize = parseInt(document.getElementById('sim_familySize').value) || 4;
+        const dailyNeeds = familySize * 2000;
+        const daysOfFood = totalCalories / dailyNeeds;
+        
+        let html = `
+            <div class="result-box">
+                <h3>📊 Rendimiento Esperado</h3>
+                <div class="stat">
+                    <span class="stat-label">Peso total:</span>
+                    <span class="stat-value">${totalWeight.toFixed(1)} kg</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Calorías totales:</span>
+                    <span class="stat-value">${Math.round(totalCalories).toLocaleString()} kcal</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label"><strong>Días de alimento (familia ${familySize}):</strong></span>
+                    <span class="stat-value" style="color: #667eea; font-size: 1.3em;">${daysOfFood.toFixed(1)} días</span>
+                </div>
+            </div>
+            
+            <div class="result-box" style="margin-top: 20px;">
+                <h3>🌱 Detalle por Cultivo</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cultivo</th>
+                            <th>Área (m²)</th>
+                            <th>Rendimiento</th>
+                            <th>Calorías</th>
+                            <th>% Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        
+        cropDetails.sort((a, b) => b.calories - a.calories);
+        
+        for (let detail of cropDetails) {
+            const percent = (detail.calories / totalCalories * 100).toFixed(1);
+            html += `
+                <tr>
+                    <td>${detail.icon} ${detail.name}</td>
+                    <td>${detail.area} m²</td>
+                    <td>${detail.yield.toFixed(1)} kg</td>
+                    <td>${Math.round(detail.calories).toLocaleString()} kcal</td>
+                    <td>${percent}%</td>
+                </tr>
+            `;
+        }
+        
+        html += `</tbody></table></div>`;
+        
+        if (daysOfFood < 30) {
+            html += `
+                <div class="warning">
+                    <strong>⚠️ Producción Baja:</strong> Tu huerto solo produce alimento para ${daysOfFood.toFixed(0)} días. 
+                    Considera aumentar la superficie o enfocarte en cultivos de alta densidad calórica.
+                </div>
+            `;
+        } else if (daysOfFood >= 90) {
+            html += `
+                <div class="success">
+                    <strong>✅ Excelente producción:</strong> Tu huerto produce alimento para ${daysOfFood.toFixed(0)} días (${(daysOfFood/365*100).toFixed(1)}% de autosuficiencia anual).
+                </div>
+            `;
+        }
+        
+        document.getElementById('yieldResults').innerHTML = html;
+    }
+    
+    // ========== SIMULADOR: EMERGENCIAS ==========
+    function showEmergencyProtocol() {
+        const type = document.getElementById('sim_emergencyType').value;
+        let html = '';
+        
+        if (type === 'conflict') {
+            html = `
+                <div class="warning">
+                    <h3>🌙 Protocolo de Cosecha Nocturna</h3>
+                    <p><strong>Situación:</strong> Conflicto armado, asedio, peligro de saqueo</p>
+                </div>
+                
+                <div class="result-box" style="margin-top: 20px;">
+                    <h3>🎯 Prioridades de Cosecha</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prioridad</th>
+                                <th>Cultivo</th>
+                                <th>Razón</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="color: #f56565; font-weight: 700;">MÁXIMA</td>
+                                <td>🥔 Papas, 🌽 Maíz seco, 🧄 Ajo</td>
+                                <td>Máxima densidad calórica, almacenamiento largo</td>
+                            </tr>
+                            <tr>
+                                <td style="color: #ed8936; font-weight: 700;">ALTA</td>
+                                <td>🫘 Frijol seco, 🎃 Calabazas, 🥕 Raíces</td>
+                                <td>Buena conservación, alto valor nutritivo</td>
+                            </tr>
+                            <tr>
+                                <td style="color: #48bb78; font-weight: 700;">BAJA</td>
+                                <td>🍅 Tomates, 🥬 Lechugas</td>
+                                <td>Perecederos, bajo valor calórico</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="info" style="margin-top: 20px;">
+                    <strong>⚠️ Reglas de Seguridad:</strong>
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li>Tiempo máximo en huerto: 2 horas por noche</li>
+                        <li>NO usar linternas (te hacen objetivo)</li>
+                        <li>Distribuir en múltiples escondites (40%-30%-20%-10%)</li>
+                        <li>Silencio absoluto - señales manuales solo</li>
+                    </ul>
+                </div>
+            `;
+        } else if (type === 'weather') {
+            html = `
+                <div class="warning">
+                    <h3>❄️ Protocolo de Clima Extremo</h3>
+                    <p><strong>Situación:</strong> Helada o tormenta severa inminente</p>
+                </div>
+                
+                <div class="result-box" style="margin-top: 20px;">
+                    <h3>⏱️ Cronología de Acción</h3>
+                    <div style="margin-top: 15px;">
+                        <div style="background: #fff5f5; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                            <h4 style="color: #c53030;">🚨 URGENTE (Primeras 2-4 horas)</h4>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li><strong>Tomates:</strong> Cosechar TODOS (incluso verdes >5cm)</li>
+                                <li><strong>Calabacines/Pepinos:</strong> Todo lo visible</li>
+                                <li><strong>Pimientos/Berenjenas:</strong> Cosecha total</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: #f0fff4; padding: 15px; border-radius: 8px;">
+                            <h4 style="color: #276749;">✅ PUEDEN ESPERAR</h4>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li><strong>Papas:</strong> Toleran heladas bajo tierra</li>
+                                <li><strong>Zanahorias:</strong> Mejoran con frío ligero</li>
+                                <li><strong>Coles/Kale:</strong> Resisten hasta -10°C</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        } else if (type === 'illness') {
+            html = `
+                <div class="warning">
+                    <h3>🏥 Protocolo de Transferencia de Emergencia</h3>
+                    <p><strong>Situación:</strong> Operador principal enfermo o aislado</p>
+                </div>
+                
+                <div class="result-box" style="margin-top: 20px;">
+<h3>👨‍👩‍👧‍👦 Delegación por Edad</h3>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Edad</th>
+<th>Tareas Asignadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operador Secundario</strong></td>
+<td>Adulto</td>
+<td>• Toma decisiones finales<br>• Consulta documentación<br>• Coordina equipo</td>
+</tr>
+<tr>
+<td><strong>Aprendiz Senior</strong></td>
+<td>14-17 años</td>
+<td>• Cosecha cultivos principales<br>• Evalúa punto óptimo<br>• Enseña a menores</td>
+</tr>
+<tr>
+<td><strong>Aprendiz Junior</strong></td>
+<td>10-13 años</td>
+<td>• Supervisa con checklist<br>• Registra pesos<br>• Reporta problemas</td>
+</tr>
+</tbody>
+</table>
+</div>
+                <div class="success" style="margin-top: 20px;">
+                    <strong>💡 Prevención:</strong> Entrena a TODOS los adultos de la familia al menos una vez por temporada.
+                </div>
+            `;
+        } else if (type === 'disaster') {
+            html = `
+                <div class="warning">
+                    <h3>💥 Protocolo Post-Desastre</h3>
+                    <p><strong>Situación:</strong> Huerto parcialmente destruido</p>
+                </div>
+                
+                <div class="result-box" style="margin-top: 20px;">
+                    <h3>⏱️ Primeras 24 Horas: Orden Estricto</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prioridad</th>
+                                <th>Acción</th>
+                                <th>Razón</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="color: #f56565; font-weight: 700;">#1 SEMILLAS</td>
+                                <td>Localizar plantas marcadas<br>Cosechar aunque inmaduros<br>Secar rápidamente</td>
+                                <td><strong>Supervivencia generacional</strong><br>Sin semillas = no hay futuro</td>
+                            </tr>
+                            <tr>
+                                <td style="color: #f56565; font-weight: 700;">#2 RAÍCES</td>
+                                <td>Excavar áreas no dañadas<br>Cosechar INMEDIATAMENTE</td>
+                                <td>Suelo removido acelera pudrición</td>
+                            </tr>
+                            <tr>
+                                <td style="color: #ed8936; font-weight: 700;">#3 PLANTAS</td>
+                                <td>Verificar raíces intactas<br>Re-enderezar si posible</td>
+                                <td>Recuperación posible en 3-7 días</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="warning" style="margin-top: 20px;">
+                    <strong>⚠️ Principio Fundamental:</strong> En crisis, salvar semillas es MÁS importante que salvar alimento. 
+                    Las semillas te alimentan generaciones.
+                </div>
+            `;
+        }
+        
+        document.getElementById('emergencyProtocol').innerHTML = html;
+    }
+    
+    // ========== SIMULADOR: CALENDARIO ==========
+    function generateCalendar() {
+        const hemisphere = document.getElementById('sim_hemisphere').value;
+        
+        const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        
+        let html = `
+            <div class="result-box">
+                <h3>📅 Calendario Anual de Cosecha (${hemisphere === 'north' ? 'Hemisferio Norte' : 'Hemisferio Sur'})</h3>
+                <p style="color: #4a5568; margin: 10px 0;">▓▓▓ = Período activo de cosecha</p>
+                <div style="overflow-x: auto; margin-top: 20px;">
+                    <table style="min-width: 800px;">
+                        <thead>
+                            <tr>
+                                <th>Cultivo</th>
+                                ${months.map(m => `<th>${m}</th>`).join('')}
+                                <th>Duración</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+        `;
+        
+        // Calendario Hemisferio Norte
+        const scheduleNorth = {
+            'Papa': { start: 6, end: 7, duration: 'Única' },
+            'Tomate': { start: 6, end: 9, duration: 'Continua' },
+            'Frijol': { start: 5, end: 8, duration: 'Continua' },
+            'Calabacín': { start: 5, end: 9, duration: 'Continua' },
+            'Zanahoria': { start: 5, end: 10, duration: 'Continua' },
+            'Ajo': { start: 6, end: 7, duration: 'Corta' },
+            'Maíz (seco)': { start: 7, end: 9, duration: 'Corta' },
+            'Calabaza': { start: 8, end: 10, duration: 'Corta' },
+            'Lechuga': { start: 4, end: 6, duration: 'Continua' }
+        };
+        
+        for (let [crop, schedule] of Object.entries(scheduleNorth)) {
+            html += `<tr><td><strong>${crop}</strong></td>`;
+            for (let i = 0; i < 12; i++) {
+                if (i >= schedule.start && i <= schedule.end) {
+                    html += '<td style="background: #667eea; color: white; font-weight: 700;">▓</td>';
+                } else {
+                    html += '<td></td>';
+                }
+            }
+            html += `<td>${schedule.duration}</td></tr>`;
+        }
+        
+        html += `
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="info" style="margin-top: 20px;">
+                <strong>💡 Estrategia Anti-Hambruna:</strong> Planifica cosechas ESCALONADAS para evitar abundancia en verano y hambruna en invierno.
+            </div>
+        `;
+        
+        document.getElementById('calendarResults').innerHTML = html;
+    }
+    
+    // ========== REGISTROS: DASHBOARD ==========
+    function updateDashboard() {
+        const registries = getRegistries();
+        
+        // Calcular KPIs
+        const totalWeight = registries.reduce((sum, r) => sum + parseFloat(r.amount), 0);
+        const uniqueDays = new Set(registries.map(r => r.date)).size;
+        const uniqueCrops = new Set(registries.map(r => r.crop)).size;
+        
+        // Últimos 30 días
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+        const recentEntries = registries.filter(r => new Date(r.date) >= thirtyDaysAgo);
+        const recentWeight = recentEntries.reduce((sum, r) => sum + parseFloat(r.amount), 0);
+        
+        // Comparación con período anterior
+        const sixtyDaysAgo = new Date();
+        sixtyDaysAgo.setDate(sixtyDaysAgo.getDate() - 60);
+        const previousEntries = registries.filter(r => {
+            const date = new Date(r.date);
+            return date >= sixtyDaysAgo && date < thirtyDaysAgo;
+        });
+        const previousWeight = previousEntries.reduce((sum, r) => sum + parseFloat(r.amount), 0);
+        
+        const change = previousWeight > 0 ? ((recentWeight - previousWeight) / previousWeight * 100) : 0;
+        
+        // Generar HTML de KPIs
+        let kpiHtml = `
+            <div class="kpi-card">
+                <div class="kpi-label">Total Cosechado</div>
+                <div class="kpi-value">${totalWeight.toFixed(1)}<span style="font-size: 0.5em;"> kg</span></div>
+                <div class="kpi-change ${change >= 0 ? 'positive' : 'negative'}">
+                    ${change >= 0 ? '↑' : '↓'} ${Math.abs(change).toFixed(1)}% vs mes anterior
+                </div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Últimos 30 Días</div>
+                <div class="kpi-value">${recentWeight.toFixed(1)}<span style="font-size: 0.5em;"> kg</span></div>
+                <div class="kpi-change" style="color: #718096;">
+                    ${recentEntries.length} registros
+                </div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Días con Datos</div>
+                <div class="kpi-value">${uniqueDays}</div>
+                <div class="kpi-change" style="color: #718096;">
+                    ${registries.length} entradas totales
+                </div>
+            </div>
+            
+            <div class="kpi-card">
+                <div class="kpi-label">Cultivos Registrados</div>
+                <div class="kpi-value">${uniqueCrops}</div>
+                <div class="kpi-change" style="color: #718096;">
+                    De ${Object.keys(CROPS).length} disponibles
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('kpiGrid').innerHTML = kpiHtml;
+        
+        // Resumen por cultivo
+        const byCrop = {};
+        recentEntries.forEach(r => {
+            if (!byCrop[r.crop]) {
+                byCrop[r.crop] = 0;
+            }
+            byCrop[r.crop] += parseFloat(r.amount);
+        });
+        
+        let summaryHtml = '<table><thead><tr><th>Cultivo</th><th>Cantidad (kg)</th><th>% del Total</th></tr></thead><tbody>';
+        
+        for (let [crop, amount] of Object.entries(byCrop).sort((a, b) => b[1] - a[1])) {
+            const cropData = CROPS[crop];
+            const percent = (amount / recentWeight * 100).toFixed(1);
+            summaryHtml += `
+                <tr>
+                    <td>${cropData ? cropData.icon : '🌱'} ${cropData ? cropData.name : crop}</td>
+                    <td>${amount.toFixed(1)} kg</td>
+                    <td>${percent}%</td>
+                </tr>
+            `;
+        }
+        
+        summaryHtml += '</tbody></table>';
+        
+        document.getElementById('monthSummary').innerHTML = summaryHtml;
+    }
+    
+    // ========== REGISTROS: DIARIO ==========
+    function initializeCropSelector() {
+        const select = document.getElementById('reg_crop');
+        if (!select) return;
+        
+        select.innerHTML = '<option value="">Selecciona un cultivo</option>';
+        
+        for (let [key, crop] of Object.entries(CROPS)) {
+            select.innerHTML += `<option value="${key}">${crop.icon} ${crop.name}</option>`;
+        }
+    }
+    
+    function addDailyEntry() {
+        const date = document.getElementById('reg_date').value;
+        const crop = document.getElementById('reg_crop').value;
+        const amount = parseFloat(document.getElementById('reg_amount').value);
+        const notes = document.getElementById('reg_notes').value;
+        
+        if (!date || !crop || amount <= 0) {
+            alert('⚠️ Por favor completa todos los campos obligatorios (fecha, cultivo, cantidad).');
+            return;
+        }
+        
+        const entry = {
+            id: Date.now(),
+            date: date,
+            crop: crop,
+            amount: amount,
+            notes: notes
+        };
+        
+        const registries = getRegistries();
+        registries.push(entry);
+        saveRegistries(registries);
+        
+        // Limpiar formulario
+        document.getElementById('reg_amount').value = '0';
+        document.getElementById('reg_notes').value = '';
+        
+        // Actualizar lista
+        loadDailyEntries();
+        
+        // Mostrar confirmación
+        alert('✅ Registro añadido exitosamente.');
+    }
+    
+    function loadDailyEntries() {
+        const registries = getRegistries();
+        const sorted = registries.sort((a, b) => new Date(b.date) - new Date(a.date));
+        const recent = sorted.slice(0, 10); // Últimos 10 registros
+        
+        let html = '';
+        
+        if (recent.length === 0) {
+            html = '<div class="info">No hay registros aún. Añade tu primer registro arriba.</div>';
+        } else {
+            for (let entry of recent) {
+                const cropData = CROPS[entry.crop];
+                html += `
+                    <div class="daily-entry">
+                        <div class="entry-header">
+                            <div class="entry-date">
+                                ${cropData ? cropData.icon : '🌱'} ${new Date(entry.date).toLocaleDateString('es-ES')} - ${cropData ? cropData.name : entry.crop}
+                            </div>
+                            <div class="entry-actions">
+                                <button class="icon-button edit" onclick="editEntry(${entry.id})" title="Editar">✏️</button>
+                                <button class="icon-button delete" onclick="deleteEntry(${entry.id})" title="Eliminar">🗑️</button>
+                            </div>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <strong>Cantidad:</strong> ${entry.amount} kg
+                        </div>
+                        ${entry.notes ? `<div style="margin-top: 8px; color: #718096;"><strong>Notas:</strong> ${entry.notes}</div>` : ''}
+                    </div>
+                `;
+            }
+        }
+        
+        document.getElementById('dailyEntries').innerHTML = html;
+    }
+    
+    function editEntry(id) {
+        const registries = getRegistries();
+        const entry = registries.find(r => r.id === id);
+        
+        if (!entry) return;
+        
+        // Cargar datos en el formulario
+        document.getElementById('reg_date').value = entry.date;
+        document.getElementById('reg_crop').value = entry.crop;
+        document.getElementById('reg_amount').value = entry.amount;
+        document.getElementById('reg_notes').value = entry.notes;
+        
+        // Eliminar la entrada antigua
+        deleteEntry(id);
+        
+        // Scroll al formulario
+        document.getElementById('reg_date').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function deleteEntry(id) {
+        if (!confirm('¿Seguro que quieres eliminar este registro?')) return;
+        
+        let registries = getRegistries();
+        registries = registries.filter(r => r.id !== id);
+        saveRegistries(registries);
+        
+        loadDailyEntries();
+        updateDashboard();
+        updateSyncStatus();
+    }
+    
+    // ========== REGISTROS: ANÁLISIS ==========
+    function generateAnalysis() {
+        const period = parseInt(document.getElementById('analysis_period').value);
+        const registries = getRegistries();
+        
+        const cutoffDate = new Date();
+        cutoffDate.setDate(cutoffDate.getDate() - period);
+        
+        const filtered = registries.filter(r => new Date(r.date) >= cutoffDate);
+        
+        // Análisis por cultivo
+        const byCrop = {};
+        filtered.forEach(r => {
+            if (!byCrop[r.crop]) {
+                byCrop[r.crop] = { total: 0, count: 0, dates: [] };
+            }
+            byCrop[r.crop].total += parseFloat(r.amount);
+            byCrop[r.crop].count += 1;
+            byCrop[r.crop].dates.push(r.date);
+        });
+        
+        let html = `
+            <div class="result-box">
+                <h3>📊 Análisis de Últimos ${period} Días</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cultivo</th>
+                            <th>Total (kg)</th>
+                            <th>Promedio/Registro</th>
+                            <th># Registros</th>
+                            <th>Frecuencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        
+        for (let [crop, data] of Object.entries(byCrop).sort((a, b) => b[1].total - a[1].total)) {
+            const cropData = CROPS[crop];
+            const avg = (data.total / data.count).toFixed(2);
+            const frequency = (period / data.count).toFixed(1);
+            
+            html += `
+                <tr>
+                    <td>${cropData ? cropData.icon : '🌱'} ${cropData ? cropData.name : crop}</td>
+                    <td>${data.total.toFixed(1)} kg</td>
+                    <td>${avg} kg</td>
+                    <td>${data.count}</td>
+                    <td>Cada ${frequency} días</td>
+                </tr>
+            `;
+        }
+        
+        html += `
+                    </tbody>
+                </table>
+            </div>
+        `;
+        
+        // Tendencias
+        const totalWeight = filtered.reduce((sum, r) => sum + parseFloat(r.amount), 0);
+        const avgPerDay = (totalWeight / period).toFixed(2);
+        
+        html += `
+            <div class="result-box" style="margin-top: 20px;">
+                <h3>📈 Tendencias</h3>
+                <div class="stat">
+                    <span class="stat-label">Promedio diario:</span>
+                    <span class="stat-value">${avgPerDay} kg/día</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Proyección mensual:</span>
+                    <span class="stat-value">${(avgPerDay * 30).toFixed(1)} kg/mes</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Proyección anual:</span>
+                    <span class="stat-value">${(avgPerDay * 365).toFixed(1)} kg/año</span>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('analysisResults').innerHTML = html;
+    }
+    
+    // ========== REGISTROS: PLANTILLAS ==========
+    function generateFormulas() {
+        const html = `
+            <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                <h4>📐 Fórmulas Clave</h4>
+                <div style="margin-top: 15px; font-family: monospace;">
+                    <div style="margin-bottom: 15px; padding: 10px; background: #f7fafc; border-radius: 6px;">
+                        <strong>Días de Autosuficiencia:</strong><br>
+                        <code>Días = Calorías Totales / (Personas × 2000 kcal)</code>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px; padding: 10px; background: #f7fafc; border-radius: 6px;">
+                        <strong>Rendimiento kg/m²:</strong><br>
+                        <code>kg/m² = Peso Total Cosechado / Superficie Cultivada</code>
+                    </div>
+                    
+                    <div style="margin-bottom: 15px; padding: 10px; background: #f7fafc; border-radius: 6px;">
+                        <strong>Calorías por m²:</strong><br>
+                        <code>kcal/m² = (kg/m²) × (kcal/kg del cultivo)</code>
+                    </div>
+                    
+                    <div style="padding: 10px; background: #f7fafc; border-radius: 6px;">
+                        <strong>Superficie Necesaria:</strong><br>
+                        <code>m² = (Necesidad Anual kcal) / (Rendimiento kcal/m²) × Factor Pérdidas</code>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('formulas').innerHTML = html;
+    }
+    
+    function downloadTemplate(type) {
+        let content = '';
+        let filename = '';
+        
+        if (type === 'daily') {
+            content = generateDailyTemplate();
+            filename = 'registro_diario_PC43.txt';
+        } else if (type === 'weekly') {
+            content = generateWeeklyTemplate();
+            filename = 'registro_semanal_PC43.txt';
+        } else if (type === 'annual') {
+            content = generateAnnualTemplate();
+            filename = 'analisis_anual_PC43.txt';
+        } else if (type === 'blank') {
+            content = generateBlankTemplate();
+            filename = 'plantilla_blanco_PC43.txt';
+        }
+        
+        downloadFile(content, filename);
+    }
+    
+    function generateDailyTemplate() {
+        return `
+╔═══════════════════════════════════════════════╗
+║  REGISTRO DIARIO DE COSECHA - PC-4.3        ║
+║  Temporada: _______  Año: _______           ║
+╠═══════════════════════════════════════════════╣
+║                                               ║
+║  FECHA: //___    DÍA: ___________      ║
+║  CLIMA: ☀️ ⛅ ☁️ 🌧️ (rodea uno)            ║
+║                                               ║
+╟───────────────────────────────────────────────╢
+║  CULTIVO    │  CANTIDAD  │  NOTAS            ║
+╟─────────────┼────────────┼───────────────────╢
+║             │            │                   ║
+║  _________  │  ____ kg   │  _______________  ║
+║             │            │                   ║
+╟─────────────┼────────────┼───────────────────╢
+║             │            │                   ║
+║  _________  │  ____ kg   │  _______________  ║
+║             │            │                   ║
+╟─────────────┼────────────┼───────────────────╢
+║                                               ║
+║  TOTAL DEL DÍA: ________ kg                  ║
+║                                               ║
+║  OBSERVACIONES GENERALES:                     ║
+║  ________________________________________     ║
+║  ________________________________________     ║
+║                                               ║
+╚═══════════════════════════════════════════════╝
+`.trim();
+}
+    function generateWeeklyTemplate() {
+        return `
+╔═══════════════════════════════════════════════════════════╗
+║       REGISTRO SEMANAL DE COSECHA - PC-4.3               ║
+║  SEMANA: ___  MES: ________  AÑO: _____                  ║
+╠═══════════════════════════════════════════════════════════╣
+║                                                           ║
+║  CULTIVO    │ LUN │ MAR │ MIÉ │ JUE │ VIE │ SÁB │ DOM  ║
+╟─────────────┼─────┼─────┼─────┼─────┼─────┼─────┼──────╢
+║             │     │     │     │     │     │     │      ║
+║  _________  │ ___ │ ___ │ ___ │ ___ │ ___ │ ___ │ ___  ║
+║             │     │     │     │     │     │     │      ║
+╟─────────────┼─────┼─────┼─────┼─────┼─────┼─────┼──────╢
+║                                                           ║
+║  TOTAL SEMANAL: __________ kg                            ║
+║                                                           ║
+║  OBSERVACIONES:                                          ║
+║  _______________________________________________________  ║
+║                                                           ║
+╚═══════════════════════════════════════════════════════════╝
+`.trim();
+}
+    function generateAnnualTemplate() {
+        const registries = getRegistries();
+        const byCrop = {};
+        
+        registries.forEach(r => {
+            if (!byCrop[r.crop]) byCrop[r.crop] = 0;
+            byCrop[r.crop] += parseFloat(r.amount);
+        });
+        
+        let content = `
+╔═══════════════════════════════════════════════╗
+║  ANÁLISIS ANUAL - PC-4.3                     ║
+║  Año: ${new Date().getFullYear()}                                 ║
+╠═══════════════════════════════════════════════╣
+║                                               ║
+║  CULTIVO          │  TOTAL (kg)              ║
+╟───────────────────┼──────────────────────────╢
+`;
+        for (let [crop, total] of Object.entries(byCrop).sort((a, b) => b[1] - a[1])) {
+            const cropData = CROPS[crop];
+            const name = cropData ? cropData.name : crop;
+            content += `║  ${name.padEnd(17)} │  ${total.toFixed(1).padStart(18)}  ║\n`;
+        }
+        
+        const totalWeight = Object.values(byCrop).reduce((sum, w) => sum + w, 0);
+        
+        content += `╟───────────────────┼──────────────────────────╢
+║  TOTAL ANUAL:     │  ${totalWeight.toFixed(1).padStart(18)}  ║
+╚═══════════════════╧══════════════════════════╝
+`;
+        return content.trim();
+    }
+    
+    function generateBlankTemplate() {
+        return generateDailyTemplate();
+    }
+    
+    // ========== REGISTROS: EXPORTAR ==========
+    function exportData(format) {
+        const registries = getRegistries();
+        const simulatorData = localStorage.getItem('simulador_data');
+        
+        let content = '';
+        let filename = '';
+        let mimeType = '';
+        
+        if (format === 'json') {
+            const fullBackup = {
+                version: '1.0',
+                exportDate: new Date().toISOString(),
+                simulator: simulatorData ? JSON.parse(simulatorData) : {},
+                registries: registries,
+                mode: currentMode
+            };
+            content = JSON.stringify(fullBackup, null, 2);
+            filename = `backup_PC43_${new Date().toISOString().split('T')[0]}.json`;
+            mimeType = 'application/json';
+        } else if (format === 'csv') {
+            content = 'Fecha,Cultivo,Cantidad (kg),Notas\n';
+            registries.forEach(r => {
+                const cropName = CROPS[r.crop] ? CROPS[r.crop].name : r.crop;
+                content += `${r.date},"${cropName}",${r.amount},"${r.notes || ''}"\n`;
+            });
+            filename = `registros_PC43_${new Date().toISOString().split('T')[0]}.csv`;
+            mimeType = 'text/csv';
+        } else if (format === 'txt') {
+            content = `REGISTROS DE COSECHA - PC-4.3\nExportado: ${new Date().toLocaleString('es-ES')}\n\n`;
+            registries.forEach(r => {
+                const cropName = CROPS[r.crop] ? CROPS[r.crop].name : r.crop;
+                content += `${r.date} | ${cropName} | ${r.amount} kg\n`;
+                if (r.notes) content += `  Notas: ${r.notes}\n`;
+                content += '\n';
+            });
+            filename = `registros_PC43_${new Date().toISOString().split('T')[0]}.txt`;
+            mimeType = 'text/plain';
+        } else if (format === 'html') {
+            content = generateHTMLReport(registries);
+            filename = `informe_PC43_${new Date().toISOString().split('T')[0]}.html`;
+            mimeType = 'text/html';
+        }
+        
+        downloadFile(content, filename, mimeType);
+    }
+    
+    function generateHTMLReport(registries) {
+        const byCrop = {};
+        registries.forEach(r => {
+            if (!byCrop[r.crop]) byCrop[r.crop] = 0;
+            byCrop[r.crop] += parseFloat(r.amount);
+        });
+        
+        const totalWeight = Object.values(byCrop).reduce((sum, w) => sum + w, 0);
+        
+        return `
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Informe PC-4.3 - ${new Date().toLocaleDateString('es-ES')}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        h1 { color: #667eea; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+th { background-color: #667eea; color: white; }
+tr:nth-child(even) { background-color: #f7fafc; }
+.summary { background: #f7fafc; padding: 20px; border-radius: 8px; margin-top: 20px; }
+.stat { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
+</style>
+</head>
+<body>
+    <h1>📊 Informe de Cosecha - PC-4.3</h1>
+    <p><strong>Fecha de Exportación:</strong> ${new Date().toLocaleString('es-ES')}</p>
+    <p><strong>Total de Registros:</strong> ${registries.length}</p>
+<h2>Resumen por Cultivo</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Cultivo</th>
+            <th>Total Cosechado (kg)</th>
+            <th>% del Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        ${Object.entries(byCrop).sort((a, b) => b[1] - a[1]).map(([crop, total]) => {
+            const cropData = CROPS[crop];
+            const name = cropData ? `${cropData.icon} ${cropData.name}` : crop;
+            const percent = (total / totalWeight * 100).toFixed(1);
+            return `<tr><td>${name}</td><td>${total.toFixed(1)}</td><td>${percent}%</td></tr>`;
+        }).join('')}
+    </tbody>
+</table>
+
+<div class="summary">
+    <h3>Estadísticas Generales</h3>
+    <div class="stat">
+        <span>Peso Total Cosechado:</span>
+        <strong>${totalWeight.toFixed(1)} kg</strong>
+    </div>
+    <div class="stat">
+        <span>Cultivos Diferentes:</span>
+        <strong>${Object.keys(byCrop).length}</strong>
+    </div>
+    <div class="stat">
+        <span>Días con Registros:</span>
+        <strong>${new Set(registries.map(r => r.date)).size}</strong>
+    </div>
+</div>
+
+<h2>Detalle de Registros</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Cultivo</th>
+            <th>Cantidad (kg)</th>
+            <th>Notas</th>
+        </tr>
+    </thead>
+    <tbody>
+        ${registries.sort((a, b) => new Date(b.date) - new Date(a.date)).map(r => {
+            const cropData = CROPS[r.crop];
+            const name = cropData ? `${cropData.icon} ${cropData.name}` : r.crop;
+            return `<tr>
+                <td>${new Date(r.date).toLocaleDateString('es-ES')}</td>
+                <td>${name}</td>
+                <td>${r.amount}</td>
+                <td>${r.notes || '-'}</td>
+            </tr>`;
+        }).join('')}
+    </tbody>
+</table>
+</body>
+</html>
+            `.trim();
+        }
+    function downloadFile(content, filename, mimeType = 'text/plain') {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+    
+    function importData() {
+        const file = document.getElementById('importFile').files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const content = e.target.result;
+                let data;
+                
+                if (file.name.endsWith('.json')) {
+                    data = JSON.parse(content);
+                    
+                    // Restaurar datos completos
+                    if (data.simulator) {
+                        localStorage.setItem('simulador_data', JSON.stringify(data.simulator));
+                    }
+                    if (data.registries) {
+                        saveRegistries(data.registries);
+                    }
+                    if (data.mode) {
+                        setMode(data.mode);
+                    }
+                    
+                    alert('✅ Datos importados correctamente.');
+                    location.reload();
+                } else if (file.name.endsWith('.csv')) {
+                    const lines = content.split('\n').slice(1); // Skip header
+                    const newRegistries = [];
+                    
+                    lines.forEach(line => {
+                        const parts = line.split(',');
+                        if (parts.length >= 3) {
+                            const date = parts[0].trim();
+                            const cropName = parts[1].replace(/"/g, '').trim();
+                            const amount = parseFloat(parts[2]);
+                            const notes = parts[3] ? parts[3].replace(/"/g, '').trim() : '';
+                            
+                            // Encontrar crop key por nombre
+                            let cropKey = Object.keys(CROPS).find(k => CROPS[k].name === cropName);
+                            if (!cropKey) cropKey = cropName;
+                            
+                            newRegistries.push({
+                                id: Date.now() + Math.random(),
+                                date: date,
+                                crop: cropKey,
+                                amount: amount,
+                                notes: notes
+                            });
+                        }
+                    });
+                    
+                    if (confirm(`Se importarán ${newRegistries.length} registros. ¿Continuar?`)) {
+                        const existing = getRegistries();
+                        saveRegistries([...existing, ...newRegistries]);
+                        alert('✅ Registros CSV importados correctamente.');
+                        location.reload();
+                    }
+                }
+            } catch (error) {
+                alert('❌ Error al importar archivo: ' + error.message);
+            }
+        };
+        
+        reader.readAsText(file);
+    }
+    
+    // ========== SINCRONIZACIÓN ==========
+    function updateSyncStatus() {
+        const registries = getRegistries();
+        const uniqueDays = new Set(registries.map(r => r.date)).size;
+        const uniqueCrops = new Set(registries.map(r => r.crop)).size;
+        
+        document.getElementById('totalRecords').textContent = registries.length;
+        document.getElementById('daysWithData').textContent = uniqueDays;
+        document.getElementById('uniqueCrops').textContent = uniqueCrops;
+        
+        let sufficiency = 'Insuficiente';
+        let sufficiencyColor = '#f56565';
+        
+        if (uniqueDays >= 30) {
+            sufficiency = 'Excelente';
+            sufficiencyColor = '#48bb78';
+        } else if (uniqueDays >= 14) {
+            sufficiency = 'Buena';
+            sufficiencyColor = '#ed8936';
+        } else if (uniqueDays >= 7) {
+            sufficiency = 'Aceptable';
+            sufficiencyColor = '#ecc94b';
+        }
+        
+        const sufficiencyEl = document.getElementById('dataSufficiency');
+        sufficiencyEl.textContent = sufficiency;
+        sufficiencyEl.style.color = sufficiencyColor;
+        
+        // Habilitar/deshabilitar botón de sincronización
+        const syncButton = document.getElementById('syncButton');
+        if (syncButton) {
+            syncButton.disabled = uniqueDays < 7;
+            
+            if (uniqueDays < 7) {
+                document.getElementById('syncWarnings').innerHTML = `
+                    <div class="warning" style="margin-top: 20px;">
+                        <strong>⚠️ Datos Insuficientes:</strong> Necesitas al menos 7 días de registros para sincronizar con el simulador.
+                        Actualmente tienes ${uniqueDays} días con datos.
+                    </div>
+                `;
+            } else {
+                document.getElementById('syncWarnings').innerHTML = '';
+            }
+        }
+        
+        // Actualizar mapeo si está en modo real o híbrido
+        if ((currentMode === 'real' || currentMode === 'hybrid') && uniqueDays >= 7) {
+            updateDataMapping();
+        }
+    }
+    
+    function updateDataMapping() {
+        const registries = getRegistries();
+        
+        // Calcular promedios por cultivo
+        const byCrop = {};
+        registries.forEach(r => {
+            if (!byCrop[r.crop]) {
+                byCrop[r.crop] = { total: 0, count: 0 };
+            }
+            byCrop[r.crop].total += parseFloat(r.amount);
+            byCrop[r.crop].count += 1;
+        });
+        
+        // Calcular rendimiento promedio por m² (asumiendo 10m² por defecto si no hay datos)
+        const totalWeight = registries.reduce((sum, r) => sum + parseFloat(r.amount), 0);
+        const avgPerDay = totalWeight / new Set(registries.map(r => r.date)).size;
+        
+        let html = '';
+        
+        // Mapeo 1: Rendimiento promedio
+        html += `
+            <div class="mapping-row">
+                <div class="mapping-source">
+                    <div class="mapping-label">REGISTROS REALES</div>
+                    <div class="mapping-value">${avgPerDay.toFixed(2)} kg/día</div>
+                </div>
+                <div class="mapping-arrow">→</div>
+                <div class="mapping-target">
+                    <div class="mapping-label">SIMULADOR</div>
+                    <div class="mapping-value">Proyección de rendimiento</div>
+                </div>
+            </div>
+        `;
+        
+        // Mapeo 2: Cultivos más productivos
+        const topCrops = Object.entries(byCrop)
+            .sort((a, b) => b[1].total - a[1].total)
+            .slice(0, 3)
+            .map(([crop, data]) => {
+                const cropData = CROPS[crop];
+                return cropData ? cropData.icon + ' ' + cropData.name : crop;
+            })
+            .join(', ');
+        
+        html += `
+            <div class="mapping-row">
+                <div class="mapping-source">
+                    <div class="mapping-label">REGISTROS REALES</div>
+                    <div class="mapping-value">${topCrops}</div>
+                </div>
+                <div class="mapping-arrow">→</div>
+                <div class="mapping-target">
+                    <div class="mapping-label">SIMULADOR</div>
+                    <div class="mapping-value">Cultivos sugeridos</div>
+                </div>
+            </div>
+        `;
+        
+        // Mapeo 3: Número de cultivos
+        html += `
+            <div class="mapping-row">
+                <div class="mapping-source">
+                    <div class="mapping-label">REGISTROS REALES</div>
+                    <div class="mapping-value">${Object.keys(byCrop).length} cultivos activos</div>
+                </div>
+                <div class="mapping-arrow">→</div>
+                <div class="mapping-target">
+                    <div class="mapping-label">SIMULADOR</div>
+                    <div class="mapping-value">Distribución de superficie</div>
+                </div>
+            </div>
+        `;
+        
+        document.getElementById('mappingRows').innerHTML = html;
+        document.getElementById('dataMapping').style.display = 'block';
+    }
+    
+    function syncDataToSimulator() {
+        const registries = getRegistries();
+        
+        if (registries.length < 7) {
+            alert('⚠️ Necesitas al menos 7 registros para sincronizar.');
+            return;
+        }
+        
+        // Calcular promedios por cultivo
+        const byCrop = {};
+        registries.forEach(r => {
+            if (!byCrop[r.crop]) {
+                byCrop[r.crop] = { total: 0, count: 0 };
+            }
+            byCrop[r.crop].total += parseFloat(r.amount);
+            byCrop[r.crop].count += 1;
+        });
+        
+        // Actualizar áreas en el simulador basándose en proporciones reales
+        const totalWeight = Object.values(byCrop).reduce((sum, d) => sum + d.total, 0);
+        const totalArea = parseFloat(document.getElementById('sim_totalArea').value) || 100;
+        
+        for (let [crop, data] of Object.entries(byCrop)) {
+            const proportion = data.total / totalWeight;
+            const suggestedArea = Math.round(totalArea * proportion);
+            
+            const areaInput = document.getElementById(`area_${crop}`);
+            if (areaInput) {
+                areaInput.value = suggestedArea;
+            }
+        }
+        
+        // Ajustar nivel de experiencia basándose en rendimientos
+        const avgYield = totalWeight / new Set(registries.map(r => r.date)).size;
+        let experienceLevel = '0.75'; // Por defecto competente
+        
+        if (avgYield > 2) {
+            experienceLevel = '0.95'; // Experto
+        } else if (avgYield < 1) {
+            experienceLevel = '0.5'; // Novato
+        }
+        
+        document.getElementById('sim_experienceLevel').value = experienceLevel;
+        
+        // Guardar cambios
+        saveSimulatorData();
+        
+        alert('✅ Simulador actualizado con datos reales.\n\n' +
+              'Los campos se han autocompletado con promedios de tus registros históricos.\n' +
+              'Revisa la pestaña "Planificador" para ver la distribución.');
+        
+        // Cambiar a tab de planificador
+        switchMainTab('simulador');
+        setTimeout(() => {
+            const planTab = document.querySelector('#simulador .sub-tab:nth-child(2)');
+            if (planTab) planTab.click();
+        }, 300);
+    }
+    
+    function compareSimulatedVsReal() {
+        const registries = getRegistries();
+        
+        if (registries.length === 0) {
+            alert('⚠️ No hay datos reales para comparar.');
+            return;
+        }
+        
+        // Datos reales
+        const realByCrop = {};
+        registries.forEach(r => {
+            if (!realByCrop[r.crop]) realByCrop[r.crop] = 0;
+            realByCrop[r.crop] += parseFloat(r.amount);
+        });
+        
+        // Datos simulados (del planificador)
+        const simulatedByCrop = {};
+        for (let [key, crop] of Object.entries(CROPS)) {
+            const area = parseFloat(document.getElementById(`area_${key}`)?.value) || 0;
+            if (area > 0) {
+                simulatedByCrop[key] = area * crop.yieldMid;
+            }
+        }
+        
+        // Generar comparación
+        let html = '<h3>📊 Comparativa: Simulado vs Real</h3>';
+        
+        const allCrops = new Set([...Object.keys(realByCrop), ...Object.keys(simulatedByCrop)]);
+        
+        for (let crop of allCrops) {
+            const real = realByCrop[crop] || 0;
+            const simulated = simulatedByCrop[crop] || 0;
+            const cropData = CROPS[crop];
+            
+            const maxValue = Math.max(real, simulated);
+            const realPercent = (real / maxValue * 100);
+            const simulatedPercent = (simulated / maxValue * 100);
+            
+            html += `
+                <div class="chart-bar">
+                    <div class="chart-label">${cropData ? cropData.icon : '🌱'} ${cropData ? cropData.name : crop}</div>
+                    <div class="chart-bars">
+                        <div class="bar simulated" style="width: ${simulatedPercent}%">
+                            Sim: ${simulated.toFixed(1)} kg
+                        </div>
+                        <div class="bar real" style="width: ${realPercent}%">
+                            Real: ${real.toFixed(1)} kg
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Calcular precisión de la simulación
+        const totalReal = Object.values(realByCrop).reduce((sum, w) => sum + w, 0);
+        const totalSimulated = Object.values(simulatedByCrop).reduce((sum, w) => sum + w, 0);
+        const accuracy = totalSimulated > 0 ? (Math.min(totalReal, totalSimulated) / Math.max(totalReal, totalSimulated) * 100) : 0;
+        
+        html += `
+            <div style="margin-top: 20px; padding: 15px; background: #f7fafc; border-radius: 8px;">
+                <div class="stat">
+                    <span class="stat-label">Total Real:</span>
+                    <span class="stat-value">${totalReal.toFixed(1)} kg</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Total Simulado:</span>
+                    <span class="stat-value">${totalSimulated.toFixed(1)} kg</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Precisión del Simulador:</span>
+                    <span class="stat-value" style="color: ${accuracy > 70 ? '#48bb78' : accuracy > 50 ? '#ed8936' : '#f56565'}">
+                        ${accuracy.toFixed(1)}%
+                    </span>
+                </div>
+            </div>
+        `;
+        
+        if (accuracy < 60) {
+            html += `
+                <div class="warning" style="margin-top: 15px;">
+                    <strong>⚠️ Baja precisión:</strong> Los datos simulados difieren significativamente de la realidad.
+                    Considera ajustar los parámetros del simulador o usar el botón "Actualizar con Datos Reales".
+                </div>
+            `;
+        } else if (accuracy > 85) {
+            html += `
+                <div class="success" style="margin-top: 15px;">
+                    <strong>✅ Excelente precisión:</strong> El simulador refleja muy bien tu realidad de cultivo.
+                </div>
+            `;
+        }
+        
+        document.getElementById('comparisonBars').innerHTML = html;
+        document.getElementById('comparisonChart').style.display = 'block';
+    }
+    
+    function resetSync() {
+        if (!confirm('¿Seguro que quieres resetear la sincronización? Esto NO borrará tus datos.')) return;
+        
+        // Solo resetear el modo
+        setMode('simulation');
+        
+        alert('✅ Sincronización reseteada. El sistema está ahora en Modo Simulación.');
+    }
+</script>
+</body>
+</html>

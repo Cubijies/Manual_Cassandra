@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardián de Semillas - Registro y Simulación</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1e0c42, #4a1e6e);
+            --bg-dark: #1a1a2e;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-light: #e0e0e0;
+            --text-main: #ffffff;
+            --primary: #9b59b6;
+            --primary-light: #be90d4;
+            --secondary: #3498db;
+            --success: #2ecc71;
+            --warning: #f1c40f;
+            --danger: #e74c3c;
+            --font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: var(--bg-dark);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            padding: 20px 30px;
+            background: rgba(0,0,0,0.2);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--text-main);
+            text-align: center;
+        }
+        
+        header h1 span {
+            font-weight: 300;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(0,0,0,0.3);
+            overflow-x: auto;
+        }
+        
+        .tab-link {
+            padding: 15px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+        
+        .tab-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .tab-link:hover, .tab-link.active {
+            color: var(--text-main);
+        }
+        
+        .tab-link.active::after {
+            width: 80%;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2, .card h3 {
+            color: var(--primary-light);
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+        }
+
+        .kpi-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .kpi-label {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .kpi-card .icon {
+            font-size: 2rem;
+            float: right;
+            opacity: 0.5;
+        }
+
+        .alert-card {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 5px solid var(--danger);
+        }
+        
+        .alert-card ul {
+            list-style-type: none;
+        }
+        
+        .alert-card li {
+            padding: 5px 0;
+        }
+
+        /* Form styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-light);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 5px;
+            padding: 12px;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(155, 89, 182, 0.5);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--text-main);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            color: var(--bg-dark);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--text-main);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: var(--text-main);
+        }
+
+        /* Table styles */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        th {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+        
+        tbody tr:hover {
+            background: rgba(255,255,255,0.03);
+        }
+        
+        .status-dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-excelente { background-color: var(--success); }
+        .status-bueno { background-color: #27ae60; }
+        .status-aceptable { background-color: var(--warning); }
+        .status-critico { background-color: var(--danger); }
+        .status-desconocido { background-color: #7f8c8d; }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: var(--bg-dark);
+            margin: 10% auto;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 15px;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+                padding: 0;
+            }
+            .container, header, .tabs, .no-print {
+                display: none;
+            }
+            .printable-area {
+                display: block !important;
+                box-shadow: none;
+                border: none;
+            }
+            .printable-area h2 {
+                color: #000;
+                border-color: #ccc;
+            }
+            .printable-area .card {
+                 background: #f9f9f9;
+                 border: 1px solid #ddd;
+                 color: #000;
+                 page-break-inside: avoid;
+            }
+            .printable-area .form-group label {
+                color: #333;
+            }
+             .printable-area .form-group p {
+                border: 1px solid #ccc;
+                padding: 8px;
+                background: #eee;
+                border-radius: 4px;
+            }
+        }
+        
+        .printable-area {
+            display: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>🌱 Guardián de Semillas <span>- Registro y Simulación</span></h1>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-link active" onclick="openTab(event, 'dashboard')">📊 Tablero (KPIs)</button>
+            <button class="tab-link" onclick="openTab(event, 'lotes')">📚 Mis Lotes</button>
+            <button class="tab-link" onclick="openTab(event, 'nuevoLote')">➕ Nuevo Lote</button>
+            <button class="tab-link" onclick="openTab(event, 'simulador')">🎮 Simulador</button>
+            <button class="tab-link" onclick="openTab(event, 'config')">⚙️ Exportar y Plantillas</button>
+        </nav>
+
+        <!-- Contenido de las Pestañas -->
+
+        <div id="dashboard" class="tab-content active">
+            <h2>Resumen del Banco de Semillas</h2>
+            <div class="grid" id="kpi-grid">
+                <!-- KPIs se insertarán aquí por JS -->
+            </div>
+            <div class="card alert-card" id="alert-card-container" style="margin-top: 25px;">
+                <h3>🚨 Alertas de Mantenimiento</h3>
+                <ul id="alert-list">
+                    <!-- Alertas se insertarán aquí por JS -->
+                </ul>
+            </div>
+        </div>
+
+        <div id="lotes" class="tab-content">
+            <h2>📚 Registro de Lotes de Semillas</h2>
+            <div class="table-wrapper">
+                <table id="lotes-table">
+                    <thead>
+                        <tr>
+                            <th>Variedad</th>
+                            <th>Año</th>
+                            <th>Tipo</th>
+                            <th>Peso (g)</th>
+                            <th>Viabilidad</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Filas de lotes se insertarán aquí por JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="nuevoLote" class="tab-content">
+            <h2>➕ Registrar Nuevo Lote de Semillas</h2>
+            <form id="lote-form">
+                <div class="card">
+                    <h3>1. Identificación del Lote</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="variedad">🌱 Variedad</label>
+                            <input type="text" id="variedad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cultivo">🌾 Cultivo</label>
+                            <input type="text" id="cultivo" placeholder="Ej: Tomate, Frijol, Maíz">
+                        </div>
+                        <div class="form-group">
+                            <label for="anoCosecha">📅 Año de Cosecha</label>
+                            <input type="number" id="anoCosecha" required value="2024">
+                        </div>
+                         <div class="form-group">
+                            <label for="origen">📍 Origen/Bancal</label>
+                            <input type="text" id="origen" placeholder="Ej: Bancal B-N3">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>2. Proceso y Cantidad</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="tipoProceso">🔄 Tipo de Proceso</label>
+                            <select id="tipoProceso" required>
+                                <option value="seco">🏜️ Seco (Legumbres, granos)</option>
+                                <option value="humedo">💦 Húmedo (Tomates, pepinos)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fechaCosecha">🗓️ Fecha Cosecha/Proceso</label>
+                            <input type="date" id="fechaCosecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pesoInicial">⚖️ Peso Inicial Cosechado (g)</label>
+                            <input type="number" id="pesoInicial" placeholder="Opcional, para KPI de rendimiento">
+                        </div>
+                        <div class="form-group">
+                            <label for="pesoFinal">⚖️ Peso Final Limpio (g)</label>
+                            <input type="number" id="pesoFinal" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 20px;">
+                    <h3>3. Almacenamiento</h3>
+                     <div class="form-grid">
+                        <div class="form-group">
+                            <label for="fechaAlmacenamiento">📦 Fecha de Almacenamiento</label>
+                            <input type="date" id="fechaAlmacenamiento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ubicacion">❄️ Ubicación</label>
+                            <select id="ubicacion">
+                                <option value="Sótano de tierra">Sótano de tierra (5-10°C)</option>
+                                <option value="Pared norte interior">Pared norte interior (12-15°C)</option>
+                                <option value="Despensa fresca">Despensa fresca (15-18°C)</option>
+                                <option value="Armario interior">Armario interior (16-20°C)</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="desecante">🌬️ Desecante Usado</label>
+                             <select id="desecante">
+                                <option value="Arroz tostado">Arroz tostado</option>
+                                <option value="Carbón vegetal">Carbón vegetal</option>
+                                <option value="Ceniza de madera">Ceniza de madera</option>
+                                <option value="Ninguno">Ninguno</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                 <div class="card" style="margin-top: 20px;">
+                    <h3>4. Control de Calidad (Opcional)</h3>
+                     <div class="form-grid">
+                        <div class="form-group">
+                            <label for="semillasProbadas">🧪 Semillas Probadas</label>
+                            <input type="number" id="semillasProbadas" placeholder="Ej: 10">
+                        </div>
+                         <div class="form-group">
+                            <label for="semillasGerminadas">📈 Semillas Germinadas</label>
+                            <input type="number" id="semillasGerminadas" placeholder="Ej: 8">
+                        </div>
+                         <div class="form-group">
+                            <label for="notas">🗒️ Notas Adicionales</label>
+                            <textarea id="notas" rows="3" placeholder="Criterios de selección, problemas encontrados, etc."></textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: right;">
+                    <input type="hidden" id="loteId">
+                    <button type="submit" class="btn btn-primary">💾 Guardar Lote</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="simulador" class="tab-content">
+            <h2>🎮 Simulador de Longevidad vs. Realidad</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Simulación de Longevidad</h3>
+                    <form id="simulador-form">
+                         <div class="form-group">
+                            <label for="sim-cultivo">🌾 Tipo de Cultivo</label>
+                            <select id="sim-cultivo">
+                                <option value="legumbre">Legumbre/Grano (Larga vida)</option>
+                                <option value="hortaliza">Hortaliza de fruto (Vida media)</option>
+                                <option value="hoja">Hoja/Flor (Vida corta)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="sim-temp">🌡️ Temperatura de Almacenamiento (°C)</label>
+                            <input type="number" id="sim-temp" value="15" required>
+                        </div>
+                         <div class="form-group">
+                            <label for="sim-humedad">💧 Humedad Relativa (%)</label>
+                            <input type="number" id="sim-humedad" value="40" required>
+                        </div>
+                        <button type="button" class="btn btn-primary" style="margin-top: 15px;" onclick="runSimulation()">Calcular Simulación</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>Resultado de la Simulación</h3>
+                    <div id="simulador-resultado">
+                        <p>Introduce los parámetros y haz clic en calcular.</p>
+                    </div>
+                </div>
+                 <div class="card">
+                    <h3>Comparar con un Lote Real</h3>
+                    <div class="form-group">
+                        <label for="compare-lote">Selecciona un lote para comparar:</label>
+                        <select id="compare-lote">
+                            <option>-- Sin lotes --</option>
+                        </select>
+                    </div>
+                     <button type="button" class="btn btn-secondary" style="margin-top: 15px;" onclick="compareWithReal()">📈 Comparar</button>
+                     <div id="comparacion-resultado" style="margin-top: 20px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="config" class="tab-content">
+            <h2>⚙️ Exportar Datos y Plantillas de Campo</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>💾 Exportar Banco de Semillas</h3>
+                    <p>Guarda una copia de seguridad de todos tus registros.</p>
+                    <div style="margin-top:20px;">
+                        <button class="btn btn-primary" onclick="exportData('csv')">Exportar a CSV</button>
+                        <button class="btn btn-primary" onclick="exportData('json')">Exportar a JSON</button>
+                        <button class="btn btn-secondary" onclick="exportData('pdf')">Imprimir Informe (PDF)</button>
+                    </div>
+                </div>
+                 <div class="card">
+                    <h3>📝 Plantillas para Registro Manual</h3>
+                    <p>Usa estas plantillas para tomar notas en el campo antes de digitalizar.</p>
+                     <div style="margin-top:20px;">
+                        <button class="btn btn-primary" onclick="showTemplate('paper')">Ver Plantilla para Imprimir</button>
+                        <button class="btn btn-primary" onclick="showTemplate('obsidian')">Ver Plantilla para Obsidian</button>
+                    </div>
+                </div>
+                 <div class="card alert-card">
+                    <h3>🗑️ Zona de Peligro</h3>
+                    <p>¡Cuidado! Esta acción no se puede deshacer.</p>
+                     <div style="margin-top:20px;">
+                        <button class="btn btn-danger" onclick="deleteAllData()">Borrar TODOS los Datos</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Modal para plantillas -->
+    <div id="templateModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn no-print" onclick="closeModal()">&times;</span>
+        <div id="modal-body">
+          <!-- Contenido de la plantilla se inserta aquí -->
+        </div>
+        <button class="btn btn-secondary no-print" style="margin-top: 20px;" onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+    
+    <!-- Plantillas ocultas para imprimir -->
+    <div class="printable-area" id="paper-template-printable">
+        <h2>📋 Plantilla de Registro de Lote de Semillas</h2>
+        <div class="card">
+            <p><strong>Fecha de Registro:</strong> ____________________</p>
+            <h3>1. Identificación</h3>
+            <div class="form-grid">
+                <div class="form-group"><label>🌱 Variedad:</label><p>&nbsp;</p></div>
+                <div class="form-group"><label>🌾 Cultivo:</label><p>&nbsp;</p></div>
+                <div class="form-group"><label>📅 Año Cosecha:</label><p>&nbsp;</p></div>
+                <div class="form-group"><label>📍 Origen/Bancal:</label><p>&nbsp;</p></div>
+            </div>
+             <h3>2. Proceso y Cantidad</h3>
+             <div class="form-grid">
+                <div class="form-group"><label>🔄 Tipo Proceso:</label><p>Seco / Húmedo</p></div>
+                <div class="form-group"><label>🗓️ Fecha Cosecha:</label><p>&nbsp;</p></div>
+                <div class="form-group"><label>⚖️ Peso Inicial (g):</label><p>&nbsp;</p></div>
+                <div class="form-group"><label>⚖️ Peso Final (g):</label><p>&nbsp;</p></div>
+             </div>
+             <h3>3. Almacenamiento</h3>
+             <div class="form-grid">
+                <div class="form-group"><label>📦 Fecha Almacen.:</label><p>&nbsp;</p></div>
+                <div class="form-group"><label>❄️ Ubicación:</label><p>&nbsp;</p></div>
+                <div class="form-group"><label>🌬️ Desecante:</label><p>&nbsp;</p></div>
+             </div>
+            <h3>4. Control de Calidad</h3>
+             <div class="form-grid">
+                <div class="form-group"><label>🧪 Semillas Probadas:</label><p>&nbsp;</p></div>
+                <div class="form-group"><label>📈 Semillas Germinadas:</label><p>&nbsp;</p></div>
+            </div>
+            <div class="form-group"><label>🗒️ Notas:</label><p style="height: 80px;">&nbsp;</p></div>
+        </div>
+    </div>
+    
+    <div class="printable-area" id="pdf-report-printable">
+        <!-- Contenido del informe se genera aquí -->
+    </div>
+
+
+<script>
+// --- MODELO DE DATOS Y ESTADO ---
+let lotes = [];
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadLotes();
+    updateUI();
+    
+    document.getElementById('lote-form').addEventListener('submit', handleFormSubmit);
+});
+
+function loadLotes() {
+    const lotesJSON = localStorage.getItem('seedBankLotes');
+    lotes = lotesJSON ? JSON.parse(lotesJSON) : [];
+}
+
+function saveLotes() {
+    localStorage.setItem('seedBankLotes', JSON.stringify(lotes));
+}
+
+function updateUI() {
+    renderDashboard();
+    renderLotesTable();
+    populateSimulatorDropdown();
+}
+
+// --- LÓGICA DE PESTAÑAS ---
+function openTab(evt, tabName) {
+    let i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tab-content");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+    tablinks = document.getElementsByClassName("tab-link");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.className += " active";
+}
+
+// --- LÓGICA DEL DASHBOARD (KPIs) ---
+function renderDashboard() {
+    const grid = document.getElementById('kpi-grid');
+    const alertList = document.getElementById('alert-list');
+
+    // Cálculos de KPIs
+    const totalLotes = lotes.length;
+    const pesoTotal = lotes.reduce((sum, lote) => sum + (parseFloat(lote.pesoFinal) || 0), 0);
+    
+    const lotesConViabilidad = lotes.filter(l => l.viabilidad > 0);
+    const viabilidadPromedio = lotesConViabilidad.length > 0
+        ? lotesConViabilidad.reduce((sum, l) => sum + l.viabilidad, 0) / lotesConViabilidad.length
+        : 0;
+
+    const lotesConRendimiento = lotes.filter(l => l.rendimiento > 0);
+    const rendimientoPromedio = lotesConRendimiento.length > 0
+        ? lotesConRendimiento.reduce((sum, l) => sum + l.rendimiento, 0) / lotesConRendimiento.length
+        : 0;
+        
+    // Alertas
+    const alertas = [];
+    const now = new Date();
+    lotes.forEach(lote => {
+        if (lote.desecante !== 'Ninguno') {
+            const fechaAlmacenamiento = new Date(lote.fechaAlmacenamiento);
+            const fechaCambio = new Date(fechaAlmacenamiento.setMonth(fechaAlmacenamiento.getMonth() + 18)); // 18 meses para arroz
+            if (now > fechaCambio) {
+                alertas.push(`🚨 Lote "${lote.variedad}" (${lote.anoCosecha}) necesita cambio de desecante.`);
+            }
+        }
+    });
+
+    // Renderizado
+    grid.innerHTML = `
+        <div class="card kpi-card">
+            <span class="icon">📚</span>
+            <div class="kpi-value">${totalLotes}</div>
+            <div class="kpi-label">Lotes Activos</div>
+        </div>
+        <div class="card kpi-card">
+            <span class="icon">⚖️</span>
+            <div class="kpi-value">${pesoTotal.toFixed(0)}<span style="font-size: 1.5rem;">g</span></div>
+            <div class="kpi-label">Peso Total Almacenado</div>
+        </div>
+        <div class="card kpi-card">
+            <span class="icon">📈</span>
+            <div class="kpi-value">${viabilidadPromedio.toFixed(1)}<span style="font-size: 1.5rem;">%</span></div>
+            <div class="kpi-label">Viabilidad Promedio</div>
+        </div>
+        <div class="card kpi-card">
+            <span class="icon">🎯</span>
+            <div class="kpi-value">${rendimientoPromedio.toFixed(1)}<span style="font-size: 1.5rem;">%</span></div>
+            <div class="kpi-label">Rendimiento Promedio</div>
+        </div>
+    `;
+    
+    if (alertas.length > 0) {
+        alertList.innerHTML = alertas.map(a => `<li>${a}</li>`).join('');
+        document.getElementById('alert-card-container').style.display = 'block';
+    } else {
+        alertList.innerHTML = '<li>✅ No hay alertas críticas. ¡Buen trabajo!</li>';
+    }
+}
+
+
+// --- LÓGICA DE GESTIÓN DE LOTES (CRUD) ---
+function renderLotesTable() {
+    const tbody = document.querySelector('#lotes-table tbody');
+    tbody.innerHTML = '';
+    lotes.forEach(lote => {
+        const viabilidadStatus = getStatus(lote.viabilidad);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${lote.variedad}</td>
+            <td>${lote.anoCosecha}</td>
+            <td>${lote.tipoProceso === 'seco' ? '🏜️ Seco' : '💦 Húmedo'}</td>
+            <td>${lote.pesoFinal}</td>
+            <td>${lote.viabilidad > 0 ? lote.viabilidad.toFixed(1) + '%' : 'N/A'}</td>
+            <td><span class="status-dot ${viabilidadStatus.clase}"></span>${viabilidadStatus.texto}</td>
+            <td class="no-print">
+                <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" onclick="editLote('${lote.id}')">Editar</button>
+                <button class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;" onclick="deleteLote('${lote.id}')">Borrar</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function handleFormSubmit(e) {
+    e.preventDefault();
+    const id = document.getElementById('loteId').value;
+    
+    const loteData = {
+        id: id || `lote_${new Date().getTime()}`,
+        variedad: document.getElementById('variedad').value,
+        cultivo: document.getElementById('cultivo').value,
+        anoCosecha: document.getElementById('anoCosecha').value,
+        origen: document.getElementById('origen').value,
+        tipoProceso: document.getElementById('tipoProceso').value,
+        fechaCosecha: document.getElementById('fechaCosecha').value,
+        pesoInicial: parseFloat(document.getElementById('pesoInicial').value) || 0,
+        pesoFinal: parseFloat(document.getElementById('pesoFinal').value) || 0,
+        fechaAlmacenamiento: document.getElementById('fechaAlmacenamiento').value,
+        ubicacion: document.getElementById('ubicacion').value,
+        desecante: document.getElementById('desecante').value,
+        semillasProbadas: parseInt(document.getElementById('semillasProbadas').value) || 0,
+        semillasGerminadas: parseInt(document.getElementById('semillasGerminadas').value) || 0,
+        notas: document.getElementById('notas').value,
+    };
+    
+    // Calcular KPIs derivados
+    loteData.viabilidad = (loteData.semillasProbadas > 0) 
+        ? (loteData.semillasGerminadas / loteData.semillasProbadas) * 100 
+        : 0;
+    loteData.rendimiento = (loteData.pesoInicial > 0)
+        ? (loteData.pesoFinal / loteData.pesoInicial) * 100
+        : 0;
+
+    if (id) { // Actualizar
+        const index = lotes.findIndex(l => l.id === id);
+        lotes[index] = loteData;
+    } else { // Crear
+        lotes.push(loteData);
+    }
+    
+    saveLotes();
+    updateUI();
+    e.target.reset();
+    document.getElementById('loteId').value = '';
+    alert('✅ Lote guardado con éxito!');
+    openTab({currentTarget: document.querySelector('.tab-link[onclick*="lotes"]')}, 'lotes');
+}
+
+function editLote(id) {
+    const lote = lotes.find(l => l.id === id);
+    if (!lote) return;
+    
+    document.getElementById('loteId').value = lote.id;
+    document.getElementById('variedad').value = lote.variedad;
+    document.getElementById('cultivo').value = lote.cultivo;
+    document.getElementById('anoCosecha').value = lote.anoCosecha;
+    document.getElementById('origen').value = lote.origen;
+    document.getElementById('tipoProceso').value = lote.tipoProceso;
+    document.getElementById('fechaCosecha').value = lote.fechaCosecha;
+    document.getElementById('pesoInicial').value = lote.pesoInicial;
+    document.getElementById('pesoFinal').value = lote.pesoFinal;
+    document.getElementById('fechaAlmacenamiento').value = lote.fechaAlmacenamiento;
+    document.getElementById('ubicacion').value = lote.ubicacion;
+    document.getElementById('desecante').value = lote.desecante;
+    document.getElementById('semillasProbadas').value = lote.semillasProbadas;
+    document.getElementById('semillasGerminadas').value = lote.semillasGerminadas;
+    document.getElementById('notas').value = lote.notas;
+    
+    openTab({currentTarget: document.querySelector('.tab-link[onclick*="nuevoLote"]')}, 'nuevoLote');
+    window.scrollTo(0,0);
+}
+
+function deleteLote(id) {
+    if (confirm('¿Estás seguro de que quieres borrar este lote? Esta acción no se puede deshacer.')) {
+        lotes = lotes.filter(l => l.id !== id);
+        saveLotes();
+        updateUI();
+        alert('Lote borrado.');
+    }
+}
+
+function deleteAllData() {
+     if (confirm('⚠️ ¡ADVERTENCIA! ¿Estás seguro de que quieres borrar TODOS los datos de tu banco de semillas? Esta acción es irreversible.')) {
+        lotes = [];
+        localStorage.removeItem('seedBankLotes');
+        updateUI();
+        alert('Todos los datos han sido borrados.');
+    }
+}
+
+
+function getStatus(viabilidad) {
+    if (viabilidad === 0 || viabilidad === null || isNaN(viabilidad)) {
+        return { texto: 'Desconocido', clase: 'status-desconocido' };
+    } else if (viabilidad >= 90) {
+        return { texto: 'Excelente', clase: 'status-excelente' };
+    } else if (viabilidad >= 80) {
+        return { texto: 'Bueno', clase: 'status-bueno' };
+    } else if (viabilidad >= 60) {
+        return { texto: 'Aceptable', clase: 'status-aceptable' };
+    } else {
+        return { texto: 'Crítico', clase: 'status-critico' };
+    }
+}
+
+// --- LÓGICA DEL SIMULADOR ---
+function runSimulation() {
+    const tipo = document.getElementById('sim-cultivo').value;
+    const temp = parseFloat(document.getElementById('sim-temp').value);
+    const humedad = parseFloat(document.getElementById('sim-humedad').value);
+
+    // Fórmula simplificada basada en el protocolo
+    let longevidadBase;
+    switch(tipo) {
+        case 'legumbre': longevidadBase = 15; break; // Frijoles, etc.
+        case 'hortaliza': longevidadBase = 8; break; // Tomates, etc.
+        case 'hoja': longevidadBase = 4; break; // Lechuga, etc.
+    }
+
+    let penalizacionTemp = 0;
+    if (temp > 20) penalizacionTemp = (temp - 20) * 0.5;
+    else if (temp > 10) penalizacionTemp = (temp - 10) * 0.2;
+    
+    let penalizacionHumedad = 0;
+    if (humedad > 60) penalizacionHumedad = (humedad - 60) * 0.4;
+    else if (humedad > 40) penalizacionHumedad = (humedad - 40) * 0.1;
+    
+    let longevidadEstimada = longevidadBase - penalizacionTemp - penalizacionHumedad;
+    longevidadEstimada = Math.max(0.5, longevidadEstimada); // Mínimo 6 meses
+    
+    const resultadoDiv = document.getElementById('simulador-resultado');
+    resultadoDiv.innerHTML = `
+        <h3>Longevidad Estimada:</h3>
+        <p class="kpi-value" style="font-size: 2.2rem;">${longevidadEstimada.toFixed(1)} años</p>
+        <h4>Recomendaciones del Protocolo:</h4>
+        <ul>
+            ${temp > 15 ? '<li>🔴 Temperatura alta, buscar un lugar más frío como un sótano.</li>' : '<li>🟢 Temperatura adecuada.</li>'}
+            ${humedad > 50 ? '<li>🔴 Humedad peligrosa, usar desecante y frasco hermético es CRÍTICO.</li>' : '<li>🟢 Humedad controlada.</li>'}
+        </ul>
+    `;
+}
+
+function populateSimulatorDropdown() {
+    const select = document.getElementById('compare-lote');
+    select.innerHTML = '';
+    if (lotes.length === 0) {
+        select.innerHTML = '<option>-- No hay lotes para comparar --</option>';
+        return;
+    }
+    lotes.forEach(lote => {
+        const option = document.createElement('option');
+        option.value = lote.id;
+        option.textContent = `${lote.variedad} (${lote.anoCosecha})`;
+        select.appendChild(option);
+    });
+}
+
+function compareWithReal() {
+    const loteId = document.getElementById('compare-lote').value;
+    const lote = lotes.find(l => l.id === loteId);
+    if (!lote) {
+        alert("Selecciona un lote válido.");
+        return;
+    }
+    
+    // Extraer temp y humedad de la ubicación real (aproximado)
+    let tempReal, humedadReal;
+    switch(lote.ubicacion) {
+        case 'Sótano de tierra': tempReal = 8; humedadReal = 45; break;
+        case 'Pared norte interior': tempReal = 14; humedadReal = 50; break;
+        case 'Despensa fresca': tempReal = 17; humedadReal = 55; break;
+        case 'Armario interior': tempReal = 19; humedadReal = 60; break;
+        default: tempReal = 20; humedadReal = 65; break;
+    }
+
+    // Llenar el simulador con datos reales
+    document.getElementById('sim-temp').value = tempReal;
+    document.getElementById('sim-humedad').value = humedadReal;
+    // Asumir tipo de cultivo (simple)
+    const tipoCultivo = lote.tipoProceso === 'seco' ? 'legumbre' : 'hortaliza';
+    document.getElementById('sim-cultivo').value = tipoCultivo;
+
+    runSimulation();
+    
+    const comparacionDiv = document.getElementById('comparacion-resultado');
+    comparacionDiv.innerHTML = `
+        <h4>Datos del Lote "${lote.variedad}":</h4>
+        <p><strong>Ubicación Real:</strong> ${lote.ubicacion}</p>
+        <p><strong>Temp. Estimada:</strong> ${tempReal}°C</p>
+        <p><strong>Humedad Estimada:</strong> ${humedadReal}%</p>
+        <p><strong>Viabilidad Real Registrada:</strong> ${lote.viabilidad > 0 ? lote.viabilidad.toFixed(1) + '%' : 'No registrada'}</p>
+        <p><em>El simulador ahora muestra la longevidad estimada para las condiciones de este lote.</em></p>
+    `;
+}
+
+// --- LÓGICA DE EXPORTACIÓN Y PLANTILLAS ---
+function exportData(format) {
+    if (lotes.length === 0) {
+        alert('No hay datos para exportar.');
+        return;
+    }
+    
+    const filename = `banco_semillas_${new Date().toISOString().slice(0,10)}`;
+    
+    if (format === 'json') {
+        const dataStr = JSON.stringify(lotes, null, 2);
+        const blob = new Blob([dataStr], {type: "application/json"});
+        downloadBlob(blob, `${filename}.json`);
+    } else if (format === 'csv') {
+        const headers = Object.keys(lotes[0]);
+        const csvRows = [headers.join(',')];
+        lotes.forEach(lote => {
+            const values = headers.map(header => {
+                const escaped = (''+lote[header]).replace(/"/g, '\\"');
+                return `"${escaped}"`;
+            });
+            csvRows.push(values.join(','));
+        });
+        const dataStr = csvRows.join('\n');
+        const blob = new Blob([dataStr], {type: "text/csv;charset=utf-8;"});
+        downloadBlob(blob, `${filename}.csv`);
+    } else if (format === 'pdf') {
+        const reportContainer = document.getElementById('pdf-report-printable');
+        let htmlContent = `<h1>Informe del Banco de Semillas</h1><p>Generado el: ${new Date().toLocaleString()}</p>`;
+        
+        lotes.forEach(lote => {
+            const viabilidadStatus = getStatus(lote.viabilidad);
+            htmlContent += `
+                <div class="card" style="margin-top: 20px;">
+                    <h3>${lote.variedad} (${lote.anoCosecha})</h3>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Cultivo:</label><p>${lote.cultivo}</p></div>
+                        <div class="form-group"><label>Origen:</label><p>${lote.origen}</p></div>
+                        <div class="form-group"><label>Peso Final:</label><p>${lote.pesoFinal} g</p></div>
+                        <div class="form-group"><label>Viabilidad:</label><p>${lote.viabilidad > 0 ? lote.viabilidad.toFixed(1) + '%' : 'N/A'} (${viabilidadStatus.texto})</p></div>
+                        <div class="form-group"><label>Ubicación:</label><p>${lote.ubicacion}</p></div>
+                        <div class="form-group"><label>Fecha Almac.:</label><p>${lote.fechaAlmacenamiento}</p></div>
+                    </div>
+                </div>
+            `;
+        });
+        reportContainer.innerHTML = htmlContent;
+        window.print();
+    }
+}
+
+function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.style.display = 'none';
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    window.URL.revokeObjectURL(url);
+    a.remove();
+}
+
+function showTemplate(type) {
+    const modal = document.getElementById('templateModal');
+    const modalBody = document.getElementById('modal-body');
+    
+    if (type === 'paper') {
+        const templateContent = document.getElementById('paper-template-printable').innerHTML;
+        modalBody.innerHTML = templateContent;
+    } else if (type === 'obsidian') {
+        modalBody.innerHTML = `
+            <h2>📋 Plantilla para Obsidian (Markdown)</h2>
+            <p>Copia y pega este texto en una nueva nota en Obsidian.</p>
+            <textarea readonly rows="20" style="width: 100%; background: #2c2c3e; color: white; padding: 10px; border-radius: 5px; margin-top: 15px;">
+---
+tags: semilla/lote
+alias: []
+fecha_registro: ${new Date().toISOString().slice(0,10)}
+---
+# Lote de Semilla: [Nombre de la Variedad]
+
+- **Variedad**: 
+- **Cultivo**: 
+- **Año Cosecha**: ${new Date().getFullYear()}
+- **Origen/Bancal**: 
+
+## Proceso
+- **Tipo de Proceso**: #seco o #humedo
+- **Fecha de Cosecha**: 
+- **Peso Inicial (g)**: 
+- **Peso Final (g)**: 
+
+## Almacenamiento
+- **Fecha de Almacenamiento**: 
+- **Ubicación**: 
+- **Desecante**: 
+
+## Calidad
+- **Test de Viabilidad**:
+    - **Semillas Probadas**: 
+    - **Semillas Germinadas**: 
+- **Porcentaje de Viabilidad**: %
+
+## Notas
+- 
+            </textarea>
+        `;
+    }
+    
+    modal.style.display = 'block';
+}
+
+function closeModal() {
+    document.getElementById('templateModal').style.display = 'none';
+}
+
+// Cerrar modal al hacer clic fuera
+window.onclick = function(event) {
+    const modal = document.getElementById('templateModal');
+    if (event.target == modal) {
+        modal.style.display = "none";
+    }
+}
+
+</script>
+
+</body>
+</html>

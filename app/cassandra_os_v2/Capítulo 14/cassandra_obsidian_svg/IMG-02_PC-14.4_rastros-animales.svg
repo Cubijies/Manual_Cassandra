@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .pan-lbl{font-size:12px;font-weight:bold;fill:#FBF7EA}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">RASTROS ANIMALES BÁSICOS POR SUSTRATO</text>
+  <text x="40" y="74" class="subtit">PC-14.4 · IMG-02 · 🔴 VITAL · Fresco vs viejo · Distinguir antes de gastar energía</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ 4 PANELES GRID 2x2 ============ -->
+  
+  <!-- ===== PANEL 1: BARRO DE RIBERA (huella fresca) ===== -->
+  <g transform="translate(40,110)">
+    <rect width="500" height="285" fill="#F5F1DC" stroke="#1E8449" stroke-width="2"/>
+    <rect width="500" height="28" fill="#1E8449"/>
+    <text x="250" y="20" text-anchor="middle" class="pan-lbl">1 · BARRO DE RIBERA · FRESCO</text>
+
+    <g transform="translate(0,28)">
+      <!-- agua a un lado -->
+      <rect x="0" y="0" width="80" height="257" fill="#5DADE2" opacity="0.7"/>
+      <path d="M 5 30 q 15 -3 25 5 t 30 5" fill="none" stroke="#3498DB"/>
+      <path d="M 5 80 q 15 -3 25 5 t 30 5" fill="none" stroke="#3498DB"/>
+      <path d="M 5 130 q 15 -3 25 5 t 30 5" fill="none" stroke="#3498DB"/>
+      
+      <!-- barro -->
+      <defs>
+        <radialGradient id="barroR" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#7E5109"/>
+          <stop offset="1" stop-color="#5C3317"/>
+        </radialGradient>
+      </defs>
+      <rect x="80" y="0" width="420" height="257" fill="url(#barroR)"/>
+      <!-- textura barro -->
+      <ellipse cx="200" cy="40" rx="30" ry="6" fill="#3D2817" opacity="0.5"/>
+      <ellipse cx="400" cy="180" rx="40" ry="8" fill="#3D2817" opacity="0.5"/>
+      
+      <!-- HUELLAS FRESCAS DEFINIDAS (felino grande) -->
+      <g transform="translate(220,120)">
+        <!-- huella central -->
+        <g>
+          <!-- palma -->
+          <ellipse cx="0" cy="3" rx="22" ry="14" fill="#1B1006" stroke="#0F0500" stroke-width="2"/>
+          <!-- dedos -->
+          <ellipse cx="-15" cy="-15" rx="6" ry="8" fill="#1B1006" stroke="#0F0500" stroke-width="1.5"/>
+          <ellipse cx="-5" cy="-20" rx="6" ry="8" fill="#1B1006" stroke="#0F0500" stroke-width="1.5"/>
+          <ellipse cx="5" cy="-20" rx="6" ry="8" fill="#1B1006" stroke="#0F0500" stroke-width="1.5"/>
+          <ellipse cx="15" cy="-15" rx="6" ry="8" fill="#1B1006" stroke="#0F0500" stroke-width="1.5"/>
+          <!-- agua dentro (signo de frescura) -->
+          <ellipse cx="0" cy="3" rx="14" ry="6" fill="#3498DB" opacity="0.4"/>
+        </g>
+        <!-- otra huella detrás -->
+        <g transform="translate(60,80)" opacity="0.85">
+          <ellipse cx="0" cy="3" rx="20" ry="12" fill="#1B1006" stroke="#0F0500" stroke-width="2"/>
+          <ellipse cx="-13" cy="-13" rx="5" ry="7" fill="#1B1006"/>
+          <ellipse cx="-5" cy="-17" rx="5" ry="7" fill="#1B1006"/>
+          <ellipse cx="5" cy="-17" rx="5" ry="7" fill="#1B1006"/>
+          <ellipse cx="13" cy="-13" rx="5" ry="7" fill="#1B1006"/>
+        </g>
+      </g>
+      <!-- flecha dirección -->
+      <line x1="220" y1="115" x2="320" y2="240" stroke="#B83227" stroke-width="2" stroke-dasharray="3,2"/>
+      <polygon points="316,236 326,242 320,250" fill="#B83227"/>
+      <text x="350" y="240" font-size="10" font-weight="bold" fill="#B83227">dirección →</text>
+    </g>
+    
+    <!-- etiqueta señales de frescor -->
+    <rect x="320" y="240" width="170" height="32" fill="#1E8449"/>
+    <text x="405" y="255" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">SEÑALES DE FRESCURA</text>
+    <text x="405" y="268" text-anchor="middle" font-size="9" fill="#FBF7EA">bordes nítidos · agua acumulada</text>
+  </g>
+
+  <!-- ===== PANEL 2: ARENA BOSQUE SECO (huella vieja) ===== -->
+  <g transform="translate(560,110)">
+    <rect width="500" height="285" fill="#F5F1DC" stroke="#B9770E" stroke-width="2"/>
+    <rect width="500" height="28" fill="#B9770E"/>
+    <text x="250" y="20" text-anchor="middle" class="pan-lbl">2 · ARENA SECA · VIEJA</text>
+
+    <g transform="translate(0,28)">
+      <rect width="500" height="257" fill="#E8DCB0"/>
+      <!-- textura arena seca -->
+      <g fill="#A89070" opacity="0.4">
+        <circle cx="100" cy="60" r="1.5"/>
+        <circle cx="200" cy="100" r="1.5"/>
+        <circle cx="300" cy="80" r="1.5"/>
+        <circle cx="400" cy="120" r="1.5"/>
+        <circle cx="150" cy="180" r="1.5"/>
+        <circle cx="350" cy="200" r="1.5"/>
+      </g>
+      <!-- hojas secas dispersas -->
+      <ellipse cx="80" cy="50" rx="12" ry="6" fill="#7E5109" opacity="0.4" transform="rotate(20 80 50)"/>
+      <ellipse cx="420" cy="220" rx="14" ry="7" fill="#7E5109" opacity="0.4" transform="rotate(-15 420 220)"/>
+      
+      <!-- HUELLAS EROSIONADAS (borrosas) -->
+      <g transform="translate(200,130)">
+        <!-- huella semicolapsada -->
+        <g opacity="0.5">
+          <ellipse cx="0" cy="3" rx="22" ry="14" fill="#7E5109"/>
+          <ellipse cx="-15" cy="-15" rx="6" ry="8" fill="#7E5109"/>
+          <ellipse cx="-5" cy="-20" rx="6" ry="8" fill="#7E5109"/>
+          <ellipse cx="5" cy="-20" rx="6" ry="8" fill="#7E5109"/>
+          <ellipse cx="15" cy="-15" rx="6" ry="8" fill="#7E5109"/>
+        </g>
+        <!-- bordes lavados por viento (líneas suaves) -->
+        <path d="M -25 -25 q 25 -3 50 0" fill="none" stroke="#A89070" stroke-width="1"/>
+        <path d="M -25 25 q 25 -3 50 0" fill="none" stroke="#A89070" stroke-width="1"/>
+      </g>
+      <!-- otra aún más borrosa -->
+      <g transform="translate(300,200)" opacity="0.3">
+        <ellipse cx="0" cy="3" rx="20" ry="12" fill="#7E5109"/>
+      </g>
+      
+      <!-- símbolo viento erosionó -->
+      <g transform="translate(100,80)" stroke="#5C6770" stroke-width="1.5" fill="none" opacity="0.7">
+        <path d="M 0 0 q 25 -3 35 0"/>
+        <path d="M 0 8 q 25 -3 35 0"/>
+        <path d="M 0 16 q 25 -3 35 0"/>
+        <text x="40" y="10" font-size="9" font-weight="bold" fill="#5C6770">viento</text>
+      </g>
+    </g>
+    
+    <rect x="320" y="240" width="170" height="32" fill="#B9770E"/>
+    <text x="405" y="255" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">SEÑALES DE EDAD</text>
+    <text x="405" y="268" text-anchor="middle" font-size="9" fill="#FBF7EA">bordes lavados · hojas encima</text>
+  </g>
+
+  <!-- ===== PANEL 3: HOJARASCA AMAZÓNICA (senda + hojas) ===== -->
+  <g transform="translate(40,405)">
+    <rect width="500" height="285" fill="#F5F1DC" stroke="#1E5A2E" stroke-width="2"/>
+    <rect width="500" height="28" fill="#1E5A2E"/>
+    <text x="250" y="20" text-anchor="middle" class="pan-lbl">3 · HOJARASCA AMAZÓNICA · SENDA</text>
+
+    <g transform="translate(0,28)">
+      <rect width="500" height="257" fill="#7E5109" opacity="0.4"/>
+      <!-- hojas tapiz amazónico -->
+      <g>
+        <ellipse cx="60" cy="50" rx="20" ry="9" fill="#1E5A2E" transform="rotate(20 60 50)"/>
+        <ellipse cx="100" cy="90" rx="22" ry="10" fill="#27AE60" transform="rotate(-30 100 90)"/>
+        <ellipse cx="50" cy="130" rx="25" ry="11" fill="#229A4F" transform="rotate(45 50 130)"/>
+        <ellipse cx="120" cy="170" rx="20" ry="9" fill="#1E5A2E" transform="rotate(-10 120 170)"/>
+        <ellipse cx="80" cy="210" rx="22" ry="10" fill="#27AE60" transform="rotate(30 80 210)"/>
+        
+        <ellipse cx="380" cy="60" rx="22" ry="10" fill="#1E5A2E" transform="rotate(-20 380 60)"/>
+        <ellipse cx="420" cy="100" rx="25" ry="11" fill="#229A4F" transform="rotate(10 420 100)"/>
+        <ellipse cx="450" cy="150" rx="20" ry="9" fill="#27AE60" transform="rotate(-30 450 150)"/>
+        <ellipse cx="400" cy="200" rx="22" ry="10" fill="#1E5A2E" transform="rotate(40 400 200)"/>
+      </g>
+      
+      <!-- SENDA estrecha (línea con hojas volteadas - cara pálida) -->
+      <g>
+        <path d="M 150 60 Q 200 120 250 130 Q 300 140 350 200" fill="none" stroke="#A89070" stroke-width="35" opacity="0.5"/>
+        <!-- hojas volteadas (cara pálida hacia arriba) -->
+        <g fill="#D4C99E" stroke="#A89070">
+          <ellipse cx="170" cy="80" rx="14" ry="6" transform="rotate(20 170 80)"/>
+          <ellipse cx="210" cy="115" rx="15" ry="7" transform="rotate(-10 210 115)"/>
+          <ellipse cx="245" cy="130" rx="16" ry="7" transform="rotate(15 245 130)"/>
+          <ellipse cx="280" cy="155" rx="14" ry="6" transform="rotate(-20 280 155)"/>
+          <ellipse cx="320" cy="180" rx="15" ry="7" transform="rotate(10 320 180)"/>
+          <ellipse cx="345" cy="200" rx="14" ry="6" transform="rotate(-5 345 200)"/>
+        </g>
+        <!-- huella pequeña ocasional -->
+        <g transform="translate(280,170)">
+          <ellipse cx="0" cy="0" rx="6" ry="9" fill="#1B1006" opacity="0.7"/>
+          <circle cx="-3" cy="-7" r="2" fill="#1B1006"/>
+          <circle cx="3" cy="-7" r="2" fill="#1B1006"/>
+        </g>
+      </g>
+      
+      <!-- flecha dirección senda -->
+      <polygon points="340,195 350,200 340,205" fill="#B83227"/>
+      <text x="180" y="80" font-size="10" font-weight="bold" fill="#1E8449">senda repetida →</text>
+    </g>
+    
+    <rect x="320" y="240" width="170" height="32" fill="#1E5A2E"/>
+    <text x="405" y="255" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">SENDA REPETIDA</text>
+    <text x="405" y="268" text-anchor="middle" font-size="9" fill="#FBF7EA">hojas volteadas, paso animal regular</text>
+  </g>
+
+  <!-- ===== PANEL 4: PÁRAMO (excremento + pasto aplastado) ===== -->
+  <g transform="translate(560,405)">
+    <rect width="500" height="285" fill="#F5F1DC" stroke="#5D6D7E" stroke-width="2"/>
+    <rect width="500" height="28" fill="#5D6D7E"/>
+    <text x="250" y="20" text-anchor="middle" class="pan-lbl">4 · PÁRAMO · EXCREMENTO + PASTO</text>
+
+    <g transform="translate(0,28)">
+      <rect width="500" height="257" fill="#A89070" opacity="0.6"/>
+      <!-- pasto vertical de páramo -->
+      <g stroke="#7E5109" stroke-width="1.5">
+        <line x1="40" y1="50" x2="42" y2="80"/>
+        <line x1="60" y1="40" x2="58" y2="75"/>
+        <line x1="90" y1="50" x2="88" y2="85"/>
+        <line x1="110" y1="60" x2="112" y2="95"/>
+        <line x1="350" y1="40" x2="348" y2="75"/>
+        <line x1="380" y1="55" x2="382" y2="90"/>
+        <line x1="410" y1="45" x2="408" y2="80"/>
+        <line x1="450" y1="60" x2="452" y2="95"/>
+      </g>
+      
+      <!-- PASTO APLASTADO (zona horizontal) -->
+      <g stroke="#7E5109" stroke-width="1.5" opacity="0.7">
+        <line x1="160" y1="115" x2="200" y2="113"/>
+        <line x1="180" y1="120" x2="220" y2="118"/>
+        <line x1="200" y1="125" x2="240" y2="123"/>
+        <line x1="220" y1="130" x2="260" y2="128"/>
+        <line x1="240" y1="135" x2="280" y2="133"/>
+        <line x1="260" y1="140" x2="300" y2="138"/>
+        <line x1="280" y1="145" x2="320" y2="143"/>
+        <line x1="300" y1="150" x2="340" y2="148"/>
+      </g>
+      <!-- silueta de cama de descanso animal -->
+      <ellipse cx="250" cy="130" rx="80" ry="22" fill="none" stroke="#5C3317" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="250" y="100" text-anchor="middle" font-size="10" font-weight="bold" fill="#5C3317">PASTO APLASTADO</text>
+      
+      <!-- EXCREMENTO -->
+      <g transform="translate(150,190)">
+        <ellipse cx="0" cy="0" rx="20" ry="8" fill="#5C3317" stroke="#3D2817"/>
+        <ellipse cx="-8" cy="-2" rx="5" ry="3" fill="#3D2817"/>
+        <ellipse cx="6" cy="-1" rx="5" ry="3" fill="#3D2817"/>
+        <ellipse cx="14" cy="0" rx="4" ry="2.5" fill="#3D2817"/>
+        <!-- evaluación frescor: humedad/secura -->
+        <text x="0" y="25" text-anchor="middle" font-size="9" fill="#5C3317" font-weight="bold">excremento</text>
+        <text x="0" y="36" text-anchor="middle" font-size="8" font-style="italic" fill="#5C6770">moisturizado = fresco</text>
+      </g>
+      
+      <!-- huella en tierra blanda -->
+      <g transform="translate(380,200)">
+        <ellipse cx="0" cy="0" rx="14" ry="8" fill="#5C3317" stroke="#3D2817"/>
+        <ellipse cx="-8" cy="-8" rx="3" ry="5" fill="#3D2817"/>
+        <ellipse cx="0" cy="-10" rx="3" ry="5" fill="#3D2817"/>
+        <ellipse cx="8" cy="-8" rx="3" ry="5" fill="#3D2817"/>
+        <text x="0" y="30" text-anchor="middle" font-size="9" fill="#5C3317" font-weight="bold">huella en pasto</text>
+      </g>
+    </g>
+    
+    <rect x="320" y="240" width="170" height="32" fill="#5D6D7E"/>
+    <text x="405" y="255" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">PATRÓN DE PASO</text>
+    <text x="405" y="268" text-anchor="middle" font-size="9" fill="#FBF7EA">cama + excremento + huella</text>
+  </g>
+</svg>

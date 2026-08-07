@@ -1,0 +1,10 @@
+﻿> graph LR
+>     A[Carga: cuerpo/lluvia/ceniza/viento] --> B[Soportes]
+>     B --> C[Largueros]
+>     C --> D[Travesaños]
+>     D --> E[Amarres]
+>     E --> F[Suelo]
+>     F --> G{¿Suelo firme?}
+>     G -->|Sí| H[Estructura estable]
+>     G -->|No| I[Repartir carga / mover sitio / bajar altura]
+>

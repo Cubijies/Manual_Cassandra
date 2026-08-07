@@ -1,0 +1,13 @@
+﻿> flowchart LR
+>     A[Usar equipo] --> B[Limpiar]
+>     B --> C[Secar]
+>     C --> D[Inspeccionar]
+>     D --> E{¿Falla menor?}
+>     E -->|Sí| F[Reparar temprano]
+>     E -->|No| G[Proteger: aceite/cera/elevación]
+>     F --> H[Probar]
+>     G --> I[Guardar correctamente]
+>     H --> I
+>     I --> J[Registrar]
+>     J --> A
+>

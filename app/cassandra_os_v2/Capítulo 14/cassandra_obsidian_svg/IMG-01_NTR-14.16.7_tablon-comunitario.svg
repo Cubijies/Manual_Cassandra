@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .sec-titulo{font-size:11px;font-weight:bold;fill:#FBF7EA;letter-spacing:0.5px}
+      .entrada{font-size:10px;fill:#2C3338;font-family:"Courier New",monospace}
+    </style>
+    <pattern id="madera" x="0" y="0" width="80" height="20" patternUnits="userSpaceOnUse">
+      <rect width="80" height="20" fill="#8B6F47"/>
+      <path d="M 0 5 q 20 -3 40 0 t 40 0" fill="none" stroke="#5C3317" stroke-width="0.5"/>
+      <path d="M 0 12 q 20 -3 40 0 t 40 0" fill="none" stroke="#5C3317" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">TABLÓN COMUNITARIO DE BAJA TECNOLOGÍA</text>
+  <text x="40" y="74" class="subtit">NTR-14.16.7 · IMG-01 · 🔴 VITAL · Memoria comunitaria visible · No depende de una sola persona</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ ESCENA: TABLÓN MONTADO ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#5C3317"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">TABLÓN EN CAMPAMENTO ECUATORIANO</text>
+
+    <!-- cielo -->
+    <rect y="28" width="780" height="60" fill="#D5E5EA"/>
+    <!-- terreno -->
+    <rect y="88" width="780" height="492" fill="#B5985A"/>
+
+    <!-- techo de protección contra lluvia -->
+    <g transform="translate(390,90)">
+      <polygon points="-270,30 270,30 230,5 -230,5" fill="#3D2817" stroke="#2C3338" stroke-width="2"/>
+      <polygon points="-270,30 -230,5 -230,15 -270,40" fill="#2A1B0C" stroke="#2C3338" stroke-width="2"/>
+      <!-- hojas/paja sobre el techo -->
+      <g stroke="#1E5A2E" stroke-width="0.8">
+        <line x1="-200" y1="5" x2="-195" y2="-3"/>
+        <line x1="-150" y1="5" x2="-145" y2="-3"/>
+        <line x1="-100" y1="5" x2="-95" y2="-3"/>
+        <line x1="-50" y1="5" x2="-45" y2="-3"/>
+        <line x1="0" y1="5" x2="5" y2="-3"/>
+        <line x1="50" y1="5" x2="55" y2="-3"/>
+        <line x1="100" y1="5" x2="105" y2="-3"/>
+        <line x1="150" y1="5" x2="155" y2="-3"/>
+        <line x1="200" y1="5" x2="205" y2="-3"/>
+      </g>
+    </g>
+
+    <!-- postes de soporte -->
+    <line x1="120" y1="120" x2="120" y2="540" stroke="#5C3317" stroke-width="8"/>
+    <line x1="660" y1="120" x2="660" y2="540" stroke="#5C3317" stroke-width="8"/>
+
+    <!-- TABLÓN PRINCIPAL (tabla/corteza) -->
+    <g transform="translate(390,310)">
+      <rect x="-260" y="-180" width="520" height="380" fill="url(#madera)" stroke="#3D2817" stroke-width="3"/>
+      <!-- bordes refuerzo -->
+      <line x1="-260" y1="-180" x2="-260" y2="200" stroke="#3D2817" stroke-width="4"/>
+      <line x1="260" y1="-180" x2="260" y2="200" stroke="#3D2817" stroke-width="4"/>
+      
+      <!-- TÍTULO TABLÓN -->
+      <rect x="-260" y="-180" width="520" height="30" fill="#3D2817"/>
+      <text x="0" y="-160" text-anchor="middle" font-size="14" font-weight="bold" fill="#FBF7EA">★ BITÁCORA COMUNITARIA · DÍA 12 ★</text>
+
+      <!-- Grid 7 secciones -->
+      <!-- columna izquierda -->
+      <g transform="translate(-255,-145)">
+        <!-- PERSONAS -->
+        <rect width="170" height="98" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <rect width="170" height="20" fill="#1E8449"/>
+        <text x="85" y="14" text-anchor="middle" class="sec-titulo">👥 PERSONAS</text>
+        <g transform="translate(8,32)" class="entrada">
+          <text x="0" y="0">28 presentes</text>
+          <text x="0" y="12">3 ausentes (búsqueda)</text>
+          <text x="0" y="24">1 nuevo: J. Pérez</text>
+          <text x="0" y="36" fill="#B83227">2 enfermos · cuidador</text>
+          <text x="0" y="48">3 niños vigilados</text>
+          <text x="0" y="60" font-size="9" fill="#5C6770">━━━━━━━━━━━━━━</text>
+        </g>
+      </g>
+
+      <g transform="translate(-255,-37)">
+        <!-- AGUA -->
+        <rect width="170" height="98" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <rect width="170" height="20" fill="#2874A6"/>
+        <text x="85" y="14" text-anchor="middle" class="sec-titulo">💧 AGUA</text>
+        <g transform="translate(8,32)" class="entrada">
+          <text x="0" y="0">Reserva: 80 L</text>
+          <text x="0" y="12">Tratada hoy: 40 L</text>
+          <text x="0" y="24">Próx. recolección: 11h</text>
+          <text x="0" y="36" fill="#B83227">⚠ filtro rota mañana</text>
+          <text x="0" y="48" font-size="9" fill="#5C6770">━━━━━━━━━━━━━━</text>
+        </g>
+      </g>
+
+      <g transform="translate(-255,71)">
+        <!-- SALUD -->
+        <rect width="170" height="98" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <rect width="170" height="20" fill="#B83227"/>
+        <text x="85" y="14" text-anchor="middle" class="sec-titulo">⚕ SALUD</text>
+        <g transform="translate(8,32)" class="entrada">
+          <text x="0" y="0">M. Ruiz: fiebre 38°</text>
+          <text x="0" y="12">D. Soto: diarrea día 2</text>
+          <text x="0" y="24">Botiquín: 60% reservas</text>
+          <text x="0" y="36" fill="#B83227">⚠ sin paracetamol</text>
+          <text x="0" y="48" font-size="9" fill="#5C6770">━━━━━━━━━━━━━━</text>
+        </g>
+      </g>
+
+      <!-- columna central -->
+      <g transform="translate(-80,-145)">
+        <!-- RUTAS -->
+        <rect width="160" height="98" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <rect width="160" height="20" fill="#8B6F47"/>
+        <text x="80" y="14" text-anchor="middle" class="sec-titulo">🧭 RUTAS</text>
+        <g transform="translate(8,32)" class="entrada">
+          <text x="0" y="0">Norte: SEGURA</text>
+          <text x="0" y="12">Este: marcada hoy</text>
+          <text x="0" y="24" fill="#B83227">Sur: crecida — NO IR</text>
+          <text x="0" y="36">Oeste: sin reportar</text>
+          <text x="0" y="48" font-size="9" fill="#5C6770">━━━━━━━━━━━━</text>
+        </g>
+      </g>
+
+      <g transform="translate(-80,-37)">
+        <!-- HERRAMIENTAS -->
+        <rect width="160" height="98" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <rect width="160" height="20" fill="#5D6D7E"/>
+        <text x="80" y="14" text-anchor="middle" class="sec-titulo">🔨 HERRAMIENTAS</text>
+        <g transform="translate(8,32)" class="entrada">
+          <text x="0" y="0">3 machetes · OK</text>
+          <text x="0" y="12">1 hacha · mango roto</text>
+          <text x="0" y="24">2 ollas · uso rotativo</text>
+          <text x="0" y="36">Cuerda: 15 m util</text>
+          <text x="0" y="48" font-size="9" fill="#5C6770">━━━━━━━━━━━━</text>
+        </g>
+      </g>
+
+      <g transform="translate(-80,71)">
+        <!-- TURNOS -->
+        <rect width="160" height="98" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <rect width="160" height="20" fill="#B9770E"/>
+        <text x="80" y="14" text-anchor="middle" class="sec-titulo">⏱ TURNOS HOY</text>
+        <g transform="translate(8,32)" class="entrada">
+          <text x="0" y="0">20-23h M.R · J.P</text>
+          <text x="0" y="12">23-02h C.S · A.M</text>
+          <text x="0" y="24">02-05h P.G · L.V</text>
+          <text x="0" y="36">05-08h D.O · R.B</text>
+          <text x="0" y="48" font-size="9" fill="#5C6770">━━━━━━━━━━━━</text>
+        </g>
+      </g>
+
+      <!-- columna derecha -->
+      <g transform="translate(95,-145)">
+        <!-- RUMORES VERIFICADOS -->
+        <rect width="160" height="206" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <rect width="160" height="20" fill="#7E5109"/>
+        <text x="80" y="14" text-anchor="middle" class="sec-titulo">📣 RUMORES VERIF.</text>
+        <g transform="translate(8,32)" class="entrada">
+          <text x="0" y="0" font-size="9" fill="#1E8449" font-weight="bold">✓ VERIFICADO</text>
+          <text x="0" y="14" font-size="9">Hay agua a 3 km N</text>
+          <text x="0" y="26" font-size="9" fill="#5C6770">(visto por C.S · 10/11)</text>
+          <text x="0" y="44" font-size="9" fill="#B83227" font-weight="bold">✕ FALSO</text>
+          <text x="0" y="58" font-size="9">"viene militar"</text>
+          <text x="0" y="70" font-size="9" fill="#5C6770">(no confirmado · descartar)</text>
+          <text x="0" y="88" font-size="9" fill="#F1C40F" font-weight="bold">? POR VERIFICAR</text>
+          <text x="0" y="102" font-size="9">Puente colapsado</text>
+          <text x="0" y="114" font-size="9" fill="#5C6770">(asignado a J.P · mañana)</text>
+          <text x="0" y="132" font-size="9" fill="#5C6770">━━━━━━━━━━━━</text>
+          <text x="0" y="148" font-size="9" fill="#B83227" font-weight="bold">⚠ NO REPETIR</text>
+          <text x="0" y="160" font-size="9" fill="#B83227">rumor SIN verificar</text>
+        </g>
+      </g>
+
+      <g transform="translate(95,71)">
+        <!-- INCIDENTES -->
+        <rect width="160" height="98" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <rect width="160" height="20" fill="#34495E"/>
+        <text x="80" y="14" text-anchor="middle" class="sec-titulo">⚠ INCIDENTES</text>
+        <g transform="translate(8,32)" class="entrada">
+          <text x="0" y="0">11/11 09h: fuego avivado</text>
+          <text x="0" y="12">11/11 14h: niño caída leve</text>
+          <text x="0" y="24">11/11 21h: rumor en N</text>
+          <text x="0" y="36">12/11 03h: ruido bosque</text>
+          <text x="0" y="48" font-size="9" fill="#5C6770">━━━━━━━━━━━━</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- ADULTO ESCRIBIENDO CON CARBÓN -->
+    <g transform="translate(130,420)">
+      <!-- piernas -->
+      <path d="M -10 60 L -12 110 L 0 110 L 0 60 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M 10 60 L 12 110 L 0 110 L 0 60 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-6" cy="115" rx="10" ry="4" fill="#5C3317" stroke="#2C3338"/>
+      <ellipse cx="6" cy="115" rx="10" ry="4" fill="#5C3317" stroke="#2C3338"/>
+      <!-- torso -->
+      <path d="M -18 0 L -20 60 L 20 60 L 18 0 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- cabeza -->
+      <circle cx="0" cy="-18" r="12" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- brazo escribiendo -->
+      <path d="M 18 5 Q 35 -5 50 -25" fill="none" stroke="#F5DEB3" stroke-width="10" stroke-linecap="round"/>
+      <path d="M 18 5 Q 35 -5 50 -25" fill="none" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- mano + carbón -->
+      <circle cx="50" cy="-25" r="5" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+      <line x1="52" y1="-27" x2="58" y2="-33" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- NIÑOS Y ADULTOS OBSERVANDO -->
+    <g transform="translate(720,440)">
+      <!-- adulto -->
+      <g transform="translate(0,0)">
+        <circle cx="0" cy="-15" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.2"/>
+        <path d="M -12 -3 L -14 50 L 14 50 L 12 -3 Z" fill="#5D6D7E" stroke="#2C3338" stroke-width="1.2"/>
+        <ellipse cx="-7" cy="55" rx="9" ry="4" fill="#5C3317" stroke="#2C3338"/>
+        <ellipse cx="7" cy="55" rx="9" ry="4" fill="#5C3317" stroke="#2C3338"/>
+      </g>
+      <!-- niño -->
+      <g transform="translate(-25,15)">
+        <circle cx="0" cy="-10" r="7" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+        <path d="M -8 -2 L -10 35 L 10 35 L 8 -2 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1"/>
+        <ellipse cx="-5" cy="38" rx="6" ry="3" fill="#5C3317" stroke="#2C3338"/>
+        <ellipse cx="5" cy="38" rx="6" ry="3" fill="#5C3317" stroke="#2C3338"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ REGLAS (derecha) ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#7E5109"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">REGLAS DEL TABLÓN</text>
+
+    <g transform="translate(15,55)">
+      <g transform="translate(0,0)">
+        <circle cx="12" cy="12" r="12" fill="#1E8449"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">VISIBLE Y PROTEGIDO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Centro del campamento</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">cubierto de lluvia/sol</text>
+      </g>
+      <g transform="translate(0,55)">
+        <circle cx="12" cy="12" r="12" fill="#2874A6"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">BAJA TECNOLOGÍA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Carbón, tiza, lápiz</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">corteza, tabla, tela</text>
+      </g>
+      <g transform="translate(0,110)">
+        <circle cx="12" cy="12" r="12" fill="#B9770E"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">ACTUALIZACIÓN DIARIA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Mañana y noche</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">turnos de escriba rotan</text>
+      </g>
+      <g transform="translate(0,165)">
+        <circle cx="12" cy="12" r="12" fill="#B83227"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">RUMOR = VERIFICAR</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Nunca subir sin marca</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">✓ ✕ ? testigo + fecha</text>
+      </g>
+      <g transform="translate(0,220)">
+        <circle cx="12" cy="12" r="12" fill="#34495E"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">SIN CENSURA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">Enfermos, faltantes,</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">conflictos: todo registrado</text>
+      </g>
+      <g transform="translate(0,275)">
+        <circle cx="12" cy="12" r="12" fill="#5C3317"/>
+        <text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="30" y="10" font-size="10" font-weight="bold" fill="#2C3338">COPIA TRANSPORTABLE</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">En tela o papel,</text>
+        <text x="30" y="34" font-size="9" fill="#5C6770">se mueve con la columna</text>
+      </g>
+
+      <!-- doctrina -->
+      <g transform="translate(0,340)">
+        <rect x="-5" y="-12" width="200" height="200" fill="#FDF2E9" stroke="#7E5109" stroke-width="1.5"/>
+        <text x="95" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#7E5109">★ POR QUÉ EL TABLÓN</text>
+        <line x1="0" y1="15" x2="190" y2="15" stroke="#7E5109" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">Una memoria en una sola</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-style="italic">cabeza muere con esa</text>
+        <text x="0" y="62" font-size="10" fill="#2C3338" font-style="italic">cabeza.</text>
+        <text x="0" y="86" font-size="10" fill="#2C3338" font-style="italic">Una memoria escrita en</text>
+        <text x="0" y="100" font-size="10" fill="#2C3338" font-style="italic">tabla, vista por todos,</text>
+        <text x="0" y="114" font-size="10" fill="#2C3338" font-style="italic">sobrevive a relevos,</text>
+        <text x="0" y="128" font-size="10" fill="#2C3338" font-style="italic">turnos y bajas.</text>
+        <text x="0" y="158" font-size="10" fill="#B83227" font-weight="bold">El tablón es el cerebro</text>
+        <text x="0" y="172" font-size="10" fill="#B83227" font-weight="bold">de la comunidad.</text>
+      </g>
+    </g>
+  </g>
+</svg>

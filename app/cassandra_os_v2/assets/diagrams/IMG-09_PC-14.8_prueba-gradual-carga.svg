@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:13px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">PRUEBA GRADUAL DE CARGA Y FUNCIÓN</text>
+  <text x="40" y="74" class="subtit">PC-14.8 · IMG-09 · 🔴 VITAL · 25% → 50% → 75% → 100% · persona SIEMPRE al final · si cruje, detener</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- 4 columnas -->
+  <!-- PANEL 1: 25% -->
+  <rect x="40" y="100" width="250" height="540" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="40" y="100" width="250" height="34" fill="#1E8449"/>
+  <text x="165" y="124" class="ttile" text-anchor="middle">① 25% · CARGA MÍNIMA</text>
+
+  <!-- barra de carga -->
+  <g transform="translate(60,160)">
+    <rect x="0" y="0" width="210" height="20" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect x="0" y="0" width="52" height="20" fill="#1E8449"/>
+    <text x="105" y="14" font-size="11" text-anchor="middle" font-weight="bold" fill="#2C3338">25%</text>
+  </g>
+
+  <!-- escena: cuerda reparada con carga pequeña -->
+  <g transform="translate(165,290)">
+    <!-- nudo de reparación -->
+    <line x1="-100" y1="-20" x2="100" y2="-20" stroke="#7E5109" stroke-width="6"/>
+    <!-- zona reparada (engrosamiento) -->
+    <ellipse cx="0" cy="-20" rx="12" ry="6" fill="#5C3317" stroke="#2C1A09" stroke-width="1"/>
+    <!-- nudo testigo -->
+    <line x1="-8" y1="-26" x2="-12" y2="-14" stroke="#A89070" stroke-width="1"/>
+    <line x1="8" y1="-26" x2="12" y2="-14" stroke="#A89070" stroke-width="1"/>
+
+    <!-- cuerda colgando -->
+    <line x1="0" y1="-14" x2="0" y2="30" stroke="#7E5109" stroke-width="4"/>
+    <!-- peso pequeño -->
+    <rect x="-22" y="30" width="44" height="30" fill="#5C6770" stroke="#2C3338" stroke-width="1.5"/>
+    <text x="0" y="50" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">~5 kg</text>
+    <text x="0" y="80" class="ts" text-anchor="middle">peso pequeño</text>
+
+    <!-- soporte arriba -->
+    <line x1="-110" y1="-20" x2="-110" y2="-50" stroke="#5C3317" stroke-width="3"/>
+    <line x1="110" y1="-20" x2="110" y2="-50" stroke="#5C3317" stroke-width="3"/>
+  </g>
+
+  <!-- check verde -->
+  <g transform="translate(165,420)">
+    <circle r="22" fill="#EAF4ED" stroke="#1E8449" stroke-width="2.5"/>
+    <path d="M-10 -2 L-2 8 L12 -8" stroke="#1E8449" stroke-width="4" fill="none"/>
+  </g>
+  <text x="165" y="465" class="h" text-anchor="middle" fill="#1E8449">aguanta sin ruido</text>
+  <text x="165" y="480" class="ts" text-anchor="middle">→ subir a 50%</text>
+
+  <rect x="55" y="510" width="220" height="120" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="165" y="530" class="h" text-anchor="middle" fill="#1E8449">QUÉ VERIFICAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="65" y="550">▸ Sin crujido</text>
+    <text x="65" y="565">▸ Sin estiramiento visible</text>
+    <text x="65" y="580">▸ Sin desplazamiento del nudo</text>
+    <text x="65" y="595">▸ Mantener 1 minuto</text>
+    <text x="65" y="613" font-weight="bold" fill="#B83227">Si falla → REPARAR</text>
+  </g>
+
+  <!-- PANEL 2: 50% -->
+  <rect x="300" y="100" width="250" height="540" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+  <rect x="300" y="100" width="250" height="34" fill="#B9770E"/>
+  <text x="425" y="124" class="ttile" text-anchor="middle">② 50% · CARGA MEDIA</text>
+
+  <g transform="translate(320,160)">
+    <rect x="0" y="0" width="210" height="20" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect x="0" y="0" width="105" height="20" fill="#B9770E"/>
+    <text x="105" y="14" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">50%</text>
+  </g>
+
+  <!-- escena: plataforma con MANO apoyada (no cuerpo todavía) -->
+  <g transform="translate(425,290)">
+    <!-- plataforma -->
+    <rect x="-90" y="-15" width="180" height="14" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <!-- soportes -->
+    <line x1="-80" y1="-1" x2="-80" y2="80" stroke="#5C3317" stroke-width="4"/>
+    <line x1="80" y1="-1" x2="80" y2="80" stroke="#5C3317" stroke-width="4"/>
+    <line x1="0" y1="-1" x2="0" y2="80" stroke="#5C3317" stroke-width="3"/>
+    <!-- amarres -->
+    <ellipse cx="-80" cy="-8" rx="10" ry="4" fill="none" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="80" cy="-8" rx="10" ry="4" fill="none" stroke="#5C3317" stroke-width="1.5"/>
+
+    <!-- MANO presionando -->
+    <g transform="translate(0,-55)">
+      <ellipse cx="0" cy="20" rx="22" ry="14" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+      <line x1="-12" y1="10" x2="-15" y2="-5" stroke="#2C3338" stroke-width="2"/>
+      <line x1="-4" y1="6" x2="-6" y2="-9" stroke="#2C3338" stroke-width="2"/>
+      <line x1="4" y1="6" x2="6" y2="-9" stroke="#2C3338" stroke-width="2"/>
+      <line x1="12" y1="10" x2="15" y2="-5" stroke="#2C3338" stroke-width="2"/>
+      <line x1="-18" y1="20" x2="-30" y2="32" stroke="#2C3338" stroke-width="2.5"/>
+    </g>
+    <text x="0" y="100" class="ts" text-anchor="middle">presionar con la mano</text>
+    <text x="0" y="113" class="ts" text-anchor="middle">(50% peso corporal)</text>
+  </g>
+
+  <g transform="translate(425,420)">
+    <circle r="22" fill="#EAF4ED" stroke="#1E8449" stroke-width="2.5"/>
+    <path d="M-10 -2 L-2 8 L12 -8" stroke="#1E8449" stroke-width="4" fill="none"/>
+  </g>
+  <text x="425" y="465" class="h" text-anchor="middle" fill="#1E8449">estable + sin flexión</text>
+  <text x="425" y="480" class="ts" text-anchor="middle">→ subir a 75%</text>
+
+  <rect x="315" y="510" width="220" height="120" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5"/>
+  <text x="425" y="530" class="h" text-anchor="middle" fill="#B9770E">QUÉ VERIFICAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="325" y="550">▸ Sin flexión &gt; 2 cm</text>
+    <text x="325" y="565">▸ Sin cruje de madera</text>
+    <text x="325" y="580">▸ Amarres no se mueven</text>
+    <text x="325" y="595">▸ Mantener 2 minutos</text>
+    <text x="325" y="613" font-weight="bold" fill="#B83227">Si cede → RETIRAR carga</text>
+  </g>
+
+  <!-- PANEL 3: 75% -->
+  <rect x="560" y="100" width="250" height="540" fill="#FBF7EA" stroke="#E67E22" stroke-width="2"/>
+  <rect x="560" y="100" width="250" height="34" fill="#E67E22"/>
+  <text x="685" y="124" class="ttile" text-anchor="middle">③ 75% · CARGA ALTA</text>
+
+  <g transform="translate(580,160)">
+    <rect x="0" y="0" width="210" height="20" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect x="0" y="0" width="158" height="20" fill="#E67E22"/>
+    <text x="105" y="14" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">75%</text>
+  </g>
+
+  <!-- escena: rodilla apoyada (parte del cuerpo, no peso completo) -->
+  <g transform="translate(685,290)">
+    <!-- plataforma -->
+    <rect x="-90" y="0" width="180" height="14" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <line x1="-80" y1="14" x2="-80" y2="80" stroke="#5C3317" stroke-width="4"/>
+    <line x1="80" y1="14" x2="80" y2="80" stroke="#5C3317" stroke-width="4"/>
+    <line x1="0" y1="14" x2="0" y2="80" stroke="#5C3317" stroke-width="3"/>
+
+    <!-- pierna con rodilla apoyada -->
+    <g transform="translate(0,-50)">
+      <!-- rodilla -->
+      <ellipse cx="0" cy="50" rx="22" ry="10" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+      <!-- muslo subiendo -->
+      <line x1="-15" y1="40" x2="-30" y2="-10" stroke="#2C3338" stroke-width="3"/>
+      <line x1="15" y1="40" x2="0" y2="-10" stroke="#2C3338" stroke-width="3"/>
+      <!-- pantorrilla bajando al suelo -->
+      <line x1="-15" y1="60" x2="-25" y2="100" stroke="#2C3338" stroke-width="3"/>
+      <line x1="15" y1="60" x2="5" y2="100" stroke="#2C3338" stroke-width="3"/>
+    </g>
+    <text x="0" y="120" class="ts" text-anchor="middle">una rodilla apoyada</text>
+    <text x="0" y="133" class="ts" text-anchor="middle">(75% del peso corporal)</text>
+  </g>
+
+  <g transform="translate(685,420)">
+    <circle r="22" fill="#EAF4ED" stroke="#1E8449" stroke-width="2.5"/>
+    <path d="M-10 -2 L-2 8 L12 -8" stroke="#1E8449" stroke-width="4" fill="none"/>
+  </g>
+  <text x="685" y="465" class="h" text-anchor="middle" fill="#1E8449">firme · sin temblor</text>
+  <text x="685" y="480" class="ts" text-anchor="middle">→ ahora persona completa</text>
+
+  <rect x="575" y="510" width="220" height="120" fill="#FCEFE5" stroke="#E67E22" stroke-width="1.5"/>
+  <text x="685" y="530" class="h" text-anchor="middle" fill="#E67E22">QUÉ VERIFICAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="585" y="550">▸ Sin temblor estructural</text>
+    <text x="585" y="565">▸ Soportes verticales firmes</text>
+    <text x="585" y="580">▸ Amarres sin afloje</text>
+    <text x="585" y="595">▸ Mover el cuerpo · prueba dinámica</text>
+    <text x="585" y="613" font-weight="bold" fill="#B83227">Si vibra → REPARAR todo</text>
+  </g>
+
+  <!-- PANEL 4: 100% -->
+  <rect x="820" y="100" width="240" height="540" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+  <rect x="820" y="100" width="240" height="34" fill="#B83227"/>
+  <text x="940" y="124" class="ttile" text-anchor="middle">④ 100% · PERSONA COMPLETA</text>
+
+  <g transform="translate(840,160)">
+    <rect x="0" y="0" width="200" height="20" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect x="0" y="0" width="200" height="20" fill="#B83227"/>
+    <text x="100" y="14" font-size="11" text-anchor="middle" font-weight="bold" fill="#fff">100%</text>
+  </g>
+
+  <!-- persona completa sobre plataforma -->
+  <g transform="translate(940,300)">
+    <!-- plataforma -->
+    <rect x="-80" y="50" width="160" height="14" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <line x1="-70" y1="64" x2="-70" y2="120" stroke="#5C3317" stroke-width="4"/>
+    <line x1="70" y1="64" x2="70" y2="120" stroke="#5C3317" stroke-width="4"/>
+    <line x1="0" y1="64" x2="0" y2="120" stroke="#5C3317" stroke-width="3"/>
+
+    <!-- persona completa -->
+    <circle cx="0" cy="-50" r="14" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="-36" x2="0" y2="20" stroke="#2C3338" stroke-width="3"/>
+    <line x1="0" y1="-15" x2="-18" y2="0" stroke="#2C3338" stroke-width="2.5"/>
+    <line x1="0" y1="-15" x2="18" y2="5" stroke="#2C3338" stroke-width="2.5"/>
+    <line x1="0" y1="20" x2="-12" y2="50" stroke="#2C3338" stroke-width="3"/>
+    <line x1="0" y1="20" x2="12" y2="50" stroke="#2C3338" stroke-width="3"/>
+  </g>
+
+  <g transform="translate(940,420)">
+    <circle r="22" fill="#EAF4ED" stroke="#1E8449" stroke-width="2.5"/>
+    <path d="M-10 -2 L-2 8 L12 -8" stroke="#1E8449" stroke-width="4" fill="none"/>
+  </g>
+  <text x="940" y="465" class="h" text-anchor="middle" fill="#1E8449">USO OPERATIVO</text>
+  <text x="940" y="480" class="ts" text-anchor="middle">listo para vulnerables</text>
+
+  <rect x="835" y="510" width="210" height="120" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="940" y="530" class="h" text-anchor="middle" fill="#B83227">REGLA INVIOLABLE</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="845" y="550">▸ Persona SIEMPRE al final</text>
+    <text x="845" y="565">▸ Adulto sano antes que niño</text>
+    <text x="845" y="580">  o anciano o herido</text>
+    <text x="845" y="600" font-weight="bold" fill="#B83227">▸ NUNCA saltar pasos</text>
+    <text x="845" y="615" class="ts">25→50→75→100, en orden</text>
+  </g>
+
+  <!-- flechas conectoras entre paneles -->
+  <g stroke="#2C3338" stroke-width="3" fill="#2C3338">
+    <line x1="290" y1="345" x2="300" y2="345"/>
+    <polygon points="300,345 293,341 293,349"/>
+    <line x1="550" y1="345" x2="560" y2="345"/>
+    <polygon points="560,345 553,341 553,349"/>
+    <line x1="810" y1="345" x2="820" y2="345"/>
+    <polygon points="820,345 813,341 813,349"/>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">25% → 50% → 75% → 100% · DETENER SI CRUJE · NO PROBAR CON PERSONA PRIMERO · SI FALLA, VOLVER A REPARAR</text>
+</svg>

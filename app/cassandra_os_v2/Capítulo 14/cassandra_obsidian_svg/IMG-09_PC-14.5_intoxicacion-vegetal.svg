@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">SÍNTOMAS DE INTOXICACIÓN VEGETAL Y ACCIÓN INMEDIATA</text>
+  <text x="40" y="74" class="subtit">PC-14.5 · IMG-09 · 🔴 VITAL · 6 síntomas pictográficos · 5 acciones · 1 emergencia · no confundir con cansancio</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- silueta central -->
+  <rect x="40" y="100" width="540" height="540" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+  <rect x="40" y="100" width="540" height="32" fill="#B9770E"/>
+  <text x="310" y="121" class="lbl" text-anchor="middle" font-size="13">6 SÍNTOMAS A RECONOCER</text>
+
+  <!-- persona sentada (silueta médica) -->
+  <g transform="translate(310,380)">
+    <!-- piedra/tronco -->
+    <ellipse cx="0" cy="120" rx="60" ry="10" fill="#5C6770" stroke="#2C3338" stroke-width="1"/>
+    <!-- cuerpo sentado -->
+    <ellipse cx="0" cy="100" rx="35" ry="20" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+    <line x1="-30" y1="100" x2="-50" y2="135" stroke="#2C3338" stroke-width="2.5"/>
+    <line x1="30" y1="100" x2="50" y2="135" stroke="#2C3338" stroke-width="2.5"/>
+    <!-- brazos -->
+    <line x1="-25" y1="85" x2="-35" y2="55" stroke="#2C3338" stroke-width="2.5"/>
+    <line x1="25" y1="85" x2="40" y2="65" stroke="#2C3338" stroke-width="2.5"/>
+    <!-- cuello -->
+    <line x1="0" y1="80" x2="0" y2="50" stroke="#2C3338" stroke-width="3"/>
+    <!-- cabeza -->
+    <circle cx="0" cy="32" r="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+    <!-- boca abierta y labios hinchados -->
+    <ellipse cx="0" cy="42" rx="6" ry="4" fill="#B83227" opacity="0.6"/>
+    <ellipse cx="0" cy="42" rx="9" ry="3" fill="none" stroke="#B83227" stroke-width="1.5"/>
+  </g>
+
+  <!-- SÍNTOMA 1: ARDOR ORAL (boca) -->
+  <g transform="translate(135,200)">
+    <rect x="-40" y="-22" width="80" height="44" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5" rx="4"/>
+    <text x="0" y="-8" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">① ARDOR ORAL</text>
+    <text x="0" y="6" font-size="9" text-anchor="middle">boca · garganta</text>
+    <text x="0" y="18" font-size="14" text-anchor="middle">🔥</text>
+  </g>
+  <line x1="180" y1="210" x2="290" y2="412" stroke="#B9770E" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- SÍNTOMA 2: VÓMITO (estómago) -->
+  <g transform="translate(135,300)">
+    <rect x="-40" y="-22" width="80" height="44" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5" rx="4"/>
+    <text x="0" y="-8" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">② VÓMITO</text>
+    <text x="0" y="6" font-size="9" text-anchor="middle">náusea súbita</text>
+    <text x="0" y="18" font-size="13" text-anchor="middle">🤢</text>
+  </g>
+  <line x1="180" y1="310" x2="280" y2="455" stroke="#B9770E" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- SÍNTOMA 3: DIARREA -->
+  <g transform="translate(135,420)">
+    <rect x="-40" y="-22" width="80" height="44" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5" rx="4"/>
+    <text x="0" y="-8" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">③ DIARREA</text>
+    <text x="0" y="6" font-size="9" text-anchor="middle">acuosa · urgente</text>
+    <text x="0" y="18" font-size="11" text-anchor="middle">💧💧</text>
+  </g>
+  <line x1="180" y1="420" x2="265" y2="490" stroke="#B9770E" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- SÍNTOMA 4: MAREO / CONFUSIÓN (cabeza) -->
+  <g transform="translate(490,200)">
+    <rect x="-40" y="-22" width="80" height="44" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5" rx="4"/>
+    <text x="0" y="-8" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">④ MAREO</text>
+    <text x="0" y="6" font-size="9" text-anchor="middle">confusión · desorient.</text>
+    <text x="0" y="18" font-size="13" text-anchor="middle">💫</text>
+  </g>
+  <line x1="445" y1="210" x2="335" y2="395" stroke="#B9770E" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- SÍNTOMA 5: HINCHAZÓN LABIOS (boca) -->
+  <g transform="translate(490,300)">
+    <rect x="-40" y="-22" width="80" height="44" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5" rx="4"/>
+    <text x="0" y="-8" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">⑤ HINCHAZÓN</text>
+    <text x="0" y="6" font-size="9" text-anchor="middle">labios · lengua · cara</text>
+    <text x="0" y="18" font-size="13" text-anchor="middle">👄</text>
+  </g>
+  <line x1="445" y1="310" x2="325" y2="425" stroke="#B9770E" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- SÍNTOMA 6: TEMBLOR / SUDOR -->
+  <g transform="translate(490,420)">
+    <rect x="-40" y="-22" width="80" height="44" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5" rx="4"/>
+    <text x="0" y="-8" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">⑥ TEMBLOR</text>
+    <text x="0" y="6" font-size="9" text-anchor="middle">sudor · taquicardia</text>
+    <text x="0" y="18" font-size="13" text-anchor="middle">⚡</text>
+  </g>
+  <line x1="445" y1="420" x2="350" y2="475" stroke="#B9770E" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- COMPUERTA ROJA: dificultad respiratoria -->
+  <rect x="60" y="565" width="500" height="60" fill="#FDECEA" stroke="#B83227" stroke-width="3"/>
+  <text x="310" y="588" class="h" text-anchor="middle" fill="#B83227" font-size="14">⚠ DIFICULTAD RESPIRATORIA = EMERGENCIA</text>
+  <text x="310" y="608" class="t" text-anchor="middle" fill="#2C3338">silbido al respirar · cierre de garganta · piel azulada → ACCIÓN INMEDIATA + EVACUAR</text>
+
+  <!-- PANEL DERECHO: 5 ACCIONES -->
+  <rect x="600" y="100" width="460" height="540" class="crema" stroke="#1E8449" stroke-width="2"/>
+  <rect x="600" y="100" width="460" height="32" fill="#1E8449"/>
+  <text x="830" y="121" class="lbl" text-anchor="middle" font-size="13">5 ACCIONES INMEDIATAS</text>
+
+  <g transform="translate(620,160)" font-size="12" fill="#2C3338">
+    <!-- ACCIÓN 1 -->
+    <g>
+      <circle cx="14" cy="14" r="14" fill="#B83227"/>
+      <text x="14" y="18" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">1</text>
+      <text x="40" y="14" class="h">SUSPENDER LA PLANTA</text>
+      <text x="40" y="32" class="ts">Detener inmediatamente el consumo. Avisar al grupo</text>
+      <text x="40" y="46" class="ts">para que NADIE más coma de la misma fuente.</text>
+    </g>
+    <!-- ACCIÓN 2 -->
+    <g transform="translate(0,80)">
+      <circle cx="14" cy="14" r="14" fill="#B83227"/>
+      <text x="14" y="18" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">2</text>
+      <text x="40" y="14" class="h">GUARDAR MUESTRA</text>
+      <text x="40" y="32" class="ts">Hoja, fruto, tallo, raíz: lo que se haya comido.</text>
+      <text x="40" y="46" class="ts">Esencial si hay que pedir ayuda médica.</text>
+    </g>
+    <!-- ACCIÓN 3 -->
+    <g transform="translate(0,160)">
+      <circle cx="14" cy="14" r="14" fill="#B83227"/>
+      <text x="14" y="18" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">3</text>
+      <text x="40" y="14" class="h">AGUA SEGURA EN SORBOS</text>
+      <text x="40" y="32" class="ts">Pequeños sorbos para enjuagar boca y diluir.</text>
+      <text x="40" y="46" class="ts">NUNCA forzar vómito (puede empeorar quemadura).</text>
+    </g>
+    <!-- ACCIÓN 4 -->
+    <g transform="translate(0,240)">
+      <circle cx="14" cy="14" r="14" fill="#B83227"/>
+      <text x="14" y="18" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">4</text>
+      <text x="40" y="14" class="h">REGISTRAR HORA Y CANTIDAD</text>
+      <text x="40" y="32" class="ts">"14:00 · J. comió 3 frutos pequeños rojos · síntomas</text>
+      <text x="40" y="46" class="ts">en 30 min". Permite anticipar progresión.</text>
+    </g>
+    <!-- ACCIÓN 5 -->
+    <g transform="translate(0,320)">
+      <circle cx="14" cy="14" r="14" fill="#B83227"/>
+      <text x="14" y="18" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">5</text>
+      <text x="40" y="14" class="h">NO DAR A OTROS</text>
+      <text x="40" y="32" class="ts">Aunque alguien diga "lo conozco": prohibir todo lote</text>
+      <text x="40" y="46" class="ts">en estudio hasta tener certeza.</text>
+    </g>
+  </g>
+
+  <!-- panel emergencia respiratoria -->
+  <rect x="620" y="510" width="420" height="120" fill="#FDECEA" stroke="#B83227" stroke-width="2"/>
+  <text x="830" y="532" class="h" text-anchor="middle" fill="#B83227">⚠ SI APARECE DIFICULTAD RESPIRATORIA</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="635" y="555">▸ Sentar a la persona (no acostar)</text>
+    <text x="635" y="572">▸ Cabeza ligeramente adelante</text>
+    <text x="635" y="589">▸ Quitar prendas en cuello y pecho</text>
+    <text x="635" y="606">▸ Si pierde conciencia: posición lateral de seguridad</text>
+    <text x="635" y="623" font-weight="bold" fill="#B83227">▸ EVACUAR YA con muestra · tiempo crítico</text>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">SUSPENDER PLANTA · GUARDAR MUESTRA · AGUA EN SORBOS · REGISTRAR · NO DAR A OTROS · RESPIRATORIA = EMERGENCIA</text>
+</svg>

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌱 Simulador del Ciclo del Nitrógeno</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        
+        // Iconos simples (reemplazamos lucide-react)
+        const Icon = ({ emoji, size = 20 }) => (
+            <span style={{ fontSize: `${size}px` }}>{emoji}</span>
+        );
+
+        const NitrogenCycleSimulator = () => {
+          // Estado inicial del sistema
+          const [gameState, setGameState] = useState({
+            day: 1,
+            month: 1,
+            year: 1,
+            nitrogen: 10,
+            organicMatter: 0.8,
+            pH: 5.8,
+            moisture: 30,
+            earthworms: 2,
+            soilHealth: 15,
+            food: 0,
+            money: 0,
+            compost: 0,
+            urine: 0,
+            manure: 10,
+            seeds: { beans: 5, lettuce: 2, corn: 3, peas: 2 },
+            crops: [],
+            actions: 10,
+          });
+
+          const [messages, setMessages] = useState([]);
+          const [gameOver, setGameOver] = useState(false);
+          const [victory, setVictory] = useState(false);
+
+          // Definición de cultivos
+          const cropTypes = {
+            beans: {
+              name: 'Frijoles',
+              emoji: '🫘',
+              nDemand: -50,
+              growthTime: 60,
+              yield: 20,
+              seedCost: 1,
+              waterNeed: 15,
+            },
+            peas: {
+              name: 'Guisantes',
+              emoji: '🫛',
+              nDemand: -40,
+              growthTime: 50,
+              yield: 15,
+              seedCost: 1,
+              waterNeed: 12,
+            },
+            corn: {
+              name: 'Maíz',
+              emoji: '🌽',
+              nDemand: 80,
+              growthTime: 120,
+              yield: 6,
+              seedCost: 1,
+              waterNeed: 20,
+            },
+            lettuce: {
+              name: 'Lechuga',
+              emoji: '🥬',
+              nDemand: 30,
+              growthTime: 45,
+              yield: 8,
+              seedCost: 1,
+              waterNeed: 10,
+            },
+            radish: {
+              name: 'Rábano',
+              emoji: '🔴',
+              nDemand: 15,
+              growthTime: 28,
+              yield: 3,
+              seedCost: 1,
+              waterNeed: 8,
+            },
+            squash: {
+              name: 'Calabaza',
+              emoji: '🎃',
+              nDemand: 50,
+              growthTime: 90,
+              yield: 50,
+              seedCost: 1,
+              waterNeed: 18,
+            },
+          };
+
+          const plantCrop = (cropType) => {
+            const crop = cropTypes[cropType];
+            if (!crop) return;
+
+            const newCrop = {
+              id: Date.now(),
+              type: cropType,
+              daysGrown: 0,
+              health: 100,
+              ...crop,
+            };
+
+            setGameState(prev => ({
+              ...prev,
+              crops: [...prev.crops, newCrop],
+              seeds: { ...prev.seeds, [cropType]: prev.seeds[cropType] - 1 },
+              nitrogen: Math.max(0, prev.nitrogen + (crop.nDemand < 0 ? 0 : -5)),
+            }));
+
+            addMessage(`✅ Plantaste ${crop.name}. Cosecha en ${crop.growthTime} días.`, 'success');
+          };
+
+          const makeCompost = () => {
+            setGameState(prev => ({
+              ...prev,
+              compost: prev.compost + 20,
+              nitrogen: Math.min(200, prev.nitrogen + 5),
+              organicMatter: Math.min(10, prev.organicMatter + 0.3),
+            }));
+            addMessage('♻️ Compost creado! +20kg, +5ppm N, +0.3% MO', 'success');
+          };
+
+          const applyUrine = () => {
+            setGameState(prev => ({
+              ...prev,
+              urine: prev.urine - 5,
+              nitrogen: Math.min(200, prev.nitrogen + 15),
+            }));
+            addMessage('💧 Orina aplicada! +15ppm N (efecto inmediato)', 'success');
+          };
+
+          const waterCrops = () => {
+            setGameState(prev => ({
+              ...prev,
+              moisture: Math.min(100, prev.moisture + 20),
+              crops: prev.crops.map(crop => ({
+                ...crop,
+                health: Math.min(100, crop.health + 10),
+              })),
+            }));
+            addMessage('💦 Cultivos regados. +20% humedad', 'success');
+          };
+
+          const addManure = () => {
+            setGameState(prev => ({
+              ...prev,
+              manure: prev.manure - 10,
+              nitrogen: Math.min(200, prev.nitrogen + 10),
+              organicMatter: Math.min(10, prev.organicMatter + 0.5),
+            }));
+            addMessage('💩 Estiércol incorporado! +10ppm N, +0.5% MO', 'success');
+          };
+
+          const adjustPH = () => {
+            setGameState(prev => {
+              const currentPH = prev.pH;
+              const targetPH = 7.0;
+              const newPH = currentPH + (targetPH - currentPH) * 0.3;
+              return { ...prev, pH: Number(newPH.toFixed(1)) };
+            });
+            addMessage('🧪 pH ajustado hacia neutro (7.0)', 'success');
+          };
+
+          const advanceWeek = () => {
+            const newDay = gameState.day + 7;
+            const newMonth = Math.floor(newDay / 30) + 1;
+            const newYear = Math.floor(newMonth / 12) + 1;
+
+            let harvestedFood = 0;
+            let nitrogenChange = 0;
+
+            const updatedCrops = gameState.crops
+              .map(crop => {
+                const newDaysGrown = crop.daysGrown + 7;
+                
+                let healthChange = 0;
+                if (gameState.moisture < 30) healthChange -= 15;
+                if (gameState.nitrogen < 20 && crop.nDemand > 0) healthChange -= 10;
+                if (gameState.pH < 6.0 || gameState.pH > 8.0) healthChange -= 10;
+
+                const newHealth = Math.max(0, Math.min(100, crop.health + healthChange));
+
+                if (newDaysGrown >= crop.growthTime) {
+                  const yieldModifier = newHealth / 100;
+                  const actualYield = crop.yield * yieldModifier;
+                  harvestedFood += actualYield;
+                  
+                  if (crop.nDemand < 0) {
+                    nitrogenChange += Math.abs(crop.nDemand) * yieldModifier;
+                    addMessage(`🌱 ${crop.name} cosechados! +${actualYield.toFixed(1)}kg alimento, +${(Math.abs(crop.nDemand) * yieldModifier).toFixed(0)}ppm N fijado`, 'success');
+                  } else {
+                    addMessage(`🌾 ${crop.name} cosechado! +${actualYield.toFixed(1)}kg alimento`, 'success');
+                  }
+                  
+                  return null;
+                }
+
+                if (crop.nDemand > 0) {
+                  nitrogenChange -= crop.nDemand / (crop.growthTime / 7) * 0.2;
+                }
+
+                return {
+                  ...crop,
+                  daysGrown: newDaysGrown,
+                  health: newHealth,
+                };
+              })
+              .filter(Boolean);
+
+            const urineGenerated = 4.5 * 7;
+            const manureGenerated = 10 / 4;
+
+            const moistureLoss = 15;
+            const omDecay = gameState.organicMatter > 0 ? 0.02 : 0;
+            const earthwormGrowth = gameState.organicMatter > 2 ? 5 : (gameState.organicMatter > 1 ? 2 : 0);
+
+            const newSoilHealth = calculateSoilHealth({
+              ...gameState,
+              nitrogen: gameState.nitrogen + nitrogenChange,
+              organicMatter: gameState.organicMatter - omDecay,
+            });
+
+            setGameState(prev => ({
+              ...prev,
+              day: newDay % 30 || 30,
+              month: newMonth % 12 || 12,
+              year: newYear,
+              crops: updatedCrops,
+              food: prev.food + harvestedFood,
+              nitrogen: Math.max(5, Math.min(200, prev.nitrogen + nitrogenChange - 3)),
+              moisture: Math.max(0, prev.moisture - moistureLoss),
+              organicMatter: Math.max(0, prev.organicMatter - omDecay),
+              earthworms: Math.min(200, prev.earthworms + earthwormGrowth),
+              soilHealth: newSoilHealth,
+              urine: prev.urine + urineGenerated,
+              manure: prev.manure + manureGenerated,
+              actions: 10,
+            }));
+
+            if (newYear > 1) {
+              if (gameState.food >= 100 && newSoilHealth >= 70) {
+                setVictory(true);
+                setGameOver(true);
+                addMessage('🎉 ¡VICTORIA! Has recuperado la parcela y producido suficiente alimento!', 'victory');
+              }
+            }
+
+            if (newSoilHealth < 10) {
+              setGameOver(true);
+              addMessage('💀 GAME OVER: El suelo colapsó completamente.', 'danger');
+            }
+
+            addMessage(`📅 Semana ${Math.floor(newDay / 7)} completada.`, 'info');
+          };
+
+          const calculateSoilHealth = (state) => {
+            let health = 0;
+            
+            if (state.nitrogen < 15) health += state.nitrogen;
+            else if (state.nitrogen < 60) health += 15 + (state.nitrogen - 15) * 0.33;
+            else health += 30 - (state.nitrogen - 60) * 0.1;
+
+            health += Math.min(25, state.organicMatter * 6);
+
+            const pHDeviation = Math.abs(7.0 - state.pH);
+            health += Math.max(0, 15 - pHDeviation * 7);
+
+            if (state.moisture > 30 && state.moisture < 70) health += 10;
+            else health += Math.max(0, 10 - Math.abs(50 - state.moisture) * 0.2);
+
+            health += Math.min(15, state.earthworms * 0.1);
+            health += Math.min(5, state.crops.length * 1.5);
+
+            return Math.round(Math.max(0, Math.min(100, health)));
+          };
+
+          const addMessage = (text, type = 'info') => {
+            setMessages(prev => [...prev.slice(-4), { text, type, id: Date.now() }]);
+          };
+
+          const actions = [
+            {
+              id: 'plantBeans',
+              name: 'Plantar Frijoles',
+              icon: '🫘',
+              cost: 2,
+              description: 'Fijan 50ppm N en 60 días',
+              execute: () => plantCrop('beans'),
+              condition: () => gameState.seeds.beans > 0,
+            },
+            {
+              id: 'plantLettuce',
+              name: 'Plantar Lechugas',
+              icon: '🥬',
+              cost: 1,
+              description: 'Cosecha rápida en 45 días',
+              execute: () => plantCrop('lettuce'),
+              condition: () => gameState.seeds.lettuce > 0,
+            },
+            {
+              id: 'plantCorn',
+              name: 'Plantar Maíz',
+              icon: '🌽',
+              cost: 2,
+              description: 'Necesita N alto, 120 días',
+              execute: () => plantCrop('corn'),
+              condition: () => gameState.seeds.corn > 0 && gameState.nitrogen > 30,
+            },
+            {
+              id: 'compost',
+              name: 'Hacer Compost',
+              icon: '♻️',
+              cost: 3,
+              description: '+20kg compost, +5ppm N',
+              execute: () => makeCompost(),
+            },
+            {
+              id: 'applyUrine',
+              name: 'Aplicar Orina',
+              icon: '💧',
+              cost: 1,
+              description: '+15ppm N inmediato',
+              execute: () => applyUrine(),
+              condition: () => gameState.urine > 5,
+            },
+            {
+              id: 'waterCrops',
+              name: 'Regar Cultivos',
+              icon: '💦',
+              cost: 2,
+              description: '+20% humedad del suelo',
+              execute: () => waterCrops(),
+            },
+            {
+              id: 'addManure',
+              name: 'Agregar Estiércol',
+              icon: '💩',
+              cost: 2,
+              description: '+10ppm N, +0.5% MO',
+              execute: () => addManure(),
+              condition: () => gameState.manure > 10,
+            },
+            {
+              id: 'adjustPH',
+              name: 'Corregir pH',
+              icon: '🧪',
+              cost: 2,
+              description: 'pH hacia neutro (7.0)',
+              execute: () => adjustPH(),
+            },
+            {
+              id: 'advanceTime',
+              name: '⏩ Avanzar 7 Días',
+              icon: '📅',
+              cost: 0,
+              description: 'Pasar a la siguiente semana',
+              execute: () => advanceWeek(),
+            },
+          ];
+
+          const executeAction = (action) => {
+            if (gameState.actions < action.cost) {
+              addMessage('⚠️ No tienes suficientes acciones este turno', 'warning');
+              return;
+            }
+
+            if (action.condition && !action.condition()) {
+              addMessage('⚠️ No cumples los requisitos para esta acción', 'warning');
+              return;
+            }
+
+            action.execute();
+            setGameState(prev => ({
+              ...prev,
+              actions: prev.actions - action.cost,
+            }));
+          };
+
+          const getHealthColor = (value, thresholds) => {
+            if (value >= thresholds.good) return 'text-green-600';
+            if (value >= thresholds.ok) return 'text-yellow-600';
+            return 'text-red-600';
+          };
+
+          const getNitrogenColor = () => getHealthColor(gameState.nitrogen, { good: 40, ok: 20 });
+          const getOMColor = () => getHealthColor(gameState.organicMatter, { good: 3, ok: 1.5 });
+          const getSoilHealthColor = () => getHealthColor(gameState.soilHealth, { good: 60, ok: 30 });
+
+          return (
+            <div className="w-full max-w-6xl mx-auto p-4 bg-gradient-to-br from-green-50 to-blue-50 rounded-lg">
+              {/* Header */}
+              <div className="bg-white rounded-lg shadow-lg p-6 mb-4">
+                <h1 className="text-3xl font-bold text-green-800 mb-2 flex items-center gap-2">
+                  🌱 Simulador del Ciclo del Nitrógeno Post-Colapso
+                </h1>
+                <p className="text-gray-600">
+                  Año {gameState.year} - Mes {gameState.month} - Día {gameState.day}
+                </p>
+                <div className="mt-2 flex gap-4 text-sm flex-wrap">
+                  <span className="font-semibold">🍎 Alimento: {gameState.food.toFixed(1)} kg</span>
+                  <span className="font-semibold">⚡ Acciones: {gameState.actions}/10</span>
+                  <span className="font-semibold">🎯 Objetivo: 100kg comida + 70% salud suelo en 1 año</span>
+                </div>
+              </div>
+
+              {/* Main Dashboard */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                {/* Indicadores del Suelo */}
+                <div className="bg-white rounded-lg shadow p-4">
+                  <h2 className="font-bold text-lg mb-3 flex items-center gap-2">
+                    🌱 Estado del Suelo
+                  </h2>
+                  
+                  <div className="space-y-3">
+                    <div>
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-sm font-medium">Salud del Suelo</span>
+                        <span className={`font-bold ${getSoilHealthColor()}`}>
+                          {gameState.soilHealth}%
+                        </span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div 
+                          className={`h-2 rounded-full transition-all ${
+                            gameState.soilHealth >= 60 ? 'bg-green-500' :
+                            gameState.soilHealth >= 30 ? 'bg-yellow-500' : 'bg-red-500'
+                          }`}
+                          style={{ width: `${gameState.soilHealth}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-sm">Nitrógeno (N)</span>
+                        <span className={`font-bold ${getNitrogenColor()}`}>
+                          {gameState.nitrogen.toFixed(0)} ppm
+                        </span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div 
+                          className="bg-blue-500 h-2 rounded-full transition-all"
+                          style={{ width: `${Math.min(100, (gameState.nitrogen / 100) * 100)}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div className="flex justify-between items-center mb-1">
+                        <span className="text-sm">Materia Orgánica</span>
+                        <span className={`font-bold ${getOMColor()}`}>
+                          {gameState.organicMatter.toFixed(1)}%
+                        </span>
+                      </div>
+                      <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div 
+                          className="bg-amber-600 h-2 rounded-full transition-all"
+                          style={{ width: `${Math.min(100, (gameState.organicMatter / 5) * 100)}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-sm">
+                      <div>
+                        <span className="text-gray-600">pH: </span>
+                        <span className={`font-semibold ${
+                          gameState.pH >= 6.5 && gameState.pH <= 7.5 ? 'text-green-600' : 'text-yellow-600'
+                        }`}>
+                          {gameState.pH.toFixed(1)}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-gray-600">Humedad: </span>
+                        <span className={`font-semibold ${
+                          gameState.moisture > 30 ? 'text-blue-600' : 'text-red-600'
+                        }`}>
+                          {gameState.moisture.toFixed(0)}%
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-gray-600">🪱 Lombrices: </span>
+                        <span className="font-semibold">{gameState.earthworms}/m²</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Recursos */}
+                <div className="bg-white rounded-lg shadow p-4">
+                  <h2 className="font-bold text-lg mb-3 flex items-center gap-2">
+                    💧 Recursos
+                  </h2>
+                  
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between p-2 bg-blue-50 rounded">
+                      <span>💧 Orina</span>
+                      <span className="font-semibold">{gameState.urine.toFixed(1)} L</span>
+                    </div>
+                    <div className="flex justify-between p-2 bg-amber-50 rounded">
+                      <span>💩 Estiércol</span>
+                      <span className="font-semibold">{gameState.manure.toFixed(1)} kg</span>
+                    </div>
+                    <div className="flex justify-between p-2 bg-green-50 rounded">
+                      <span>♻️ Compost</span>
+                      <span className="font-semibold">{gameState.compost.toFixed(1)} kg</span>
+                    </div>
+                    
+                    <div className="mt-3 p-2 bg-gray-50 rounded">
+                      <div className="font-semibold mb-2">🌱 Semillas:</div>
+                      <div className="grid grid-cols-2 gap-1 text-xs">
+                        <div>🫘 Frijoles: {gameState.seeds.beans}</div>
+                        <div>🥬 Lechugas: {gameState.seeds.lettuce}</div>
+                        <div>🌽 Maíz: {gameState.seeds.corn}</div>
+                        <div>🫛 Guisantes: {gameState.seeds.peas}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Cultivos Activos */}
+                <div className="bg-white rounded-lg shadow p-4">
+                  <h2 className="font-bold text-lg mb-3 flex items-center gap-2">
+                    🐛 Cultivos ({gameState.crops.length})
+                  </h2>
+                  
+                  <div className="space-y-2 max-h-64 overflow-y-auto">
+                    {gameState.crops.length === 0 ? (
+                      <p className="text-gray-500 text-sm italic">No hay cultivos plantados</p>
+                    ) : (
+                      gameState.crops.map(crop => (
+                        <div key={crop.id} className="p-2 bg-green-50 rounded text-sm">
+                          <div className="flex justify-between items-center mb-1">
+                            <span className="font-semibold">
+                              {crop.emoji} {crop.name}
+                            </span>
+                            <span className="text-xs text-gray-600">
+                              {crop.daysGrown}/{crop.growthTime} días
+                            </span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2 mb-1">
+                            <div 
+                              className="bg-green-500 h-2 rounded-full transition-all"
+                              style={{ width: `${(crop.daysGrown / crop.growthTime) * 100}%` }}
+                            />
+                          </div>
+                          <div className="flex justify-between text-xs">
+                            <span>Salud: {crop.health.toFixed(0)}%</span>
+                            <span className={crop.nDemand < 0 ? 'text-green-600' : 'text-blue-600'}>
+                              {crop.nDemand < 0 ? `Fija ${Math.abs(crop.nDemand)}N` : `Consume ${crop.nDemand}N`}
+                            </span>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Acciones */}
+              <div className="bg-white rounded-lg shadow p-4 mb-4">
+                <h2 className="font-bold text-lg mb-3 flex items-center gap-2">
+                  ⚡ Acciones Disponibles
+                </h2>
+                
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+                  {actions.map(action => {
+                    const canExecute = (!action.condition || action.condition()) && gameState.actions >= action.cost && !gameOver;
+                    
+                    return (
+                      <button
+                        key={action.id}
+                        onClick={() => executeAction(action)}
+                        disabled={!canExecute}
+                        className={`p-3 rounded-lg border-2 transition-all text-sm ${
+                          canExecute
+                            ? 'bg-white border-green-300 hover:bg-green-50 hover:border-green-500 cursor-pointer'
+                            : 'bg-gray-100 border-gray-300 cursor-not-allowed opacity-50'
+                        }`}
+                      >
+                        <div className="text-2xl mb-1">{action.icon}</div>
+                        <div className="font-semibold text-xs mb-1">{action.name}</div>
+                        <div className="text-xs text-gray-600">{action.description}</div>
+                        <div className="text-xs font-semibold mt-1 text-yellow-600">
+                          ⚡ {action.cost} {action.cost === 1 ? 'acción' : 'acciones'}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Mensajes */}
+              <div className="bg-white rounded-lg shadow p-4">
+                <h2 className="font-bold text-lg mb-3 flex items-center gap-2">
+                  ℹ️ Registro de Eventos
+                </h2>
+                
+                <div className="space-y-2 max-h-32 overflow-y-auto">
+                  {messages.length === 0 ? (
+                    <p className="text-gray-500 text-sm italic">Comienza a tomar acciones...</p>
+                  ) : (
+                    messages.map(msg => (
+                      <div
+                        key={msg.id}
+                        className={`p-2 rounded text-sm ${
+                          msg.type === 'success' ? 'bg-green-50 text-green-800' :
+                          msg.type === 'danger' ? 'bg-red-50 text-red-800' :
+                          msg.type === 'warning' ? 'bg-yellow-50 text-yellow-800' :
+                          msg.type === 'victory' ? 'bg-purple-50 text-purple-800 font-bold' :
+                          'bg-blue-50 text-blue-800'
+                        }`}
+                      >
+                        {msg.text}
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+
+              {/* Game Over / Victory Modal */}
+              {gameOver && (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                  <div className={`bg-white rounded-lg shadow-2xl p-8 max-w-md ${
+                    victory ? 'border-4 border-green-500' : 'border-4 border-red-500'
+                  }`}>
+                    <div className="text-center">
+                      <div className="text-6xl mb-4">
+                        {victory ? '🎉' : '💀'}
+                      </div>
+                      <h2 className={`text-3xl font-bold mb-4 ${
+                        victory ? 'text-green-600' : 'text-red-600'
+                      }`}>
+                        {victory ? '¡VICTORIA!' : 'GAME OVER'}
+                      </h2>
+                      
+                      <div className="text-left mb-6 space-y-2">
+                        <p className="font-semibold">Resultados Finales:</p>
+                        <div className="grid grid-cols-2 gap-2 text-sm">
+                          <div>🍎 Alimento:</div>
+                          <div className="font-bold">{gameState.food.toFixed(1)} kg</div>
+                          
+                          <div>🌱 Salud Suelo:</div>
+                          <div className="font-bold">{gameState.soilHealth}%</div>
+                          
+                          <div>🧪 Nitrógeno:</div>
+                          <div className="font-bold">{gameState.nitrogen.toFixed(0)} ppm</div>
+                          
+                          <div>♻️ MO:</div>
+                          <div className="font-bold">{gameState.organicMatter.toFixed(1)}%</div>
+                          
+                          <div>⏰ Tiempo:</div>
+                          <div className="font-bold">Año {gameState.year}</div>
+                        </div>
+                      </div>
+                      
+                      <button
+                        onClick={() => window.location.reload()}
+                        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
+                      >
+                        🔄 Intentar de Nuevo
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Ayuda */}
+              <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-4 mt-4">
+                <h3 className="font-bold text-blue-800 mb-2">💡 Consejos Estratégicos</h3>
+                <ul className="text-sm text-blue-900 space-y-1">
+                  <li>• <strong>Leguminosas primero:</strong> Planta frijoles/guisantes para fijar N del aire</li>
+                  <li>• <strong>Nunca dejar sin regar:</strong> La humedad &lt;30% mata los cultivos</li>
+                  <li>• <strong>pH crítico:</strong> Fuera de 6.5-7.5 la nitrificación se detiene</li>
+                  <li>• <strong>Rotación:</strong> Después de leguminosas, planta cultivos exigentes (maíz)</li>
+                  <li>• <strong>Orina = oro líquido:</strong> Úsala estratégicamente para N inmediato</li>
+                  <li>• <strong>Compost constante:</strong> Aumenta MO y N gradualmente</li>
+                </ul>
+              </div>
+            </div>
+          );
+        };
+
+        // Renderizar la aplicación
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<NitrogenCycleSimulator />);
+    </script>
+</body>
+</html>

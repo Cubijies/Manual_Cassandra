@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador PC-3.2: Planificación del Huerto</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #27ae60;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #ecf0f1;
+            border: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: #d5dbdb;
+        }
+
+        .tab.active {
+            background: white;
+            color: #27ae60;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #27ae60;
+        }
+
+        .btn {
+            background: #27ae60;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-secondary {
+            background: #3498db;
+        }
+
+        .btn-secondary:hover {
+            background: #2980b9;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .garden-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .bed {
+            border: 3px dashed #27ae60;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 200px;
+            background: #f8f9fa;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .bed:hover {
+            border-color: #229954;
+            background: #e8f5e9;
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.2);
+        }
+
+        .bed h3 {
+            text-align: center;
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .crop-selector {
+            margin: 20px 0;
+        }
+
+        .crop-item {
+            display: inline-block;
+            margin: 5px;
+            padding: 10px 15px;
+            background: #3498db;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .crop-item:hover {
+            background: #2980b9;
+            transform: scale(1.05);
+        }
+
+        .crop-item.selected {
+            background: #27ae60;
+        }
+
+        .rotation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .rotation-table th {
+            background: #27ae60;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .rotation-table td {
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #ddd;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .rotation-table td:hover {
+            background: #e8f5e9;
+        }
+
+        .rotation-table tr:nth-child(even) td {
+            background: #f8f9fa;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .results-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid #27ae60;
+        }
+
+        .results-box h3 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .stat:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .stat-value {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .family-legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .family-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .family-symbol {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            margin-right: 10px;
+            border-radius: 50%;
+            background: #f8f9fa;
+        }
+
+        .compatibility-matrix {
+            overflow-x: auto;
+        }
+
+        .compatibility-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .compatibility-table th, .compatibility-table td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+
+        .compatibility-table th {
+            background: #34495e;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        .compat-good {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .compat-bad {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .compat-neutral {
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .garden-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                font-size: 1em;
+                padding: 15px;
+            }
+        }
+
+        .export-btn {
+            background: #9b59b6;
+        }
+
+        .export-btn:hover {
+            background: #8e44ad;
+        }
+
+        .print-btn {
+            background: #e74c3c;
+        }
+
+        .print-btn:hover {
+            background: #c0392b;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .tabs, .btn {
+                display: none;
+            }
+            .tab-content {
+                display: block !important;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 Simulador PC-3.2: Planificación del Huerto</h1>
+            <p>Diseña tu huerto de forma visual e inteligente | Rotación de 4 años automática</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab(0)">📐 Configuración</button>
+            <button class="tab" onclick="switchTab(1)">🗺️ Diseño</button>
+            <button class="tab" onclick="switchTab(2)">🔄 Rotación</button>
+            <button class="tab" onclick="switchTab(3)">📊 Análisis</button>
+            <button class="tab" onclick="switchTab(4)">🌿 Compatibilidad</button>
+        </div>
+
+        <!-- TAB 1: CONFIGURACIÓN -->
+        <div class="tab-content active" id="tab0">
+            <h2>⚙️ Configuración del Huerto</h2>
+            
+            <div class="alert alert-info">
+                <strong>ℹ️ Instrucciones:</strong> Complete los datos básicos de su huerto. Esta información se usará para calcular rendimientos y planificar la rotación.
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Nombre del Huerto:</label>
+                    <input type="text" id="gardenName" placeholder="Ej: Huerto Familia Robledo" value="Mi Huerto">
+                </div>
+                <div class="form-group">
+                    <label>Ubicación:</label>
+                    <input type="text" id="location" placeholder="Ej: Ambato, Ecuador" value="">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Número de Bancales:</label>
+                    <select id="numBeds" onchange="updateBedCount()">
+                        <option value="4" selected>4 bancales (Óptimo)</option>
+                        <option value="6">6 bancales</option>
+                        <option value="8">8 bancales</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tamaño de cada Bancal (m²):</label>
+                    <input type="number" id="bedSize" value="12" min="5" max="50">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Última Helada (Primavera):</label>
+                    <input type="date" id="lastFrost">
+                </div>
+                <div class="form-group">
+                    <label>Primera Helada (Otoño):</label>
+                    <input type="date" id="firstFrost">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Objetivo Principal:</label>
+                <select id="mainGoal">
+                    <option value="autosuficiencia">Autosuficiencia alimentaria</option>
+                    <option value="aprendizaje">Aprendizaje y experimentación</option>
+                    <option value="emergencia">Preparación para emergencias</option>
+                    <option value="terapeutico">Terapéutico/Recreativo</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="saveConfig()">💾 Guardar Configuración</button>
+            <button class="btn btn-secondary" onclick="switchTab(1)">➡️ Siguiente: Diseño</button>
+        </div>
+
+        <!-- TAB 2: DISEÑO -->
+        <div class="tab-content" id="tab1">
+            <h2>🗺️ Diseño del Huerto</h2>
+            
+            <div class="alert alert-warning">
+                <strong>⚠️ Importante:</strong> Seleccione cultivos para cada bancal. El sistema verificará compatibilidades automáticamente.
+            </div>
+
+            <div class="family-legend">
+                <div class="family-item">
+                    <div class="family-symbol" style="color: #e74c3c;">◆</div>
+                    <span>Solanáceas (Tomate, Papa)</span>
+                </div>
+                <div class="family-item">
+                    <div class="family-symbol" style="color: #27ae60;">✚</div>
+                    <span>Brasicáceas (Col, Brócoli)</span>
+                </div>
+                <div class="family-item">
+                    <div class="family-symbol" style="color: #9b59b6;">○</div>
+                    <span>Leguminosas (Frijol, Haba)</span>
+                </div>
+                <div class="family-item">
+                    <div class="family-symbol" style="color: #f39c12;">◈</div>
+                    <span>Cucurbitáceas (Calabaza)</span>
+                </div>
+            </div>
+
+            <h3>Seleccione Cultivos Principales:</h3>
+            <div class="crop-selector">
+                <div class="crop-item" onclick="toggleCrop(this, 'tomate', 'Solanáceas')">🍅 Tomate</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'papa', 'Solanáceas')">🥔 Papa</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'pimiento', 'Solanáceas')">🌶️ Pimiento</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'brocoli', 'Brasicáceas')">🥦 Brócoli</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'repollo', 'Brasicáceas')">🥬 Repollo</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'rabano', 'Brasicáceas')">🔴 Rábano</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'frijol', 'Leguminosas')">🫘 Frijol</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'haba', 'Leguminosas')">🫘 Haba</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'guisante', 'Leguminosas')">🫛 Guisante</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'calabaza', 'Cucurbitáceas')">🎃 Calabaza</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'pepino', 'Cucurbitáceas')">🥒 Pepino</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'zanahoria', 'Umbelíferas')">🥕 Zanahoria</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'ajo', 'Aliáceas')">🧄 Ajo</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'cebolla', 'Aliáceas')">🧅 Cebolla</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'lechuga', 'Compuestas')">🥬 Lechuga</div>
+                <div class="crop-item" onclick="toggleCrop(this, 'maiz', 'Gramíneas')">🌽 Maíz</div>
+            </div>
+
+            <div id="gardenLayout" class="garden-grid">
+                <!-- Se genera dinámicamente -->
+            </div>
+
+            <button class="btn" onclick="generateRotation()">🔄 Generar Plan de Rotación</button>
+            <button class="btn btn-secondary" onclick="switchTab(2)">➡️ Ver Rotación</button>
+        </div>
+
+        <!-- TAB 3: ROTACIÓN -->
+        <div class="tab-content" id="tab2">
+            <h2>🔄 Plan de Rotación de 4 Años</h2>
+            
+            <div class="alert alert-success">
+                <strong>✅ Sistema Automático:</strong> La rotación se calcula para evitar que la misma familia botánica regrese al mismo bancal antes de 4 años.
+            </div>
+
+            <table class="rotation-table" id="rotationTable">
+                <thead>
+                    <tr>
+                        <th>Bloque</th>
+                        <th>Año 1 (2024)</th>
+                        <th>Año 2 (2025)</th>
+                        <th>Año 3 (2026)</th>
+                        <th>Año 4 (2027)</th>
+                    </tr>
+                </thead>
+                <tbody id="rotationBody">
+                    <!-- Se genera dinámicamente -->
+                </tbody>
+            </table>
+
+            <div class="results-box">
+                <h3>📋 Instrucciones de Uso:</h3>
+                <ol style="line-height: 2em;">
+                    <li>Cada otoño, consulte esta tabla para saber qué plantar el próximo año</li>
+                    <li>NUNCA plante la misma familia dos años seguidos en el mismo bloque</li>
+                    <li>Agregue compost según las necesidades de cada familia (ver protocolo)</li>
+                    <li>Marque físicamente cada bancal con su código (Bloque A, B, C, D)</li>
+                    <li>Guarde esta tabla en un lugar visible y protegido</li>
+                </ol>
+            </div>
+
+            <button class="btn export-btn" onclick="exportPlan()">📥 Exportar Plan (TXT)</button>
+            <button class="btn print-btn" onclick="window.print()">🖨️ Imprimir</button>
+        </div>
+
+        <!-- TAB 4: ANÁLISIS -->
+        <div class="tab-content" id="tab3">
+            <h2>📊 Análisis de Producción</h2>
+
+            <div class="results-box">
+                <h3>📈 Estimación de Rendimientos</h3>
+                <div class="stat">
+                    <span class="stat-label">Área Total Cultivable:</span>
+                    <span class="stat-value" id="totalArea">48 m²</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Producción Anual Estimada:</span>
+                    <span class="stat-value" id="totalYield">200-300 kg</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Calorías Anuales Estimadas:</span>
+                    <span class="stat-value" id="totalCalories">120,000-180,000 cal</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">% Autosuficiencia (familia de 4):</span>
+                    <span class="stat-value" id="selfSufficiency">15-20%</span>
+                </div>
+            </div>
+
+            <div class="results-box">
+                <h3>🌱 Diversidad del Huerto</h3>
+                <div class="stat">
+                    <span class="stat-label">Familias Botánicas Representadas:</span>
+                    <span class="stat-value" id="familyCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Cultivos Diferentes:</span>
+                    <span class="stat-value" id="cropCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Índice de Diversidad:</span>
+                    <span class="stat-value" id="diversityIndex">-</span>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>💡 Recomendación:</strong> Para máxima resiliencia, intente tener al menos 6 familias botánicas diferentes y 12+ cultivos distintos en su plan anual.
+            </div>
+
+            <button class="btn" onclick="recalculateStats()">🔄 Recalcular Análisis</button>
+        </div>
+
+        <!-- TAB 5: COMPATIBILIDAD -->
+        <div class="tab-content" id="tab4">
+            <h2>🌿 Matriz de Compatibilidad de Cultivos</h2>
+
+            <div class="alert alert-info">
+                <strong>ℹ️ Leyenda:</strong> 
+                <span class="compat-good" style="padding: 5px 10px; margin: 0 5px;">✅ Compatible</span>
+                <span class="compat-bad" style="padding: 5px 10px; margin: 0 5px;">❌ Incompatible</span>
+                <span class="compat-neutral" style="padding: 5px 10px; margin: 0 5px;">⚠️ Neutral</span>
+            </div>
+
+            <div class="compatibility-matrix">
+                <table class="compatibility-table">
+                    <thead>
+                        <tr>
+                            <th>Cultivo</th>
+                            <th>🍅 Tomate</th>
+                            <th>🥕 Zanahoria</th>
+                            <th>🧅 Cebolla</th>
+                            <th>🫘 Frijol</th>
+                            <th>🥦 Brócoli</th>
+                            <th>🥬 Lechuga</th>
+                            <th>🥒 Pepino</th>
+                            <th>🎃 Calabaza</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>🍅 Tomate</th>
+                            <td class="compat-neutral">-</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                        </tr>
+                        <tr>
+                            <th>🥒 Pepino</th>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">-</td>
+                            <td class="compat-neutral">⚠️</td>
+                        </tr>
+                        <tr>
+                            <th>🎃 Calabaza</th>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="results-box">
+                <h3>🌟 Asociaciones Recomendadas (Top 5)</h3>
+                <ol style="line-height: 2em;">
+                    <li><strong>🍅 Tomate + 🌿 Albahaca + 🌼 Caléndula:</strong> Repelencia de plagas + Control de nemátodos</li>
+                    <li><strong>🥕 Zanahoria + 🧅 Cebolla/Ajo:</strong> Repelencia mutua (mosca de zanahoria vs mosca de cebolla)</li>
+                    <li><strong>🌽 Maíz + 🫘 Frijol + 🎃 Calabaza:</strong> Sistema "Tres Hermanas" (5000 años validado)</li>
+                    <li><strong>🥦 Repollo + 🌿 Romero + 🌿 Eneldo:</strong> Control de polilla de la col</li>
+                    <li><strong>🥒 Pepino + 🫘 Frijol + 🔴 Rábano:</strong> Fijación N + Repelencia de escarabajo</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Estado global
+        let config = {
+            gardenName: 'Mi Huerto',
+            location: '',
+            numBeds: 4,
+            bedSize: 12,
+            lastFrost: '',
+            firstFrost: '',
+            mainGoal: 'autosuficiencia'
+        };
+
+        let selectedCrops = [];
+        let bedAssignments = {};
+
+        // Datos de cultivos
+        const cropData = {
+            tomate: { family: 'Solanáceas', icon: '🍅', yield: 40, calories: 18, days: 80 },
+            papa: { family: 'Solanáceas', icon: '🥔', yield: 25, calories: 77, days: 100 },
+            pimiento: { family: 'Solanáceas', icon: '🌶️', yield: 20, calories: 31, days: 85 },
+            brocoli: { family: 'Brasicáceas', icon: '🥦', yield: 17, calories: 34, days: 75 },
+            repollo: { family: 'Brasicáceas', icon: '🥬', yield: 25, calories: 25, days: 90 },
+            rabano: { family: 'Brasicáceas', icon: '🔴', yield: 10, calories: 16, days: 30 },
+            frijol: { family: 'Leguminosas', icon: '🫘', yield: 10, calories: 31, days: 65 },
+            haba: { family: 'Leguminosas', icon: '🫘', yield: 12, calories: 88, days: 100 },
+            guisante: { family: 'Leguminosas', icon: '🫛', yield: 10, calories: 81, days: 65 },
+            calabaza: { family: 'Cucurbitáceas', icon: '🎃', yield: 40, calories: 26, days: 100 },
+            pepino: { family: 'Cucurbitáceas', icon: '🥒', yield: 25, calories: 15, days: 60 },
+            zanahoria: { family: 'Umbelíferas', icon: '🥕', yield: 20, calories: 41, days: 80 },
+            ajo: { family: 'Aliáceas', icon: '🧄', yield: 10, calories: 149, days: 240 },
+            cebolla: { family: 'Aliáceas', icon: '🧅', yield: 17, calories: 40, days: 110 },
+            lechuga: { family: 'Compuestas', icon: '🥬', yield: 15, calories: 15, days: 55 },
+            maiz: { family: 'Gramíneas', icon: '🌽', yield: 12, calories: 86, days: 100 }
+        };
+
+        // Ciclo de rotación estándar
+        const rotationCycle = {
+            A: ['Leguminosas', 'Raíces/Aliáceas', 'Solanáceas', 'Brasicáceas'],
+            B: ['Brasicáceas', 'Leguminosas', 'Raíces/Aliáceas', 'Solanáceas'],
+            C: ['Solanáceas', 'Brasicáceas', 'Leguminosas', 'Raíces/Aliáceas'],
+            D: ['Raíces/Aliáceas', 'Solanáceas', 'Brasicáceas', 'Leguminosas']
+        };
+
+        // Cambiar de pestaña
+        function switchTab(index) {
+            document.querySelectorAll('.tab').forEach((tab, i) => {
+                tab.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.tab-content').forEach((content, i) => {
+                content.classList.toggle('active', i === index);
+            });
+        }
+
+        // Guardar configuración
+        function saveConfig() {
+            config.gardenName = document.getElementById('gardenName').value;
+            config.location = document.getElementById('location').value;
+            config.numBeds = parseInt(document.getElementById('numBeds').value);
+            config.bedSize = parseInt(document.getElementById('bedSize').value);
+            config.lastFrost = document.getElementById('lastFrost').value;
+            config.firstFrost = document.getElementById('firstFrost').value;
+            config.mainGoal = document.getElementById('mainGoal').value;
+
+            alert('✅ Configuración guardada exitosamente');
+            updateBedCount();
+        }
+
+        // Actualizar número de bancales
+        function updateBedCount() {
+            const numBeds = parseInt(document.getElementById('numBeds').value);
+            const layout = document.getElementById('gardenLayout');
+            layout.innerHTML = '';
+
+            for (let i = 0; i < numBeds; i++) {
+                const bed = document.createElement('div');
+                bed.className = 'bed';
+                bed.innerHTML = `
+                    <h3>Bancal ${String.fromCharCode(65 + i)}</h3>
+                    <p style="text-align: center; color: #7f8c8d; font-size: 0.9em;">
+                        Tamaño: ${config.bedSize} m²
+                    </p>
+                    <div id="bed-${i}" style="min-height: 100px; margin-top: 10px;">
+                        <p style="text-align: center; color: #bdc3c7;">Seleccione cultivos arriba</p>
+                    </div>
+                `;
+                layout.appendChild(bed);
+            }
+        }
+
+        // Toggle selección de cultivo
+        function toggleCrop(element, cropId, family) {
+            element.classList.toggle('selected');
+            
+            if (element.classList.contains('selected')) {
+                if (!selectedCrops.includes(cropId)) {
+                    selectedCrops.push(cropId);
+                }
+            } else {
+                selectedCrops = selectedCrops.filter(c => c !== cropId);
+            }
+        }
+
+        // Generar plan de rotación
+        function generateRotation() {
+            if (selectedCrops.length === 0) {
+                alert('⚠️ Por favor seleccione al menos un cultivo');
+                return;
+            }
+
+            // Agrupar cultivos por familia
+            const familyGroups = {};
+            selectedCrops.forEach(cropId => {
+                const family = cropData[cropId].family;
+                if (!familyGroups[family]) {
+                    familyGroups[family] = [];
+                }
+                familyGroups[family].push(cropId);
+            });
+
+            // Asignar a bloques
+            const families = Object.keys(familyGroups);
+            const numBeds = config.numBeds;
+            const blocksPerGroup = Math.max(1, Math.floor(numBeds / 4));
+
+            let blockIndex = 0;
+            bedAssignments = {};
+
+            families.forEach((family, idx) => {
+                const blockLetter = String.fromCharCode(65 + (blockIndex % 4));
+                if (!bedAssignments[blockLetter]) {
+                    bedAssignments[blockLetter] = [];
+                }
+                bedAssignments[blockLetter].push({
+                    family: family,
+                    crops: familyGroups[family]
+                });
+                blockIndex++;
+            });
+
+            displayRotationTable();
+            recalculateStats();
+            alert('✅ Plan de rotación generado exitosamente');
+        }
+
+        // Mostrar tabla de rotación
+        function displayRotationTable() {
+            const tbody = document.getElementById('rotationBody');
+            tbody.innerHTML = '';
+
+            Object.keys(bedAssignments).forEach(block => {
+                const row = document.createElement('tr');
+                const blockData = bedAssignments[block];
+                
+                let html = `<td><strong>Bloque ${block}</strong></td>`;
+                
+                for (let year = 0; year < 4; year++) {
+                    const rotationFamily = rotationCycle[block][year];
+                    const cropsInFamily = blockData.find(b => 
+                        normalizeFamily(b.family) === normalizeFamily(rotationFamily)
+                    );
+                    
+                    if (cropsInFamily) {
+                        const cropIcons = cropsInFamily.crops
+                            .map(c => cropData[c].icon)
+                            .join(' ');
+                        html += `<td><strong>${rotationFamily}</strong><br>${cropIcons}</td>`;
+                    } else {
+                        html += `<td><em>${rotationFamily}</em></td>`;
+                    }
+                }
+                
+                row.innerHTML = html;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Normalizar nombres de familia
+        function normalizeFamily(family) {
+            if (family.includes('Solanácea')) return 'Solanáceas';
+            if (family.includes('Brasicácea')) return 'Brasicáceas';
+            if (family.includes('Leguminosa')) return 'Leguminosas';
+            if (family.includes('Cucurbitácea')) return 'Cucurbitáceas';
+            if (family.includes('Umbelífera') || family.includes('Aliácea')) return 'Raíces/Aliáceas';
+            return family;
+        }
+
+        // Recalcular estadísticas
+        function recalculateStats() {
+            const totalArea = config.numBeds * config.bedSize;
+            document.getElementById('totalArea').textContent = totalArea + ' m²';
+
+            let totalYield = 0;
+            let totalCalories = 0;
+
+            selectedCrops.forEach(cropId => {
+                const crop = cropData[cropId];
+                const yieldPerBed = (crop.yield / 10) * config.bedSize;
+                totalYield += yieldPerBed;
+                totalCalories += (yieldPerBed * 1000 * crop.calories) / 100;
+            });
+
+            document.getElementById('totalYield').textContent = 
+                Math.round(totalYield * 0.8) + '-' + Math.round(totalYield * 1.2) + ' kg';
+            
+            document.getElementById('totalCalories').textContent = 
+                Math.round(totalCalories * 0.8).toLocaleString() + '-' + 
+                Math.round(totalCalories * 1.2).toLocaleString() + ' cal';
+
+            // Autosuficiencia (familia de 4 = 2,920,000 cal/año)
+            const selfSuff = (totalCalories / 2920000) * 100;
+            document.getElementById('selfSufficiency').textContent = 
+                Math.round(selfSuff * 0.8) + '-' + Math.round(selfSuff * 1.2) + '%';
+
+            // Diversidad
+            const families = new Set(selectedCrops.map(c => cropData[c].family));
+            document.getElementById('familyCount').textContent = families.size;
+            document.getElementById('cropCount').textContent = selectedCrops.length;
+            
+            const diversityScore = families.size >= 6 ? '⭐⭐⭐⭐⭐ Excelente' : 
+                                   families.size >= 4 ? '⭐⭐⭐⭐ Bueno' : 
+                                   families.size >= 3 ? '⭐⭐⭐ Aceptable' : 
+                                   '⭐⭐ Mejorar';
+            document.getElementById('diversityIndex').textContent = diversityScore;
+        }
+
+        // Exportar plan
+        function exportPlan() {
+            let text = `═══════════════════════════════════════════════════\n`;
+            text += `  PLAN DE ROTACIÓN DEL HUERTO: ${config.gardenName}\n`;
+            text += `  Ubicación: ${config.location || 'No especificada'}\n`;
+            text += `  Fecha de generación: ${new Date().toLocaleDateString()}\n`;
+            text += `═══════════════════════════════════════════════════\n\n`;
+            
+            text += `CONFIGURACIÓN:\n`;
+            text += `- Número de bancales: ${config.numBeds}\n`;
+            text += `- Tamaño por bancal: ${config.bedSize} m²\n`;
+            text += `- Área total: ${config.numBeds * config.bedSize} m²\n\n`;
+            
+            text += `PLAN DE ROTACIÓN DE 4 AÑOS:\n`;
+            text += `───────────────────────────────────────────────────\n\n`;
+            
+            Object.keys(bedAssignments).forEach(block => {
+                text += `BLOQUE ${block}:\n`;
+                for (let year = 0; year < 4; year++) {
+                    const rotationFamily = rotationCycle[block][year];
+                    text += `  Año ${year + 1} (${2024 + year}): ${rotationFamily}\n`;
+                }
+                text += `\n`;
+            });
+            
+            text += `CULTIVOS SELECCIONADOS:\n`;
+            text += `───────────────────────────────────────────────────\n`;
+            selectedCrops.forEach(cropId => {
+                const crop = cropData[cropId];
+                text += `${crop.icon} ${cropId.toUpperCase()} - Familia: ${crop.family}\n`;
+            });
+            
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `plan-rotacion-${config.gardenName.replace(/\s/g, '-')}.txt`;
+            a.click();
+        }
+
+        // Inicialización
+        window.onload = function() {
+            updateBedCount();
+            
+            // Seleccionar algunos cultivos por defecto para demostración
+            const defaultCrops = ['tomate', 'frijol', 'brocoli', 'zanahoria'];
+            defaultCrops.forEach(cropId => {
+                const element = document.querySelector(`[onclick*="${cropId}"]`);
+                if (element) {
+                    element.classList.add('selected');
+                    selectedCrops.push(cropId);
+                }
+            });
+        };
+    </script>
+</body>
+</html>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-bad">❌</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                        </tr>
+                        <tr>
+                            <th>🥕 Zanahoria</th>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">-</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                        </tr>
+                        <tr>
+                            <th>🧅 Cebolla</th>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">-</td>
+                            <td class="compat-bad">❌</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                        </tr>
+                        <tr>
+                            <th>🫘 Frijol</th>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-bad">❌</td>
+                            <td class="compat-neutral">-</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-good">✅</td>
+                        </tr>
+                        <tr>
+                            <th>🥦 Brócoli</th>
+                            <td class="compat-bad">❌</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">-</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">⚠️</td>
+                            <td class="compat-neutral">⚠️</td>
+                        </tr>
+                        <tr>
+                            <th>🥬 Lechuga</th>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-good">✅</td>
+                            <td class="compat-neutral">-</td>

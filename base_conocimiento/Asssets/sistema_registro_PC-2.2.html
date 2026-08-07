@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌧️ PC-2.2: Sistema de Captación y Almacenamiento - SCAT</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 12px 24px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab-button:hover {
+            background: var(--bg-color);
+            border-color: var(--primary-color);
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .helper-text {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .button {
+            padding: 12px 24px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: var(--secondary-color);
+        }
+
+        .button-success {
+            background: var(--success-color);
+        }
+
+        .button-warning {
+            background: var(--warning-color);
+        }
+
+        .button-danger {
+            background: var(--danger-color);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .result-box.success {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-left-color: var(--success-color);
+        }
+
+        .result-box.warning {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border-left-color: var(--warning-color);
+        }
+
+        .result-box.danger {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border-left-color: var(--danger-color);
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--bg-color);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        tr:hover {
+            background: var(--bg-color);
+        }
+
+        .kpi-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .kpi-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .formula-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-info {
+            background: #e0f2fe;
+            border-left: 4px solid #0284c7;
+            color: #075985;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            border-left: 4px solid #16a34a;
+            color: #166534;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            color: #92400e;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            color: #991b1b;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+            
+            body {
+                background: white;
+            }
+            
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #000;
+            }
+        }
+
+        .comparison-table {
+            margin-top: 20px;
+        }
+
+        .comparison-table td.diff-positive {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .comparison-table td.diff-negative {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e2e8f0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌧️ Sistema de Captación y Almacenamiento en Tanques</h1>
+            <p>Protocolo PC-2.2 - Herramienta Integral de Diseño, Simulación y Gestión</p>
+        </header>
+
+        <div class="tabs no-print">
+            <button class="tab-button active" onclick="openTab('simulator')">🧮 Simulador</button>
+            <button class="tab-button" onclick="openTab('registry')">📊 Registro Contable</button>
+            <button class="tab-button" onclick="openTab('comparison')">⚖️ Comparación</button>
+            <button class="tab-button" onclick="openTab('dashboard')">📈 Dashboard KPIs</button>
+            <button class="tab-button" onclick="openTab('manual')">📋 Plantillas Manuales</button>
+            <button class="tab-button" onclick="openTab('formulas')">🔢 Fórmulas</button>
+        </div>
+
+        <!-- TAB 1: SIMULADOR -->
+        <div id="simulator" class="tab-content active">
+            <div class="card">
+                <h2>🏠 Evaluación del Sitio</h2>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="roofArea">Área del Tejado (m²)</label>
+                        <input type="number" id="roofArea" value="80" min="1" oninput="calculateSystem()">
+                        <span class="helper-text">Mida el área horizontal del tejado</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="annualRainfall">Precipitación Anual (mm)</label>
+                        <input type="number" id="annualRainfall" value="500" min="1" oninput="calculateSystem()">
+                        <span class="helper-text">Dato meteorológico de su zona</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roofMaterial">Material del Tejado</label>
+                        <select id="roofMaterial" onchange="calculateSystem()">
+                            <option value="0.90">Metal/Teja limpia (90%)</option>
+                            <option value="0.85">Plástico agrícola (85%)</option>
+                            <option value="0.75">Asfalto envejecido (75%)</option>
+                            <option value="0.70">Lona de camión (70%)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tankHeight">Altura del Tanque sobre Huerto (m)</label>
+                        <input type="number" id="tankHeight" value="2" min="0" step="0.1" oninput="calculateSystem()">
+                        <span class="helper-text">Diferencia vertical entre fondo del tanque y punto más alto del huerto</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="waterNeed">Necesidad de Agua (Litros/día)</label>
+                        <input type="number" id="waterNeed" value="100" min="1" oninput="calculateSystem()">
+                        <span class="helper-text">Consumo promedio diario para riego</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="drySeasonDays">Días de Temporada Seca</label>
+                        <input type="number" id="drySeasonDays" value="120" min="1" oninput="calculateSystem()">
+                        <span class="helper-text">Período más largo sin lluvia</span>
+                    </div>
+                </div>
+
+                <button class="button" onclick="calculateSystem()">🔄 Calcular Sistema</button>
+            </div>
+
+            <div class="card">
+                <h2>📊 Resultados del Diseño</h2>
+                
+                <div class="grid-2">
+                    <div class="result-box success">
+                        <div class="result-label">Potencial de Captación Anual</div>
+                        <div class="result-value" id="annualCapture">0 L</div>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="result-label">Presión Disponible</div>
+                        <div class="result-value" id="pressure">0 kPa</div>
+                    </div>
+
+                    <div class="result-box warning">
+                        <div class="result-label">Capacidad Mínima de Almacenamiento</div>
+                        <div class="result-value" id="minStorage">0 L</div>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="result-label">Volumen Desviador Primeras Lluvias</div>
+                        <div class="result-value" id="diverterVolume">0 L</div>
+                    </div>
+                </div>
+
+                <div id="recommendations" style="margin-top: 20px;"></div>
+
+                <div style="margin-top: 30px;">
+                    <h3>Configuración Recomendada de Tanques</h3>
+                    <div id="tankConfiguration"></div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3>Análisis de Suficiencia Hídrica</h3>
+                    <div id="waterSufficiency"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: REGISTRO CONTABLE -->
+        <div id="registry" class="tab-content">
+            <div class="card">
+                <h2>📝 Registro de Captación y Uso de Agua</h2>
+                
+                <div class="form-group">
+                    <label for="entryDate">Fecha</label>
+                    <input type="date" id="entryDate">
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="rainfall">Lluvia Captada (mm)</label>
+                        <input type="number" id="rainfall" min="0" step="0.1">
+                        <span class="helper-text">Medición del pluviómetro</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="waterUsed">Agua Utilizada (Litros)</label>
+                        <input type="number" id="waterUsed" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="useCategory">Categoría de Uso</label>
+                        <select id="useCategory">
+                            <option value="riego">Riego de Huerto</option>
+                            <option value="domestico">Uso Doméstico</option>
+                            <option value="animales">Animales</option>
+                            <option value="limpieza">Limpieza</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tankLevel">Nivel del Tanque (%)</label>
+                        <input type="number" id="tankLevel" min="0" max="100">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Observaciones</label>
+                    <textarea id="notes" rows="3" placeholder="Calidad del agua, mantenimiento realizado, problemas detectados..."></textarea>
+                </div>
+
+                <button class="button button-success" onclick="addEntry()">➕ Agregar Registro</button>
+            </div>
+
+            <div class="card">
+                <h2>📋 Historial de Registros</h2>
+                <div class="export-buttons no-print">
+                    <button class="button" onclick="exportToCSV()">📄 Exportar CSV</button>
+                    <button class="button" onclick="exportToPDF()">📕 Exportar PDF</button>
+                    <button class="button" onclick="exportToJSON()">💾 Exportar JSON</button>
+                    <button class="button button-warning" onclick="clearRegistry()">🗑️ Limpiar Registros</button>
+                </div>
+
+                <table id="registryTable">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Lluvia (mm)</th>
+                            <th>Captado (L)</th>
+                            <th>Usado (L)</th>
+                            <th>Categoría</th>
+                            <th>Nivel Tanque</th>
+                            <th>Balance</th>
+                            <th class="no-print">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registryBody">
+                        <tr>
+                            <td colspan="8" style="text-align: center; color: var(--text-secondary);">
+                                No hay registros. Agregue el primer registro arriba.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TAB 3: COMPARACIÓN SIMULADO VS REAL -->
+        <div id="comparison" class="tab-content">
+            <div class="card">
+                <h2>⚖️ Comparación: Datos Simulados vs Reales</h2>
+                
+                <div class="alert alert-info">
+                    <strong>📊 Análisis de Desempeño</strong><br>
+                    Compare las proyecciones del simulador con los datos reales registrados para optimizar su sistema.
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="comparisonPeriod">Período de Análisis</label>
+                        <select id="comparisonPeriod" onchange="updateComparison()">
+                            <option value="7">Últimos 7 días</option>
+                            <option value="30">Últimos 30 días</option>
+                            <option value="90">Últimos 90 días</option>
+                            <option value="365">Último año</option>
+                            <option value="all">Todo el período</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="comparisonResults" style="margin-top: 30px;">
+                    <h3>Métricas Comparativas</h3>
+                    <div class="kpi-dashboard">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Captación Simulada</div>
+                            <div class="kpi-value" id="simCaptureComp">0 L</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Captación Real</div>
+                            <div class="kpi-value" id="realCaptureComp">0 L</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Diferencia</div>
+                            <div class="kpi-value" id="diffCapture">0 L</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Eficiencia Real</div>
+                            <div class="kpi-value" id="realEfficiency">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <table class="comparison-table" style="margin-top: 30px;">
+                    <thead>
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Simulado</th>
+                            <th>Real</th>
+                            <th>Diferencia</th>
+                            <th>% Variación</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--text-secondary);">
+                                Agregue registros para ver comparación
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div id="comparisonInsights" style="margin-top: 30px;"></div>
+            </div>
+        </div>
+
+        <!-- TAB 4: DASHBOARD KPIs -->
+        <div id="dashboard" class="tab-content">
+            <div class="card">
+                <h2>📈 Dashboard de Indicadores Clave (KPIs)</h2>
+                
+                <div class="kpi-dashboard">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Captación Total</div>
+                        <div class="kpi-value" style="color: var(--primary-color);" id="kpiTotalCapture">0 L</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Uso Total</div>
+                        <div class="kpi-value" style="color: var(--warning-color);" id="kpiTotalUse">0 L</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Balance Neto</div>
+                        <div class="kpi-value" style="color: var(--success-color);" id="kpiNetBalance">0 L</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Autosuficiencia</div>
+                        <div class="kpi-value" style="color: var(--primary-color);" id="kpiAutosufficiency">0%</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Promedio Captación Diaria</div>
+                        <div class="kpi-value" style="color: var(--secondary-color);" id="kpiAvgDaily">0 L/día</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Días de Autonomía</div>
+                        <div class="kpi-value" style="color: var(--success-color);" id="kpiAutonomy">0 días</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3>Niveles de Suficiencia Hídrica</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="sufficiencyProgress" style="width: 0%;">0%</div>
+                    </div>
+                    <p id="sufficiencyStatus" style="margin-top: 10px; text-align: center;"></p>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3>Distribución de Uso por Categoría</h3>
+                    <div id="usageByCategory"></div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3>Tendencias y Proyecciones</h3>
+                    <div id="trends"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎯 Objetivos y Metas</h2>
+                <div id="goalsSection">
+                    <div class="form-group">
+                        <label for="monthlyGoal">Meta de Captación Mensual (Litros)</label>
+                        <input type="number" id="monthlyGoal" value="3000" min="0" oninput="updateDashboard()">
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="goalProgress" style="width: 0%;">0%</div>
+                    </div>
+                    <p id="goalStatus" style="margin-top: 10px;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: PLANTILLAS MANUALES -->
+        <div id="manual" class="tab-content">
+            <div class="card">
+                <h2>📋 Plantillas para Registro Manual</h2>
+                
+                <div class="alert alert-info">
+                    <strong>📝 Uso de Plantillas</strong><br>
+                    Estas plantillas están diseñadas para ser impresas y rellenadas manualmente en campo. Incluyen las fórmulas necesarias para cálculos manuales.
+                </div>
+
+                <div class="export-buttons no-print">
+                    <button class="button" onclick="printTemplate('daily')">🖨️ Imprimir Registro Diario</button>
+                    <button class="button" onclick="printTemplate('weekly')">🖨️ Imprimir Registro Semanal</button>
+                    <button class="button" onclick="printTemplate('monthly')">🖨️ Imprimir Registro Mensual</button>
+                    <button class="button" onclick="printTemplate('maintenance')">🖨️ Imprimir Checklist Mantenimiento</button>
+                </div>
+
+                <div id="dailyTemplate" class="template-section" style="margin-top: 30px;">
+                    <h3>📅 Plantilla de Registro Diario</h3>
+                    <table style="margin-top: 15px;">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Lluvia (mm)</th>
+                                <th>Captado (L)*</th>
+                                <th>Usado (L)</th>
+                                <th>Nivel Tanque (%)</th>
+                                <th>Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>___/___/___</td><td>_______</td><td>_______</td><td>_______</td><td>_______</td><td>_________________</td></tr>
+                            <tr><td>___/___/___</td><td>_______</td><td>_______</td><td>_______</td><td>_______</td><td>_________________</td></tr>
+                            <tr><td>___/___/___</td><td>_______</td><td>_______</td><td>_______</td><td>_______</td><td>_________________</td></tr>
+                            <tr><td>___/___/___</td><td>_______</td><td>_______</td><td>_______</td><td>_______</td><td>_________________</td></tr>
+                            <tr><td>___/___/___</td><td>_______</td><td>_______</td><td>_______</td><td>_______</td><td>_________________</td></tr>
+                            <tr><td>___/___/___</td><td>_______</td><td>_______</td><td>_______</td><td>_______</td><td>_________________</td></tr>
+                            <tr><td>___/___/___</td><td>_______</td><td>_______</td><td>_______</td><td>_______</td><td>_________________</td></tr>
+                        </tbody>
+                    </table>
+                    <div class="formula-box" style="margin-top: 20px;">
+                        <strong>* Fórmula para calcular Litros Captados:</strong><br>
+                        Litros = Lluvia (mm) × Área del Tejado (m²) × Factor de Eficiencia<br>
+                        <br>
+                        <strong>Ejemplo:</strong> Si llovió 10mm en tejado de 80m² con eficiencia 0.90:<br>
+                        Litros = 10 × 80 × 0.90 = 720 litros
+                    </div>
+                </div>
+
+                <div id="maintenanceTemplate" class="template-section" style="margin-top: 40px;">
+                    <h3>🔧 Checklist de Mantenimiento</h3>
+                    
+                    <h4>✅ Después de cada lluvia (5-10 min)</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>☐ Vaciar desviador de primeras lluvias</li>
+                        <li>☐ Limpiar filtro de hojas</li>
+                        <li>☐ Inspección visual de goteos</li>
+                        <li>☐ Fecha: ___/___/___ Responsable: _______________</li>
+                    </ul>
+
+                    <h4 style="margin-top: 20px;">✅ Mensual (30-45 min)</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>☐ Limpieza profunda de canalones</li>
+                        <li>☐ Verificación de soportes y fijaciones</li>
+                        <li>☐ Medición de nivel del tanque</li>
+                        <li>☐ Inspección de sellados</li>
+                        <li>☐ Fecha: ___/___/___ Responsable: _______________</li>
+                    </ul>
+
+                    <h4 style="margin-top: 20px;">✅ Trimestral (2-3 horas)</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>☐ Inspección interna del tanque</li>
+                        <li>☐ Limpieza de sedimentos (si >2cm)</li>
+                        <li>☐ Revisión de todas las conexiones</li>
+                        <li>☐ Verificación de mallas antimosquitos</li>
+                        <li>☐ Fecha: ___/___/___ Responsable: _______________</li>
+                    </ul>
+
+                    <h4 style="margin-top: 20px;">✅ Anual (antes de temporada lluvias)</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li>☐ Vaciado completo del tanque</li>
+                        <li>☐ Lavado de paredes interiores</li>
+                        <li>☐ Pintura anticorrosiva (canalones metálicos)</li>
+                        <li>☐ Limpieza profunda del tejado</li>
+                        <li>☐ Poda de ramas sobre el tejado</li>
+                        <li>☐ Prueba de estanqueidad</li>
+                        <li>☐ Fecha: ___/___/___ Responsable: _______________</li>
+                    </ul>
+
+                    <div style="margin-top: 20px;">
+                        <strong>Observaciones/Problemas Detectados:</strong>
+                        <div style="border: 1px solid var(--border-color); min-height: 100px; padding: 10px; margin-top: 10px;">
+                            <p>_________________________________________________________________</p>
+                            <p>_________________________________________________________________</p>
+                            <p>_________________________________________________________________</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📐 Hoja de Cálculo Manual - Diseño del Sistema</h2>
+                
+                <div class="formula-box">
+                    <strong>PASO 1: Potencial de Captación Anual</strong><br>
+                    Litros/año = Área Tejado (m²) × Precipitación Anual (mm) × Factor Eficiencia<br>
+                    <br>
+                    Área de mi tejado: _______ m²<br>
+                    Precipitación anual: _______ mm<br>
+                    Factor de eficiencia (ver tabla abajo): _______<br>
+                    <br>
+                    <strong>CÁLCULO:</strong> _______ × _______ × _______ = _______ Litros/año
+                </div>
+
+                <table style="margin: 20px 0;">
+                    <thead>
+                        <tr>
+                            <th>Material del Tejado</th>
+                            <th>Factor de Eficiencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Metal/Teja limpia</td><td>0.90</td></tr>
+                        <tr><td>Plástico agrícola</td><td>0.85</td></tr>
+                        <tr><td>Asfalto envejecido</td><td>0.75</td></tr>
+                        <tr><td>Lona de camión</td><td>0.70</td></tr>
+                    </tbody>
+                </table>
+
+                <div class="formula-box">
+                    <strong>PASO 2: Presión Disponible</strong><br>
+                    Presión (kPa) = Altura (metros) × 9.8<br>
+                    <br>
+                    Altura del tanque sobre el huerto: _______ metros<br>
+                    <br>
+                    <strong>CÁLCULO:</strong> _______ × 9.8 = _______ kPa
+                </div>
+
+                <div class="formula-box">
+                    <strong>PASO 3: Capacidad Mínima de Almacenamiento</strong><br>
+                    Litros mínimos = Consumo diario (L/día) × Días de sequía más larga<br>
+                    <br>
+                    Mi consumo diario: _______ L/día<br>
+                    Días de sequía: _______ días<br>
+                    <br>
+                    <strong>CÁLCULO:</strong> _______ × _______ = _______ Litros mínimos
+                </div>
+
+                <div class="formula-box">
+                    <strong>PASO 4: Volumen del Desviador de Primeras Lluvias</strong><br>
+                    Litros a desviar = Área del Tejado (m²) × 0.20<br>
+                    <span style="font-size: 0.9em; color: var(--text-secondary);">(Factor agresivo recomendado para clima seco)</span><br>
+                    <br>
+                    Área de mi tejado: _______ m²<br>
+                    <br>
+                    <strong>CÁLCULO:</strong> _______ × 0.20 = _______ Litros a desviar
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: FÓRMULAS -->
+        <div id="formulas" class="tab-content">
+            <div class="card">
+                <h2>🔢 Compendio de Fórmulas y Cálculos</h2>
+                
+                <div class="alert alert-info">
+                    <strong>📘 Referencia Técnica</strong><br>
+                    Todas las fórmulas utilizadas en el sistema PC-2.2 con explicaciones detalladas.
+                </div>
+
+                <h3 style="margin-top: 30px;">1️⃣ Captación de Agua</h3>
+                
+                <div class="formula-box">
+                    <strong>Potencial de Captación Anual</strong><br>
+                    <code>V<sub>anual</sub> = A × P × η</code><br>
+                    <br>
+                    Donde:<br>
+                    • V<sub>anual</sub> = Volumen captable al año (litros)<br>
+                    • A = Área del tejado (m²)<br>
+                    • P = Precipitación anual (mm)<br>
+                    • η (eta) = Factor de eficiencia del material (0.70 - 0.90)<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    A = 80 m², P = 500 mm, η = 0.90<br>
+                    V = 80 × 500 × 0.90 = 36,000 litros/año
+                </div>
+
+                <div class="formula-box">
+                    <strong>Litros Captados por Evento de Lluvia</strong><br>
+                    <code>V<sub>evento</sub> = A × h × η</code><br>
+                    <br>
+                    Donde:<br>
+                    • h = Altura de lluvia del evento (mm)<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Si llovió 15mm en un tejado de 80m² (η=0.90):<br>
+                    V = 80 × 15 × 0.90 = 1,080 litros
+                </div>
+
+                <h3 style="margin-top: 30px;">2️⃣ Presión y Energía Hidráulica</h3>
+                
+                <div class="formula-box">
+                    <strong>Presión por Gravedad</strong><br>
+                    <code>P = ρ × g × h = h × 9.8</code><br>
+                    <br>
+                    Donde:<br>
+                    • P = Presión (kPa - kilopascales)<br>
+                    • ρ (rho) = Densidad del agua (1000 kg/m³)<br>
+                    • g = Aceleración gravedad (9.8 m/s²)<br>
+                    • h = Altura del tanque sobre punto de uso (metros)<br>
+                    <br>
+                    <strong>Regla Práctica:</strong> 1 metro de altura ≈ 10 kPa ≈ 0.1 bar<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Tanque a 3m de altura: P = 3 × 9.8 = 29.4 kPa
+                </div>
+
+                <div class="formula-box">
+                    <strong>Caudal Teórico por Gravedad (Ecuación de Torricelli)</strong><br>
+                    <code>v = √(2 × g × h)</code><br>
+                    <code>Q = A × v</code><br>
+                    <br>
+                    Donde:<br>
+                    • v = Velocidad de salida del agua (m/s)<br>
+                    • Q = Caudal (m³/s, convertir a L/min)<br>
+                    • A = Área de la abertura (m²)<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Válvula de 1" (25mm = 0.025m) a 2m de altura:<br>
+                    v = √(2 × 9.8 × 2) = 6.26 m/s<br>
+                    A = π × (0.0125)² = 0.00049 m²<br>
+                    Q = 0.00049 × 6.26 = 0.00307 m³/s = 184 L/min
+                </div>
+
+                <h3 style="margin-top: 30px;">3️⃣ Dimensionamiento de Almacenamiento</h3>
+                
+                <div class="formula-box">
+                    <strong>Capacidad Mínima Requerida</strong><br>
+                    <code>V<sub>min</sub> = C<sub>diario</sub> × D<sub>sequía</sub></code><br>
+                    <br>
+                    Donde:<br>
+                    • V<sub>min</sub> = Volumen mínimo del tanque (litros)<br>
+                    • C<sub>diario</sub> = Consumo diario promedio (L/día)<br>
+                    • D<sub>sequía</sub> = Duración del período seco más largo (días)<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Consumo 100 L/día, sequía de 90 días:<br>
+                    V<sub>min</sub> = 100 × 90 = 9,000 litros
+                </div>
+
+                <div class="formula-box">
+                    <strong>Volumen de Tanque Cilíndrico</strong><br>
+                    <code>V = π × r² × h</code><br>
+                    <code>V<sub>litros</sub> = π × r² × h × 1000</code><br>
+                    <br>
+                    Donde:<br>
+                    • r = Radio del tanque (metros)<br>
+                    • h = Altura del tanque (metros)<br>
+                    • π ≈ 3.1416<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Tanque de 1.3m de radio y 1.9m de altura:<br>
+                    V = 3.1416 × (1.3)² × 1.9 × 1000 = 10,078 litros
+                </div>
+
+                <h3 style="margin-top: 30px;">4️⃣ Desviador de Primeras Lluvias</h3>
+                
+                <div class="formula-box">
+                    <strong>Volumen del Desviador</strong><br>
+                    <code>V<sub>desviador</sub> = A × F</code><br>
+                    <br>
+                    Donde:<br>
+                    • F = Factor de desviación (litros por m²)<br>
+                      - Conservador: F = 0.15 L/m²<br>
+                      - Agresivo: F = 0.20 L/m² (recomendado)<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Tejado de 80m² con factor agresivo:<br>
+                    V = 80 × 0.20 = 16 litros
+                </div>
+
+                <div class="formula-box">
+                    <strong>Longitud de Tubo Vertical para Desviador</strong><br>
+                    <code>L = V<sub>desviador</sub> × 10.5</code><br>
+                    <br>
+                    Donde:<br>
+                    • L = Longitud del tubo PVC 110mm (cm)<br>
+                    • Constante 10.5 corresponde al volumen por cm de tubo de 110mm<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Para desviar 16 litros:<br>
+                    L = 16 × 10.5 = 168 cm → Use 170cm
+                </div>
+
+                <h3 style="margin-top: 30px;">5️⃣ Canalones y Drenaje</h3>
+                
+                <div class="formula-box">
+                    <strong>Caudal Máximo Esperado</strong><br>
+                    <code>Q<sub>max</sub> = A × I / 60</code><br>
+                    <br>
+                    Donde:<br>
+                    • Q<sub>max</sub> = Caudal máximo (litros/minuto)<br>
+                    • A = Área del tejado (m²)<br>
+                    • I = Intensidad de lluvia máxima (mm/hora)<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Tejado 80m², lluvia intensa 60mm/h:<br>
+                    Q = 80 × 60 / 60 = 80 litros/minuto
+                </div>
+
+                <div class="formula-box">
+                    <strong>Pendiente del Canalón</strong><br>
+                    <code>Desnivel = L × P</code><br>
+                    <br>
+                    Donde:<br>
+                    • L = Longitud del canalón (metros)<br>
+                    • P = Pendiente recomendada = 0.01 (1%)<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Canalón de 12 metros:<br>
+                    Desnivel = 12 × 0.01 = 0.12m = 12cm
+                </div>
+
+                <h3 style="margin-top: 30px;">6️⃣ Análisis de Suficiencia</h3>
+                
+                <div class="formula-box">
+                    <strong>Índice de Autosuficiencia Hídrica (IAH)</strong><br>
+                    <code>IAH = (V<sub>captado</sub> / V<sub>necesitado</sub>) × 100</code><br>
+                    <br>
+                    Interpretación:<br>
+                    • IAH ≥ 100% → Autosuficiencia completa<br>
+                    • 75% ≤ IAH < 100% → Suficiencia parcial<br>
+                    • IAH < 75% → Déficit crítico<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Captado: 36,000 L/año, Necesitado: 36,500 L/año<br>
+                    IAH = (36,000 / 36,500) × 100 = 98.6%
+                </div>
+
+                <div class="formula-box">
+                    <strong>Días de Autonomía</strong><br>
+                    <code>D<sub>autonomía</sub> = V<sub>almacenado</sub> / C<sub>diario</sub></code><br>
+                    <br>
+                    Donde:<br>
+                    • D = Días que puede subsistir sin lluvia<br>
+                    • V<sub>almacenado</sub> = Capacidad del tanque (litros)<br>
+                    • C<sub>diario</sub> = Consumo promedio diario (L/día)<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Tanque de 10,000L, consumo 100L/día:<br>
+                    D = 10,000 / 100 = 100 días de autonomía
+                </div>
+
+                <h3 style="margin-top: 30px;">7️⃣ Cargas Estructurales</h3>
+                
+                <div class="formula-box">
+                    <strong>Peso Total del Tanque Lleno</strong><br>
+                    <code>W<sub>total</sub> = V<sub>agua</sub> × 1.0 + W<sub>tanque</sub></code><br>
+                    <br>
+                    Donde:<br>
+                    • W = Peso (kilogramos)<br>
+                    • V = Volumen de agua (litros)<br>
+                    • 1 litro de agua = 1 kg<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Tanque de ferrocemento 10,000L (peso vacío 300kg):<br>
+                    W = 10,000 + 300 = 10,300 kg ≈ 10.3 toneladas
+                </div>
+
+                <div class="formula-box">
+                    <strong>Presión sobre el Suelo</strong><br>
+                    <code>P<sub>suelo</sub> = W<sub>total</sub> / A<sub>base</sub></code><br>
+                    <br>
+                    Donde:<br>
+                    • P<sub>suelo</sub> = Presión (kg/m²)<br>
+                    • A<sub>base</sub> = Área de apoyo del tanque (m²)<br>
+                    <br>
+                    <strong>Ejemplo:</strong><br>
+                    Tanque de 10,300kg sobre base circular de 2m de diámetro:<br>
+                    A = π × (1)² = 3.14 m²<br>
+                    P = 10,300 / 3.14 = 3,280 kg/m²
+                </div>
+
+                <h3 style="margin-top: 30px;">8️⃣ KPIs y Métricas de Desempeño</h3>
+                
+                <div class="formula-box">
+                    <strong>Eficiencia de Captación Real</strong><br>
+                    <code>η<sub>real</sub> = V<sub>captado real</sub> / (A × P<sub>total</sub>)</code><br>
+                    <br>
+                    Donde:<br>
+                    • P<sub>total</sub> = Suma de lluvia medida en el período<br>
+                    <br>
+                    Compara con eficiencia teórica del material para detectar problemas.
+                </div>
+
+                <div class="formula-box">
+                    <strong>Tasa de Uso Promedio</strong><br>
+                    <code>T<sub>uso</sub> = ΣV<sub>usado</sub> / N<sub>días</sub></code><br>
+                    <br>
+                    Donde:<br>
+                    • Σ = Suma total<br>
+                    • N = Número de días del período<br>
+                    <br>
+                    Permite proyectar necesidades futuras.
+                </div>
+
+                <div class="formula-box">
+                    <strong>Balance Hídrico</strong><br>
+                    <code>B = V<sub>captado</sub> - V<sub>usado</sub></code><br>
+                    <br>
+                    • B > 0 → Excedente (considerar expansión de cultivos)<br>
+                    • B ≈ 0 → Equilibrio (óptimo)<br>
+                    • B < 0 → Déficit (reducir consumo o aumentar captación)
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📐 Conversiones Útiles</h2>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>De</th>
+                            <th>A</th>
+                            <th>Multiplicar por</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Litros</td><td>Metros cúbicos (m³)</td><td>0.001</td></tr>
+                        <tr><td>Metros cúbicos</td><td>Litros</td><td>1000</td></tr>
+                        <tr><td>Galones US</td><td>Litros</td><td>3.785</td></tr>
+                        <tr><td>Litros</td><td>Galones US</td><td>0.264</td></tr>
+                        <tr><td>Pulgadas</td><td>Milímetros</td><td>25.4</td></tr>
+                        <tr><td>Pies</td><td>Metros</td><td>0.3048</td></tr>
+                        <tr><td>PSI (lb/in²)</td><td>kPa</td><td>6.895</td></tr>
+                        <tr><td>kPa</td><td>Bar</td><td>0.01</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // SISTEMA DE ALMACENAMIENTO LOCAL
+        // ==========================================
+        
+        const STORAGE_KEY = 'scat_registry';
+        const CONFIG_KEY = 'scat_config';
+        
+        let registry = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        let config = JSON.parse(localStorage.getItem(CONFIG_KEY)) || {
+            roofArea: 80,
+            annualRainfall: 500,
+            roofEfficiency: 0.90,
+            tankHeight: 2,
+            waterNeed: 100,
+            drySeasonDays: 120
+        };
+
+        // ==========================================
+        // FUNCIONES DE NAVEGACIÓN POR TABS
+        // ==========================================
+        
+        function openTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'dashboard') updateDashboard();
+            if (tabName === 'comparison') updateComparison();
+        }
+
+        // ==========================================
+        // FUNCIONES DEL SIMULADOR
+        // ==========================================
+        
+        function calculateSystem() {
+            const roofArea = parseFloat(document.getElementById('roofArea').value);
+            const rainfall = parseFloat(document.getElementById('annualRainfall').value);
+            const efficiency = parseFloat(document.getElementById('roofMaterial').value);
+            const height = parseFloat(document.getElementById('tankHeight').value);
+            const dailyNeed = parseFloat(document.getElementById('waterNeed').value);
+            const dryDays = parseFloat(document.getElementById('drySeasonDays').value);
+
+            // Guardar configuración
+            config = { roofArea, annualRainfall: rainfall, roofEfficiency: efficiency, tankHeight: height, waterNeed: dailyNeed, drySeasonDays: dryDays };
+            localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+
+            // Cálculos
+            const annualCapture = roofArea * rainfall * efficiency;
+            const pressure = height * 9.8;
+            const minStorage = dailyNeed * dryDays;
+            const diverterVolume = roofArea * 0.20;
+
+            // Mostrar resultados
+            document.getElementById('annualCapture').textContent = annualCapture.toLocaleString() + ' L';
+            document.getElementById('pressure').textContent = pressure.toFixed(1) + ' kPa';
+            document.getElementById('minStorage').textContent = minStorage.toLocaleString() + ' L';
+            document.getElementById('diverterVolume').textContent = diverterVolume.toFixed(1) + ' L';
+
+            // Recomendaciones
+            showRecommendations(pressure, annualCapture, dailyNeed * 365);
+            
+            // Configuración de tanques
+            showTankConfiguration(minStorage);
+            
+            // Suficiencia hídrica
+            showWaterSufficiency(annualCapture, dailyNeed * 365);
+        }
+
+        function showRecommendations(pressure, capture, yearlyNeed) {
+            const div = document.getElementById('recommendations');
+            let html = '<h3>💡 Recomendaciones del Sistema</h3>';
+
+            if (pressure < 10) {
+                html += '<div class="alert alert-warning"><strong>⚠️ Presión Insuficiente</strong><br>Con ' + pressure.toFixed(1) + ' kPa, solo podrá llenar regaderas lentamente. Considere elevar el tanque o usar bomba manual.</div>';
+            } else if (pressure < 20) {
+                html += '<div class="alert alert-info"><strong>✅ Presión Adecuada</strong><br>Con ' + pressure.toFixed(1) + ' kPa, puede usar regaderas y riego por goteo básico.</div>';
+            } else {
+                html += '<div class="alert alert-success"><strong>✅ Presión Excelente</strong><br>Con ' + pressure.toFixed(1) + ' kPa, puede usar mangueras y sistemas de riego eficientes.</div>';
+            }
+
+            const sufficiency = (capture / yearlyNeed) * 100;
+            if (sufficiency >= 100) {
+                html += '<div class="alert alert-success"><strong>🎉 Autosuficiencia Completa</strong><br>Su captación anual cubre el ' + sufficiency.toFixed(1) + '% de sus necesidades. Tiene excedente para expandir cultivos.</div>';
+            } else if (sufficiency >= 75) {
+                html += '<div class="alert alert-info"><strong>✅ Suficiencia Parcial</strong><br>Su captación cubre el ' + sufficiency.toFixed(1) + '% de necesidades. Considere un segundo tejado pequeño o reducir consumo ligeramente.</div>';
+            } else {
+                html += '<div class="alert alert-danger"><strong>⚠️ Déficit Crítico</strong><br>Su captación solo cubre el ' + sufficiency.toFixed(1) + '% de necesidades. Debe agregar más superficie de captación o reducir consumo significativamente.</div>';
+            }
+
+            div.innerHTML = html;
+        }
+
+        function showTankConfiguration(minStorage) {
+            const div = document.getElementById('tankConfiguration');
+            let html = '<p><strong>Capacidad mínima requerida:</strong> ' + minStorage.toLocaleString() + ' litros</p>';
+            html += '<table><thead><tr><th>Opción</th><th>Configuración</th><th>Ventajas</th></tr></thead><tbody>';
+
+            if (minStorage <= 5000) {
+                html += '<tr><td>A</td><td>5 × Tambores IBC 1000L</td><td>Fácil de conseguir, instalación rápida</td></tr>';
+                html += '<tr><td>B</td><td>1 × Cisterna ferrocemento 5000L</td><td>Durable 50+ años, reparable</td></tr>';
+            } else if (minStorage <= 10000) {
+                html += '<tr><td>A</td><td>10 × Tambores IBC 1000L</td><td>Máxima flexibilidad</td></tr>';
+                html += '<tr><td>B</td><td>1 × Cisterna ferrocemento 10000L</td><td>Solución permanente</td></tr>';
+            } else {
+                html += '<tr><td>A</td><td>2 × Cisternas ferrocemento 10000L</td><td>Redundancia y seguridad</td></tr>';
+                html += '<tr><td>B</td><td>1 × Cisterna mampostería ' + Math.ceil(minStorage/1000)*1000 + 'L</td><td>Máxima durabilidad</td></tr>';
+            }
+
+            html += '</tbody></table>';
+            html += '<p style="margin-top: 15px;"><strong>💡 Recomendación:</strong> Comience con opción A (más simple) y expanda gradualmente.</p>';
+            
+            div.innerHTML = html;
+        }
+
+        function showWaterSufficiency(capture, need) {
+            const div = document.getElementById('waterSufficiency');
+            const percentage = (capture / need) * 100;
+            
+            let html = '<div class="progress-bar"><div class="progress-fill" style="width: ' + Math.min(percentage, 100) + '%;">' + percentage.toFixed(1) + '%</div></div>';
+            
+            if (percentage >= 100) {
+                html += '<p style="color: var(--success-color); font-weight: 600; text-align: center; margin-top: 10px;">✅ AUTOSUFICIENCIA LOGRADA - Excedente: ' + (capture - need).toLocaleString() + ' litros/año</p>';
+            } else {
+                html += '<p style="color: var(--danger-color); font-weight: 600; text-align: center; margin-top: 10px;">⚠️ DÉFICIT - Faltante: ' + (need - capture).toLocaleString() + ' litros/año</p>';
+            }
+            
+            div.innerHTML = html;
+        }
+
+        // ==========================================
+        // FUNCIONES DE REGISTRO
+        // ==========================================
+        
+        function addEntry() {
+            const date = document.getElementById('entryDate').value;
+            const rainfall = parseFloat(document.getElementById('rainfall').value) || 0;
+            const waterUsed = parseFloat(document.getElementById('waterUsed').value) || 0;
+            const category = document.getElementById('useCategory').value;
+            const tankLevel = parseFloat(document.getElementById('tankLevel').value) || 0;
+            const notes = document.getElementById('notes').value;
+
+            if (!date) {
+                alert('Por favor ingrese una fecha');
+                return;
+            }
+
+            const captured = rainfall * config.roofArea * config.roofEfficiency;
+            const balance = captured - waterUsed;
+
+            const entry = {
+                id: Date.now(),
+                date,
+                rainfall,
+                captured,
+                waterUsed,
+                category,
+                tankLevel,
+                balance,
+                notes
+            };
+
+            registry.push(entry);
+            registry.sort((a, b) => new Date(b.date) - new Date(a.date));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(registry));
+
+            updateRegistryTable();
+            clearForm();
+        }
+
+        function clearForm() {
+            document.getElementById('entryDate').value = '';
+            document.getElementById('rainfall').value = '';
+            document.getElementById('waterUsed').value = '';
+            document.getElementById('tankLevel').value = '';
+            document.getElementById('notes').value = '';
+        }
+
+        function updateRegistryTable() {
+            const tbody = document.getElementById('registryBody');
+            
+            if (registry.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: var(--text-secondary);">No hay registros. Agregue el primer registro arriba.</td></tr>';
+                return;
+            }
+
+            let html = '';
+            registry.forEach(entry => {
+                const balanceClass = entry.balance > 0 ? 'diff-positive' : entry.balance < 0 ? 'diff-negative' : '';
+                html += `
+                    <tr>
+                        <td>${entry.date}</td>
+                        <td>${entry.rainfall.toFixed(1)}</td>
+                        <td>${entry.captured.toFixed(0)}</td>
+                        <td>${entry.waterUsed.toFixed(0)}</td>
+                        <td>${entry.category}</td>
+                        <td>${entry.tankLevel}%</td>
+                        <td class="${balanceClass}">${entry.balance > 0 ? '+' : ''}${entry.balance.toFixed(0)}</td>
+                        <td class="no-print">
+                            <button onclick="deleteEntry(${entry.id})" class="button button-danger" style="padding: 5px 10px; font-size: 0.85rem;">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function deleteEntry(id) {
+            if (confirm('¿Está seguro de eliminar este registro?')) {
+                registry = registry.filter(entry => entry.id !== id);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(registry));
+                updateRegistryTable();
+                updateDashboard();
+            }
+        }
+
+        function clearRegistry() {
+            if (confirm('⚠️ ADVERTENCIA: Esto eliminará TODOS los registros de forma permanente.\n\n¿Está seguro?')) {
+                registry = [];
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(registry));
+                updateRegistryTable();
+                updateDashboard();
+            }
+        }
+
+        // ==========================================
+        // FUNCIONES DE EXPORTACIÓN
+        // ==========================================
+        
+        function exportToCSV() {
+            if (registry.length === 0) {
+                alert('No hay datos para exportar');
+                return;
+            }
+
+            let csv = 'Fecha,Lluvia (mm),Captado (L),Usado (L),Categoría,Nivel Tanque (%),Balance (L),Observaciones\n';
+            
+            registry.forEach(entry => {
+                csv += `${entry.date},${entry.rainfall},${entry.captured.toFixed(0)},${entry.waterUsed},${entry.category},${entry.tankLevel},${entry.balance.toFixed(0)},"${entry.notes || ''}"\n`;
+            });
+
+            downloadFile(csv, 'registro_scat_' + new Date().toISOString().split('T')[0] + '.csv', 'text/csv');
+        }
+
+        function exportToJSON() {
+            if (registry.length === 0) {
+                alert('No hay datos para exportar');
+                return;
+            }
+
+            const data = {
+                exportDate: new Date().toISOString(),
+                configuration: config,
+                entries: registry
+            };
+
+            downloadFile(JSON.stringify(data, null, 2), 'registro_scat_' + new Date().toISOString().split('T')[0] + '.json', 'application/json');
+        }
+
+        function exportToPDF() {
+            window.print();
+        }
+
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ==========================================
+        // FUNCIONES DEL DASHBOARD
+        // ==========================================
+        
+        function updateDashboard() {
+            if (registry.length === 0) {
+                document.getElementById('kpiTotalCapture').textContent = '0 L';
+                document.getElementById('kpiTotalUse').textContent = '0 L';
+                document.getElementById('kpiNetBalance').textContent = '0 L';
+                document.getElementById('kpiAutosufficiency').textContent = '0%';
+                document.getElementById('kpiAvgDaily').textContent = '0 L/día';
+                document.getElementById('kpiAutonomy').textContent = '0 días';
+                return;
+            }
+
+            const totalCapture = registry.reduce((sum, e) => sum + e.captured, 0);
+            const totalUse = registry.reduce((sum, e) => sum + e.waterUsed, 0);
+            const netBalance = totalCapture - totalUse;
+            const autosufficiency = (totalCapture / totalUse) * 100;
+            
+            const days = Math.ceil((new Date(registry[0].date) - new Date(registry[registry.length-1].date)) / (1000*60*60*24)) || 1;
+            const avgDaily = totalCapture / days;
+            
+            const currentStorage = (document.getElementById('tankLevel').value || 50) / 100 * (config.waterNeed * config.drySeasonDays);
+            const autonomyDays = currentStorage / (totalUse / days);
+
+            document.getElementById('kpiTotalCapture').textContent = totalCapture.toFixed(0) + ' L';
+            document.getElementById('kpiTotalUse').textContent = totalUse.toFixed(0) + ' L';
+            document.getElementById('kpiNetBalance').textContent = (netBalance > 0 ? '+' : '') + netBalance.toFixed(0) + ' L';
+            document.getElementById('kpiAutosufficiency').textContent = autosufficiency.toFixed(1) + '%';
+            document.getElementById('kpiAvgDaily').textContent = avgDaily.toFixed(1) + ' L/día';
+            document.getElementById('kpiAutonomy').textContent = autonomyDays.toFixed(0) + ' días';
+
+            // Actualizar progress de suficiencia
+            const sufficiency = Math.min(autosufficiency, 100);
+            document.getElementById('sufficiencyProgress').style.width = sufficiency + '%';
+            document.getElementById('sufficiencyProgress').textContent = sufficiency.toFixed(1) + '%';
+            
+            let statusText = '';
+            if (sufficiency >= 100) statusText = '✅ Autosuficiencia Total';
+            else if (sufficiency >= 75) statusText = '⚠️ Suficiencia Parcial';
+            else statusText = '❌ Déficit Crítico';
+            document.getElementById('sufficiencyStatus').textContent = statusText;
+            document.getElementById('sufficiencyStatus').style.color = sufficiency >= 100 ? 'var(--success-color)' : sufficiency >= 75 ? 'var(--warning-color)' : 'var(--danger-color)';
+
+            // Meta mensual
+            const monthlyGoal = parseFloat(document.getElementById('monthlyGoal').value) || 3000;
+            const thisMonth = registry.filter(e => {
+                const entryDate = new Date(e.date);
+                const now = new Date();
+                return entryDate.getMonth() === now.getMonth() && entryDate.getFullYear() === now.getFullYear();
+            });
+            const monthlyCapture = thisMonth.reduce((sum, e) => sum + e.captured, 0);
+            const goalProgress = Math.min((monthlyCapture / monthlyGoal) * 100, 100);
+            
+            document.getElementById('goalProgress').style.width = goalProgress + '%';
+            document.getElementById('goalProgress').textContent = goalProgress.toFixed(1) + '%';
+            document.getElementById('goalStatus').textContent = `${monthlyCapture.toFixed(0)} / ${monthlyGoal} litros este mes`;
+            document.getElementById('goalStatus').style.color = goalProgress >= 100 ? 'var(--success-color)' : 'var(--text-secondary)';
+
+            // Uso por categoría
+            showUsageByCategory();
+        }
+
+        function showUsageByCategory() {
+            const categories = {};
+            registry.forEach(entry => {
+                categories[entry.category] = (categories[entry.category] || 0) + entry.waterUsed;
+            });
+
+            const div = document.getElementById('usageByCategory');
+            let html = '<table><thead><tr><th>Categoría</th><th>Litros Usados</th><th>% del Total</th></tr></thead><tbody>';
+            
+            const total = Object.values(categories).reduce((a, b) => a + b, 0);
+            
+            for (const [cat, liters] of Object.entries(categories)) {
+                const percentage = (liters / total) * 100;
+                html += `<tr><td>${cat}</td><td>${liters.toFixed(0)} L</td><td>${percentage.toFixed(1)}%</td></tr>`;
+            }
+            
+            html += '</tbody></table>';
+            div.innerHTML = html;
+        }
+
+        // ==========================================
+        // FUNCIONES DE COMPARACIÓN
+        // ==========================================
+        
+        function updateComparison() {
+            const period = document.getElementById('comparisonPeriod').value;
+            const now = new Date();
+            
+            let filtered = registry;
+            if (period !== 'all') {
+                const days = parseInt(period);
+                const cutoff = new Date(now - days * 24 * 60 * 60 * 1000);
+                filtered = registry.filter(e => new Date(e.date) >= cutoff);
+            }
+
+            if (filtered.length === 0) {
+                document.getElementById('comparisonTableBody').innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">No hay datos en este período</td></tr>';
+                return;
+            }
+
+            // Calcular métricas reales
+            const realCapture = filtered.reduce((sum, e) => sum + e.captured, 0);
+            const realUse = filtered.reduce((sum, e) => sum + e.waterUsed, 0);
+            const totalRainfall = filtered.reduce((sum, e) => sum + e.rainfall, 0);
+            
+            // Calcular métricas simuladas
+            const simCapture = totalRainfall * config.roofArea * config.roofEfficiency;
+            const realEfficiency = realCapture / (totalRainfall * config.roofArea);
+
+            // Actualizar KPIs
+            document.getElementById('simCaptureComp').textContent = simCapture.toFixed(0) + ' L';
+            document.getElementById('realCaptureComp').textContent = realCapture.toFixed(0) + ' L';
+            const diff = realCapture - simCapture;
+            document.getElementById('diffCapture').textContent = (diff > 0 ? '+' : '') + diff.toFixed(0) + ' L';
+            document.getElementById('diffCapture').style.color = diff >= 0 ? 'var(--success-color)' : 'var(--danger-color)';
+            document.getElementById('realEfficiency').textContent = (realEfficiency * 100).toFixed(1) + '%';
+
+            // Tabla de comparación
+            const tbody = document.getElementById('comparisonTableBody');
+            const metrics = [
+                { name: 'Captación Total', sim: simCapture, real: realCapture, unit: ' L' },
+                { name: 'Eficiencia del Tejado', sim: config.roofEfficiency * 100, real: realEfficiency * 100, unit: '%' },
+                { name: 'Uso de Agua', sim: config.waterNeed * filtered.length, real: realUse, unit: ' L' }
+            ];
+
+            let html = '';
+            metrics.forEach(m => {
+                const diff = m.real - m.sim;
+                const pct = ((diff / m.sim) * 100).toFixed(1);
+                const diffClass = diff >= 0 ? 'diff-positive' : 'diff-negative';
+                html += `<tr>
+                    <td>${m.name}</td>
+                    <td>${m.sim.toFixed(1)}${m.unit}</td>
+                    <td>${m.real.toFixed(1)}${m.unit}</td>
+                    <td class="${diffClass}">${diff > 0 ? '+' : ''}${diff.toFixed(1)}${m.unit}</td>
+                    <td>${pct}%</td>
+                </tr>`;
+            });
+            tbody.innerHTML = html;
+
+            // Insights
+            showComparisonInsights(realEfficiency, config.roofEfficiency, realCapture, simCapture);
+        }
+
+        function showComparisonInsights(realEff, simEff, realCap, simCap) {
+            const div = document.getElementById('comparisonInsights');
+            let html = '<h3>🔍 Análisis e Insights</h3>';
+
+            const effDiff = ((realEff - simEff) / simEff) * 100;
+
+            if (Math.abs(effDiff) < 5) {
+                html += '<div class="alert alert-success"><strong>✅ Sistema Operando Óptimamente</strong><br>Su eficiencia real coincide con lo esperado. El sistema está bien mantenido.</div>';
+            } else if (effDiff < -10) {
+                html += '<div class="alert alert-warning"><strong>⚠️ Eficiencia Menor a lo Esperado</strong><br>Posibles causas:<ul><li>Fugas en canalones o tanque</li><li>Desbordamientos no contabilizados</li><li>Evaporación excesiva (tanque expuesto al sol)</li></ul>Recomendación: Inspeccione el sistema completo.</div>';
+            } else if (effDiff > 10) {
+                html += '<div class="alert alert-info"><strong>📊 Eficiencia Mayor a lo Esperado</strong><br>Esto puede indicar:<ul><li>Factor de eficiencia del material subestimado</li><li>Captación de escorrentía adicional</li></ul>Verifique sus mediciones de lluvia.</div>';
+            }
+
+            const capDiff = realCap - simCap;
+            if (Math.abs(capDiff) > simCap * 0.15) {
+                html += '<div class="alert alert-warning"><strong>⚠️ Diferencia Significativa en Captación</strong><br>Diferencia de ' + capDiff.toFixed(0) + ' litros (' + ((capDiff/simCap)*100).toFixed(1) + '%).<br>Revise:<ul><li>Precisión del pluviómetro</li><li>Área real del tejado vs área estimada</li><li>Funcionamiento del desviador de primeras lluvias</li></ul></div>';
+            }
+
+            div.innerHTML = html;
+        }
+
+        // ==========================================
+        // FUNCIONES DE IMPRESIÓN DE PLANTILLAS
+        // ==========================================
+        
+        function printTemplate(type) {
+            const templates = {
+                daily: 'dailyTemplate',
+                weekly: 'dailyTemplate',
+                monthly: 'dailyTemplate',
+                maintenance: 'maintenanceTemplate'
+            };
+
+            const content = document.getElementById(templates[type]).cloneNode(true);
+            const printWindow = window.open('', '', 'height=600,width=800');
+            
+            printWindow.document.write('<html><head><title>Plantilla SCAT</title>');
+            printWindow.document.write('<style>');
+            printWindow.document.write(`
+                body { font-family: Arial, sans-serif; padding: 20px; }
+                table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+                th { background: #f0f0f0; }
+                h3 { margin-top: 30px; }
+                .formula-box { background: #f8f9fa; padding: 15px; border-left: 4px solid #333; margin: 15px 0; }
+                ul { margin: 10px 0; }
+            `);
+            printWindow.document.write('</style></head><body>');
+            printWindow.document.write('<h1>🌧️ PC-2.2: Sistema de Captación y Almacenamiento</h1>');
+            printWindow.document.write('<p><strong>Fecha de impresión:</strong> ' + new Date().toLocaleDateString() + '</p>');
+            printWindow.document.write(content.innerHTML);
+            printWindow.document.write('</body></html>');
+            
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // ==========================================
+        // INICIALIZACIÓN
+        // ==========================================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar configuración guardada
+            if (config) {
+                document.getElementById('roofArea').value = config.roofArea;
+                document.getElementById('annualRainfall').value = config.annualRainfall;
+                document.getElementById('roofMaterial').value = config.roofEfficiency;
+                document.getElementById('tankHeight').value = config.tankHeight;
+                document.getElementById('waterNeed').value = config.waterNeed;
+                document.getElementById('drySeasonDays').value = config.drySeasonDays;
+                calculateSystem();
+            }
+
+            // Cargar registros
+            updateRegistryTable();
+            
+            // Establecer fecha actual en formulario de registro
+            document.getElementById('entryDate').valueAsDate = new Date();
+        });
+    </script>
+</body>
+</html>

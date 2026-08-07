@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .mod-lbl{font-size:11px;font-weight:bold;fill:#FBF7EA}
+    </style>
+    <pattern id="lonaK" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#A89070"/>
+      <line x1="0" y1="0" x2="20" y2="20" stroke="#7E5109" stroke-width="0.5" opacity="0.4"/>
+      <line x1="20" y1="0" x2="0" y2="20" stroke="#7E5109" stroke-width="0.5" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">KIT DE 72 HORAS ORGANIZADO POR MÓDULOS</text>
+  <text x="40" y="74" class="subtit">PC-14.7 · IMG-03 · 🔴 VITAL · 7 módulos separados · Bajo estrés se encuentra rápido</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ VISTA CENITAL: kit desplegado sobre lona ============ -->
+  <g transform="translate(40,110)">
+    <rect width="1020" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="1020" height="28" fill="#2C3338"/>
+    <text x="510" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">VISTA CENITAL · KIT DESPLEGADO SOBRE LONA</text>
+
+    <!-- lona de fondo -->
+    <g transform="translate(20,40)">
+      <rect width="980" height="520" fill="url(#lonaK)" stroke="#5C3317" stroke-width="2"/>
+    </g>
+
+    <!-- ===== 7 MÓDULOS dispuestos en grid ===== -->
+    <!-- helper: cada módulo ~280x150 -->
+
+    <!-- 1. AGUA -->
+    <g transform="translate(40,60)">
+      <rect width="290" height="160" fill="#D6EAF8" stroke="#2874A6" stroke-width="2.5"/>
+      <rect width="290" height="26" fill="#2874A6"/>
+      <text x="145" y="18" text-anchor="middle" class="mod-lbl">💧 1 · AGUA</text>
+      <!-- recipiente metálico -->
+      <g transform="translate(50,90)">
+        <rect x="-18" y="-22" width="36" height="40" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5"/>
+        <rect x="-20" y="-26" width="40" height="6" fill="#5D6D7E"/>
+        <text x="0" y="35" text-anchor="middle" font-size="8" fill="#2874A6">cantimplora 1 L</text>
+      </g>
+      <!-- pastillas cloro -->
+      <g transform="translate(130,90)">
+        <rect x="-12" y="-15" width="24" height="22" fill="#F4D03F" stroke="#B9770E"/>
+        <text x="0" y="-2" text-anchor="middle" font-size="8" font-weight="bold" fill="#7E5109">Cl</text>
+        <text x="0" y="20" text-anchor="middle" font-size="8" fill="#2874A6">cloro/yodo</text>
+      </g>
+      <!-- filtro -->
+      <g transform="translate(220,90)">
+        <path d="M -15 -20 L 15 -20 L 10 15 L -10 15 Z" fill="#FBF7EA" stroke="#2874A6" stroke-width="1.5"/>
+        <line x1="-10" y1="-12" x2="10" y2="-12" stroke="#2874A6" stroke-width="0.5"/>
+        <line x1="-10" y1="-5" x2="10" y2="-5" stroke="#2874A6" stroke-width="0.5"/>
+        <line x1="-10" y1="2" x2="10" y2="2" stroke="#2874A6" stroke-width="0.5"/>
+        <text x="0" y="30" text-anchor="middle" font-size="8" fill="#2874A6">filtro tela</text>
+      </g>
+    </g>
+
+    <!-- 2. FUEGO -->
+    <g transform="translate(355,60)">
+      <rect width="290" height="160" fill="#FCF3CF" stroke="#E67E22" stroke-width="2.5"/>
+      <rect width="290" height="26" fill="#E67E22"/>
+      <text x="145" y="18" text-anchor="middle" class="mod-lbl">🔥 2 · FUEGO</text>
+      <!-- ferrocerio -->
+      <g transform="translate(50,90)">
+        <rect x="-15" y="-3" width="30" height="6" fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5"/>
+        <text x="0" y="20" text-anchor="middle" font-size="8" fill="#E67E22">ferrocerio</text>
+      </g>
+      <!-- fósforos impermeables -->
+      <g transform="translate(130,90)">
+        <rect x="-13" y="-15" width="26" height="22" fill="#5C3317" stroke="#3D2817" stroke-width="1.5"/>
+        <g fill="#F4D03F" stroke="#7E5109" stroke-width="0.5">
+          <rect x="-9" y="-10" width="3" height="12"/>
+          <rect x="-3" y="-10" width="3" height="12"/>
+          <rect x="3" y="-10" width="3" height="12"/>
+        </g>
+        <text x="0" y="20" text-anchor="middle" font-size="8" fill="#E67E22">fósforos impermeables</text>
+      </g>
+      <!-- yesca preparada -->
+      <g transform="translate(220,90)">
+        <ellipse cx="0" cy="0" rx="14" ry="8" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+        <ellipse cx="0" cy="-2" rx="10" ry="5" fill="#A89070"/>
+        <text x="0" y="20" text-anchor="middle" font-size="8" fill="#E67E22">yesca seca</text>
+      </g>
+    </g>
+
+    <!-- 3. REFUGIO -->
+    <g transform="translate(670,60)">
+      <rect width="290" height="160" fill="#D5F0DE" stroke="#1E8449" stroke-width="2.5"/>
+      <rect width="290" height="26" fill="#1E8449"/>
+      <text x="145" y="18" text-anchor="middle" class="mod-lbl">🏠 3 · REFUGIO</text>
+      <!-- lona -->
+      <g transform="translate(60,90)">
+        <rect x="-22" y="-15" width="44" height="30" fill="#5D6D7E" stroke="#34495E" stroke-width="1.5"/>
+        <text x="0" y="25" text-anchor="middle" font-size="8" fill="#1E8449">lona/poncho</text>
+      </g>
+      <!-- cuerda -->
+      <g transform="translate(140,90)">
+        <ellipse cx="0" cy="0" rx="18" ry="10" fill="none" stroke="#7E5109" stroke-width="3"/>
+        <ellipse cx="0" cy="-3" rx="16" ry="8" fill="none" stroke="#7E5109" stroke-width="3"/>
+        <text x="0" y="25" text-anchor="middle" font-size="8" fill="#1E8449">cuerda 10 m</text>
+      </g>
+      <!-- manta térmica -->
+      <g transform="translate(220,90)">
+        <rect x="-18" y="-12" width="36" height="24" fill="#E5E8E8" stroke="#5D6D7E" stroke-width="1"/>
+        <line x1="-16" y1="-6" x2="16" y2="-6" stroke="#7F8C8D" stroke-width="0.5"/>
+        <line x1="-16" y1="0" x2="16" y2="0" stroke="#7F8C8D" stroke-width="0.5"/>
+        <line x1="-16" y1="6" x2="16" y2="6" stroke="#7F8C8D" stroke-width="0.5"/>
+        <text x="0" y="25" text-anchor="middle" font-size="8" fill="#1E8449">manta térmica</text>
+      </g>
+    </g>
+
+    <!-- 4. SALUD -->
+    <g transform="translate(40,235)">
+      <rect width="290" height="160" fill="#F5C6C0" stroke="#B83227" stroke-width="2.5"/>
+      <rect width="290" height="26" fill="#B83227"/>
+      <text x="145" y="18" text-anchor="middle" class="mod-lbl">⚕ 4 · SALUD</text>
+      <!-- botiquín con cruz -->
+      <g transform="translate(60,90)">
+        <rect x="-20" y="-18" width="40" height="32" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+        <line x1="-8" y1="-2" x2="8" y2="-2" stroke="#B83227" stroke-width="3"/>
+        <line x1="0" y1="-10" x2="0" y2="6" stroke="#B83227" stroke-width="3"/>
+        <text x="0" y="28" text-anchor="middle" font-size="8" fill="#B83227">botiquín</text>
+      </g>
+      <!-- venda -->
+      <g transform="translate(140,90)">
+        <rect x="-15" y="-7" width="30" height="14" fill="#FBF7EA" stroke="#2C3338"/>
+        <line x1="-12" y1="-3" x2="12" y2="-3" stroke="#B83227" stroke-width="0.5"/>
+        <line x1="-12" y1="3" x2="12" y2="3" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="22" text-anchor="middle" font-size="8" fill="#B83227">venda elástica</text>
+      </g>
+      <!-- analgésico -->
+      <g transform="translate(220,90)">
+        <ellipse cx="0" cy="-3" rx="10" ry="6" fill="#F4D03F" stroke="#2C3338"/>
+        <text x="0" y="20" text-anchor="middle" font-size="8" fill="#B83227">analgésico</text>
+      </g>
+    </g>
+
+    <!-- 5. REPARACIÓN -->
+    <g transform="translate(355,235)">
+      <rect width="290" height="160" fill="#E5E8E8" stroke="#5D6D7E" stroke-width="2.5"/>
+      <rect width="290" height="26" fill="#5D6D7E"/>
+      <text x="145" y="18" text-anchor="middle" class="mod-lbl">🔨 5 · REPARACIÓN</text>
+      <!-- cuchillo ASEGURADO -->
+      <g transform="translate(60,90)">
+        <line x1="-22" y1="0" x2="10" y2="0" stroke="#7F8C8D" stroke-width="6"/>
+        <rect x="-30" y="-3" width="10" height="6" fill="#5C3317"/>
+        <!-- correa de seguridad -->
+        <rect x="-30" y="-8" width="40" height="3" fill="#A93226"/>
+        <text x="0" y="20" text-anchor="middle" font-size="8" fill="#5D6D7E">cuchillo asegurado</text>
+      </g>
+      <!-- alambre -->
+      <g transform="translate(140,90)">
+        <path d="M -15 0 q 4 -6 8 0 q 4 6 8 0 q 4 -6 8 0" fill="none" stroke="#7F8C8D" stroke-width="2"/>
+        <text x="0" y="20" text-anchor="middle" font-size="8" fill="#5D6D7E">alambre · cinta</text>
+      </g>
+      <!-- aguja e hilo -->
+      <g transform="translate(220,90)">
+        <line x1="-10" y1="-5" x2="10" y2="5" stroke="#2C3338" stroke-width="1.5"/>
+        <circle cx="-10" cy="-5" r="2" fill="none" stroke="#2C3338"/>
+        <path d="M -8 -3 q 5 -8 12 -5" fill="none" stroke="#A93226" stroke-width="1"/>
+        <text x="0" y="20" text-anchor="middle" font-size="8" fill="#5D6D7E">aguja + hilo</text>
+      </g>
+    </g>
+
+    <!-- 6. SEÑAL -->
+    <g transform="translate(670,235)">
+      <rect width="290" height="160" fill="#FDEAA7" stroke="#7E5109" stroke-width="2.5"/>
+      <rect width="290" height="26" fill="#7E5109"/>
+      <text x="145" y="18" text-anchor="middle" class="mod-lbl">📣 6 · SEÑAL</text>
+      <!-- silbato -->
+      <g transform="translate(60,90)">
+        <circle r="12" fill="#F4D03F" stroke="#2C3338" stroke-width="1.5"/>
+        <rect x="-3" y="-2" width="16" height="4" fill="#FBF7EA" stroke="#2C3338"/>
+        <text x="0" y="25" text-anchor="middle" font-size="8" fill="#7E5109">silbato</text>
+      </g>
+      <!-- espejo señal -->
+      <g transform="translate(140,90)">
+        <rect x="-13" y="-10" width="26" height="20" fill="#E5E8E8" stroke="#5D6D7E" stroke-width="1.5"/>
+        <rect x="-11" y="-8" width="22" height="16" fill="#A9D8E8" opacity="0.7"/>
+        <text x="0" y="25" text-anchor="middle" font-size="8" fill="#7E5109">espejo señal</text>
+      </g>
+      <!-- brújula -->
+      <g transform="translate(220,90)">
+        <circle r="12" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="0" y1="-8" x2="0" y2="8" stroke="#B83227" stroke-width="1.5"/>
+        <text x="0" y="-15" text-anchor="middle" font-size="7" font-weight="bold" fill="#2C3338">N</text>
+        <text x="0" y="25" text-anchor="middle" font-size="8" fill="#7E5109">brújula</text>
+      </g>
+    </g>
+
+    <!-- 7. ALIMENTO -->
+    <g transform="translate(40,410)">
+      <rect width="290" height="160" fill="#FAD7A0" stroke="#B9770E" stroke-width="2.5"/>
+      <rect width="290" height="26" fill="#B9770E"/>
+      <text x="145" y="18" text-anchor="middle" class="mod-lbl">🍞 7 · ALIMENTO</text>
+      <!-- barras energéticas -->
+      <g transform="translate(60,90)">
+        <rect x="-15" y="-15" width="30" height="30" fill="#D4943C" stroke="#5C3317" stroke-width="1.5"/>
+        <line x1="-12" y1="-5" x2="12" y2="-5" stroke="#7E5109" stroke-width="0.5"/>
+        <line x1="-12" y1="5" x2="12" y2="5" stroke="#7E5109" stroke-width="0.5"/>
+        <text x="0" y="28" text-anchor="middle" font-size="8" fill="#B9770E">raciones 3 días</text>
+      </g>
+      <!-- sal/azúcar -->
+      <g transform="translate(140,90)">
+        <ellipse cx="0" cy="0" rx="12" ry="6" fill="#F1C40F" stroke="#2C3338"/>
+        <text x="0" y="22" text-anchor="middle" font-size="8" fill="#B9770E">sal · azúcar</text>
+      </g>
+      <!-- anzuelo + hilo -->
+      <g transform="translate(220,90)">
+        <line x1="-8" y1="-10" x2="-5" y2="8" stroke="#7E5109" stroke-width="1.5"/>
+        <circle cx="-6" cy="3" r="2.5" fill="#5C3317"/>
+        <text x="0" y="22" text-anchor="middle" font-size="8" fill="#B9770E">anzuelo + hilo</text>
+      </g>
+    </g>
+
+    <!-- 8. DOCUMENTOS (yesca y documentos en doble bolsa) -->
+    <g transform="translate(355,410)">
+      <rect width="290" height="160" fill="#E8DAEF" stroke="#7D3C98" stroke-width="2.5"/>
+      <rect width="290" height="26" fill="#7D3C98"/>
+      <text x="145" y="18" text-anchor="middle" class="mod-lbl">📄 8 · DOCUMENTOS</text>
+      <!-- DOBLE BOLSA IMPERMEABLE -->
+      <g transform="translate(80,90)">
+        <!-- bolsa exterior -->
+        <rect x="-22" y="-22" width="44" height="42" fill="#A9D8E8" stroke="#2874A6" stroke-width="2" opacity="0.7"/>
+        <!-- bolsa interior -->
+        <rect x="-16" y="-16" width="32" height="30" fill="#A9D8E8" stroke="#2874A6" stroke-width="1.5"/>
+        <!-- ID dentro -->
+        <rect x="-10" y="-10" width="20" height="14" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+        <text x="0" y="-2" text-anchor="middle" font-size="6" font-weight="bold" fill="#2C3338">ID</text>
+        <text x="0" y="32" text-anchor="middle" font-size="8" fill="#7D3C98">DOBLE bolsa impermeable</text>
+      </g>
+      <!-- efectivo -->
+      <g transform="translate(170,90)">
+        <rect x="-15" y="-10" width="30" height="18" fill="#82E0AA" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="0" y="0" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E5A2E">$</text>
+        <text x="0" y="22" text-anchor="middle" font-size="8" fill="#7D3C98">efectivo</text>
+      </g>
+      <!-- libreta + lápiz -->
+      <g transform="translate(240,90)">
+        <rect x="-10" y="-12" width="20" height="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="-7" y1="-7" x2="7" y2="-7" stroke="#2C3338" stroke-width="0.3"/>
+        <line x1="-7" y1="-2" x2="7" y2="-2" stroke="#2C3338" stroke-width="0.3"/>
+        <line x1="-7" y1="3" x2="7" y2="3" stroke="#2C3338" stroke-width="0.3"/>
+        <text x="0" y="22" text-anchor="middle" font-size="8" fill="#7D3C98">libreta + lápiz</text>
+      </g>
+    </g>
+
+    <!-- LEYENDA: MOCHILA ASIGNADA -->
+    <g transform="translate(820,490)">
+      <rect x="-150" y="-80" width="220" height="100" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+      <text x="-40" y="-60" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">★ ARQUITECTURA 72H</text>
+      <text x="-145" y="-42" font-size="9" fill="#2C3338" font-weight="bold">▸ 1 módulo = 1 bolsa visible</text>
+      <text x="-145" y="-28" font-size="9" fill="#2C3338" font-weight="bold">▸ Cada módulo color propio</text>
+      <text x="-145" y="-14" font-size="9" fill="#2C3338" font-weight="bold">▸ Etiquetado en español</text>
+      <text x="-145" y="2" font-size="9" fill="#B83227" font-weight="bold">▸ Nunca mezclar agua + filo</text>
+      <text x="-145" y="16" font-size="9" fill="#B83227" font-weight="bold">▸ Nunca mezclar fuego + alimento</text>
+    </g>
+  </g>
+</svg>

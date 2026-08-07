@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">SISTEMA DE RUMBO BASE Y PUNTO DE RETORNO</text>
+  <text x="40" y="74" class="subtit">PC-14.1 · IMG-01 · 🔴 VITAL · Navegar es avanzar por tramos anclados con regreso posible</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ VISTA CENITAL ============ -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#2C3338"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">VISTA CENITAL · TERRENO MIXTO ECUATORIANO</text>
+
+    <!-- terreno base -->
+    <rect y="28" width="780" height="552" fill="#E8DCB0"/>
+
+    <!-- elementos del terreno -->
+    <!-- vegetación dispersa -->
+    <g fill="#82E0AA" opacity="0.5">
+      <ellipse cx="200" cy="200" rx="60" ry="40"/>
+      <ellipse cx="450" cy="160" rx="50" ry="35"/>
+      <ellipse cx="280" cy="450" rx="55" ry="40"/>
+      <ellipse cx="600" cy="320" rx="50" ry="35"/>
+    </g>
+
+    <!-- quebrada (atraviesa) -->
+    <path d="M 0 400 Q 100 380 200 410 Q 300 440 400 420 Q 500 405 600 430 Q 680 445 780 425" fill="none" stroke="#5DADE2" stroke-width="14" opacity="0.7"/>
+    <path d="M 0 400 Q 100 380 200 410 Q 300 440 400 420 Q 500 405 600 430 Q 680 445 780 425" fill="none" stroke="#3498DB" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <text x="30" y="395" font-size="10" fill="#2874A6" font-weight="bold" font-style="italic">quebrada</text>
+
+    <!-- pendiente -->
+    <g transform="translate(680,520)">
+      <path d="M -50 0 L 60 -30 L 60 30 L -50 30 Z" fill="#A89070" opacity="0.7"/>
+      <line x1="-50" y1="0" x2="60" y2="-30" stroke="#5C3317" stroke-width="1.5"/>
+    </g>
+
+    <!-- claro abierto (destino lejano) -->
+    <ellipse cx="700" cy="100" rx="55" ry="30" fill="#FFF8DC" stroke="#B9770E" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="700" y="80" text-anchor="middle" font-size="9" fill="#B9770E" font-style="italic">claro</text>
+
+    <!-- ===== PUNTO INICIAL (esquina inferior izquierda) ===== -->
+    <g transform="translate(140,520)">
+      <circle r="32" fill="#FBF7EA" stroke="#1E8449" stroke-width="3"/>
+      <!-- refugio pequeño -->
+      <polygon points="-12,5 12,5 0,-10" fill="#8B6F47" stroke="#2C3338" stroke-width="1.2"/>
+      <polygon points="-12,5 12,5 10,12 -10,12" fill="#6B5638" stroke="#2C3338" stroke-width="1.2"/>
+      <!-- fogón -->
+      <circle cx="-15" cy="10" r="4" fill="#E74C3C"/>
+      <text x="0" y="-40" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">PUNTO INICIAL</text>
+      <text x="0" y="-27" text-anchor="middle" font-size="9" fill="#1E8449" font-style="italic">campamento base</text>
+    </g>
+
+    <!-- ===== BRÚJULA NATURAL (sol indicador) ===== -->
+    <g transform="translate(680,170)">
+      <circle r="22" fill="#F4D03F" opacity="0.9"/>
+      <line x1="-25" y1="0" x2="-35" y2="0" stroke="#F4D03F" stroke-width="2"/>
+      <line x1="25" y1="0" x2="35" y2="0" stroke="#F4D03F" stroke-width="2"/>
+      <line x1="0" y1="-25" x2="0" y2="-35" stroke="#F4D03F" stroke-width="2"/>
+      <line x1="0" y1="25" x2="0" y2="35" stroke="#F4D03F" stroke-width="2"/>
+      <text x="40" y="0" font-size="10" font-weight="bold" fill="#B9770E">☉ NORTE</text>
+      <text x="40" y="13" font-size="9" fill="#5C6770">posición sombra 9h</text>
+    </g>
+
+    <!-- ===== RUMBO BASE (gran flecha discontinua del PI al N) ===== -->
+    <g>
+      <line x1="155" y1="495" x2="690" y2="195" stroke="#2C3338" stroke-width="2" stroke-dasharray="8,5" opacity="0.5"/>
+      <text x="450" y="320" text-anchor="middle" font-size="10" font-style="italic" fill="#5C6770" transform="rotate(-29 450 320)">— rumbo base —</text>
+    </g>
+
+    <!-- ===== RUTA POR TRAMOS CORTOS (zigzag controlado) ===== -->
+    <g>
+      <!-- Tramo 1 -->
+      <line x1="155" y1="498" x2="240" y2="430" stroke="#1E8449" stroke-width="3"/>
+      <polygon points="237,428 247,432 240,440" fill="#1E8449"/>
+      <!-- marca tramo 1: rama cruzada -->
+      <g transform="translate(240,430)">
+        <line x1="-6" y1="-6" x2="6" y2="6" stroke="#5C3317" stroke-width="3"/>
+        <line x1="-6" y1="6" x2="6" y2="-6" stroke="#5C3317" stroke-width="3"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">T1</text>
+      </g>
+
+      <!-- Tramo 2 -->
+      <line x1="245" y1="425" x2="360" y2="380" stroke="#1E8449" stroke-width="3"/>
+      <polygon points="357,377 367,382 360,388" fill="#1E8449"/>
+      <!-- marca tramo 2: piedra apilada -->
+      <g transform="translate(360,380)">
+        <ellipse cx="0" cy="3" rx="9" ry="3" fill="#7F8C8D" stroke="#2C3338"/>
+        <ellipse cx="0" cy="0" rx="7" ry="3" fill="#95A5A6" stroke="#2C3338"/>
+        <ellipse cx="0" cy="-3" rx="5" ry="2" fill="#7F8C8D" stroke="#2C3338"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">T2</text>
+      </g>
+
+      <!-- Tramo 3 -->
+      <line x1="365" y1="378" x2="480" y2="310" stroke="#1E8449" stroke-width="3"/>
+      <polygon points="477,308 487,312 480,320" fill="#1E8449"/>
+      <!-- marca tramo 3: corteza con carbón -->
+      <g transform="translate(480,310)">
+        <rect x="-8" y="-5" width="16" height="10" fill="#5C3317" stroke="#2C3338"/>
+        <line x1="-4" y1="-2" x2="4" y2="-2" stroke="#1B1B1B" stroke-width="1.5"/>
+        <line x1="-4" y1="2" x2="4" y2="2" stroke="#1B1B1B" stroke-width="1.5"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">T3</text>
+      </g>
+
+      <!-- Tramo 4 (último, llega a límite de avance) -->
+      <line x1="485" y1="307" x2="590" y2="250" stroke="#B9770E" stroke-width="3" stroke-dasharray="6,3"/>
+      <polygon points="587,247 597,252 590,260" fill="#B9770E"/>
+      <!-- marca tramo 4: nudo en fibra -->
+      <g transform="translate(590,250)">
+        <line x1="-12" y1="0" x2="12" y2="0" stroke="#7E5109" stroke-width="3"/>
+        <circle cx="0" cy="0" r="4" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="-2" y1="-4" x2="2" y2="4" stroke="#FBF7EA" stroke-width="1"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="9" font-weight="bold" fill="#B9770E">T4</text>
+      </g>
+    </g>
+
+    <!-- ===== LÍMITE DE AVANCE (línea roja) ===== -->
+    <g transform="translate(590,250)">
+      <circle r="22" fill="none" stroke="#B83227" stroke-width="3" stroke-dasharray="5,3"/>
+      <rect x="-60" y="-50" width="120" height="22" fill="#B83227"/>
+      <text x="0" y="-34" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">LÍMITE DE AVANCE</text>
+      <text x="0" y="40" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">aquí se decide</text>
+      <text x="0" y="52" text-anchor="middle" font-size="9" fill="#B83227" font-style="italic">avanzar o retornar</text>
+    </g>
+
+    <!-- ===== PUNTO DE RETORNO (flecha de vuelta superpuesta) ===== -->
+    <g>
+      <path d="M 580 270 Q 400 380 200 510" fill="none" stroke="#B83227" stroke-width="2" stroke-dasharray="10,4"/>
+      <polygon points="200,510 212,504 211,517" fill="#B83227"/>
+      <rect x="320" y="430" width="160" height="22" fill="#B83227"/>
+      <text x="400" y="446" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">↩ RUTA DE RETORNO</text>
+    </g>
+
+    <!-- ===== REFERENCIA VISUAL (cumbre lejana, sirve de ancla) ===== -->
+    <g transform="translate(700,250)">
+      <polygon points="-25,30 0,-15 25,30" fill="#7F8C8D" stroke="#5C6770" stroke-width="2"/>
+      <polygon points="-5,5 0,-15 5,5 0,10" fill="#FBF7EA"/>
+      <text x="0" y="50" text-anchor="middle" font-size="9" font-weight="bold" fill="#5C6770">REFERENCIA</text>
+      <text x="0" y="62" text-anchor="middle" font-size="9" fill="#5C6770" font-style="italic">cumbre visible</text>
+    </g>
+  </g>
+
+  <!-- ============ LEYENDA DE MARCAS ============ -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#1E8449"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">MARCAS DE RUTA</text>
+
+    <g transform="translate(20,55)">
+      <!-- rama cruzada -->
+      <g>
+        <g transform="translate(15,12)">
+          <line x1="-8" y1="-8" x2="8" y2="8" stroke="#5C3317" stroke-width="3"/>
+          <line x1="-8" y1="8" x2="8" y2="-8" stroke="#5C3317" stroke-width="3"/>
+        </g>
+        <text x="40" y="10" font-size="10" font-weight="bold" fill="#2C3338">RAMAS CRUZADAS</text>
+        <text x="40" y="22" font-size="9" fill="#5C6770">"yo pasé por aquí"</text>
+      </g>
+      <!-- piedra apilada -->
+      <g transform="translate(0,45)">
+        <g transform="translate(15,12)">
+          <ellipse cx="0" cy="6" rx="10" ry="3" fill="#7F8C8D" stroke="#2C3338"/>
+          <ellipse cx="0" cy="2" rx="8" ry="3" fill="#95A5A6" stroke="#2C3338"/>
+          <ellipse cx="0" cy="-2" rx="5" ry="2" fill="#7F8C8D" stroke="#2C3338"/>
+        </g>
+        <text x="40" y="10" font-size="10" font-weight="bold" fill="#2C3338">PIEDRA APILADA</text>
+        <text x="40" y="22" font-size="9" fill="#5C6770">apunta dirección</text>
+      </g>
+      <!-- corteza con carbón -->
+      <g transform="translate(0,90)">
+        <g transform="translate(15,12)">
+          <rect x="-9" y="-5" width="18" height="10" fill="#5C3317" stroke="#2C3338"/>
+          <line x1="-5" y1="-2" x2="5" y2="-2" stroke="#1B1B1B" stroke-width="1.5"/>
+          <line x1="-5" y1="2" x2="5" y2="2" stroke="#1B1B1B" stroke-width="1.5"/>
+        </g>
+        <text x="40" y="10" font-size="10" font-weight="bold" fill="#2C3338">CORTEZA + CARBÓN</text>
+        <text x="40" y="22" font-size="9" fill="#5C6770">notas y números</text>
+      </g>
+      <!-- nudo fibra -->
+      <g transform="translate(0,135)">
+        <g transform="translate(15,12)">
+          <line x1="-12" y1="0" x2="12" y2="0" stroke="#7E5109" stroke-width="3"/>
+          <circle cx="0" cy="0" r="4" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+        </g>
+        <text x="40" y="10" font-size="10" font-weight="bold" fill="#2C3338">NUDO EN FIBRA</text>
+        <text x="40" y="22" font-size="9" fill="#5C6770">"último tramo"</text>
+      </g>
+
+      <!-- principios -->
+      <g transform="translate(0,200)">
+        <text x="0" y="0" font-size="12" font-weight="bold" fill="#1E8449">PRINCIPIOS</text>
+        <line x1="0" y1="6" x2="190" y2="6" stroke="#1E8449" stroke-width="0.5"/>
+        <g transform="translate(0,20)">
+          <circle cx="8" cy="8" r="8" fill="#1E8449"/>
+          <text x="8" y="12" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">1</text>
+          <text x="22" y="12" font-size="10" fill="#2C3338">Tramos cortos (50–100 m)</text>
+        </g>
+        <g transform="translate(0,38)">
+          <circle cx="8" cy="8" r="8" fill="#1E8449"/>
+          <text x="8" y="12" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">2</text>
+          <text x="22" y="12" font-size="10" fill="#2C3338">Marca cada tramo</text>
+        </g>
+        <g transform="translate(0,56)">
+          <circle cx="8" cy="8" r="8" fill="#1E8449"/>
+          <text x="8" y="12" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">3</text>
+          <text x="22" y="12" font-size="10" fill="#2C3338">Mira atrás siempre</text>
+        </g>
+        <g transform="translate(0,74)">
+          <circle cx="8" cy="8" r="8" fill="#B9770E"/>
+          <text x="8" y="12" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">4</text>
+          <text x="22" y="12" font-size="10" fill="#2C3338">Define LÍMITE antes de salir</text>
+        </g>
+        <g transform="translate(0,92)">
+          <circle cx="8" cy="8" r="8" fill="#B83227"/>
+          <text x="8" y="12" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">5</text>
+          <text x="22" y="12" font-size="10" fill="#2C3338">Hora de regreso fija</text>
+        </g>
+        <g transform="translate(0,110)">
+          <circle cx="8" cy="8" r="8" fill="#34495E"/>
+          <text x="8" y="12" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">6</text>
+          <text x="22" y="12" font-size="10" fill="#2C3338">Si dudas: retorna</text>
+        </g>
+      </g>
+
+      <!-- cita -->
+      <g transform="translate(0,360)">
+        <rect x="-5" y="-12" width="200" height="155" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="95" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E8449">★ DOCTRINA</text>
+        <line x1="0" y1="15" x2="190" y2="15" stroke="#1E8449" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">Navegar no es</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-style="italic">"caminar adelante".</text>
+        <text x="0" y="72" font-size="10" fill="#2C3338" font-style="italic">Es avanzar por</text>
+        <text x="0" y="86" font-size="10" fill="#2C3338" font-style="italic">tramos anclados</text>
+        <text x="0" y="100" font-size="10" fill="#2C3338" font-style="italic">con regreso posible.</text>
+        <text x="0" y="125" font-size="10" fill="#B83227" font-weight="bold">El que no marca,</text>
+        <text x="0" y="138" font-size="10" fill="#B83227" font-weight="bold">no vuelve.</text>
+      </g>
+    </g>
+  </g>
+</svg>

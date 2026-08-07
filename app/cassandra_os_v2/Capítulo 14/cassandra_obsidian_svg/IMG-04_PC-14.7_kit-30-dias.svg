@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .capa-lbl{font-size:13px;font-weight:bold;fill:#FBF7EA;letter-spacing:0.5px}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">KIT EXTENDIDO DE 30 DÍAS · ORGANIZADO POR CAPAS</text>
+  <text x="40" y="74" class="subtit">PC-14.7 · IMG-04 · 🔴 VITAL · No cargar todo · 3 capas: personal · grupal · depósito</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- 3 CÍRCULOS CONCÉNTRICOS -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#2C3338"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">3 CAPAS · DEL CUERPO HACIA AFUERA</text>
+
+    <g transform="translate(390,310)">
+      <!-- Círculo 3: DEPÓSITO (más grande) -->
+      <circle r="250" fill="#FDF2E9" opacity="0.5" stroke="#7E5109" stroke-width="3" stroke-dasharray="6,3"/>
+      <!-- Círculo 2: GRUPAL -->
+      <circle r="160" fill="#FCF3CF" opacity="0.6" stroke="#B9770E" stroke-width="3" stroke-dasharray="6,3"/>
+      <!-- Círculo 1: PERSONAL -->
+      <circle r="80" fill="#D5F0DE" opacity="0.7" stroke="#1E8449" stroke-width="3"/>
+
+      <!-- ETIQUETAS de capas -->
+      <rect x="-90" y="-265" width="180" height="22" fill="#7E5109"/>
+      <text x="0" y="-250" text-anchor="middle" class="capa-lbl">3 · DEPÓSITO</text>
+      
+      <rect x="-65" y="-175" width="130" height="22" fill="#B9770E"/>
+      <text x="0" y="-160" text-anchor="middle" class="capa-lbl">2 · GRUPAL</text>
+      
+      <rect x="-45" y="-95" width="90" height="22" fill="#1E8449"/>
+      <text x="0" y="-80" text-anchor="middle" class="capa-lbl">1 · PERSONAL</text>
+
+      <!-- PERSONA al centro -->
+      <g>
+        <circle cx="0" cy="-15" r="11" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+        <path d="M -12 -3 L -14 30 L 14 30 L 12 -3 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="2"/>
+        <text x="0" y="48" text-anchor="middle" font-size="9" font-style="italic" fill="#1E8449">"siempre contigo"</text>
+      </g>
+
+      <!-- CONTENIDO CAPA 1: PERSONAL (dentro del círculo verde) -->
+      <g transform="translate(-55,-35)">
+        <rect x="-10" y="-8" width="20" height="16" fill="#A9D8E8" stroke="#2C3338" stroke-width="1"/>
+        <text x="0" y="20" text-anchor="middle" font-size="7" font-weight="bold" fill="#2874A6">agua</text>
+      </g>
+      <g transform="translate(55,-35)">
+        <polygon points="-5,5 -3,-5 0,2 3,-6 5,5" fill="#E74C3C"/>
+        <text x="0" y="20" text-anchor="middle" font-size="7" font-weight="bold" fill="#E67E22">fuego</text>
+      </g>
+      <g transform="translate(0,55)">
+        <rect x="-8" y="-6" width="16" height="12" fill="#FBF7EA" stroke="#B83227" stroke-width="1"/>
+        <line x1="-3" y1="0" x2="3" y2="0" stroke="#B83227" stroke-width="1.5"/>
+        <line x1="0" y1="-3" x2="0" y2="3" stroke="#B83227" stroke-width="1.5"/>
+        <text x="0" y="20" text-anchor="middle" font-size="7" font-weight="bold" fill="#B83227">medicinas</text>
+      </g>
+
+      <!-- CONTENIDO CAPA 2: GRUPAL (en anillo amarillo) -->
+      <!-- herramientas -->
+      <g transform="translate(-120,30)">
+        <line x1="-12" y1="0" x2="12" y2="0" stroke="#7F8C8D" stroke-width="4"/>
+        <rect x="-16" y="-3" width="6" height="6" fill="#5C3317"/>
+        <text x="0" y="18" text-anchor="middle" font-size="8" font-weight="bold" fill="#B9770E">herramientas</text>
+      </g>
+      <!-- lona -->
+      <g transform="translate(120,30)">
+        <rect x="-12" y="-8" width="24" height="14" fill="#5D6D7E" stroke="#2C3338" stroke-width="1"/>
+        <text x="0" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#B9770E">lona</text>
+      </g>
+      <!-- olla -->
+      <g transform="translate(-105,-100)">
+        <rect x="-10" y="-8" width="20" height="14" fill="#5D6D7E" stroke="#2C3338" stroke-width="1"/>
+        <rect x="-12" y="-10" width="24" height="4" fill="#3D4F5C"/>
+        <text x="0" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#B9770E">olla</text>
+      </g>
+      <!-- botiquín ampliado -->
+      <g transform="translate(105,-100)">
+        <rect x="-12" y="-10" width="24" height="18" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+        <line x1="-5" y1="0" x2="5" y2="0" stroke="#B83227" stroke-width="2"/>
+        <line x1="0" y1="-5" x2="0" y2="5" stroke="#B83227" stroke-width="2"/>
+        <text x="0" y="22" text-anchor="middle" font-size="8" font-weight="bold" fill="#B9770E">botiquín+</text>
+      </g>
+      <!-- cuerda -->
+      <g transform="translate(0,135)">
+        <ellipse cx="0" cy="0" rx="12" ry="6" fill="none" stroke="#7E5109" stroke-width="2.5"/>
+        <ellipse cx="0" cy="-2" rx="11" ry="5" fill="none" stroke="#7E5109" stroke-width="2.5"/>
+        <text x="0" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#B9770E">cuerda</text>
+      </g>
+
+      <!-- CONTENIDO CAPA 3: DEPÓSITO (en anillo exterior naranja) -->
+      <!-- alimentos -->
+      <g transform="translate(-200,-60)">
+        <rect x="-15" y="-10" width="30" height="18" fill="#D4943C" stroke="#5C3317" stroke-width="1"/>
+        <line x1="-12" y1="-5" x2="12" y2="-5" stroke="#7E5109"/>
+        <line x1="-12" y1="0" x2="12" y2="0" stroke="#7E5109"/>
+        <text x="0" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#7E5109">ALIMENTO 30d</text>
+      </g>
+      <!-- semillas -->
+      <g transform="translate(200,-60)">
+        <ellipse cx="0" cy="0" rx="12" ry="8" fill="#FBF7EA" stroke="#7E5109" stroke-width="1.5"/>
+        <g fill="#5C3317"><circle cx="-5" cy="-2" r="1.5"/><circle cx="3" cy="0" r="1.5"/><circle cx="-2" cy="3" r="1.5"/></g>
+        <text x="0" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#7E5109">SEMILLAS</text>
+      </g>
+      <!-- repuestos -->
+      <g transform="translate(-200,140)">
+        <rect x="-12" y="-10" width="24" height="18" fill="#5D6D7E" stroke="#2C3338"/>
+        <circle cx="-5" cy="0" r="2" fill="#7F8C8D"/>
+        <circle cx="5" cy="0" r="2" fill="#7F8C8D"/>
+        <text x="0" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#7E5109">REPUESTOS</text>
+      </g>
+      <!-- sal -->
+      <g transform="translate(200,140)">
+        <ellipse cx="0" cy="0" rx="12" ry="8" fill="#F4D03F" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="8" font-weight="bold" fill="#5C3317">SAL</text>
+        <text x="0" y="22" text-anchor="middle" font-size="9" font-weight="bold" fill="#7E5109">SAL · AZÚCAR</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Reglas / Lista detallada -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#2C3338"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CONTENIDO POR CAPA</text>
+
+    <g transform="translate(15,55)">
+      <!-- CAPA 1 -->
+      <g>
+        <rect width="200" height="115" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+        <rect width="200" height="22" fill="#1E8449"/>
+        <text x="100" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">1 · PERSONAL (3-5 kg)</text>
+        <text x="10" y="38" font-size="9" fill="#2C3338" font-weight="bold">▸ Agua (500 ml)</text>
+        <text x="10" y="52" font-size="9" fill="#2C3338" font-weight="bold">▸ Yesca + fósforos</text>
+        <text x="10" y="66" font-size="9" fill="#2C3338" font-weight="bold">▸ Manta térmica</text>
+        <text x="10" y="80" font-size="9" fill="#2C3338" font-weight="bold">▸ Botiquín mínimo</text>
+        <text x="10" y="94" font-size="9" fill="#2C3338" font-weight="bold">▸ Documentos + efectivo</text>
+        <text x="10" y="108" font-size="9" fill="#1E8449" font-weight="bold">→ SIEMPRE CONTIGO</text>
+      </g>
+      
+      <!-- CAPA 2 -->
+      <g transform="translate(0,125)">
+        <rect width="200" height="115" fill="#FCF3CF" stroke="#B9770E" stroke-width="1.5"/>
+        <rect width="200" height="22" fill="#B9770E"/>
+        <text x="100" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">2 · GRUPAL (15-20 kg)</text>
+        <text x="10" y="38" font-size="9" fill="#2C3338" font-weight="bold">▸ Herramientas (machete · hacha)</text>
+        <text x="10" y="52" font-size="9" fill="#2C3338" font-weight="bold">▸ Lona/poncho · cuerda 20 m</text>
+        <text x="10" y="66" font-size="9" fill="#2C3338" font-weight="bold">▸ Olla · filtro · recipientes</text>
+        <text x="10" y="80" font-size="9" fill="#2C3338" font-weight="bold">▸ Botiquín ampliado</text>
+        <text x="10" y="94" font-size="9" fill="#2C3338" font-weight="bold">▸ Mapa + brújula + bitácora</text>
+        <text x="10" y="108" font-size="9" fill="#B9770E" font-weight="bold">→ COMPARTIDO POR GRUPO</text>
+      </g>
+      
+      <!-- CAPA 3 -->
+      <g transform="translate(0,250)">
+        <rect width="200" height="135" fill="#FDF2E9" stroke="#7E5109" stroke-width="1.5"/>
+        <rect width="200" height="22" fill="#7E5109"/>
+        <text x="100" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">3 · DEPÓSITO (30+ kg)</text>
+        <text x="10" y="38" font-size="9" fill="#2C3338" font-weight="bold">▸ Alimento seco 30 días</text>
+        <text x="10" y="52" font-size="9" fill="#2C3338" font-weight="bold">▸ Sal · azúcar · aceite</text>
+        <text x="10" y="66" font-size="9" fill="#2C3338" font-weight="bold">▸ Semillas (huerto futuro)</text>
+        <text x="10" y="80" font-size="9" fill="#2C3338" font-weight="bold">▸ Repuestos · tela · alambre</text>
+        <text x="10" y="94" font-size="9" fill="#2C3338" font-weight="bold">▸ Medicinas grandes · vitaminas</text>
+        <text x="10" y="108" font-size="9" fill="#2C3338" font-weight="bold">▸ Libros técnicos</text>
+        <text x="10" y="124" font-size="9" fill="#7E5109" font-weight="bold">→ EN CACHE/ASENTAMIENTO</text>
+      </g>
+
+      <g transform="translate(0,395)">
+        <rect x="-5" y="-12" width="210" height="155" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">★ POR QUÉ POR CAPAS</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">Cargar 30 kg para 30 días:</text>
+        <text x="0" y="55" font-size="10" fill="#B83227" font-weight="bold">▸ Imposible mantener ritmo</text>
+        <text x="0" y="69" font-size="10" fill="#B83227" font-weight="bold">▸ Lesión de espalda en 3 días</text>
+        <text x="0" y="83" font-size="10" fill="#B83227" font-weight="bold">▸ Si te lo roban: lo pierdes TODO</text>
+        <text x="0" y="105" font-size="10" fill="#1E8449" font-weight="bold">★ Capas:</text>
+        <text x="0" y="119" font-size="9" fill="#1E8449">▸ Personal sobrevive</text>
+        <text x="0" y="131" font-size="9" fill="#1E8449">▸ Grupal repone</text>
+        <text x="0" y="143" font-size="9" fill="#1E8449">▸ Depósito reconstruye</text>
+      </g>
+    </g>
+  </g>
+</svg>

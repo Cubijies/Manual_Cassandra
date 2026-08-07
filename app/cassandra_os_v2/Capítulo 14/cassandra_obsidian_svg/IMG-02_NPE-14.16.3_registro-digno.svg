@@ -1,0 +1,227 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .campo-lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+      .valor{font-size:10px;fill:#5C6770;font-family:"Courier New",monospace}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">REGISTRO DIGNO DE IDENTIDAD Y PERTENENCIAS</text>
+  <text x="40" y="74" class="subtit">NPE-14.16.3 · IMG-02 · 🔴 VITAL · Registrar antes de mover · Las pertenencias no son botín</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ ESCENA RESPETUOSA ============ -->
+  <g transform="translate(40,110)">
+    <rect width="660" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="660" height="28" fill="#34495E"/>
+    <text x="330" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">ESCENA RESPETUOSA · TRABAJO DIGNO</text>
+
+    <!-- terreno suave -->
+    <rect y="28" width="660" height="552" fill="#E8DCB0"/>
+    <!-- atmosfera respetuosa: muy tenue luz -->
+    <ellipse cx="330" cy="100" rx="200" ry="50" fill="#FBF7EA" opacity="0.3"/>
+
+    <!-- ===== CUERPO CUBIERTO CON TELA (centro-izq) ===== -->
+    <g transform="translate(220,360)">
+      <!-- sombra suave -->
+      <ellipse cx="0" cy="50" rx="100" ry="14" fill="#5C6770" opacity="0.3"/>
+      <!-- forma del cuerpo cubierto (sin detalle, solo silueta envuelta) -->
+      <path d="M -80 30 Q -75 -10 -40 -15 Q 0 -18 40 -15 Q 75 -10 80 30 L 75 45 L -75 45 Z" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+      <!-- pliegues de tela -->
+      <path d="M -60 -5 q 10 5 5 15" fill="none" stroke="#7F8C8D" stroke-width="0.8"/>
+      <path d="M -30 -10 q 10 5 5 18" fill="none" stroke="#7F8C8D" stroke-width="0.8"/>
+      <path d="M 5 -12 q 8 5 5 18" fill="none" stroke="#7F8C8D" stroke-width="0.8"/>
+      <path d="M 35 -10 q 10 5 5 18" fill="none" stroke="#7F8C8D" stroke-width="0.8"/>
+      <path d="M 60 -5 q 10 5 5 15" fill="none" stroke="#7F8C8D" stroke-width="0.8"/>
+      <!-- piedras delimitando la zona -->
+      <circle cx="-95" cy="40" r="6" fill="#7F8C8D" stroke="#2C3338"/>
+      <circle cx="-70" cy="55" r="5" fill="#95A5A6" stroke="#2C3338"/>
+      <circle cx="0" cy="58" r="5" fill="#7F8C8D" stroke="#2C3338"/>
+      <circle cx="70" cy="55" r="5" fill="#95A5A6" stroke="#2C3338"/>
+      <circle cx="95" cy="40" r="6" fill="#7F8C8D" stroke="#2C3338"/>
+      <!-- corona de hojas (gesto digno) -->
+      <g transform="translate(-65,-12)">
+        <ellipse cx="0" cy="0" rx="6" ry="3" fill="#27AE60" stroke="#1E5A2E"/>
+      </g>
+    </g>
+
+    <!-- ===== ADULTOS REGISTRANDO (dignos, con gestos cuidadosos) ===== -->
+    <!-- Adulto 1: escribiendo con tablilla -->
+    <g transform="translate(400,330)">
+      <!-- piernas en cuclillas (gesto respeto) -->
+      <path d="M -8 30 L -10 60 L 8 60 L 10 30 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.2"/>
+      <ellipse cx="-3" cy="62" rx="12" ry="3" fill="#5C3317"/>
+      <!-- torso inclinado -->
+      <path d="M -18 0 L -20 30 L 20 30 L 18 0 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- cabeza ligeramente inclinada hacia abajo -->
+      <circle cx="0" cy="-13" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <!-- brazos sosteniendo tablilla -->
+      <line x1="-12" y1="5" x2="-25" y2="15" stroke="#1E5A2E" stroke-width="4"/>
+      <line x1="12" y1="5" x2="25" y2="15" stroke="#1E5A2E" stroke-width="4"/>
+      <!-- TABLILLA -->
+      <g transform="translate(0,18)">
+        <rect x="-25" y="-12" width="50" height="30" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="-22" y1="-7" x2="22" y2="-7" stroke="#2C3338" stroke-width="0.4"/>
+        <line x1="-22" y1="-2" x2="22" y2="-2" stroke="#2C3338" stroke-width="0.4"/>
+        <line x1="-22" y1="3" x2="22" y2="3" stroke="#2C3338" stroke-width="0.4"/>
+        <line x1="-22" y1="8" x2="22" y2="8" stroke="#2C3338" stroke-width="0.4"/>
+        <line x1="-22" y1="13" x2="22" y2="13" stroke="#2C3338" stroke-width="0.4"/>
+      </g>
+      <!-- lapiz pequeño -->
+      <line x1="20" y1="20" x2="28" y2="14" stroke="#5C3317" stroke-width="2"/>
+    </g>
+
+    <!-- Adulto 2: colocando objetos con cuidado -->
+    <g transform="translate(500,420)">
+      <path d="M -8 30 L -10 60 L 8 60 L 10 30 Z" fill="#34495E" stroke="#2C3338" stroke-width="1.2"/>
+      <ellipse cx="-3" cy="62" rx="12" ry="3" fill="#5C3317"/>
+      <path d="M -18 0 L -20 30 L 20 30 L 18 0 Z" fill="#7E5109" stroke="#2C3338" stroke-width="1.5"/>
+      <circle cx="0" cy="-13" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="-12" y1="0" x2="-25" y2="18" stroke="#7E5109" stroke-width="4"/>
+      <line x1="12" y1="0" x2="22" y2="-5" stroke="#7E5109" stroke-width="4"/>
+      <!-- mano sosteniendo objeto delicadamente -->
+      <circle cx="-25" cy="20" r="3.5" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+    </g>
+
+    <!-- ===== TELA MARCADA con objetos personales (centro-derecha) ===== -->
+    <g transform="translate(540,500)">
+      <!-- tela base -->
+      <rect x="-80" y="-40" width="160" height="80" fill="#FBF7EA" stroke="#5C3317" stroke-width="2"/>
+      <line x1="-80" y1="-30" x2="80" y2="-30" stroke="#5C3317" stroke-width="0.5"/>
+      <line x1="-80" y1="-20" x2="80" y2="-20" stroke="#5C3317" stroke-width="0.5"/>
+      <!-- objetos cuidadosamente colocados -->
+      <!-- anillo -->
+      <circle cx="-55" cy="0" r="6" fill="none" stroke="#F1C40F" stroke-width="2"/>
+      <!-- collar -->
+      <path d="M -30 -10 q 0 15 -10 18 q -10 -3 0 -18" fill="none" stroke="#F1C40F" stroke-width="1.5"/>
+      <circle cx="-30" cy="-8" r="2" fill="#B83227"/>
+      <!-- foto -->
+      <rect x="0" y="-12" width="20" height="24" fill="#FBF7EA" stroke="#5D6D7E" stroke-width="1.5"/>
+      <ellipse cx="10" cy="-3" rx="4" ry="3" fill="#F5DEB3"/>
+      <rect x="3" y="3" width="14" height="6" fill="#5D6D7E"/>
+      <!-- documento -->
+      <rect x="35" y="-15" width="22" height="28" fill="#FBF7EA" stroke="#2874A6" stroke-width="1.5"/>
+      <line x1="38" y1="-8" x2="54" y2="-8" stroke="#2874A6" stroke-width="0.4"/>
+      <line x1="38" y1="-3" x2="54" y2="-3" stroke="#2874A6" stroke-width="0.4"/>
+      <line x1="38" y1="2" x2="54" y2="2" stroke="#2874A6" stroke-width="0.4"/>
+      <text x="46" y="-12" text-anchor="middle" font-size="6" font-weight="bold" fill="#2874A6">ID</text>
+      <!-- llaves -->
+      <line x1="-20" y1="20" x2="-5" y2="25" stroke="#7F8C8D" stroke-width="2"/>
+      <circle cx="-23" cy="20" r="3" fill="none" stroke="#7F8C8D" stroke-width="2"/>
+      <!-- etiqueta -->
+      <text x="0" y="60" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">PERTENENCIAS · REGISTRADAS</text>
+      <text x="0" y="72" text-anchor="middle" font-size="9" fill="#5C6770" font-style="italic">NO son botín · van al familiar</text>
+    </g>
+
+    <!-- atmósfera de respeto: vela/luz (símbolo) -->
+    <g transform="translate(330,440)">
+      <line x1="0" y1="0" x2="0" y2="-25" stroke="#F5DEB3" stroke-width="4"/>
+      <polygon points="-3,-25 0,-32 3,-25" fill="#F39C12"/>
+      <ellipse cx="0" cy="3" rx="6" ry="2" fill="#7E5109"/>
+      <circle r="20" fill="#F39C12" opacity="0.15"/>
+    </g>
+  </g>
+
+  <!-- ============ FORMULARIO DE REGISTRO (derecha) ============ -->
+  <g transform="translate(720,110)">
+    <rect width="340" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="340" height="28" fill="#5C3317"/>
+    <text x="170" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">FICHA DE REGISTRO</text>
+
+    <g transform="translate(20,50)" font-family="Helvetica">
+      <!-- Encabezado solemne -->
+      <rect width="300" height="22" fill="#2C3338"/>
+      <text x="150" y="15" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">★ REGISTRO ANTES DE MOVER</text>
+
+      <!-- Campos -->
+      <g transform="translate(0,35)">
+        <rect width="300" height="32" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <rect width="10" height="32" fill="#B83227"/>
+        <text x="18" y="13" class="campo-lbl">1 · NOMBRE</text>
+        <text x="18" y="26" class="valor">_______________________</text>
+      </g>
+      <g transform="translate(0,72)">
+        <rect width="300" height="32" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <rect width="10" height="32" fill="#B9770E"/>
+        <text x="18" y="13" class="campo-lbl">2 · UBICACIÓN</text>
+        <text x="18" y="26" class="valor">coord./referencias visibles</text>
+      </g>
+      <g transform="translate(0,109)">
+        <rect width="300" height="32" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <rect width="10" height="32" fill="#B9770E"/>
+        <text x="18" y="13" class="campo-lbl">3 · FECHA APROXIMADA</text>
+        <text x="18" y="26" class="valor">DD / MM / hora estimada</text>
+      </g>
+      <g transform="translate(0,146)">
+        <rect width="300" height="32" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <rect width="10" height="32" fill="#F1C40F"/>
+        <text x="18" y="13" class="campo-lbl">4 · ROPA / RASGOS</text>
+        <text x="18" y="26" class="valor">color, talla, marcas visibles</text>
+      </g>
+      <g transform="translate(0,183)">
+        <rect width="300" height="46" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <rect width="10" height="46" fill="#F1C40F"/>
+        <text x="18" y="13" class="campo-lbl">5 · PERTENENCIAS</text>
+        <text x="18" y="26" class="valor">documento · llaves · joyas</text>
+        <text x="18" y="38" class="valor">foto · objetos personales</text>
+      </g>
+      <g transform="translate(0,234)">
+        <rect width="300" height="32" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <rect width="10" height="32" fill="#1E8449"/>
+        <text x="18" y="13" class="campo-lbl">6 · RESPONSABLE</text>
+        <text x="18" y="26" class="valor">nombre comunitario · firma</text>
+      </g>
+      <g transform="translate(0,271)">
+        <rect width="300" height="32" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <rect width="10" height="32" fill="#1E8449"/>
+        <text x="18" y="13" class="campo-lbl">7 · TESTIGOS</text>
+        <text x="18" y="26" class="valor">2 personas presentes</text>
+      </g>
+      <g transform="translate(0,308)">
+        <rect width="300" height="32" fill="#FBF7EA" stroke="#D9CFB4"/>
+        <rect width="10" height="32" fill="#34495E"/>
+        <text x="18" y="13" class="campo-lbl">8 · DESTINO PERTENENCIAS</text>
+        <text x="18" y="26" class="valor">familiar / autoridad / archivo</text>
+      </g>
+
+      <!-- 4 principios -->
+      <g transform="translate(0,360)">
+        <rect width="300" height="200" fill="#FDF2E9" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="150" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">★ PRINCIPIOS DE DIGNIDAD</text>
+        <line x1="10" y1="28" x2="290" y2="28" stroke="#B9770E" stroke-width="0.5"/>
+        
+        <g transform="translate(15,42)">
+          <circle cx="8" cy="8" r="8" fill="#B83227"/>
+          <text x="8" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">1</text>
+          <text x="22" y="6" font-size="10" font-weight="bold" fill="#2C3338">REGISTRAR antes</text>
+          <text x="22" y="18" font-size="10" font-weight="bold" fill="#2C3338">de mover el cuerpo</text>
+        </g>
+        <g transform="translate(15,72)">
+          <circle cx="8" cy="8" r="8" fill="#B9770E"/>
+          <text x="8" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">2</text>
+          <text x="22" y="6" font-size="10" font-weight="bold" fill="#2C3338">PERTENENCIAS</text>
+          <text x="22" y="18" font-size="10" font-weight="bold" fill="#2C3338">NO son botín</text>
+        </g>
+        <g transform="translate(15,102)">
+          <circle cx="8" cy="8" r="8" fill="#1E8449"/>
+          <text x="8" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">3</text>
+          <text x="22" y="6" font-size="10" font-weight="bold" fill="#2C3338">2 TESTIGOS mínimo</text>
+          <text x="22" y="18" font-size="10" font-weight="bold" fill="#2C3338">en cada paso</text>
+        </g>
+        <g transform="translate(15,132)">
+          <circle cx="8" cy="8" r="8" fill="#34495E"/>
+          <text x="8" y="12" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">4</text>
+          <text x="22" y="6" font-size="10" font-weight="bold" fill="#2C3338">UBICACIÓN VISIBLE</text>
+          <text x="22" y="18" font-size="10" font-weight="bold" fill="#2C3338">para reencuentro</text>
+        </g>
+        <text x="150" y="190" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">★ Sin registro: desaparición simbólica</text>
+      </g>
+    </g>
+  </g>
+</svg>

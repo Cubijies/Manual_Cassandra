@@ -1,0 +1,114 @@
+[
+  {
+    "id": "coordinador",
+    "title": "Coordinador de crisis",
+    "short_title": "Coordinador",
+    "description": "Toma decisiones, prioriza amenazas, asigna tareas y evita que el grupo actúe por pánico.",
+    "required_default": true,
+    "responsibilities": [
+      "Mantener calma operativa",
+      "Asignar roles",
+      "Decidir prioridad inmediata",
+      "Ordenar evacuación o permanencia",
+      "Confirmar cierre de ruta"
+    ]
+  },
+  {
+    "id": "sanitario",
+    "title": "Responsable sanitario",
+    "short_title": "Sanitario",
+    "description": "Evalúa heridos, aplica ABCDE, controla hemorragias, vigila shock, hipotermia y signos vitales.",
+    "required_default": false,
+    "responsibilities": [
+      "Aplicar KIR-05",
+      "Controlar hemorragias",
+      "Evaluar respiración y shock",
+      "Proteger al paciente del frío o calor",
+      "Registrar evolución clínica mínima"
+    ]
+  },
+  {
+    "id": "agua",
+    "title": "Responsable de agua",
+    "short_title": "Agua",
+    "description": "Busca, clasifica, filtra, desinfecta y raciona agua segura para el grupo.",
+    "required_default": false,
+    "responsibilities": [
+      "Identificar fuentes de agua",
+      "Evitar fuentes químicas, salobres o estancadas",
+      "Filtrar turbidez",
+      "Aplicar método de desinfección",
+      "Marcar agua tratada y no tratada"
+    ]
+  },
+  {
+    "id": "refugio_fuego",
+    "title": "Responsable de refugio y fuego",
+    "short_title": "Refugio/Fuego",
+    "description": "Rompe viento, aísla del suelo, prepara refugio inmediato y gestiona fuego si es seguro.",
+    "required_default": false,
+    "responsibilities": [
+      "Crear cortaviento",
+      "Aislar cuerpos del suelo",
+      "Reducir humedad",
+      "Preparar yesca y combustible",
+      "Mantener seguridad contra incendio"
+    ]
+  },
+  {
+    "id": "seguridad",
+    "title": "Responsable de seguridad",
+    "short_title": "Seguridad",
+    "description": "Observa amenazas humanas, animales o ambientales. Define perímetro, vigilancia y rutas de salida.",
+    "required_default": false,
+    "responsibilities": [
+      "Observar 360 grados",
+      "Definir perímetro básico",
+      "Mantener perfil bajo si hay amenaza humana",
+      "Vigilar rutas de aproximación",
+      "Proponer retirada si la situación se degrada"
+    ]
+  },
+  {
+    "id": "registro",
+    "title": "Bitácora y registro",
+    "short_title": "Registro",
+    "description": "Registra hora, decisiones, recursos, heridos, rutas, señales y lecciones aprendidas.",
+    "required_default": false,
+    "responsibilities": [
+      "Anotar hora de inicio",
+      "Registrar personas presentes y ausentes",
+      "Anotar decisiones críticas",
+      "Registrar recursos usados",
+      "Preparar reporte de cierre"
+    ]
+  },
+  {
+    "id": "intendente",
+    "title": "Intendente de recursos",
+    "short_title": "Intendente",
+    "description": "Controla inventario, raciones, herramientas, combustible, botiquín, agua y reservas.",
+    "required_default": false,
+    "responsibilities": [
+      "Inventariar recursos inmediatos",
+      "Asignar raciones",
+      "Evitar desperdicio",
+      "Controlar herramientas críticas",
+      "Reportar agotamiento de reservas"
+    ]
+  },
+  {
+    "id": "vulnerables",
+    "title": "Responsable de vulnerables",
+    "short_title": "Vulnerables",
+    "description": "Protege niños, ancianos, embarazadas, enfermos, heridos y personas en shock psicológico.",
+    "required_default": false,
+    "responsibilities": [
+      "Agrupar personas vulnerables",
+      "Proteger del frío/calor",
+      "Evitar separación del grupo",
+      "Detectar pánico o shock",
+      "Informar necesidades especiales al coordinador"
+    ]
+  }
+]

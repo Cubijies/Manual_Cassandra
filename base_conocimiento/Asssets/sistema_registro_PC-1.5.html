@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Biocarbón</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .warning-banner {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .warning-banner h1 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(40, 40, 40, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #4CAF50;
+        }
+        
+        .header h2 {
+            font-size: 2em;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            background: #333;
+            border: none;
+            border-radius: 10px;
+            color: #e0e0e0;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            background: #444;
+        }
+        
+        .tab.active {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            background: rgba(50, 50, 50, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #555;
+            border-radius: 8px;
+            background: #2a2a2a;
+            color: #e0e0e0;
+            font-size: 1em;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: #45a049;
+        }
+        
+        .btn-secondary {
+            background: #666;
+        }
+        
+        .btn-danger {
+            background: #f44336;
+        }
+        
+        .result-box {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px solid #4CAF50;
+        }
+        
+        .result-box h3 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+        }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .kpi-card {
+            background: rgba(76, 175, 80, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #4CAF50;
+            text-align: center;
+        }
+        
+        .kpi-card h4 {
+            color: #4CAF50;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+        
+        .kpi-card .value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: #2a2a2a;
+        }
+        
+        th {
+            background: #4CAF50;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #444;
+        }
+        
+        tr:hover {
+            background: rgba(76, 175, 80, 0.1);
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .alert-success {
+            background: rgba(76, 175, 80, 0.2);
+            border-left: 4px solid #4CAF50;
+            color: #66bb6a;
+        }
+        
+        .alert-info {
+            background: rgba(33, 150, 243, 0.2);
+            border-left: 4px solid #2196F3;
+            color: #64b5f6;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        pre {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #e0e0e0;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="warning-banner">
+        <h1>⚠️ ADVERTENCIA CRÍTICA DE SEGURIDAD</h1>
+        <p>Este sistema es EDUCATIVO. La producción real involucra FUEGO y requiere entrenamiento.</p>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h2>🔥 Sistema de Gestión de Biocarbón</h2>
+            <p>Calculadora • Registro • Análisis • Exportación</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="mostrarTab('dashboard')">📊 Dashboard</button>
+            <button class="tab" onclick="mostrarTab('calculator')">🧮 Calculadora</button>
+            <button class="tab" onclick="mostrarTab('registry')">📝 Registro</button>
+            <button class="tab" onclick="mostrarTab('analysis')">📈 Análisis</button>
+            <button class="tab" onclick="mostrarTab('export')">💾 Exportar</button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="tab-content active">
+            <h3 style="color: #4CAF50; margin-bottom: 20px;">Panel de Control</h3>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <h4>PRODUCCIÓN TOTAL</h4>
+                    <div class="value" id="kpiTotal">0 L</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>ÁREA MEJORADA</h4>
+                    <div class="value" id="kpiArea">0 m²</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>QUEMAS</h4>
+                    <div class="value" id="kpiQuemas">0</div>
+                </div>
+                <div class="kpi-card">
+                    <h4>EFICIENCIA</h4>
+                    <div class="value" id="kpiEficiencia">0%</div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>Registros Recientes</h3>
+                <div id="tablaRecientes"></div>
+            </div>
+        </div>
+
+        <!-- CALCULADORA -->
+        <div id="calculator" class="tab-content">
+            <h3 style="color: #4CAF50; margin-bottom: 20px;">Calculadora de Producción</h3>
+            
+            <div class="form-group">
+                <label>Área de huerto (m²)</label>
+                <input type="number" id="area" value="100" min="1">
+            </div>
+
+            <div class="form-group">
+                <label>Dosis (L/m²)</label>
+                <select id="dosis">
+                    <option value="1">1 L/m² - Mantenimiento</option>
+                    <option value="2.5" selected>2.5 L/m² - Estándar</option>
+                    <option value="5">5 L/m² - Intensivo</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Método</label>
+                <select id="metodo">
+                    <option value="20" selected>Fosa (20%)</option>
+                    <option value="25">Montículo (25%)</option>
+                    <option value="30">Barril (30%)</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="calcular()">🧮 Calcular</button>
+
+            <div id="resultados" class="result-box" style="display: none;">
+                <h3>Resultados</h3>
+                <table>
+                    <tr><td>Biocarbón necesario:</td><td id="resB">-</td></tr>
+                    <tr><td>Biomasa requerida:</td><td id="resBio">-</td></tr>
+                    <tr><td>Número de quemas:</td><td id="resQ">-</td></tr>
+                    <tr><td>Agua necesaria:</td><td id="resA">-</td></tr>
+                    <tr><td>Tiempo total:</td><td id="resT">-</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- REGISTRO -->
+        <div id="registry" class="tab-content">
+            <h3 style="color: #4CAF50; margin-bottom: 20px;">Registro de Producción</h3>
+            
+            <div class="form-group">
+                <label>ID del Lote</label>
+                <input type="text" id="regId" placeholder="BioC-001">
+            </div>
+
+            <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" id="regFecha">
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Método</label>
+                    <select id="regMetodo">
+                        <option>Fosa</option>
+                        <option>Montículo</option>
+                        <option>Barril</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Biomasa Tipo</label>
+                    <select id="regBiomasa">
+                        <option>Madera dura</option>
+                        <option>Ramas</option>
+                        <option>Tallos</option>
+                        <option>Mixta</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Vol. Biomasa (L)</label>
+                    <input type="number" id="regVolBio" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label>Vol. Biocarbón (L)</label>
+                    <input type="number" id="regVolChar" min="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Área Aplicada (m²)</label>
+                <input type="number" id="regArea" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>Observaciones</label>
+                <textarea id="regObs" rows="3"></textarea>
+            </div>
+
+            <button class="btn" onclick="guardarRegistro()">💾 Guardar</button>
+            <button class="btn btn-secondary" onclick="limpiarFormulario()">🔄 Limpiar</button>
+
+            <div id="msgGuardado" class="alert alert-success" style="display: none;">
+                ✅ Registro guardado exitosamente!
+            </div>
+        </div>
+
+        <!-- ANÁLISIS -->
+        <div id="analysis" class="tab-content">
+            <h3 style="color: #4CAF50; margin-bottom: 20px;">Análisis y Estadísticas</h3>
+            
+            <div class="result-box">
+                <h3>Todos los Registros</h3>
+                <div id="tablaCompleta"></div>
+            </div>
+
+            <button class="btn" onclick="actualizarAnalisis()">🔍 Actualizar</button>
+        </div>
+
+        <!-- EXPORTAR -->
+        <div id="export" class="tab-content">
+            <h3 style="color: #4CAF50; margin-bottom: 20px;">Exportación de Datos</h3>
+            
+            <div class="alert alert-info">
+                Exporta tus datos en diferentes formatos para respaldo o análisis externo.
+            </div>
+
+            <div class="result-box">
+                <h3>Opciones de Exportación</h3>
+                
+                <button class="btn" onclick="exportarCSV()">📊 Exportar CSV</button>
+                <button class="btn" onclick="exportarJSON()">💾 Exportar JSON</button>
+                <button class="btn" onclick="exportarMarkdown()">📝 Exportar Markdown</button>
+                
+                <hr style="margin: 20px 0; border-color: #555;">
+                
+                <button class="btn btn-secondary" onclick="importarDatos()">📥 Importar JSON</button>
+                <button class="btn btn-danger" onclick="borrarDatos()">🗑️ Borrar Todo</button>
+                
+                <input type="file" id="fileInput" style="display: none;" accept=".json" onchange="procesarArchivo()">
+            </div>
+
+            <div class="result-box">
+                <h3>Plantilla para Registro Manual</h3>
+                <pre id="plantilla">
+# REGISTRO DE BIOCARBÓN - LOTE #____
+
+Fecha: ___/___/_____
+ID: ______________
+
+## PRODUCCIÓN
+- Método: [ ] Fosa [ ] Montículo [ ] Barril
+- Biomasa entrada: _____ litros
+- Biocarbón salida: _____ litros
+- Eficiencia: _____%
+
+## APLICACIÓN
+- Área: _____ m²
+- Cultivo: ______________
+
+## OBSERVACIONES
+_____________________________
+_____________________________
+                </pre>
+                <button class="btn" onclick="copiarPlantilla()">📋 Copiar Plantilla</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar datos
+        let registros = JSON.parse(localStorage.getItem('biocharData') || '[]');
+        
+        // Configurar fecha actual
+        document.getElementById('regFecha').valueAsDate = new Date();
+
+        // NAVEGACIÓN
+        function mostrarTab(nombre) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(nombre).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (nombre === 'dashboard') actualizarDashboard();
+            if (nombre === 'analysis') actualizarAnalisis();
+        }
+
+        // CALCULADORA
+        function calcular() {
+            const area = parseFloat(document.getElementById('area').value);
+            const dosis = parseFloat(document.getElementById('dosis').value);
+            const rend = parseFloat(document.getElementById('metodo').value);
+
+            const biochar = area * dosis;
+            const biomasa = (biochar / (rend / 100)) / 1000;
+            const quemas = Math.ceil(biomasa / 0.4);
+            const agua = biochar * 1.5;
+            const tiempo = quemas * 3;
+
+            document.getElementById('resB').textContent = biochar.toFixed(0) + ' L';
+            document.getElementById('resBio').textContent = biomasa.toFixed(2) + ' m³';
+            document.getElementById('resQ').textContent = quemas;
+            document.getElementById('resA').textContent = agua.toFixed(0) + ' L';
+            document.getElementById('resT').textContent = tiempo.toFixed(1) + ' h';
+            document.getElementById('resultados').style.display = 'block';
+        }
+
+        // REGISTRO
+        function guardarRegistro() {
+            const volBio = parseFloat(document.getElementById('regVolBio').value) || 0;
+            const volChar = parseFloat(document.getElementById('regVolChar').value) || 0;
+            const eficiencia = volBio > 0 ? ((volChar / volBio) * 100).toFixed(1) : 0;
+
+            const registro = {
+                id: document.getElementById('regId').value || 'BioC-' + Date.now(),
+                fecha: document.getElementById('regFecha').value,
+                metodo: document.getElementById('regMetodo').value,
+                biomasa: document.getElementById('regBiomasa').value,
+                volBiomasa: volBio,
+                volBiochar: volChar,
+                eficiencia: eficiencia,
+                area: parseFloat(document.getElementById('regArea').value) || 0,
+                observaciones: document.getElementById('regObs').value,
+                timestamp: new Date().toISOString()
+            };
+
+            registros.push(registro);
+            localStorage.setItem('biocharData', JSON.stringify(registros));
+
+            document.getElementById('msgGuardado').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('msgGuardado').style.display = 'none';
+            }, 3000);
+
+            limpiarFormulario();
+            actualizarDashboard();
+        }
+
+        function limpiarFormulario() {
+            document.getElementById('regId').value = '';
+            document.getElementById('regVolBio').value = '';
+            document.getElementById('regVolChar').value = '';
+            document.getElementById('regArea').value = '';
+            document.getElementById('regObs').value = '';
+            document.getElementById('regFecha').valueAsDate = new Date();
+        }
+
+        // DASHBOARD
+        function actualizarDashboard() {
+            if (registros.length === 0) {
+                document.getElementById('tablaRecientes').innerHTML = '<p style="color: #999;">No hay registros. Comienza añadiendo uno en la pestaña Registro.</p>';
+                return;
+            }
+
+            const total = registros.reduce((sum, r) => sum + (r.volBiochar || 0), 0);
+            const area = registros.reduce((sum, r) => sum + (r.area || 0), 0);
+            const efic = registros.reduce((sum, r) => sum + parseFloat(r.eficiencia || 0), 0) / registros.length;
+
+            document.getElementById('kpiTotal').textContent = total.toFixed(0) + ' L';
+            document.getElementById('kpiArea').textContent = area.toFixed(0) + ' m²';
+            document.getElementById('kpiQuemas').textContent = registros.length;
+            document.getElementById('kpiEficiencia').textContent = efic.toFixed(1) + '%';
+
+            const recientes = registros.slice(-5).reverse();
+            let html = '<table><thead><tr><th>ID</th><th>Fecha</th><th>Método</th><th>Biocarbón</th><th>Eficiencia</th></tr></thead><tbody>';
+            recientes.forEach(r => {
+                html += `<tr><td>${r.id}</td><td>${r.fecha}</td><td>${r.metodo}</td><td>${r.volBiochar}L</td><td>${r.eficiencia}%</td></tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('tablaRecientes').innerHTML = html;
+        }
+
+        // ANÁLISIS
+        function actualizarAnalisis() {
+            if (registros.length === 0) {
+                document.getElementById('tablaCompleta').innerHTML = '<p style="color: #999;">No hay registros para analizar.</p>';
+                return;
+            }
+
+            let html = '<table><thead><tr><th>ID</th><th>Fecha</th><th>Método</th><th>Biomasa</th><th>Biocarbón</th><th>Eficiencia</th><th>Área</th></tr></thead><tbody>';
+            registros.forEach(r => {
+                html += `<tr>
+                    <td>${r.id}</td>
+                    <td>${r.fecha}</td>
+                    <td>${r.metodo}</td>
+                    <td>${r.volBiomasa}L</td>
+                    <td>${r.volBiochar}L</td>
+                    <td>${r.eficiencia}%</td>
+                    <td>${r.area}m²</td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('tablaCompleta').innerHTML = html;
+        }
+
+        // EXPORTACIÓN
+        function exportarCSV() {
+            if (registros.length === 0) {
+                alert('No hay datos para exportar');
+                return;
+            }
+
+            const headers = ['ID','Fecha','Método','Biomasa','Biocarbón','Eficiencia','Área','Observaciones'];
+            let csv = headers.join(',') + '\n';
+            
+            registros.forEach(r => {
+                csv += `${r.id},${r.fecha},${r.metodo},${r.volBiomasa},${r.volBiochar},${r.eficiencia},${r.area},"${r.observaciones || ''}"\n`;
+            });
+
+            descargar(csv, 'biochar_registros.csv', 'text/csv');
+        }
+
+        function exportarJSON() {
+            if (registros.length === 0) {
+                alert('No hay datos para exportar');
+                return;
+            }
+
+            const json = JSON.stringify(registros, null, 2);
+            descargar(json, 'biochar_registros.json', 'application/json');
+        }
+
+        function exportarMarkdown() {
+            if (registros.length === 0) {
+                alert('No hay datos para exportar');
+                return;
+            }
+
+            let md = '# 🔥 Registros de Biocarbón\n\n';
+            md += `Exportado: ${new Date().toLocaleDateString()}\n`;
+            md += `Total: ${registros.length} registros\n\n`;
+
+            registros.forEach(r => {
+                md += `## ${r.id} - ${r.fecha}\n\n`;
+                md += `- Método: ${r.metodo}\n`;
+                md += `- Biomasa: ${r.volBiomasa}L → ${r.volBiochar}L (${r.eficiencia}%)\n`;
+                md += `- Área: ${r.area}m²\n`;
+                if (r.observaciones) md += `- Obs: ${r.observaciones}\n`;
+                md += '\n---\n\n';
+            });
+
+            descargar(md, 'biochar_registros.md', 'text/markdown');
+        }
+
+        function importarDatos() {
+            document.getElementById('fileInput').click();
+        }
+
+        function procesarArchivo() {
+            const file = document.getElementById('fileInput').files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const datos = JSON.parse(e.target.result);
+                    if (!Array.isArray(datos)) throw new Error('Formato inválido');
+                    
+                    registros = [...registros, ...datos];
+                    localStorage.setItem('biocharData', JSON.stringify(registros));
+                    alert(`✅ ${datos.length} registros importados`);
+                    actualizarDashboard();
+                } catch (err) {
+                    alert('❌ Error: Archivo JSON inválido');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function borrarDatos() {
+            if (confirm('¿Borrar TODOS los datos? Esta acción no se puede deshacer.')) {
+                registros = [];
+                localStorage.removeItem('biocharData');
+                actualizarDashboard();
+                alert('✅ Datos eliminados');
+            }
+        }
+
+        function copiarPlantilla() {
+            const texto = document.getElementById('plantilla').textContent;
+            navigator.clipboard.writeText(texto).then(() => {
+                alert('✅ Plantilla copiada al portapapeles');
+            });
+        }
+
+        // UTILIDADES
+        function descargar(contenido, nombre, tipo) {
+            const blob = new Blob([contenido], { type: tipo });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = nombre;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Inicializar dashboard
+        actualizarDashboard();
+    </script>
+</body>
+</html>

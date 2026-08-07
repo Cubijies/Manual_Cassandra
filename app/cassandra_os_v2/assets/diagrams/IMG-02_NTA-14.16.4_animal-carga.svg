@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">ANIMAL DE CARGA · DISTRIBUCIÓN SEGURA</text>
+  <text x="40" y="74" class="subtit">NTA-14.16.4 · IMG-02 · 🔴 VITAL · Peso equilibrado · Acolchado · Niños lejos de patas</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL VERDE: BURRO CORRECTO ============ -->
+  <g transform="translate(40,110)">
+    <rect width="660" height="580" fill="#F5F1DC" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="660" height="28" fill="#1E8449"/>
+    <text x="330" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ CARGA EQUILIBRADA Y SEGURA</text>
+
+    <!-- terreno -->
+    <rect y="28" width="660" height="380" fill="#E8DCB0"/>
+    <!-- camino -->
+    <path d="M 0 360 Q 200 340 400 360 Q 550 380 660 370" fill="none" stroke="#A89070" stroke-width="40" opacity="0.5"/>
+    <!-- cielo -->
+    <rect y="28" width="660" height="100" fill="#D5E5EA"/>
+    <!-- montañas lejanas -->
+    <polygon points="0,128 100,80 200,120 300,70 400,110 500,80 600,120 660,100 660,128" fill="#A89070" opacity="0.5"/>
+
+    <!-- ===== BURRO CORRECTO ===== -->
+    <g transform="translate(340,320)">
+      <!-- patas traseras -->
+      <line x1="35" y1="0" x2="35" y2="50" stroke="#5C3317" stroke-width="6"/>
+      <line x1="50" y1="0" x2="50" y2="50" stroke="#5C3317" stroke-width="6"/>
+      <ellipse cx="35" cy="52" rx="6" ry="3" fill="#3D2817"/>
+      <ellipse cx="50" cy="52" rx="6" ry="3" fill="#3D2817"/>
+      <!-- patas delanteras -->
+      <line x1="-50" y1="0" x2="-50" y2="50" stroke="#5C3317" stroke-width="6"/>
+      <line x1="-35" y1="0" x2="-35" y2="50" stroke="#5C3317" stroke-width="6"/>
+      <ellipse cx="-50" cy="52" rx="6" ry="3" fill="#3D2817"/>
+      <ellipse cx="-35" cy="52" rx="6" ry="3" fill="#3D2817"/>
+      <!-- cuerpo -->
+      <ellipse cx="0" cy="-15" rx="65" ry="28" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+      <!-- cuello -->
+      <path d="M -55 -25 Q -75 -50 -70 -65 L -55 -55 L -45 -30 Z" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+      <!-- cabeza -->
+      <ellipse cx="-72" cy="-70" rx="14" ry="18" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+      <!-- orejas -->
+      <ellipse cx="-78" cy="-85" rx="3" ry="8" fill="#5C3317"/>
+      <ellipse cx="-68" cy="-86" rx="3" ry="8" fill="#5C3317"/>
+      <!-- ojo -->
+      <circle cx="-78" cy="-70" r="2" fill="#2C3338"/>
+      <!-- hocico -->
+      <ellipse cx="-78" cy="-58" rx="5" ry="3" fill="#3D2817"/>
+      <!-- cola -->
+      <path d="M 65 -15 q 20 5 20 25" fill="none" stroke="#5C3317" stroke-width="4"/>
+      
+      <!-- ACOLCHADO sobre el lomo (manta gruesa) -->
+      <path d="M -45 -40 Q -45 -50 -30 -52 L 45 -52 Q 60 -50 55 -40 Z" fill="#F1C40F" stroke="#5C3317" stroke-width="2"/>
+      <line x1="-30" y1="-46" x2="50" y2="-46" stroke="#B9770E" stroke-width="0.5"/>
+      <line x1="-30" y1="-49" x2="50" y2="-49" stroke="#B9770E" stroke-width="0.5"/>
+      <text x="5" y="-58" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">ACOLCHADO</text>
+      
+      <!-- CARGA IZQUIERDA (equilibrada) -->
+      <g transform="translate(-30,-35)">
+        <rect x="-18" y="-12" width="36" height="32" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+        <line x1="-15" y1="-5" x2="15" y2="-5" stroke="#3D2817" stroke-width="0.5"/>
+        <line x1="-15" y1="5" x2="15" y2="5" stroke="#3D2817" stroke-width="0.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="8" fill="#FBF7EA" font-weight="bold">15 kg</text>
+      </g>
+      <!-- CARGA DERECHA (equilibrada) -->
+      <g transform="translate(30,-35)">
+        <rect x="-18" y="-12" width="36" height="32" fill="#7E5109" stroke="#2C3338" stroke-width="1.5"/>
+        <text x="0" y="3" text-anchor="middle" font-size="8" fill="#FBF7EA" font-weight="bold">15 kg</text>
+      </g>
+      <!-- amarres -->
+      <path d="M -45 -40 Q 0 -55 45 -40" fill="none" stroke="#5C3317" stroke-width="2"/>
+      <path d="M -45 -10 Q 0 -25 45 -10" fill="none" stroke="#5C3317" stroke-width="2"/>
+      <!-- agua -->
+      <rect x="-15" y="20" width="10" height="14" fill="#A9D8E8" stroke="#2C3338"/>
+      <!-- herramientas distribuidas -->
+      <line x1="55" y1="-25" x2="65" y2="-5" stroke="#7F8C8D" stroke-width="2"/>
+    </g>
+
+    <!-- GUÍA AL FRENTE -->
+    <g transform="translate(180,310)">
+      <circle cx="0" cy="-15" r="10" fill="#F5DEB3" stroke="#2C3338" stroke-width="1.5"/>
+      <path d="M -12 -3 L -14 45 L 14 45 L 12 -3 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="1.5"/>
+      <ellipse cx="-8" cy="48" rx="10" ry="3" fill="#5C3317"/>
+      <ellipse cx="8" cy="48" rx="10" ry="3" fill="#5C3317"/>
+      <!-- ronzal hacia burro -->
+      <line x1="14" y1="-5" x2="60" y2="-50" stroke="#5C3317" stroke-width="2"/>
+      <text x="0" y="65" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">GUÍA AL FRENTE</text>
+    </g>
+
+    <!-- etiquetas con flechas -->
+    <g>
+      <line x1="370" y1="280" x2="450" y2="200" stroke="#1E8449" stroke-width="1.5"/>
+      <rect x="430" y="180" width="160" height="22" fill="#1E8449"/>
+      <text x="510" y="196" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">PESO EQUILIBRADO</text>
+
+      <line x1="345" y1="265" x2="445" y2="250" stroke="#1E8449" stroke-width="1.5"/>
+      <rect x="440" y="240" width="170" height="22" fill="#1E8449"/>
+      <text x="525" y="256" text-anchor="middle" font-size="10" font-weight="bold" fill="#FBF7EA">AMARRES ESTABLES</text>
+    </g>
+
+    <!-- niño a distancia segura (lado opuesto) -->
+    <g transform="translate(530,330)">
+      <circle cx="0" cy="-10" r="6" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+      <path d="M -7 0 L -8 22 L 8 22 L 7 0 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1"/>
+      <ellipse cx="-5" cy="24" rx="6" ry="2" fill="#5C3317"/>
+      <ellipse cx="5" cy="24" rx="6" ry="2" fill="#5C3317"/>
+      <text x="0" y="42" text-anchor="middle" font-size="9" fill="#1E8449" font-weight="bold">niño · LEJOS</text>
+      <text x="0" y="54" text-anchor="middle" font-size="9" fill="#1E8449">de patas</text>
+      <!-- línea distancia -->
+      <line x1="-30" y1="0" x2="-60" y2="-10" stroke="#1E8449" stroke-width="1" stroke-dasharray="3,2"/>
+      <text x="-50" y="-15" font-size="8" fill="#1E8449" font-weight="bold">≥ 3 m</text>
+    </g>
+
+    <!-- checklist verde -->
+    <g transform="translate(20,440)">
+      <rect width="620" height="125" fill="#D5F0DE" stroke="#1E8449" stroke-width="1.5"/>
+      <text x="310" y="20" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E8449">✓ PROTOCOLO CORRECTO</text>
+      <g transform="translate(20,35)" font-size="10" fill="#2C3338">
+        <text x="0" y="0" font-weight="bold" fill="#1E8449">✓ Peso simétrico (igual ambos lados)</text>
+        <text x="0" y="16" font-weight="bold" fill="#1E8449">✓ Acolchado entre carga y lomo</text>
+        <text x="0" y="32" font-weight="bold" fill="#1E8449">✓ Carga ≤ 25% peso del animal</text>
+        <text x="0" y="48" font-weight="bold" fill="#1E8449">✓ Revisar rozaduras 2× día</text>
+        <text x="0" y="64" font-weight="bold" fill="#1E8449">✓ Pausas frecuentes en pendiente</text>
+        <text x="310" y="0" font-weight="bold" fill="#1E8449">✓ Guía al frente, ronzal corto</text>
+        <text x="310" y="16" font-weight="bold" fill="#1E8449">✓ Niños SIEMPRE delante/lateral</text>
+        <text x="310" y="32" font-weight="bold" fill="#1E8449">✓ Agua del animal en ruta</text>
+        <text x="310" y="48" font-weight="bold" fill="#1E8449">✓ No carga sobre heridas</text>
+        <text x="310" y="64" font-weight="bold" fill="#1E8449">✓ Liberable rápido si cae</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO ============ -->
+  <g transform="translate(720,110)">
+    <rect width="340" height="580" fill="#F5F1DC" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="340" height="28" fill="#B83227"/>
+    <text x="170" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ CARGA MAL DISTRIBUIDA</text>
+
+    <rect y="28" width="340" height="430" fill="#E8DCB0"/>
+
+    <!-- burro inclinado por carga desbalanceada -->
+    <g transform="translate(170,260)">
+      <!-- patas -->
+      <line x1="-30" y1="0" x2="-32" y2="50" stroke="#5C3317" stroke-width="5"/>
+      <line x1="-18" y1="2" x2="-20" y2="50" stroke="#5C3317" stroke-width="5"/>
+      <line x1="18" y1="-2" x2="20" y2="48" stroke="#5C3317" stroke-width="5"/>
+      <line x1="30" y1="-4" x2="32" y2="46" stroke="#5C3317" stroke-width="5"/>
+      <!-- cuerpo INCLINADO -->
+      <g transform="rotate(-12)">
+        <ellipse cx="0" cy="-15" rx="55" ry="24" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+        <!-- cabeza tensa -->
+        <ellipse cx="-55" cy="-50" rx="12" ry="15" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+        <ellipse cx="-60" cy="-63" rx="2.5" ry="7" fill="#5C3317"/>
+        <ellipse cx="-52" cy="-64" rx="2.5" ry="7" fill="#5C3317"/>
+        <!-- ojo entrecerrado de dolor -->
+        <line x1="-58" y1="-52" x2="-54" y2="-52" stroke="#2C3338" stroke-width="1.5"/>
+      </g>
+      <!-- CARGA INCLINADA -->
+      <g transform="translate(-25,-40) rotate(-15)">
+        <rect x="-15" y="-12" width="30" height="40" fill="#5C3317" stroke="#B83227" stroke-width="2"/>
+        <text x="0" y="6" text-anchor="middle" font-size="9" fill="#FBF7EA" font-weight="bold">30 kg</text>
+      </g>
+      <g transform="translate(25,-35) rotate(-10)">
+        <rect x="-12" y="-10" width="24" height="22" fill="#7E5109" stroke="#B83227" stroke-width="2"/>
+        <text x="0" y="3" text-anchor="middle" font-size="8" fill="#FBF7EA" font-weight="bold">5 kg</text>
+      </g>
+      <!-- OBJETO DURO PRESIONANDO LOMO -->
+      <g transform="translate(-5,-50)">
+        <polygon points="-8,5 0,-10 8,5" fill="#2C3338" stroke="#B83227" stroke-width="1.5"/>
+        <text x="0" y="-15" text-anchor="middle" font-size="8" font-weight="bold" fill="#B83227">objeto duro</text>
+      </g>
+      <!-- herida/rozadura -->
+      <circle cx="-15" cy="-30" r="4" fill="#B83227" opacity="0.7"/>
+      <text x="-25" y="-25" text-anchor="end" font-size="8" fill="#B83227" font-weight="bold">herida</text>
+    </g>
+
+    <!-- niño peligrosamente detrás -->
+    <g transform="translate(250,290)">
+      <circle cx="0" cy="-12" r="7" fill="#F5DEB3" stroke="#B83227" stroke-width="1.5"/>
+      <path d="M -8 -3 L -10 22 L 10 22 L 8 -3 Z" fill="#E67E22" stroke="#B83227" stroke-width="1.5"/>
+      <text x="0" y="42" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">¡NIÑO DETRÁS!</text>
+      <text x="0" y="54" text-anchor="middle" font-size="8" fill="#B83227" font-style="italic">riesgo de coz</text>
+    </g>
+
+    <!-- tachado animal -->
+    <g transform="translate(170,260)">
+      <circle r="60" fill="none" stroke="#B83227" stroke-width="5" opacity="0.6"/>
+      <line x1="-42" y1="-42" x2="42" y2="42" stroke="#B83227" stroke-width="5" opacity="0.6"/>
+    </g>
+
+    <!-- errores -->
+    <g transform="translate(15,490)">
+      <rect width="310" height="75" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+      <text x="155" y="18" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ ERRORES CRÍTICOS</text>
+      <text x="10" y="34" font-size="9" fill="#B83227" font-weight="bold">✕ Desequilibrio (30kg vs 5kg)</text>
+      <text x="10" y="48" font-size="9" fill="#B83227" font-weight="bold">✕ Sin acolchado · objeto duro hiere</text>
+      <text x="10" y="62" font-size="9" fill="#B83227" font-weight="bold">✕ Niño detrás · zona de coz</text>
+    </g>
+  </g>
+</svg>

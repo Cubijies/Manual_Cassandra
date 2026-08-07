@@ -1,0 +1,12 @@
+﻿> flowchart TD
+>     A[La carga reduce marcha] --> B{¿Amenaza inmediata?}
+>     B -->|Sí| C[Abandonar peso no vital ahora]
+>     B -->|No| D[Clasificar por función]
+>     D --> E{¿Sostiene agua, salud, calor, refugio, fuego, señal o corte?}
+>     E -->|Sí| F[Conservar o redistribuir]
+>     E -->|No| G[Abandonar, cachear o cambiar]
+>     F --> H{¿Hay duplicado funcional?}
+>     H -->|Sí| I[Dejar el más pesado o menos reparable]
+>     H -->|No| J[Conservar]
+>     G --> K[Registrar si se cachea]
+>

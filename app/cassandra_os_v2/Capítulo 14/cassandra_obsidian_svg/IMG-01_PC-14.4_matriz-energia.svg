@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .cuad-lbl{font-size:12px;font-weight:bold;fill:#FBF7EA;letter-spacing:0.5px}
+      .ejemplo{font-size:10px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">MATRIZ ENERGÍA GANADA vs ENERGÍA GASTADA</text>
+  <text x="40" y="74" class="subtit">PC-14.4 · IMG-01 · 🔴 VITAL · El hambre empuja a presas no rentables · Decide antes</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ MATRIZ 2x2 ============ -->
+  <g transform="translate(40,110)">
+    <rect width="720" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="720" height="28" fill="#2C3338"/>
+    <text x="360" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">MATRIZ DE RENTABILIDAD CALÓRICA</text>
+
+    <!-- Espacio matriz: x=60..680, y=80..540 -->
+    <!-- Eje Y vertical (gasto/riesgo) -->
+    <line x1="100" y1="80" x2="100" y2="540" stroke="#2C3338" stroke-width="2.5"/>
+    <polygon points="100,72 95,82 105,82" fill="#2C3338"/>
+    <text x="60" y="100" font-size="11" font-weight="bold" fill="#2C3338" transform="rotate(-90 60 100)">ALTO GASTO / RIESGO</text>
+    <text x="60" y="530" font-size="11" font-weight="bold" fill="#2C3338" transform="rotate(-90 60 530)">BAJO GASTO / RIESGO</text>
+    <text x="40" y="310" font-size="11" font-weight="bold" fill="#2C3338" transform="rotate(-90 40 310)">GASTO ↑</text>
+
+    <!-- Eje X horizontal (energía obtenida) -->
+    <line x1="100" y1="540" x2="700" y2="540" stroke="#2C3338" stroke-width="2.5"/>
+    <polygon points="708,540 698,535 698,545" fill="#2C3338"/>
+    <text x="160" y="565" font-size="11" font-weight="bold" fill="#2C3338">BAJA ENERGÍA OBTENIDA</text>
+    <text x="500" y="565" font-size="11" font-weight="bold" fill="#2C3338">ALTA ENERGÍA OBTENIDA</text>
+    <text x="400" y="588" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">ENERGÍA OBTENIDA →</text>
+
+    <!-- 4 CUADRANTES -->
+    <!-- Cuadrante I (arriba-derecha): ALTO GASTO + ALTA ENERGÍA = AMARILLO (situacional) -->
+    <rect x="400" y="80" width="300" height="230" fill="#FCF3CF" opacity="0.55"/>
+    <rect x="410" y="90" width="170" height="20" fill="#B9770E"/>
+    <text x="495" y="105" text-anchor="middle" class="cuad-lbl">SITUACIONAL</text>
+    <text x="495" y="125" text-anchor="middle" font-size="9" fill="#B9770E" font-style="italic">solo si grupo fuerte y luz</text>
+
+    <!-- Cuadrante II (arriba-izquierda): ALTO GASTO + BAJA ENERGÍA = ROJO (evitar) -->
+    <rect x="100" y="80" width="300" height="230" fill="#F5C6C0" opacity="0.55"/>
+    <rect x="110" y="90" width="160" height="20" fill="#B83227"/>
+    <text x="190" y="105" text-anchor="middle" class="cuad-lbl">ZONA ROJA · EVITAR</text>
+    <text x="190" y="125" text-anchor="middle" font-size="9" fill="#B83227" font-style="italic">pierdes más de lo que ganas</text>
+
+    <!-- Cuadrante III (abajo-izquierda): BAJO GASTO + BAJA ENERGÍA = AMARILLO leve -->
+    <rect x="100" y="310" width="300" height="230" fill="#FEF9E7" opacity="0.55"/>
+    <rect x="110" y="320" width="160" height="20" fill="#7E5109"/>
+    <text x="190" y="335" text-anchor="middle" class="cuad-lbl">SUPLEMENTO</text>
+    <text x="190" y="355" text-anchor="middle" font-size="9" fill="#7E5109" font-style="italic">acumula, no resuelve</text>
+
+    <!-- Cuadrante IV (abajo-derecha): BAJO GASTO + ALTA ENERGÍA = VERDE (ideal) -->
+    <rect x="400" y="310" width="300" height="230" fill="#D5F0DE" opacity="0.55"/>
+    <rect x="410" y="320" width="180" height="20" fill="#1E8449"/>
+    <text x="500" y="335" text-anchor="middle" class="cuad-lbl">★ ZONA VERDE · IDEAL</text>
+    <text x="500" y="355" text-anchor="middle" font-size="9" fill="#1E8449" font-style="italic">máximo retorno calórico</text>
+
+    <!-- líneas divisorias -->
+    <line x1="100" y1="310" x2="700" y2="310" stroke="#2C3338" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <line x1="400" y1="80" x2="400" y2="540" stroke="#2C3338" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+    <!-- ===== EJEMPLOS POSICIONADOS ===== -->
+    <!-- "Perseguir animal grande en selva" - alto gasto alto retorno PERO zona ROJA por riesgo -->
+    <g transform="translate(240,170)">
+      <circle r="20" fill="#B83227" stroke="#2C3338" stroke-width="2"/>
+      <text x="0" y="5" text-anchor="middle" font-size="14" fill="#FBF7EA">🐗</text>
+      <rect x="-90" y="22" width="180" height="38" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+      <text x="0" y="36" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">PERSEGUIR ANIMAL</text>
+      <text x="0" y="49" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">GRANDE EN SELVA</text>
+    </g>
+
+    <!-- "Cazar lejos al anochecer" - zona ROJA -->
+    <g transform="translate(180,250)">
+      <circle r="18" fill="#B83227" stroke="#2C3338" stroke-width="2"/>
+      <text x="0" y="5" text-anchor="middle" font-size="12" fill="#FBF7EA">🏹</text>
+      <rect x="-85" y="20" width="170" height="38" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+      <text x="0" y="34" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">CAZAR LEJOS</text>
+      <text x="0" y="47" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">AL ANOCHECER</text>
+    </g>
+
+    <!-- "Caza grupo organizado día claro" - zona amarilla situacional -->
+    <g transform="translate(560,180)">
+      <circle r="20" fill="#B9770E" stroke="#2C3338" stroke-width="2"/>
+      <text x="0" y="5" text-anchor="middle" font-size="14" fill="#FBF7EA">🦌</text>
+      <rect x="-90" y="22" width="180" height="38" fill="#FBF7EA" stroke="#B9770E" stroke-width="1.5"/>
+      <text x="0" y="36" text-anchor="middle" font-size="9" font-weight="bold" fill="#B9770E">CAZA GRUPO ORGANIZADO</text>
+      <text x="0" y="49" text-anchor="middle" font-size="9" font-weight="bold" fill="#B9770E">DÍA CLARO</text>
+    </g>
+
+    <!-- "Recolectar cangrejos seguros" - zona suplemento -->
+    <g transform="translate(220,440)">
+      <circle r="18" fill="#7E5109" stroke="#2C3338" stroke-width="2"/>
+      <text x="0" y="5" text-anchor="middle" font-size="12" fill="#FBF7EA">🦀</text>
+      <rect x="-85" y="20" width="170" height="38" fill="#FBF7EA" stroke="#7E5109" stroke-width="1.5"/>
+      <text x="0" y="34" text-anchor="middle" font-size="9" font-weight="bold" fill="#7E5109">RECOLECTAR CANGREJOS</text>
+      <text x="0" y="47" text-anchor="middle" font-size="9" font-weight="bold" fill="#7E5109">SEGUROS</text>
+    </g>
+
+    <!-- "Bayas / frutos conocidos" - zona suplemento -->
+    <g transform="translate(180,490)">
+      <circle r="16" fill="#7E5109" stroke="#2C3338" stroke-width="2"/>
+      <text x="0" y="5" text-anchor="middle" font-size="12" fill="#FBF7EA">🍒</text>
+      <rect x="-85" y="20" width="170" height="32" fill="#FBF7EA" stroke="#7E5109" stroke-width="1.5"/>
+      <text x="0" y="35" text-anchor="middle" font-size="9" font-weight="bold" fill="#7E5109">BAYAS Y FRUTOS</text>
+      <text x="0" y="47" text-anchor="middle" font-size="9" font-weight="bold" fill="#7E5109">CONOCIDOS</text>
+    </g>
+
+    <!-- "NASA EN ARROYO" - VERDE estrella -->
+    <g transform="translate(550,400)">
+      <circle r="22" fill="#1E8449" stroke="#FBF7EA" stroke-width="3"/>
+      <text x="0" y="6" text-anchor="middle" font-size="16" fill="#FBF7EA">🐟</text>
+      <rect x="-90" y="25" width="180" height="38" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <text x="0" y="39" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">★ NASA EN ARROYO</text>
+      <text x="0" y="52" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">trampa pasiva</text>
+    </g>
+
+    <!-- "Trampas múltiples camino fijo" - VERDE -->
+    <g transform="translate(620,480)">
+      <circle r="20" fill="#1E8449" stroke="#FBF7EA" stroke-width="3"/>
+      <text x="0" y="6" text-anchor="middle" font-size="14" fill="#FBF7EA">⊞</text>
+      <rect x="-90" y="22" width="180" height="38" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <text x="0" y="36" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">★ TRAMPAS MÚLTIPLES</text>
+      <text x="0" y="49" text-anchor="middle" font-size="9" font-weight="bold" fill="#1E8449">camino fijo</text>
+    </g>
+  </g>
+
+  <!-- ============ JERARQUÍA + REGLAS (derecha) ============ -->
+  <g transform="translate(780,110)">
+    <rect width="280" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="280" height="28" fill="#1E5A2E"/>
+    <text x="140" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">JERARQUÍA CALÓRICA</text>
+
+    <g transform="translate(20,55)">
+      <!-- 1 ideal -->
+      <g>
+        <rect width="240" height="55" fill="#D5F0DE" stroke="#1E8449" stroke-width="2"/>
+        <rect width="40" height="55" fill="#1E8449"/>
+        <text x="20" y="35" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="50" y="22" font-size="11" font-weight="bold" fill="#2C3338">TRAMPAS PASIVAS</text>
+        <text x="50" y="36" font-size="9" fill="#5C6770">nasa, lazos, hoyos</text>
+        <text x="50" y="48" font-size="9" fill="#1E8449" font-weight="bold">trabajan mientras duermes</text>
+      </g>
+      <!-- 2 -->
+      <g transform="translate(0,68)">
+        <rect width="240" height="55" fill="#FEF9E7" stroke="#7E5109" stroke-width="2"/>
+        <rect width="40" height="55" fill="#7E5109"/>
+        <text x="20" y="35" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="50" y="22" font-size="11" font-weight="bold" fill="#2C3338">RECOLECCIÓN SEGURA</text>
+        <text x="50" y="36" font-size="9" fill="#5C6770">moluscos, frutos, raíces</text>
+        <text x="50" y="48" font-size="9" fill="#7E5109" font-weight="bold">acumula calorías sin riesgo</text>
+      </g>
+      <!-- 3 -->
+      <g transform="translate(0,136)">
+        <rect width="240" height="55" fill="#FCF3CF" stroke="#B9770E" stroke-width="2"/>
+        <rect width="40" height="55" fill="#B9770E"/>
+        <text x="20" y="35" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="50" y="22" font-size="11" font-weight="bold" fill="#2C3338">PESCA ACTIVA</text>
+        <text x="50" y="36" font-size="9" fill="#5C6770">caña, red, arpón</text>
+        <text x="50" y="48" font-size="9" fill="#B9770E" font-weight="bold">esfuerzo medio · retorno OK</text>
+      </g>
+      <!-- 4 -->
+      <g transform="translate(0,204)">
+        <rect width="240" height="55" fill="#FAD7A0" stroke="#E67E22" stroke-width="2"/>
+        <rect width="40" height="55" fill="#E67E22"/>
+        <text x="20" y="35" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="50" y="22" font-size="11" font-weight="bold" fill="#2C3338">CAZA PEQUEÑA</text>
+        <text x="50" y="36" font-size="9" fill="#5C6770">aves, roedores</text>
+        <text x="50" y="48" font-size="9" fill="#E67E22" font-weight="bold">retorno bajo, gasto medio</text>
+      </g>
+      <!-- 5 evitar -->
+      <g transform="translate(0,272)">
+        <rect width="240" height="55" fill="#F5C6C0" stroke="#B83227" stroke-width="2"/>
+        <rect width="40" height="55" fill="#B83227"/>
+        <text x="20" y="35" text-anchor="middle" font-size="22" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="50" y="22" font-size="11" font-weight="bold" fill="#2C3338">CAZA MAYOR · LEJOS</text>
+        <text x="50" y="36" font-size="9" fill="#5C6770">presa grande, anochecer</text>
+        <text x="50" y="48" font-size="9" fill="#B83227" font-weight="bold">✕ EVITAR sin equipo</text>
+      </g>
+
+      <!-- doctrina -->
+      <g transform="translate(0,355)">
+        <rect x="-5" y="-12" width="250" height="170" fill="#1E5A2E"/>
+        <text x="120" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#F4D03F">★ REGLA DE ORO</text>
+        <line x1="0" y1="15" x2="240" y2="15" stroke="#F4D03F" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#FBF7EA" font-style="italic">El hambre miente:</text>
+        <text x="0" y="48" font-size="10" fill="#FBF7EA" font-style="italic">empuja a perseguir</text>
+        <text x="0" y="62" font-size="10" fill="#FBF7EA" font-style="italic">lo que se pierde.</text>
+        <text x="0" y="86" font-size="10" fill="#F4D03F" font-weight="bold">Antes de cualquier</text>
+        <text x="0" y="100" font-size="10" fill="#F4D03F" font-weight="bold">caza, posiciona</text>
+        <text x="0" y="114" font-size="10" fill="#F4D03F" font-weight="bold">en la matriz.</text>
+        <text x="0" y="138" font-size="10" fill="#FBF7EA" font-style="italic">Si cae en rojo:</text>
+        <text x="0" y="152" font-size="10" fill="#FBF7EA" font-style="italic">descarta sin culpa.</text>
+      </g>
+    </g>
+  </g>
+</svg>

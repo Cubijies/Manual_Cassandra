@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+    </style>
+    <pattern id="corteza" width="40" height="80" patternUnits="userSpaceOnUse">
+      <rect width="40" height="80" fill="#A89070"/>
+      <path d="M0 0 Q10 20 5 40 Q12 60 0 80" stroke="#7E5109" stroke-width="0.6" fill="none"/>
+      <path d="M20 0 Q26 20 22 40 Q30 60 20 80" stroke="#7E5109" stroke-width="0.6" fill="none"/>
+      <path d="M40 0 Q34 20 38 40 Q32 60 40 80" stroke="#7E5109" stroke-width="0.6" fill="none"/>
+    </pattern>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">MENSAJE FÍSICO COMPLETO EN RUTA</text>
+  <text x="40" y="74" class="subtit">PC-14.10 · IMG-07 · 🔴 VITAL · 6 campos mínimos · sin esto, los rescatistas (o tu propio grupo) se pierden</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- TABLILLA grande de corteza -->
+  <g transform="translate(60,110)">
+    <!-- corteza con bordes irregulares -->
+    <path d="M0 20 Q5 0 30 5 L520 0 Q545 5 540 25 L545 280 Q540 305 515 300 L25 305 Q-5 300 5 275 Z"
+          fill="url(#corteza)" stroke="#5C3317" stroke-width="2.5"/>
+
+    <!-- texto escrito con carbón (estilo manual) -->
+    <g font-family="Courier New, monospace" fill="#2C1A09" font-weight="bold">
+      <text x="30" y="50" font-size="16">5 PERSONAS · 1 HERIDO LEVE</text>
+      <text x="30" y="80" font-size="16">SALIMOS HACIA LOMA NORTE</text>
+      <text x="30" y="110" font-size="16">AL AMANECER · AGUA BAJA</text>
+      <text x="30" y="140" font-size="16">VOLVEMOS ANTES DE TARDE</text>
+      <text x="30" y="170" font-size="16">⚠ RÍO CRECIDO AL OESTE</text>
+      <text x="30" y="210" font-size="14">— J. (12-mar 06:30)</text>
+    </g>
+
+    <!-- símbolo dirección: flecha de piedras -->
+    <g transform="translate(380,80)">
+      <circle cx="0" cy="0" r="5" fill="#5C6770"/>
+      <circle cx="15" cy="-5" r="6" fill="#5C6770"/>
+      <circle cx="30" cy="-10" r="5" fill="#5C6770"/>
+      <circle cx="45" cy="-18" r="6" fill="#5C6770"/>
+      <polygon points="55,-22 70,-25 60,-15" fill="#5C6770"/>
+      <text x="80" y="-15" font-size="10" fill="#5C3317" font-weight="bold">N (loma)</text>
+    </g>
+
+    <!-- símbolo X peligro -->
+    <g transform="translate(430,160)">
+      <line x1="-10" y1="-10" x2="10" y2="10" stroke="#B83227" stroke-width="4"/>
+      <line x1="-10" y1="10" x2="10" y2="-10" stroke="#B83227" stroke-width="4"/>
+      <text x="20" y="5" font-size="10" fill="#B83227" font-weight="bold">río O</text>
+    </g>
+
+    <!-- símbolo O reunión -->
+    <g transform="translate(480,220)">
+      <circle r="14" fill="none" stroke="#1E8449" stroke-width="3"/>
+      <text x="-3" y="4" font-size="14" font-weight="bold" fill="#1E8449">R</text>
+      <text x="22" y="5" font-size="10" fill="#1E8449" font-weight="bold">reunión</text>
+    </g>
+  </g>
+
+  <!-- ATADURA: tablilla amarrada a estaca o piedra -->
+  <g transform="translate(580,350)">
+    <line x1="0" y1="0" x2="0" y2="80" stroke="#5C3317" stroke-width="4"/>
+    <text x="14" y="60" class="ts">estaca visible</text>
+  </g>
+
+  <!-- panel "6 CAMPOS MÍNIMOS" -->
+  <rect x="60" y="450" width="730" height="190" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+  <rect x="60" y="450" width="730" height="32" fill="#2C3338"/>
+  <text x="425" y="471" class="lbl" text-anchor="middle" font-size="12">6 CAMPOS MÍNIMOS · NO OMITIR NINGUNO</text>
+
+  <g transform="translate(80,500)">
+    <!-- columna 1 -->
+    <g>
+      <circle cx="12" cy="12" r="13" fill="#B83227"/>
+      <text x="12" y="16" class="lbl" text-anchor="middle" font-size="11">1</text>
+      <text x="34" y="10" class="h">NÚMERO</text>
+      <text x="34" y="24" class="ts">cuántos somos / quiénes</text>
+      <text x="34" y="38" class="ts">"5 personas"</text>
+    </g>
+    <g transform="translate(0,70)">
+      <circle cx="12" cy="12" r="13" fill="#B83227"/>
+      <text x="12" y="16" class="lbl" text-anchor="middle" font-size="11">2</text>
+      <text x="34" y="10" class="h">ESTADO</text>
+      <text x="34" y="24" class="ts">salud, heridos, energía</text>
+      <text x="34" y="38" class="ts">"1 herido leve"</text>
+    </g>
+  </g>
+
+  <g transform="translate(320,500)">
+    <g>
+      <circle cx="12" cy="12" r="13" fill="#B83227"/>
+      <text x="12" y="16" class="lbl" text-anchor="middle" font-size="11">3</text>
+      <text x="34" y="10" class="h">DIRECCIÓN</text>
+      <text x="34" y="24" class="ts">a dónde vamos (cardinal</text>
+      <text x="34" y="38" class="ts">+ referencia geográfica)</text>
+    </g>
+    <g transform="translate(0,70)">
+      <circle cx="12" cy="12" r="13" fill="#B83227"/>
+      <text x="12" y="16" class="lbl" text-anchor="middle" font-size="11">4</text>
+      <text x="34" y="10" class="h">TIEMPO</text>
+      <text x="34" y="24" class="ts">cuándo salimos · cuándo</text>
+      <text x="34" y="38" class="ts">planeamos volver</text>
+    </g>
+  </g>
+
+  <g transform="translate(560,500)">
+    <g>
+      <circle cx="12" cy="12" r="13" fill="#B83227"/>
+      <text x="12" y="16" class="lbl" text-anchor="middle" font-size="11">5</text>
+      <text x="34" y="10" class="h">INTENCIÓN</text>
+      <text x="34" y="24" class="ts">qué buscamos · qué haremos</text>
+      <text x="34" y="38" class="ts">"agua / refugio / rescate"</text>
+    </g>
+    <g transform="translate(0,70)">
+      <circle cx="12" cy="12" r="13" fill="#B83227"/>
+      <text x="12" y="16" class="lbl" text-anchor="middle" font-size="11">6</text>
+      <text x="34" y="10" class="h">PELIGRO</text>
+      <text x="34" y="24" class="ts">qué evitar al volver o</text>
+      <text x="34" y="38" class="ts">al venir tras nosotros</text>
+    </g>
+  </g>
+
+  <!-- panel derecho: símbolos universales -->
+  <rect x="810" y="110" width="250" height="530" class="crema" stroke="#2C3338" stroke-width="1.5"/>
+  <rect x="810" y="110" width="250" height="30" fill="#2C3338"/>
+  <text x="935" y="130" class="lbl" text-anchor="middle" font-size="12">SÍMBOLOS UNIVERSALES</text>
+
+  <g transform="translate(830,160)">
+    <!-- flecha de piedras -->
+    <g>
+      <circle cx="5" cy="20" r="4" fill="#5C6770"/>
+      <circle cx="15" cy="17" r="4" fill="#5C6770"/>
+      <circle cx="25" cy="13" r="4" fill="#5C6770"/>
+      <polygon points="32,9 42,6 36,15" fill="#5C6770"/>
+      <text x="60" y="22" class="t" font-weight="bold">flecha de piedras</text>
+      <text x="60" y="36" class="ts">→ dirección tomada</text>
+    </g>
+
+    <g transform="translate(0,55)">
+      <line x1="0" y1="0" x2="20" y2="20" stroke="#B83227" stroke-width="4"/>
+      <line x1="0" y1="20" x2="20" y2="0" stroke="#B83227" stroke-width="4"/>
+      <text x="40" y="12" class="t" font-weight="bold">X grande</text>
+      <text x="40" y="26" class="ts">→ peligro · NO pasar</text>
+    </g>
+
+    <g transform="translate(0,110)">
+      <circle cx="10" cy="10" r="11" fill="none" stroke="#1E8449" stroke-width="3"/>
+      <text x="40" y="12" class="t" font-weight="bold">O grande</text>
+      <text x="40" y="26" class="ts">→ punto de reunión</text>
+    </g>
+
+    <g transform="translate(0,165)">
+      <text x="0" y="14" font-size="20" font-weight="bold" fill="#B83227">!</text>
+      <text x="40" y="12" class="t" font-weight="bold">! alta</text>
+      <text x="40" y="26" class="ts">→ atención inmediata</text>
+    </g>
+
+    <g transform="translate(0,210)">
+      <polygon points="0,18 14,0 14,4 4,18 14,18 14,22 0,22 0,18" fill="#2C3338"/>
+      <text x="40" y="12" class="t" font-weight="bold">3 marcas iguales</text>
+      <text x="40" y="26" class="ts">→ SOS internacional</text>
+    </g>
+
+    <g transform="translate(0,260)">
+      <rect x="0" y="6" width="22" height="12" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+      <line x1="3" y1="10" x2="19" y2="10" stroke="#2C3338" stroke-width="0.5"/>
+      <line x1="3" y1="14" x2="14" y2="14" stroke="#2C3338" stroke-width="0.5"/>
+      <text x="40" y="12" class="t" font-weight="bold">tablilla legible</text>
+      <text x="40" y="26" class="ts">→ carbón sobre madera</text>
+    </g>
+  </g>
+
+  <rect x="820" y="450" width="230" height="180" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="935" y="472" class="h" text-anchor="middle" fill="#B83227">DÓNDE COLOCAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="830" y="495">▸ A la altura de la vista</text>
+    <text x="830" y="512">▸ Cubierto contra lluvia</text>
+    <text x="830" y="529">▸ En la dirección de</text>
+    <text x="830" y="543">  posibles rescatistas</text>
+    <text x="830" y="560">▸ Marca visible desde lejos</text>
+    <text x="830" y="577">  (color, altura, banderín)</text>
+    <text x="830" y="597" font-weight="bold" fill="#B83227">▸ NUNCA dentro del refugio</text>
+    <text x="830" y="611">  (si lo desarman, se pierde)</text>
+    <text x="830" y="625" class="ts">▸ Firmar + hora + fecha</text>
+  </g>
+
+  <!-- banda inferior -->
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">NÚMERO · ESTADO · DIRECCIÓN · TIEMPO · INTENCIÓN · PELIGRO · SIN MENSAJE COMPLETO, NO TE MUEVAS</text>
+</svg>

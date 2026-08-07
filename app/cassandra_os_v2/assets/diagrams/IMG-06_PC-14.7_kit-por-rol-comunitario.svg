@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:12px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">KIT POR ROL COMUNITARIO</text>
+  <text x="40" y="74" class="subtit">PC-14.7 · IMG-06 · 🔴 VITAL · especialización SIN monopolio · redundancia en fuego, agua y señal</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- 5 columnas de roles -->
+  <g>
+    <!-- columna helper -->
+  </g>
+
+  <!-- EXPLORADOR -->
+  <rect x="40" y="100" width="200" height="500" fill="#FBF7EA" stroke="#2874A6" stroke-width="2"/>
+  <rect x="40" y="100" width="200" height="32" fill="#2874A6"/>
+  <text x="140" y="121" class="ttile" text-anchor="middle">🧭 EXPLORADOR</text>
+  <g transform="translate(140,170)">
+    <circle r="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="22" x2="0" y2="70" stroke="#2C3338" stroke-width="2.5"/>
+    <line x1="0" y1="40" x2="-18" y2="55" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="40" x2="18" y2="55" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="70" x2="-10" y2="95" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="70" x2="10" y2="95" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <!-- ítems explorador -->
+  <g transform="translate(60,290)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h">CARGA</text>
+    <!-- mapa -->
+    <rect x="0" y="14" width="22" height="16" fill="#FBF7EA" stroke="#5C3317" stroke-width="1"/>
+    <line x1="3" y1="20" x2="19" y2="20" stroke="#5C3317" stroke-width="0.4"/>
+    <line x1="3" y1="24" x2="14" y2="24" stroke="#5C3317" stroke-width="0.4"/>
+    <text x="30" y="26">mapa + brújula</text>
+    <!-- silbato -->
+    <ellipse cx="10" cy="50" rx="11" ry="5" fill="#5C6770" stroke="#2C3338" stroke-width="1"/>
+    <circle cx="3" cy="50" r="2" fill="#fff"/>
+    <text x="30" y="54">silbato (señal)</text>
+    <!-- linterna -->
+    <rect x="0" y="68" width="20" height="10" fill="#5C3317" stroke="#2C3338" stroke-width="1"/>
+    <rect x="20" y="65" width="6" height="16" fill="#F4D03F" stroke="#5C3317" stroke-width="1"/>
+    <text x="30" y="78">linterna</text>
+    <!-- cuaderno -->
+    <rect x="0" y="90" width="20" height="14" fill="#FBF7EA" stroke="#5C3317" stroke-width="1"/>
+    <line x1="3" y1="95" x2="17" y2="95" stroke="#5C3317" stroke-width="0.4"/>
+    <text x="30" y="100">bitácora</text>
+    <!-- agua pequeña -->
+    <path d="M0 116 L0 134 Q0 138 4 138 L16 138 Q20 138 20 134 L20 116 Z" fill="#5DADE2" stroke="#2874A6" stroke-width="1"/>
+    <text x="30" y="130">agua (compartida)</text>
+  </g>
+  <rect x="50" y="445" width="180" height="145" fill="#EAEEF2" stroke="#2874A6" stroke-width="1.5"/>
+  <text x="140" y="463" class="h" text-anchor="middle" fill="#2874A6">FUNCIÓN</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="60" y="483">▸ Reconocer ruta</text>
+    <text x="60" y="500">▸ Marcar mojones</text>
+    <text x="60" y="517">▸ Volver con info</text>
+    <text x="60" y="534">▸ Buscar agua/refugio</text>
+    <text x="60" y="551">▸ Comunicar al grupo</text>
+    <text x="60" y="571" class="ts" fill="#B83227">SUPLE: agua, señal, ruta</text>
+  </g>
+
+  <!-- SANADOR -->
+  <rect x="248" y="100" width="200" height="500" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+  <rect x="248" y="100" width="200" height="32" fill="#B83227"/>
+  <text x="348" y="121" class="ttile" text-anchor="middle">+ SANADOR</text>
+  <g transform="translate(348,170)">
+    <circle r="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+    <rect x="-4" y="-4" width="8" height="2" fill="#B83227"/>
+    <rect x="-1" y="-7" width="2" height="8" fill="#B83227"/>
+    <line x1="0" y1="22" x2="0" y2="70" stroke="#2C3338" stroke-width="2.5"/>
+    <line x1="0" y1="40" x2="-18" y2="55" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="40" x2="18" y2="55" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="70" x2="-10" y2="95" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="70" x2="10" y2="95" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <g transform="translate(268,290)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h">CARGA</text>
+    <rect x="0" y="14" width="24" height="18" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+    <rect x="-1" y="20" width="26" height="3" fill="#B83227"/>
+    <rect x="10" y="14" width="4" height="18" fill="#B83227"/>
+    <text x="32" y="27">botiquín</text>
+    <ellipse cx="10" cy="50" rx="11" ry="4" fill="#fff" stroke="#B9770E" stroke-width="1"/>
+    <text x="32" y="54">vendas/gasa</text>
+    <rect x="0" y="64" width="20" height="20" fill="#FBF7EA" stroke="#B83227" stroke-width="1"/>
+    <text x="10" y="78" font-size="11" fill="#B83227" text-anchor="middle" font-weight="bold">SRO</text>
+    <text x="32" y="78">sales</text>
+    <rect x="0" y="92" width="6" height="14" fill="#fff" stroke="#5C6770" stroke-width="1"/>
+    <rect x="8" y="92" width="6" height="14" fill="#fff" stroke="#5C6770" stroke-width="1"/>
+    <rect x="16" y="92" width="6" height="14" fill="#fff" stroke="#5C6770" stroke-width="1"/>
+    <text x="32" y="103">analgésico</text>
+    <!-- agua redundante -->
+    <path d="M0 116 L0 134 Q0 138 4 138 L16 138 Q20 138 20 134 L20 116 Z" fill="#5DADE2" stroke="#2874A6" stroke-width="1"/>
+    <text x="32" y="130">agua segura</text>
+  </g>
+  <rect x="258" y="445" width="180" height="145" fill="#FDECEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="348" y="463" class="h" text-anchor="middle" fill="#B83227">FUNCIÓN</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="268" y="483">▸ Triaje y vendaje</text>
+    <text x="268" y="500">▸ Manejo deshidratac.</text>
+    <text x="268" y="517">▸ Vigilar vulnerables</text>
+    <text x="268" y="534">▸ Higiene del campo</text>
+    <text x="268" y="551">▸ Plantas medicinales</text>
+    <text x="268" y="571" class="ts" fill="#1E8449">SUPLE: agua, registro</text>
+  </g>
+
+  <!-- CONSTRUCTOR -->
+  <rect x="456" y="100" width="200" height="500" fill="#FBF7EA" stroke="#7E5109" stroke-width="2"/>
+  <rect x="456" y="100" width="200" height="32" fill="#7E5109"/>
+  <text x="556" y="121" class="ttile" text-anchor="middle">🔨 CONSTRUCTOR</text>
+  <g transform="translate(556,170)">
+    <circle r="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="22" x2="0" y2="70" stroke="#2C3338" stroke-width="2.5"/>
+    <line x1="0" y1="40" x2="-22" y2="40" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="40" x2="22" y2="50" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="70" x2="-10" y2="95" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="70" x2="10" y2="95" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <g transform="translate(476,290)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h">CARGA</text>
+    <!-- machete -->
+    <line x1="2" y1="14" x2="2" y2="36" stroke="#5C3317" stroke-width="3"/>
+    <polygon points="-1,36 5,36 8,52 -4,52" fill="#7E8A95" stroke="#2C3338" stroke-width="1"/>
+    <text x="32" y="36">machete</text>
+    <!-- cuerda -->
+    <ellipse cx="10" cy="62" rx="11" ry="9" fill="none" stroke="#7E5109" stroke-width="2.5"/>
+    <text x="32" y="65">cuerda 10m</text>
+    <!-- aguja/alambre -->
+    <line x1="0" y1="85" x2="22" y2="85" stroke="#7E8A95" stroke-width="1.5"/>
+    <line x1="0" y1="89" x2="22" y2="89" stroke="#7E8A95" stroke-width="1.5"/>
+    <text x="32" y="90">aguja + alambre</text>
+    <!-- tarugos -->
+    <rect x="0" y="100" width="6" height="14" fill="#A89070"/>
+    <rect x="8" y="100" width="6" height="14" fill="#7E5109"/>
+    <rect x="16" y="100" width="6" height="14" fill="#A89070"/>
+    <text x="32" y="112">tarugos/cuñas</text>
+    <!-- fuego (encendedor) -->
+    <rect x="0" y="120" width="14" height="18" fill="#5C3317" stroke="#2C3338" stroke-width="1"/>
+    <circle cx="7" cy="129" r="3" fill="#E67E22"/>
+    <text x="32" y="132">encendedor</text>
+  </g>
+  <rect x="466" y="445" width="180" height="145" fill="#FCF8E8" stroke="#7E5109" stroke-width="1.5"/>
+  <text x="556" y="463" class="h" text-anchor="middle" fill="#7E5109">FUNCIÓN</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="476" y="483">▸ Refugio y reparación</text>
+    <text x="476" y="500">▸ Hacer fuego</text>
+    <text x="476" y="517">▸ Procesar madera</text>
+    <text x="476" y="534">▸ Atar y amarrar</text>
+    <text x="476" y="551">▸ Mantenimiento kit</text>
+    <text x="476" y="571" class="ts" fill="#1E8449">SUPLE: fuego, señal</text>
+  </g>
+
+  <!-- GUARDIÁN -->
+  <rect x="664" y="100" width="200" height="500" fill="#FBF7EA" stroke="#5C6770" stroke-width="2"/>
+  <rect x="664" y="100" width="200" height="32" fill="#5C6770"/>
+  <text x="764" y="121" class="ttile" text-anchor="middle">👁 GUARDIÁN</text>
+  <g transform="translate(764,170)">
+    <circle r="22" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="22" x2="0" y2="70" stroke="#2C3338" stroke-width="2.5"/>
+    <line x1="0" y1="40" x2="-18" y2="55" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="40" x2="18" y2="55" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="70" x2="-10" y2="95" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="70" x2="10" y2="95" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <g transform="translate(684,290)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h">CARGA</text>
+    <!-- poncho -->
+    <polygon points="0,20 20,20 16,38 4,38" fill="#5C3317" stroke="#2C1A09" stroke-width="1"/>
+    <text x="32" y="32">poncho/abrigo</text>
+    <!-- silbato grande -->
+    <ellipse cx="10" cy="55" rx="13" ry="6" fill="#5C6770" stroke="#2C3338" stroke-width="1"/>
+    <circle cx="3" cy="55" r="3" fill="#fff"/>
+    <text x="32" y="58">silbato grande</text>
+    <!-- linterna -->
+    <rect x="0" y="74" width="20" height="10" fill="#5C3317" stroke="#2C3338" stroke-width="1"/>
+    <rect x="20" y="71" width="6" height="16" fill="#F4D03F"/>
+    <text x="32" y="84">linterna</text>
+    <!-- bandera señal -->
+    <line x1="2" y1="92" x2="2" y2="116" stroke="#5C3317" stroke-width="2"/>
+    <path d="M2 92 L18 96 L18 104 L2 100 Z" fill="#B83227" stroke="#7A1F17" stroke-width="0.6"/>
+    <text x="32" y="108">señal visual</text>
+    <!-- agua -->
+    <path d="M0 120 L0 138 Q0 142 4 142 L16 142 Q20 142 20 138 L20 120 Z" fill="#5DADE2" stroke="#2874A6" stroke-width="1"/>
+    <text x="32" y="134">agua reserva</text>
+  </g>
+  <rect x="674" y="445" width="180" height="145" fill="#EAEEF2" stroke="#5C6770" stroke-width="1.5"/>
+  <text x="764" y="463" class="h" text-anchor="middle" fill="#5C6770">FUNCIÓN</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="684" y="483">▸ Vigilancia nocturna</text>
+    <text x="684" y="500">▸ Señal (SOS, humo)</text>
+    <text x="684" y="517">▸ Recepción/orientación</text>
+    <text x="684" y="534">▸ Cuidar vulnerables</text>
+    <text x="684" y="551">▸ Control de turnos</text>
+    <text x="684" y="571" class="ts" fill="#1E8449">SUPLE: fuego, agua</text>
+  </g>
+
+  <!-- NIÑO -->
+  <rect x="872" y="100" width="188" height="500" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+  <rect x="872" y="100" width="188" height="32" fill="#1E8449"/>
+  <text x="966" y="121" class="ttile" text-anchor="middle">🧒 NIÑO</text>
+  <g transform="translate(966,180)">
+    <circle r="16" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="16" x2="0" y2="55" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="30" x2="-14" y2="42" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="30" x2="14" y2="42" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="55" x2="-8" y2="78" stroke="#2C3338" stroke-width="2"/>
+    <line x1="0" y1="55" x2="8" y2="78" stroke="#2C3338" stroke-width="2"/>
+  </g>
+  <g transform="translate(892,290)" font-size="11" fill="#2C3338">
+    <text x="0" y="0" class="h">CARGA MÍNIMA</text>
+    <!-- identificación -->
+    <rect x="0" y="14" width="30" height="20" fill="#FBF7EA" stroke="#5C3317" stroke-width="1.5"/>
+    <text x="15" y="26" font-size="9" text-anchor="middle" fill="#2C3338">ID</text>
+    <line x1="3" y1="30" x2="27" y2="30" stroke="#5C3317" stroke-width="0.4"/>
+    <text x="40" y="28">identificación</text>
+    <text x="40" y="40" class="ts">nombre/familia/grupo</text>
+
+    <!-- agua pequeña -->
+    <path d="M0 56 L0 80 Q0 86 6 86 L24 86 Q30 86 30 80 L30 56 Z" fill="#5DADE2" stroke="#2874A6" stroke-width="1"/>
+    <text x="40" y="76">agua pequeña</text>
+    <text x="40" y="88" class="ts">solo para sí</text>
+
+    <!-- silbato pequeño -->
+    <ellipse cx="12" cy="108" rx="11" ry="5" fill="#F4D03F" stroke="#B9770E" stroke-width="1"/>
+    <circle cx="6" cy="108" r="2" fill="#fff"/>
+    <text x="40" y="112">silbato si pierde</text>
+
+    <!-- snack -->
+    <rect x="0" y="124" width="30" height="14" fill="#E67E22" stroke="#B9770E" stroke-width="1"/>
+    <text x="40" y="134">snack energético</text>
+  </g>
+  <rect x="880" y="445" width="172" height="145" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="966" y="463" class="h" text-anchor="middle" fill="#1E8449">FUNCIÓN</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="890" y="483">▸ Cuidarse</text>
+    <text x="890" y="500">▸ Aprender observando</text>
+    <text x="890" y="517">▸ NO cargar peso</text>
+    <text x="890" y="534">▸ NO funciones críticas</text>
+    <text x="890" y="551">▸ Pedir ayuda con silbato</text>
+    <text x="890" y="571" class="ts" font-weight="bold" fill="#B83227">SUPLE: nada (es cuidado)</text>
+  </g>
+
+  <!-- banda inferior con redundancia -->
+  <rect x="40" y="610" width="1020" height="30" fill="#1E8449"/>
+  <text x="550" y="630" class="lbl" text-anchor="middle" font-size="11">REDUNDANCIA OBLIGATORIA · FUEGO en 2+ kits · AGUA en 4 kits · SEÑAL en 3+ kits · NUNCA UN SOLO PUNTO DE FALLA</text>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">ESPECIALIZACIÓN SIN MONOPOLIO · SI EL EXPLORADOR CAE, OTRO TIENE AGUA · SI EL SANADOR CAE, OTRO TIENE SRO</text>
+</svg>

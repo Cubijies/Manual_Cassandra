@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">COLECTOR SOLAR DE EMERGENCIA</text>
+  <text x="40" y="74" class="subtit">PC-14.2 · IMG-04 · 🔴 VITAL · Hoyo + plástico + piedra guía + recipiente · Sellar bordes</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- Corte transversal -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#2C3338"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CORTE TRANSVERSAL · GEOMETRÍA CORRECTA</text>
+
+    <g transform="translate(0,28)">
+      <!-- cielo con sol -->
+      <rect width="780" height="100" fill="#7DAEC5"/>
+      <g transform="translate(620,50)">
+        <circle r="30" fill="#F1C40F"/>
+        <g stroke="#F39C12" stroke-width="3">
+          <line x1="-40" y1="0" x2="-50" y2="0"/>
+          <line x1="40" y1="0" x2="50" y2="0"/>
+          <line x1="0" y1="-40" x2="0" y2="-50"/>
+          <line x1="-28" y1="-28" x2="-38" y2="-38"/>
+          <line x1="28" y1="-28" x2="38" y2="-38"/>
+        </g>
+        <text x="0" y="60" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">SOL DIRECTO</text>
+      </g>
+
+      <!-- terreno (corte) -->
+      <rect y="100" width="780" height="452" fill="#7E5109" opacity="0.6"/>
+      <!-- línea de suelo -->
+      <line x1="0" y1="200" x2="780" y2="200" stroke="#5C3317" stroke-width="2"/>
+
+      <!-- HOYO en el centro -->
+      <g transform="translate(390,300)">
+        <!-- forma del hoyo -->
+        <path d="M -180 -100 Q -160 -50 -130 0 Q -100 80 -60 130 L 60 130 Q 100 80 130 0 Q 160 -50 180 -100 Z" fill="#3D2817" stroke="#2C3338" stroke-width="2"/>
+        
+        <!-- VEGETACIÓN VERDE alrededor del recipiente -->
+        <g fill="#27AE60" stroke="#1E5A2E" stroke-width="1">
+          <ellipse cx="-80" cy="50" rx="25" ry="10" transform="rotate(-15 -80 50)"/>
+          <ellipse cx="-40" cy="80" rx="22" ry="9" transform="rotate(10 -40 80)"/>
+          <ellipse cx="40" cy="80" rx="22" ry="9" transform="rotate(-10 40 80)"/>
+          <ellipse cx="80" cy="50" rx="25" ry="10" transform="rotate(15 80 50)"/>
+          <ellipse cx="-100" cy="20" rx="20" ry="8" transform="rotate(-25 -100 20)"/>
+          <ellipse cx="100" cy="20" rx="20" ry="8" transform="rotate(25 100 20)"/>
+        </g>
+        <text x="-110" y="50" text-anchor="end" font-size="10" font-weight="bold" fill="#1E8449">vegetación verde</text>
+        <text x="-110" y="62" text-anchor="end" font-size="9" font-style="italic" fill="#5C6770">no tóxica</text>
+
+        <!-- RECIPIENTE limpio al centro -->
+        <g transform="translate(0,115)">
+          <rect x="-22" y="-15" width="44" height="30" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+          <rect x="-24" y="-18" width="48" height="5" fill="#A9D8E8" stroke="#2C3338" stroke-width="1"/>
+          <!-- agua acumulada dentro -->
+          <ellipse cx="0" cy="-5" rx="18" ry="3" fill="#5DADE2"/>
+        </g>
+        <text x="0" y="155" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E8449">RECIPIENTE LIMPIO</text>
+
+        <!-- PLÁSTICO TRANSPARENTE sellado encima -->
+        <path d="M -190 -110 Q -160 -120 0 -50 Q 160 -120 190 -110 L 190 -100 Q 100 -10 0 -40 Q -100 -10 -190 -100 Z" fill="#A9D8E8" opacity="0.4" stroke="#2874A6" stroke-width="2"/>
+        <text x="0" y="-115" text-anchor="middle" font-size="11" font-weight="bold" fill="#2874A6">★ PLÁSTICO TRANSPARENTE</text>
+
+        <!-- PIEDRA pequeña encima formando pendiente -->
+        <g transform="translate(0,-45)">
+          <ellipse cx="0" cy="0" rx="10" ry="6" fill="#5D6D7E" stroke="#2C3338" stroke-width="2"/>
+          <text x="20" y="0" font-size="10" font-weight="bold" fill="#5D6D7E">PIEDRA GUÍA</text>
+          <text x="20" y="12" font-size="9" font-style="italic" fill="#5C6770">pendiente al centro</text>
+        </g>
+
+        <!-- BORDES SELLADOS con tierra/piedras -->
+        <g fill="#5C3317">
+          <ellipse cx="-180" cy="-100" rx="14" ry="8"/>
+          <ellipse cx="-160" cy="-95" rx="12" ry="7"/>
+          <ellipse cx="180" cy="-100" rx="14" ry="8"/>
+          <ellipse cx="160" cy="-95" rx="12" ry="7"/>
+        </g>
+        <text x="-200" y="-90" text-anchor="end" font-size="9" font-weight="bold" fill="#5C3317">sellar bordes</text>
+
+        <!-- GOTAS de condensación -->
+        <g fill="#5DADE2">
+          <circle cx="-70" cy="-65" r="3"/>
+          <circle cx="-40" cy="-55" r="2.5"/>
+          <circle cx="0" cy="-50" r="3"/>
+          <circle cx="40" cy="-55" r="2.5"/>
+          <circle cx="70" cy="-65" r="3"/>
+        </g>
+        <!-- flechas de condensación cayendo -->
+        <g stroke="#5DADE2" stroke-width="1.5" fill="none">
+          <path d="M -40 -55 q -10 30 -20 60"/>
+          <path d="M 0 -50 q -2 30 -4 60"/>
+          <path d="M 40 -55 q 10 30 20 60"/>
+        </g>
+        <polygon points="-58,4 -65,8 -55,9" fill="#5DADE2"/>
+        <polygon points="-2,12 0,18 5,12" fill="#5DADE2"/>
+        <polygon points="58,4 65,8 60,12" fill="#5DADE2"/>
+        
+        <text x="80" y="-30" font-size="10" font-weight="bold" fill="#2874A6">condensación →</text>
+      </g>
+
+      <!-- etiquetas -->
+      <g font-size="10" font-weight="bold" fill="#2C3338">
+        <line x1="385" y1="255" x2="120" y2="255" stroke="#5D6D7E" stroke-width="1"/>
+        <text x="115" y="252" text-anchor="end">★ PIEDRA central</text>
+        <text x="115" y="265" text-anchor="end" font-size="9" font-style="italic" fill="#5C6770">crea pendiente hacia recipiente</text>
+
+        <line x1="380" y1="200" x2="650" y2="180" stroke="#5D6D7E" stroke-width="1"/>
+        <text x="660" y="180">★ PLÁSTICO</text>
+        <text x="660" y="194" font-size="9" font-style="italic" fill="#5C6770">debe combar al centro</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Reglas (derecha) -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#1E8449"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">CONSTRUCCIÓN · 7 PASOS</text>
+
+    <g transform="translate(15,55)">
+      <g><circle cx="12" cy="12" r="12" fill="#5C3317"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">1</text>
+        <text x="30" y="10" class="lbl">CAVAR HOYO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">~ 1 m diámetro · 40 cm profundo</text></g>
+      <g transform="translate(0,40)"><circle cx="12" cy="12" r="12" fill="#1E8449"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" class="lbl">VEGETACIÓN VERDE</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">no tóxica · alrededor del recipiente</text></g>
+      <g transform="translate(0,80)"><circle cx="12" cy="12" r="12" fill="#FBF7EA" stroke="#2C3338"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">3</text>
+        <text x="30" y="10" class="lbl">RECIPIENTE LIMPIO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">en el centro · al fondo</text></g>
+      <g transform="translate(0,120)"><circle cx="12" cy="12" r="12" fill="#2874A6"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" class="lbl">PLÁSTICO TRANSPARENTE</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">sin agujeros · cubre todo</text></g>
+      <g transform="translate(0,160)"><circle cx="12" cy="12" r="12" fill="#5D6D7E"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="30" y="10" class="lbl">PIEDRA CENTRAL</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">forma pendiente al recipiente</text></g>
+      <g transform="translate(0,200)"><circle cx="12" cy="12" r="12" fill="#5C3317"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="30" y="10" class="lbl">SELLAR BORDES</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">tierra + piedras · sin escapes</text></g>
+      <g transform="translate(0,240)"><circle cx="12" cy="12" r="12" fill="#F4D03F"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">7</text>
+        <text x="30" y="10" class="lbl">ESPERAR SOL</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">3–6 horas · día caluroso</text></g>
+
+      <g transform="translate(0,300)">
+        <rect x="-5" y="-12" width="210" height="100" fill="#FDF2E9" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">★ RENDIMIENTO</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B9770E" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#2C3338" font-weight="bold">Suelo húmedo + sol:</text>
+        <text x="0" y="48" font-size="9" fill="#5C6770">▸ 200–500 ml/día</text>
+        <text x="0" y="64" font-size="10" fill="#2C3338" font-weight="bold">Suelo seco:</text>
+        <text x="0" y="80" font-size="9" fill="#5C6770">▸ 50–100 ml/día</text>
+      </g>
+
+      <g transform="translate(0,415)">
+        <rect x="-5" y="-12" width="210" height="135" fill="#F5C6C0" stroke="#B83227" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B83227">✕ ERRORES</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B83227" stroke-width="0.5"/>
+        <text x="0" y="32" font-size="10" fill="#B83227" font-weight="bold">✕ Plástico opaco/sucio</text>
+        <text x="0" y="48" font-size="10" fill="#B83227" font-weight="bold">✕ Bordes mal sellados</text>
+        <text x="0" y="64" font-size="10" fill="#B83227" font-weight="bold">✕ Piedra no en el centro</text>
+        <text x="0" y="80" font-size="10" fill="#B83227" font-weight="bold">✕ Suelo contaminado</text>
+        <text x="0" y="96" font-size="10" fill="#B83227" font-weight="bold">✕ Vegetación tóxica</text>
+        <text x="0" y="116" font-size="9" fill="#B83227" font-style="italic">★ Suplemento · no único</text>
+      </g>
+    </g>
+  </g>
+</svg>

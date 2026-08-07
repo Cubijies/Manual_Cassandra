@@ -1,0 +1,16 @@
+﻿> flowchart TD
+>     A[Revisión corporal] --> B{¿Amenaza inmediata?}
+>     B -->|Confusión / colapso / respiración difícil| C[Detener, proteger, acción urgente]
+>     B -->|No| D[Evaluar temperatura]
+>     D --> E{¿Frío, calor o humedad crítica?}
+>     E -->|Frío| F[Calentar y aislar]
+>     E -->|Calor| G[Enfriar, sombra, reposo]
+>     E -->|Humedad| H[Secar, ventilar, cambiar capas]
+>     E -->|No| I[Evaluar agua y sales]
+>     I --> J{¿Deshidratación o diarrea?}
+>     J -->|Sí| K[Agua segura, sorbos, sales si existen, reposo]
+>     J -->|No| L[Evaluar fatiga, hambre, altura y juicio]
+>     L --> M{¿Fatiga roja o altura grave?}
+>     M -->|Sí| N[Detener marcha / descender si altura]
+>     M -->|No| O[Continuar con ritmo ajustado]
+>

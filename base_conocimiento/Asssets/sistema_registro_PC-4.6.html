@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPAG - Sistema de Planificación Agrícola de Granos Andinos (PC-4.6)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-deep: #0a0f0a;
+            --bg-panel: #141a14;
+            --bg-card: #1e261e;
+            --accent: #8fbc8f; /* Verde andino */
+            --accent-hover: #6b8e6b;
+            --accent-gold: #daa520; /* Dorado quinua */
+            --accent-purple: #9370db; /* Morado chocho */
+            --text-main: #d4e4d4;
+            --text-muted: #7a8a7a;
+            --border: #2a3a2a;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --print-bg: #ffffff;
+            --print-text: #000000;
+        }
+
+        * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg-panel); }
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; height: 100vh; background: var(--bg-deep); color: var(--text-main); display: flex; overflow: hidden; }
+
+        /* --- SIDEBAR & NAVIGATION --- */
+        #sidebar { width: 70px; background: #050805; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding-top: 20px; z-index: 100; flex-shrink: 0; }
+        .nav-btn { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; cursor: pointer; color: #4a5a4a; font-size: 1.4em; border-radius: 10px; transition: 0.3s; }
+        .nav-btn:hover, .nav-btn.active { color: #000; background: var(--accent); box-shadow: 0 0 15px rgba(143, 188, 143, 0.4); }
+
+        /* --- MAIN CONTENT --- */
+        #main-container { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        
+        .header-bar { height: 60px; background: var(--bg-panel); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 30px; justify-content: space-between; }
+        .header-title { font-size: 1.2em; font-weight: 800; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; }
+        .header-subtitle { font-size: 0.7em; color: var(--text-muted); margin-left: 10px; }
+
+        .content-area { flex: 1; overflow-y: auto; padding: 30px; position: relative; }
+        .section { display: none; animation: fadeIn 0.4s; }
+        .section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- CARDS & FORMS --- */
+        .card { background: var(--bg-card); padding: 20px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 20px; }
+        .card h3 { color: var(--accent); margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; font-size: 1em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+        .card h3 i { color: var(--accent-gold); }
+        
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+
+        label { display: block; margin-bottom: 5px; font-size: 0.85em; color: var(--text-muted); font-weight: bold; }
+        input, select, textarea { width: 100%; background: #0a100a; border: 1px solid #3a4a3a; color: white; padding: 10px; border-radius: 4px; margin-bottom: 15px; font-family: inherit; }
+        input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 5px rgba(143, 188, 143, 0.3); }
+
+        button { background: var(--accent); color: black; border: none; padding: 10px 20px; font-weight: bold; border-radius: 4px; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+        button:hover { background: var(--accent-hover); box-shadow: 0 0 10px rgba(143, 188, 143, 0.3); }
+        .btn-outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+        .btn-outline:hover { background: var(--accent); color: black; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-gold { background: var(--accent-gold); color: black; }
+        .btn-purple { background: var(--accent-purple); color: white; }
+
+        /* --- STAT CARDS --- */
+        .stat-card { background: linear-gradient(135deg, var(--bg-card) 0%, #253025 100%); padding: 20px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+        .stat-value { font-size: 2.5em; font-weight: bold; color: var(--accent-gold); }
+        .stat-label { font-size: 0.8em; color: var(--text-muted); text-transform: uppercase; margin-top: 5px; }
+        .stat-icon { font-size: 1.5em; margin-bottom: 10px; }
+
+        /* --- CULTIVO BADGES --- */
+        .cultivo-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
+        .badge-quinua { background: #f5deb3; color: #8b4513; }
+        .badge-chocho { background: #e6e6fa; color: #4b0082; }
+        .badge-maiz { background: #fff8dc; color: #b8860b; }
+        .badge-amaranto { background: #ffe4e1; color: #8b0000; }
+        .badge-canihua { background: #d2b48c; color: #654321; }
+
+        /* --- PROTOCOL VIEWER (E-BOOK) --- */
+        .protocol-layout { display: flex; height: calc(100vh - 120px); gap: 20px; }
+        .protocol-nav { width: 280px; background: var(--bg-card); overflow-y: auto; padding: 15px; border-radius: 8px; flex-shrink: 0; }
+        .protocol-nav a { display: block; padding: 8px; color: #8a9a8a; text-decoration: none; border-left: 2px solid transparent; margin-bottom: 5px; font-size: 0.9em; cursor: pointer; }
+        .protocol-nav a:hover, .protocol-nav a.active { color: var(--accent); border-left-color: var(--accent); background: rgba(143,188,143,0.05); }
+        .protocol-content { flex: 1; background: #f5f5dc; color: #222; padding: 40px; overflow-y: auto; border-radius: 8px; line-height: 1.7; font-family: Georgia, serif; }
+        
+        .protocol-content h1 { color: #2d5016; font-size: 1.8em; border-bottom: 2px solid #8fbc8f; }
+        .protocol-content h2 { color: #3d6016; font-size: 1.5em; border-bottom: 1px solid #adc; margin-top: 30px; }
+        .protocol-content h3 { color: #4d7016; font-size: 1.2em; }
+        .protocol-content table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        .protocol-content th, .protocol-content td { border: 1px solid #999; padding: 8px; text-align: left; }
+        .protocol-content th { background: #d4e4d4; }
+        .protocol-content .warning-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 15px 0; }
+        .protocol-content .info-box { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 15px 0; }
+        .protocol-content .danger-box { background: #f8d7da; border-left: 4px solid #dc3545; padding: 15px; margin: 15px 0; }
+
+        /* --- EXCEL TABLE STYLES --- */
+        .excel-table { width: 100%; border-collapse: collapse; font-size: 0.9em; background: #0f150f; }
+        .excel-table th { background: #1a2a1a; color: var(--accent); padding: 10px; text-align: left; border: 1px solid #3a4a3a; }
+        .excel-table td { padding: 8px; border: 1px solid #3a4a3a; color: #cdc; }
+        .excel-table input { background: transparent; border: none; margin: 0; padding: 5px; width: 100%; text-align: right; color: #fff; }
+        .excel-table input:focus { background: #000; }
+        .total-row td { font-weight: bold; background: #1a2a1a; color: var(--accent-gold); }
+
+        /* --- CALENDAR GRID --- */
+        .calendar-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: 15px; }
+        .calendar-month { background: var(--bg-card); padding: 10px; border-radius: 4px; text-align: center; font-size: 0.75em; border: 1px solid var(--border); }
+        .calendar-month.active { border-color: var(--accent); background: rgba(143,188,143,0.1); }
+        .calendar-month .month-name { font-weight: bold; color: var(--accent); }
+        .calendar-activity { display: flex; gap: 2px; justify-content: center; margin-top: 5px; flex-wrap: wrap; }
+        .activity-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot-siembra { background: #4CAF50; }
+        .dot-cosecha { background: #FF9800; }
+        .dot-helada { background: #2196F3; }
+
+        /* --- LANDING SCREEN --- */
+        #landing-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #0a0f0a 0%, #1a2a1a 50%, #0f1a0f 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.5s ease-out;
+        }
+
+        .landing-content {
+            max-width: 900px;
+            padding: 50px;
+            border: 1px solid #2a4a2a;
+            border-radius: 15px;
+            background: rgba(30, 40, 30, 0.9);
+            box-shadow: 0 0 80px rgba(143, 188, 143, 0.2);
+        }
+
+        .landing-icon { font-size: 4em; margin-bottom: 20px; }
+        .landing-icon .fa-wheat-awn { color: var(--accent-gold); }
+        
+        .landing-title {
+            font-size: 3em;
+            font-weight: 900;
+            color: var(--accent);
+            margin: 0;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .landing-subtitle {
+            font-size: 1.1em;
+            color: #8a9a8a;
+            margin: 10px 0 30px 0;
+            font-weight: 300;
+        }
+
+        .landing-desc {
+            font-size: 0.95em;
+            color: #6a7a6a;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-top: 1px solid #2a4a2a;
+            border-bottom: 1px solid #2a4a2a;
+        }
+
+        .landing-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-landing {
+            padding: 18px 35px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-secondary { background: transparent; border: 2px solid #4a5a4a; color: #9a9; }
+        .btn-tertiary { background: var(--accent-gold); color: #000; }
+
+        .btn-landing:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+        .landing-footer {
+            margin-top: 30px;
+            font-size: 0.8em;
+            color: #4a5a4a;
+        }
+
+        .hidden { opacity: 0; pointer-events: none; }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body { background: white; }
+            #sidebar, .header-bar, #landing-overlay, .no-print { display: none !important; }
+            .content-area { padding: 20px; }
+            .card { break-inside: avoid; border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE PRESENTACIÓN -->
+    <div id="landing-overlay">
+        <div class="landing-content">
+            <div class="landing-icon">
+                <i class="fas fa-wheat-awn"></i>
+                <i class="fas fa-mountain" style="color: #6b8e6b; margin-left: 10px;"></i>
+            </div>
+            <div class="landing-title">SPAG</div>
+            <p class="landing-subtitle">
+                SISTEMA DE PLANIFICACIÓN AGRÍCOLA DE GRANOS ANDINOS
+            </p>
+            <p style="color:#5a6a5a; font-size:0.85em; margin-top:-15px;">
+                Protocolo PC-4.6 | Proyecto Cassandra | v1.0
+            </p>
+            
+            <p class="landing-desc">
+                Plataforma integral para la planificación, simulación y registro de producción 
+                de <strong>Quinua, Chocho, Maíz Andino, Amaranto y Cañihua</strong> en la Sierra Ecuatoriana.
+                <br><br>
+                <span style="color: var(--accent);">Altitud: 2000-4200 msnm</span> · 
+                <span style="color: var(--accent-gold);">Seguridad Alimentaria</span> · 
+                <span style="color: var(--accent-purple);">Resiliencia Climática</span>
+            </p>
+
+            <div class="landing-buttons">
+                <button class="btn-landing btn-primary" onclick="iniciarSistema('simulador')">
+                    <i class="fas fa-calculator"></i> Planificador
+                </button>
+                <button class="btn-landing btn-tertiary" onclick="iniciarSistema('calendario')">
+                    <i class="fas fa-calendar-alt"></i> Calendario
+                </button>
+                <button class="btn-landing btn-secondary" onclick="iniciarSistema('protocolo')">
+                    <i class="fas fa-book"></i> Protocolo (E-Book)
+                </button>
+            </div>
+            
+            <div class="landing-footer">
+                Quinua · Chocho · Maíz · Amaranto · Cañihua<br>
+                Compatible con todas las provincias de la Sierra Ecuatoriana
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+        <div class="nav-btn active" onclick="showSection('simulador')" title="Planificador de Producción">
+            <i class="fas fa-calculator"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('calendario')" title="Calendario Agrícola">
+            <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('cultivos')" title="Fichas de Cultivos">
+            <i class="fas fa-seedling"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('registros')" title="Registros de Producción">
+            <i class="fas fa-table"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('nutricion')" title="Cálculo Nutricional">
+            <i class="fas fa-utensils"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('riesgos')" title="Gestión de Riesgos">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <div class="nav-btn" onclick="showSection('protocolo')" title="Protocolo PC-4.6 (E-Book)">
+            <i class="fas fa-book"></i>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div id="main-container">
+        <div class="header-bar">
+            <div>
+                <span class="header-title">SPAG</span>
+                <span class="header-subtitle">Sistema de Planificación Agrícola de Granos Andinos | PC-4.6</span>
+            </div>
+            <div>
+                <button class="btn-outline" onclick="window.print()">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+            </div>
+        </div>
+
+        <div class="content-area">
+
+            <!-- SECCIÓN 1: SIMULADOR/PLANIFICADOR -->
+            <div id="simulador" class="section active">
+                <div class="card">
+                    <h3><i class="fas fa-sliders-h"></i> Configuración de la Chakra</h3>
+                    <div class="grid-3">
+                        <div>
+                            <label>Provincia/Zona:</label>
+                            <select id="zona">
+                                <option value="chimborazo">Chimborazo (3000-3800m)</option>
+                                <option value="cotopaxi">Cotopaxi (2800-3600m)</option>
+                                <option value="tungurahua">Tungurahua (2600-3400m)</option>
+                                <option value="imbabura">Imbabura (2400-3200m)</option>
+                                <option value="pichincha">Pichincha (2600-3400m)</option>
+                                <option value="azuay">Azuay (2400-3200m)</option>
+                                <option value="bolivar">Bolívar (2600-3400m)</option>
+                                <option value="canar">Cañar (2600-3400m)</option>
+                                <option value="paramo">Páramo Alto (3600-4200m)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Altitud Específica (msnm):</label>
+                            <input type="number" id="altitud" value="3200" min="2000" max="4500">
+                        </div>
+                        <div>
+                            <label>Miembros de Familia:</label>
+                            <input type="number" id="familia" value="5" min="1" max="20">
+                        </div>
+                        <div>
+                            <label>Área Total Disponible (m²):</label>
+                            <input type="number" id="areaTotal" value="5000" min="100">
+                        </div>
+                        <div>
+                            <label>% Área para Granos:</label>
+                            <input type="number" id="porcGranos" value="50" min="10" max="80">
+                        </div>
+                        <div>
+                            <label>Acceso a Riego:</label>
+                            <select id="riego">
+                                <option value="bueno">Bueno (Acequia permanente)</option>
+                                <option value="regular">Regular (Temporal/Lluvia)</option>
+                                <option value="escaso">Escaso (Solo lluvia)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Nivel de Experiencia:</label>
+                            <select id="experiencia">
+                                <option value="experto">Experto (Tradición familiar)</option>
+                                <option value="intermedio" selected>Intermedio</option>
+                                <option value="principiante">Principiante</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Tipo de Suelo:</label>
+                            <select id="suelo">
+                                <option value="volcanico">Volcánico (Negro, rico)</option>
+                                <option value="franco" selected>Franco (Equilibrado)</option>
+                                <option value="arcilloso">Arcilloso (Pesado)</option>
+                                <option value="arenoso">Arenoso (Ligero)</option>
+                                <option value="paramo">Páramo (Orgánico ácido)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Integración Animal:</label>
+                            <select id="animales">
+                                <option value="cuyes">Cuyes (10-20)</option>
+                                <option value="cuyes_gallinas">Cuyes + Gallinas</option>
+                                <option value="completo">Cuyes + Gallinas + Oveja</option>
+                                <option value="ninguno">Sin animales</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="calcularPlanificacion()" style="margin-top:20px; width:100%;">
+                        <i class="fas fa-calculator"></i> CALCULAR PLANIFICACIÓN COMPLETA
+                    </button>
+                </div>
+
+                <!-- RESULTADOS -->
+                <div id="resultados-planificacion" class="card" style="display:none; border-left: 4px solid var(--accent);">
+                    <h3><i class="fas fa-chart-pie"></i> Plan de Producción Anual</h3>
+                    
+                    <div class="grid-5" style="margin-bottom: 20px;">
+                        <div class="stat-card">
+                            <div class="stat-icon">🌾</div>
+                            <div class="stat-value" id="res-quinua">0</div>
+                            <div class="stat-label">Kg Quinua/Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🫘</div>
+                            <div class="stat-value" id="res-chocho">0</div>
+                            <div class="stat-label">Kg Chocho/Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌽</div>
+                            <div class="stat-value" id="res-maiz">0</div>
+                            <div class="stat-label">Kg Maíz/Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🌿</div>
+                            <div class="stat-value" id="res-amaranto">0</div>
+                            <div class="stat-label">Kg Amaranto/Año</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">❄️</div>
+                            <div class="stat-value" id="res-canihua">0</div>
+                            <div class="stat-label">Kg Cañihua/Año</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div>
+                            <h4 style="color: var(--accent-gold);">📐 Distribución de Área</h4>
+                            <table class="excel-table">
+                                <thead>
+                                    <tr><th>Cultivo</th><th>Área (m²)</th><th>%</th></tr>
+                                </thead>
+                                <tbody id="tabla-areas"></tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent-gold);">🍽️ Cobertura Nutricional</h4>
+                            <div id="cobertura-nutricional"></div>
+                            <div style="margin-top: 15px; height: 200px;">
+                                <canvas id="nutricionChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px; padding: 15px; background: #0f150f; border-radius: 8px;">
+                        <h4 style="color: var(--accent); margin-top: 0;">📋 Recomendaciones para tu Zona</h4>
+                        <div id="recomendaciones-zona"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: CALENDARIO AGRÍCOLA -->
+            <div id="calendario" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-calendar-alt"></i> Calendario Agrícola Andino</h3>
+                    <p style="color: var(--text-muted);">Vista del año agrícola con siembras, cosechas y eventos críticos.</p>
+                    
+                    <div class="grid-2" style="margin-bottom: 20px;">
+                        <div>
+                            <label>Cultivo a Visualizar:</label>
+                            <select id="cal-cultivo" onchange="renderCalendario()">
+                                <option value="todos">Todos los Cultivos</option>
+                                <option value="quinua">Quinua</option>
+                                <option value="chocho">Chocho/Tarwi</option>
+                                <option value="maiz">Maíz Andino</option>
+                                <option value="amaranto">Amaranto</option>
+                                <option value="canihua">Cañihua</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Altitud de Referencia:</label>
+                            <select id="cal-altitud" onchange="renderCalendario()">
+                                <option value="bajo">2400-2800 msnm</option>
+                                <option value="medio" selected>2800-3400 msnm</option>
+                                <option value="alto">3400-4000 msnm</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="calendario-visual">
+                        <!-- Se renderiza dinámicamente -->
+                    </div>
+
+                    <div style="margin-top: 20px; display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div><span class="activity-dot dot-siembra" style="display:inline-block;"></span> Siembra</div>
+                        <div><span class="activity-dot dot-cosecha" style="display:inline-block;"></span> Cosecha</div>
+                        <div><span class="activity-dot dot-helada" style="display:inline-block;"></span> Riesgo Helada</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-tasks"></i> Actividades del Mes Actual</h3>
+                    <div id="actividades-mes"></div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: FICHAS DE CULTIVOS -->
+            <div id="cultivos" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-seedling"></i> Fichas Técnicas de Cultivos</h3>
+                    <div class="grid-5" style="margin-bottom: 20px;">
+                        <button class="btn-gold" onclick="mostrarFicha('quinua')">🌾 Quinua</button>
+                        <button class="btn-purple" onclick="mostrarFicha('chocho')">🫘 Chocho</button>
+                        <button onclick="mostrarFicha('maiz')">🌽 Maíz</button>
+                        <button style="background:#cd5c5c;" onclick="mostrarFicha('amaranto')">🌿 Amaranto</button>
+                        <button style="background:#d2b48c; color:#000;" onclick="mostrarFicha('canihua')">❄️ Cañihua</button>
+                    </div>
+                </div>
+
+                <div id="ficha-cultivo" class="card" style="display: none;">
+                    <!-- Se renderiza dinámicamente -->
+                </div>
+            </div>
+
+            <!-- SECCIÓN 4: REGISTROS -->
+            <div id="registros" class="section">
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap: wrap; gap:10px;">
+                        <h3 style="margin:0;"><i class="fas fa-table"></i> Registro de Producción y Cosechas</h3>
+                        <div style="display:flex; gap:10px;">
+                            <button class="btn-outline" onclick="exportarCSV()">
+                                <i class="fas fa-file-csv"></i> Exportar CSV
+                            </button>
+                            <button class="btn-danger" onclick="limpiarRegistros()">
+                                <i class="fas fa-trash"></i> Limpiar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="overflow-x:auto;">
+                        <table class="excel-table" id="tabla-registros">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Cultivo</th>
+                                    <th>Actividad</th>
+                                    <th>Cantidad (kg)</th>
+                                    <th>Área (m²)</th>
+                                    <th>Notas</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="body-registros"></tbody>
+                            <tfoot>
+                                <tr class="total-row">
+                                    <td colspan="3">TOTALES POR CULTIVO</td>
+                                    <td id="sum-produccion">0 kg</td>
+                                    <td id="sum-area">0 m²</td>
+                                    <td colspan="2">-</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Comparativa: Real vs Planificado</h3>
+                    <div style="height: 300px;">
+                        <canvas id="comparativaChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 5: NUTRICIÓN -->
+            <div id="nutricion" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-utensils"></i> Calculadora de Seguridad Alimentaria</h3>
+                    <div class="grid-3">
+                        <div>
+                            <label>Composición Familiar:</label>
+                            <div style="font-size: 0.85em; color: var(--text-muted);">
+                                <input type="number" id="nut-adultos" value="2" min="0" style="width:60px; display:inline;"> Adultos<br>
+                                <input type="number" id="nut-ninos" value="2" min="0" style="width:60px; display:inline;"> Niños (5-12)<br>
+                                <input type="number" id="nut-pequenos" value="1" min="0" style="width:60px; display:inline;"> Pequeños (<5)
+                            </div>
+                        </div>
+                        <div>
+                            <label>Producción Disponible (kg/año):</label>
+                            <input type="number" id="nut-quinua" placeholder="Quinua" value="150">
+                            <input type="number" id="nut-chocho" placeholder="Chocho" value="100">
+                            <input type="number" id="nut-maiz" placeholder="Maíz" value="200">
+                        </div>
+                        <div style="display:flex; align-items:flex-end;">
+                            <button onclick="calcularNutricion()" style="width:100%;">
+                                <i class="fas fa-calculator"></i> Calcular Cobertura
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="resultado-nutricion" class="card" style="display:none;">
+                    <!-- Se renderiza dinámicamente -->
+                </div>
+            </div>
+
+            <!-- SECCIÓN 6: GESTIÓN DE RIESGOS -->
+            <div id="riesgos" class="section">
+                <div class="card">
+                    <h3><i class="fas fa-shield-alt"></i> Gestión de Riesgos Climáticos</h3>
+                    
+                    <div class="grid-3">
+                        <div class="stat-card" style="border-left: 4px solid #2196F3;">
+                            <h4 style="color: #2196F3; margin: 0 0 10px 0;">❄️ HELADAS</h4>
+                            <p style="font-size: 0.85em;">Período crítico: Jun-Ago</p>
+                            <button class="btn-outline" onclick="mostrarProtocolo('heladas')" style="margin-top:10px;">
+                                Ver Protocolo
+                            </button>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #FF9800;">
+                            <h4 style="color: #FF9800; margin: 0 0 10px 0;">🌵 SEQUÍA</h4>
+                            <p style="font-size: 0.85em;">Período crítico: Jul-Sep</p>
+                            <button class="btn-outline" onclick="mostrarProtocolo('sequia')" style="margin-top:10px;">
+                                Ver Protocolo
+                            </button>
+                        </div>
+                        <div class="stat-card" style="border-left: 4px solid #9C27B0;">
+                            <h4 style="color: #9C27B0; margin: 0 0 10px 0;">⛈️ GRANIZADA</h4>
+                            <p style="font-size: 0.85em;">Transiciones estacionales</p>
+                            <button class="btn-outline" onclick="mostrarProtocolo('granizo')" style="margin-top:10px;">
+                                Ver Protocolo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="protocolo-riesgo" class="card" style="display:none;">
+                    <!-- Se renderiza dinámicamente -->
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-bug"></i> Alertas de Plagas y Enfermedades</h3>
+                    <div id="alertas-plagas">
+                        <p>Selecciona un cultivo y síntoma para diagnóstico rápido.</p>
+                        <div class="grid-2">
+                            <div>
+                                <label>Cultivo Afectado:</label>
+                                <select id="plaga-cultivo">
+                                    <option value="quinua">Quinua</option>
+                                    <option value="chocho">Chocho</option>
+                                    <option value="maiz">Maíz</option>
+                                    <option value="amaranto">Amaranto</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Síntoma Principal:</label>
+                                <select id="plaga-sintoma">
+                                    <option value="manchas">Manchas en hojas</option>
+                                    <option value="marchitez">Marchitez general</option>
+                                    <option value="insectos">Insectos visibles</option>
+                                    <option value="raiz">Problemas en raíz</option>
+                                    <option value="grano">Daño en grano</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="diagnosticarPlaga()" style="margin-top: 15px;">
+                            <i class="fas fa-search"></i> Diagnosticar
+                        </button>
+                    </div>
+                    <div id="resultado-diagnostico" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 7: PROTOCOLO E-BOOK -->
+            <div id="protocolo" class="section">
+                <div class="protocol-layout">
+                    <div class="protocol-nav" id="proto-nav">
+                        <h4 style="color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+                            ÍNDICE PC-4.6
+                        </h4>
+                        <a onclick="scrollToSection('intro')">1. Introducción</a>
+                        <a onclick="scrollToSection('granos')">2. Los 5 Granos Andinos</a>
+                        <a onclick="scrollToSection('chakra')">3. Sistema de Chakra</a>
+                        <a onclick="scrollToSection('calendario-sec')">4. Calendario Agrícola</a>
+                        <a onclick="scrollToSection('seguridad')">5. Seguridad Alimentaria</a>
+                        <a onclick="scrollToSection('quinua-det')">6. Cultivo de Quinua</a>
+                        <a onclick="scrollToSection('chocho-det')">7. Cultivo de Chocho</a>
+                        <a onclick="scrollToSection('maiz-det')">8. Maíz Andino</a>
+                        <a onclick="scrollToSection('amaranto-det')">9. Amaranto/Kiwicha</a>
+                        <a onclick="scrollToSection('canihua-det')">10. Cañihua</a>
+                        <a onclick="scrollToSection('plagas')">11. Plagas y Enfermedades</a>
+                        <a onclick="scrollToSection('heladas-sec')">12. Manejo de Heladas</a>
+                        <a onclick="scrollToSection('animales')">13. Integración Animal</a>
+                        <a onclick="scrollToSection('procesamiento')">14. Procesamiento</a>
+                        <a onclick="scrollToSection('recetas')">15. Recetas Básicas</a>
+                        <a onclick="scrollToSection('glosario')">16. Glosario</a>
+                    </div>
+                    <div class="protocol-content" id="proto-viewer">
+                        <!-- El contenido se carga desde el script -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTENIDO DEL PROTOCOLO (EMBEBIDO) -->
+    <script type="text/plain" id="protocolo-contenido">
+        <h1 id="intro">PC-4.6 GRANOS ANDINOS - PROTOCOLO MAESTRO</h1>
+        <p><strong>Proyecto Cassandra - Manual de Resiliencia</strong></p>
+        
+        <div class="info-box">
+            <strong>Propósito:</strong> Este protocolo establece las técnicas para el cultivo exitoso de granos andinos 
+            (quinua, chocho, maíz, amaranto y cañihua) en la Sierra Ecuatoriana, garantizando la seguridad alimentaria 
+            familiar en condiciones de autosuficiencia.
+        </div>
+
+        <h2 id="granos">2. LOS CINCO GRANOS ANDINOS</h2>
+        
+        <h3>2.1 QUINUA (Chenopodium quinoa)</h3>
+        <p><em>"Chisiya Mama" - El Grano Madre</em></p>
+        <ul>
+            <li><strong>Proteína:</strong> 14-18% (contiene todos los aminoácidos esenciales)</li>
+            <li><strong>Altitud óptima:</strong> 2800-3400 msnm</li>
+            <li><strong>Ciclo:</strong> 150-180 días</li>
+            <li><strong>Tolerancia a heladas:</strong> Hasta -4°C</li>
+            <li><strong>Rendimiento:</strong> 1500-2500 kg/ha (mejorado)</li>
+        </ul>
+        <div class="warning-box">
+            <strong>⚠️ Procesamiento requerido:</strong> La quinua contiene saponinas amargas en su cáscara. 
+            Debe lavarse 7-10 veces hasta que el agua salga clara antes de consumir.
+        </div>
+
+        <h3>2.2 CHOCHO/TARWI (Lupinus mutabilis)</h3>
+        <p><em>"Tauri" - El Fijador de Nitrógeno</em></p>
+        <ul>
+            <li><strong>Proteína:</strong> 44-51% (¡la más alta de todas las leguminosas!)</li>
+            <li><strong>Altitud óptima:</strong> 2800-3500 msnm</li>
+            <li><strong>Ciclo:</strong> 180-240 días</li>
+            <li><strong>Fija nitrógeno:</strong> 100-200 kg N/ha (mejora el suelo)</li>
+        </ul>
+        <div class="danger-box">
+            <strong>🚨 CRÍTICO - DESAMARGADO OBLIGATORIO:</strong> El chocho crudo contiene alcaloides tóxicos. 
+            NUNCA consumir sin el proceso completo de desamargado (5-7 días de remojo con cambios de agua).
+        </div>
+
+        <h3>2.3 MAÍZ ANDINO (Zea mays)</h3>
+        <p><em>"Sara" - Base Calórica de los Andes</em></p>
+        <ul>
+            <li><strong>Proteína:</strong> 8-10%</li>
+            <li><strong>Altitud óptima:</strong> 2400-3000 msnm</li>
+            <li><strong>Ciclo:</strong> 180-270 días (variedades de altura)</li>
+            <li><strong>Usos:</strong> Choclo, mote, tostado, harina, chicha</li>
+        </ul>
+        <p><strong>Variedades ecuatorianas:</strong> Chaucho, Morocho, Canguil, Negro/Morado, Zhima</p>
+
+        <h3>2.4 AMARANTO/KIWICHA (Amaranthus caudatus)</h3>
+        <p><em>"Sangorache/Ataco" - Alto en Hierro y Calcio</em></p>
+        <ul>
+            <li><strong>Proteína:</strong> 13-18%</li>
+            <li><strong>Hierro:</strong> 7.6 mg/100g (excepcional)</li>
+            <li><strong>Calcio:</strong> 159 mg/100g</li>
+            <li><strong>Altitud óptima:</strong> 2000-2800 msnm</li>
+            <li><strong>Ciclo:</strong> 120-180 días (el más corto)</li>
+        </ul>
+
+        <h3>2.5 CAÑIHUA (Chenopodium pallidicaule)</h3>
+        <p><em>"Qañiwa" - El Grano del Páramo</em></p>
+        <ul>
+            <li><strong>Proteína:</strong> 15-19%</li>
+            <li><strong>Hierro:</strong> 15 mg/100g (el más alto)</li>
+            <li><strong>Altitud óptima:</strong> 3500-4200 msnm</li>
+            <li><strong>Tolerancia a heladas:</strong> Hasta -8°C (¡extraordinaria!)</li>
+        </ul>
+        <div class="info-box">
+            La cañihua es el cultivo de seguridad para altitudes extremas donde ningún otro grano prospera.
+        </div>
+
+        <h2 id="chakra">3. EL SISTEMA DE CHAKRA ANDINA</h2>
+        <p>La <strong>chakra</strong> es el sistema agrícola tradicional andino que integra múltiples cultivos, 
+        animales y prácticas en un espacio productivo holístico.</p>
+
+        <h3>Principios Fundamentales:</h3>
+        <ol>
+            <li><strong>Diversidad obligatoria:</strong> Nunca monocultivo</li>
+            <li><strong>Rotación continua:</strong> Cada cultivo prepara el suelo para el siguiente</li>
+            <li><strong>Integración animal:</strong> Cuyes, aves, camélidos aportan fertilidad</li>
+            <li><strong>Ciclos cerrados:</strong> Los residuos de uno alimentan a otro</li>
+        </ol>
+
+        <h3>Rotación Recomendada (5 años):</h3>
+        <table>
+            <tr><th>Año</th><th>Cultivo</th><th>Razón</th></tr>
+            <tr><td>1</td><td>Quinua</td><td>Extrae nitrógeno moderado</td></tr>
+            <tr><td>2</td><td>Chocho</td><td>Fija nitrógeno (100-200 kg/ha)</td></tr>
+            <tr><td>3</td><td>Maíz</td><td>Aprovecha el N fijado</td></tr>
+            <tr><td>4</td><td>Papas</td><td>Limpia malezas, usa K</td></tr>
+            <tr><td>5</td><td>Descanso</td><td>Abono verde, recuperación</td></tr>
+        </table>
+
+        <h2 id="calendario-sec">4. CALENDARIO AGRÍCOLA</h2>
+        <p>El año agrícola andino se estructura alrededor de los cuatro Raymis (festividades solares):</p>
+        <table>
+            <tr><th>Raymi</th><th>Fecha</th><th>Significado</th></tr>
+            <tr><td>Pawkar Raymi</td><td>21 Marzo</td><td>Florecimiento, inicio cosechas</td></tr>
+            <tr><td>Inti Raymi</td><td>21 Junio</td><td>Cosecha mayor, agradecimiento</td></tr>
+            <tr><td>Koya Raymi</td><td>21 Sept.</td><td>Preparación, inicio siembras</td></tr>
+            <tr><td>Kapak Raymi</td><td>21 Dic.</td><td>Germinación, renovación</td></tr>
+        </table>
+
+        <h3>Épocas de Siembra y Cosecha:</h3>
+        <ul>
+            <li><strong>Siembra principal:</strong> Octubre-Noviembre (con primeras lluvias)</li>
+            <li><strong>Cosecha principal:</strong> Mayo-Julio (según cultivo)</li>
+            <li><strong>Período de heladas:</strong> Junio-Agosto (riesgo crítico)</li>
+        </ul>
+
+        <h2 id="seguridad">5. SEGURIDAD ALIMENTARIA</h2>
+        <h3>Requerimientos Familiares (5 personas/año):</h3>
+        <table>
+            <tr><th>Grano</th><th>Necesidad (kg)</th><th>Área (m²)</th></tr>
+            <tr><td>Quinua</td><td>146</td><td>1,168</td></tr>
+            <tr><td>Chocho</td><td>100</td><td>1,000</td></tr>
+            <tr><td>Maíz</td><td>182</td><td>874</td></tr>
+            <tr><td>Amaranto</td><td>36</td><td>288</td></tr>
+            <tr><td>Cañihua</td><td>18</td><td>270</td></tr>
+            <tr><td><strong>TOTAL</strong></td><td><strong>482 kg</strong></td><td><strong>3,600 m²</strong></td></tr>
+        </table>
+
+        <h2 id="quinua-det">6. CULTIVO DETALLADO: QUINUA</h2>
+        <h3>Siembra:</h3>
+        <ul>
+            <li><strong>Época:</strong> Octubre-Diciembre</li>
+            <li><strong>Método:</strong> Directa en surcos o al voleo</li>
+            <li><strong>Densidad:</strong> 8-10 kg/ha en surcos (60-80 cm entre filas)</li>
+            <li><strong>Profundidad:</strong> 1-2 cm (semilla pequeña)</li>
+        </ul>
+        <h3>Labores:</h3>
+        <ul>
+            <li><strong>Raleo:</strong> A 4 hojas, dejar 10-15 cm entre plantas</li>
+            <li><strong>Deshierbe:</strong> Dos veces (30 y 60 días)</li>
+            <li><strong>Aporque:</strong> A los 45-60 días</li>
+        </ul>
+        <h3>Cosecha:</h3>
+        <ul>
+            <li><strong>Indicador:</strong> Hojas caídas, grano no se marca con uña</li>
+            <li><strong>Método:</strong> Corte de panojas, secado 5-7 días, trilla manual</li>
+        </ul>
+
+        <h2 id="chocho-det">7. CULTIVO DETALLADO: CHOCHO</h2>
+        <h3>Siembra:</h3>
+        <ul>
+            <li><strong>Época:</strong> Octubre-Noviembre</li>
+            <li><strong>Densidad:</strong> 80-100 kg/ha</li>
+            <li><strong>Profundidad:</strong> 3-5 cm (semilla grande)</li>
+        </ul>
+        <div class="warning-box">
+            <strong>Desamargado (OBLIGATORIO):</strong>
+            <ol>
+                <li>Día 1-2: Remojar en agua fría, cambiar cada 12 horas</li>
+                <li>Día 3: Hervir 1 hora, desechar agua</li>
+                <li>Día 4-7: Lavar en agua corriente 48-72 horas</li>
+                <li>PRUEBA: Debe estar SIN sabor amargo</li>
+            </ol>
+        </div>
+
+        <h2 id="maiz-det">8. CULTIVO DETALLADO: MAÍZ ANDINO</h2>
+        <h3>Asociación Tradicional (La Milpa Andina):</h3>
+        <ul>
+            <li>Maíz (tutor) + Fréjol trepador (fija N) + Calabaza (cubre suelo)</li>
+            <li>Sembrar fréjol 15-20 días después del maíz</li>
+        </ul>
+
+        <h2 id="amaranto-det">9. CULTIVO DETALLADO: AMARANTO</h2>
+        <p>Semilla muy pequeña (como polvo). Mezclar con arena para distribuir. 
+        Profundidad máxima: 0.5-1 cm.</p>
+
+        <h2 id="canihua-det">10. CULTIVO DETALLADO: CAÑIHUA</h2>
+        <p>Para altitudes extremas (>3500m). Casi no requiere cuidados. 
+        Procesamiento: Tostar y moler para obtener "cañihuaco".</p>
+
+        <h2 id="plagas">11. PLAGAS Y ENFERMEDADES</h2>
+        <h3>Principales problemas:</h3>
+        <table>
+            <tr><th>Cultivo</th><th>Problema</th><th>Control Orgánico</th></tr>
+            <tr><td>Quinua</td><td>Mildiu (hongo)</td><td>Caldo bordelés, rotación</td></tr>
+            <tr><td>Chocho</td><td>Antracnosis</td><td>Semilla sana, rotación</td></tr>
+            <tr><td>Maíz</td><td>Gusano cogollero</td><td>Ceniza, Bacillus thuringiensis</td></tr>
+            <tr><td>Todos</td><td>Pulgones</td><td>Extracto de ajo-ají</td></tr>
+        </table>
+
+        <h2 id="heladas-sec">12. MANEJO DE HELADAS</h2>
+        <h3>Predicción:</h3>
+        <ul>
+            <li>Cielo despejado + sin viento + baja humedad = ALERTA</li>
+            <li>Hora crítica: 4:00-6:00 AM</li>
+        </ul>
+        <h3>Protección:</h3>
+        <ul>
+            <li><strong>Humo:</strong> Quemar material húmedo (paja mojada) desde las 3 AM</li>
+            <li><strong>Riego:</strong> Mojar el suelo la tarde anterior</li>
+            <li><strong>Coberturas:</strong> Paja, plástico, tela sobre cultivos críticos</li>
+        </ul>
+
+        <h2 id="animales">13. INTEGRACIÓN ANIMAL</h2>
+        <h3>Cuyes (Cavia porcellus):</h3>
+        <ul>
+            <li>Alimentar con residuos de quinua, hojas de maíz</li>
+            <li>Estiércol: Excelente abono (2-3 kg/m²)</li>
+            <li>Producción: 4-5 crías cada 3 meses</li>
+        </ul>
+
+        <h2 id="procesamiento">14. PROCESAMIENTO POST-COSECHA</h2>
+        <h3>Almacenamiento:</h3>
+        <ul>
+            <li>Secar hasta 12% humedad</li>
+            <li>Guardar en recipientes herméticos</li>
+            <li>Proteger de roedores y humedad</li>
+            <li>Duración: 10-20 años si está bien seco</li>
+        </ul>
+
+        <h2 id="recetas">15. RECETAS BÁSICAS</h2>
+        <h3>Sopa de Quinua:</h3>
+        <p>200g quinua lavada + 500g papas + 2L agua + refrito. Hervir 25 min.</p>
+        <h3>Ceviche de Chocho:</h3>
+        <p>500g chocho desamargado + tomate + cebolla + limón + cilantro.</p>
+
+        <h2 id="glosario">16. GLOSARIO</h2>
+        <table>
+            <tr><th>Término</th><th>Significado</th></tr>
+            <tr><td>Chakra</td><td>Parcela agrícola tradicional andina</td></tr>
+            <tr><td>Minka</td><td>Trabajo comunitario</td></tr>
+            <tr><td>Ayni</td><td>Reciprocidad, intercambio de trabajo</td></tr>
+            <tr><td>Saponinas</td><td>Compuestos amargos en quinua</td></tr>
+            <tr><td>Desamargado</td><td>Proceso para eliminar alcaloides del chocho</td></tr>
+            <tr><td>Cañihuaco</td><td>Harina tostada de cañihua</td></tr>
+            <tr><td>Mote</td><td>Maíz pelado y hervido</td></tr>
+            <tr><td>Takia</td><td>Estiércol de llama/alpaca</td></tr>
+        </table>
+
+        <hr>
+        <p style="text-align: center; color: #666;">
+            <strong>PC-4.6 Granos Andinos</strong><br>
+            Proyecto Cassandra - Manual de Resiliencia<br>
+            "Jatun Pachamamapi tarpunami ñukanchik kawsay"<br>
+            <em>"Sembrar en la gran Madre Tierra es nuestra vida"</em>
+        </p>
+    </script>
+
+    <script>
+    // ==========================================
+    // SPAG v1.0 - SISTEMA DE PLANIFICACIÓN AGRÍCOLA DE GRANOS ANDINOS
+    // ==========================================
+
+    // --- DATOS BASE ---
+    const ZONAS = {
+        chimborazo: { nombre: 'Chimborazo', altMin: 3000, altMax: 3800, factorProd: 1.0, heladas: 'alto', lluvia: 700 },
+        cotopaxi: { nombre: 'Cotopaxi', altMin: 2800, altMax: 3600, factorProd: 1.05, heladas: 'alto', lluvia: 750 },
+        tungurahua: { nombre: 'Tungurahua', altMin: 2600, altMax: 3400, factorProd: 1.0, heladas: 'medio', lluvia: 800 },
+        imbabura: { nombre: 'Imbabura', altMin: 2400, altMax: 3200, factorProd: 0.95, heladas: 'bajo', lluvia: 850 },
+        pichincha: { nombre: 'Pichincha', altMin: 2600, altMax: 3400, factorProd: 1.0, heladas: 'medio', lluvia: 900 },
+        azuay: { nombre: 'Azuay', altMin: 2400, altMax: 3200, factorProd: 0.9, heladas: 'bajo', lluvia: 700 },
+        bolivar: { nombre: 'Bolívar', altMin: 2600, altMax: 3400, factorProd: 0.95, heladas: 'medio', lluvia: 750 },
+        canar: { nombre: 'Cañar', altMin: 2600, altMax: 3400, factorProd: 0.9, heladas: 'medio', lluvia: 700 },
+        paramo: { nombre: 'Páramo Alto', altMin: 3600, altMax: 4200, factorProd: 0.7, heladas: 'extremo', lluvia: 900 }
+    };
+
+    const CULTIVOS = {
+        quinua: {
+            nombre: 'Quinua',
+            emoji: '🌾',
+            altMin: 2500, altMax: 3800,
+            rendimiento: 1500, // kg/ha
+            proteina: 16,
+            ciclo: 165,
+            toleranciaHelada: -4,
+            color: '#f5deb3'
+        },
+        chocho: {
+            nombre: 'Chocho',
+            emoji: '🫘',
+            altMin: 2500, altMax: 3800,
+            rendimiento: 1200,
+            proteina: 48,
+            ciclo: 210,
+            toleranciaHelada: -4,
+            fijanitrogeno: true,
+            color: '#e6e6fa'
+        },
+        maiz: {
+            nombre: 'Maíz Andino',
+            emoji: '🌽',
+            altMin: 2000, altMax: 3200,
+            rendimiento: 2500,
+            proteina: 9,
+            ciclo: 225,
+            toleranciaHelada: -2,
+            color: '#fff8dc'
+        },
+        amaranto: {
+            nombre: 'Amaranto',
+            emoji: '🌿',
+            altMin: 1500, altMax: 3200,
+            rendimiento: 1500,
+            proteina: 15,
+            ciclo: 150,
+            toleranciaHelada: -2,
+            color: '#ffe4e1'
+        },
+        canihua: {
+            nombre: 'Cañihua',
+            emoji: '❄️',
+            altMin: 3500, altMax: 4500,
+            rendimiento: 800,
+            proteina: 17,
+            ciclo: 160,
+            toleranciaHelada: -8,
+            color: '#d2b48c'
+        }
+    };
+
+    const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+    // Calendario por cultivo (1=siembra, 2=desarrollo, 3=floración, 4=cosecha)
+    const CALENDARIO = {
+        quinua:   [2, 3, 3, 4, 4, 4, 0, 0, 0, 1, 1, 2],
+        chocho:   [2, 3, 3, 3, 4, 4, 4, 0, 0, 1, 1, 2],
+        maiz:     [2, 3, 3, 3, 4, 4, 4, 0, 0, 1, 1, 2],
+        amaranto: [1, 2, 3, 4, 4, 4, 0, 0, 0, 1, 1, 2],
+        canihua:  [2, 3, 3, 4, 4, 4, 0, 0, 0, 1, 1, 2]
+    };
+
+    const HELADAS_RIESGO = [0, 0, 0, 0, 1, 2, 2, 2, 1, 0, 0, 0]; // 0=bajo, 1=medio, 2=alto
+
+    let registrosDB = JSON.parse(localStorage.getItem('spag_registros')) || [];
+    let chartNutricion = null;
+    let chartComparativa = null;
+
+    // --- FUNCIONES DE NAVEGACIÓN ---
+    function iniciarSistema(destino) {
+        const overlay = document.getElementById('landing-overlay');
+        overlay.classList.add('hidden');
+        setTimeout(() => { overlay.style.display = 'none'; }, 500);
+        showSection(destino);
+    }
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        const btn = document.querySelector(`.nav-btn[onclick="showSection('${id}')"]`);
+        if (btn) btn.classList.add('active');
+        
+        if (id === 'calendario') renderCalendario();
+        if (id === 'registros') renderRegistros();
+        if (id === 'protocolo') cargarProtocolo();
+    }
+
+    // --- PLANIFICADOR PRINCIPAL ---
+    function calcularPlanificacion() {
+        const zona = ZONAS[document.getElementById('zona').value];
+        const altitud = parseInt(document.getElementById('altitud').value);
+        const familia = parseInt(document.getElementById('familia').value);
+        const areaTotal = parseInt(document.getElementById('areaTotal').value);
+        const porcGranos = parseInt(document.getElementById('porcGranos').value) / 100;
+        const riego = document.getElementById('riego').value;
+        const experiencia = document.getElementById('experiencia').value;
+        const suelo = document.getElementById('suelo').value;
+
+        const areaGranos = areaTotal * porcGranos;
+
+        // Factores de ajuste
+        let factorRiego = riego === 'bueno' ? 1.1 : (riego === 'regular' ? 1.0 : 0.8);
+        let factorExp = experiencia === 'experto' ? 1.15 : (experiencia === 'intermedio' ? 1.0 : 0.8);
+        let factorSuelo = suelo === 'volcanico' ? 1.2 : (suelo === 'franco' ? 1.0 : 0.85);
+
+        // Distribución de área según altitud
+        let distribución = calcularDistribucion(altitud, areaGranos);
+
+        // Calcular producción
+        let produccion = {};
+        let totalProteina = 0;
+        let totalCalorias = 0;
+        let tablaHTML = '';
+        
+        Object.keys(distribución).forEach(cultivo => {
+            const c = CULTIVOS[cultivo];
+            const area = distribución[cultivo];
+            const rendBase = c.rendimiento / 10000; // kg por m²
+            const prod = area * rendBase * zona.factorProd * factorRiego * factorExp * factorSuelo;
+            produccion[cultivo] = Math.round(prod);
+            
+            totalProteina += prod * (c.proteina / 100);
+            totalCalorias += prod * 3.5; // Aprox 350 kcal/100g
+            
+            const porcArea = ((area / areaGranos) * 100).toFixed(1);
+            tablaHTML += `<tr>
+                <td><span class="cultivo-badge" style="background:${c.color}; color:#333;">${c.emoji} ${c.nombre}</span></td>
+                <td>${Math.round(area)} m²</td>
+                <td>${porcArea}%</td>
+            </tr>`;
+        });
+
+        // Mostrar resultados
+        document.getElementById('res-quinua').innerText = produccion.quinua || 0;
+        document.getElementById('res-chocho').innerText = produccion.chocho || 0;
+        document.getElementById('res-maiz').innerText = produccion.maiz || 0;
+        document.getElementById('res-amaranto').innerText = produccion.amaranto || 0;
+        document.getElementById('res-canihua').innerText = produccion.canihua || 0;
+
+        document.getElementById('tabla-areas').innerHTML = tablaHTML;
+
+        // Cobertura nutricional
+        const reqProteina = familia * 50 * 365 / 1000; // 50g/persona/día
+        const reqCalorias = familia * 2000 * 365 / 1000; // 2000 kcal/persona/día
+        const coberturaProteina = Math.min(100, (totalProteina / reqProteina) * 100);
+        const coberturaCalorias = Math.min(100, (totalCalorias / reqCalorias) * 100);
+
+        document.getElementById('cobertura-nutricional').innerHTML = `
+            <p><strong>Proteína:</strong> ${coberturaProteina.toFixed(1)}% cubierto 
+                (${totalProteina.toFixed(0)} kg / ${reqProteina.toFixed(0)} kg necesarios)</p>
+            <p><strong>Calorías:</strong> ${coberturaCalorias.toFixed(1)}% cubierto</p>
+            <p style="color: ${coberturaProteina >= 70 ? 'var(--success)' : 'var(--danger)'}">
+                ${coberturaProteina >= 70 ? '✅ Cobertura proteica adecuada' : '⚠️ Necesita más área o integrar animales'}
+            </p>
+        `;
+
+        // Gráfica
+        renderGraficaNutricion(coberturaProteina, coberturaCalorias);
+
+        // Recomendaciones
+        let recomendaciones = `<p><strong>Zona:</strong> ${zona.nombre} (${zona.altMin}-${zona.altMax} msnm)</p>`;
+        recomendaciones += `<p><strong>Riesgo de heladas:</strong> ${zona.heladas.toUpperCase()}</p>`;
+        
+        if (altitud > 3500) {
+            recomendaciones += `<p style="color:var(--accent-gold);">🏔️ A esta altitud, prioriza Cañihua y variedades de Quinua resistentes al frío.</p>`;
+        }
+        if (zona.heladas === 'alto' || zona.heladas === 'extremo') {
+            recomendaciones += `<p style="color:#2196F3;">❄️ Implementar protección contra heladas. Ver Sección de Riesgos.</p>`;
+        }
+        if (riego === 'escaso') {
+            recomendaciones += `<p style="color:#FF9800;">💧 Prioriza Chocho y Cañihua (tolerantes a sequía). Implementar cosecha de agua.</p>`;
+        }
+
+        document.getElementById('recomendaciones-zona').innerHTML = recomendaciones;
+        document.getElementById('resultados-planificacion').style.display = 'block';
+    }
+
+    function calcularDistribucion(altitud, areaTotal) {
+        let dist = {};
+        
+        if (altitud >= 3800) {
+            // Páramo alto: Solo cañihua y quinua resistente
+            dist.canihua = areaTotal * 0.5;
+            dist.quinua = areaTotal * 0.4;
+            dist.chocho = areaTotal * 0.1;
+        } else if (altitud >= 3400) {
+            // Altura alta: Quinua, chocho, cañihua
+            dist.quinua = areaTotal * 0.35;
+            dist.chocho = areaTotal * 0.30;
+            dist.canihua = areaTotal * 0.20;
+            dist.maiz = areaTotal * 0.10;
+            dist.amaranto = areaTotal * 0.05;
+        } else if (altitud >= 2800) {
+            // Altura media óptima: Todos los cultivos
+            dist.quinua = areaTotal * 0.30;
+            dist.chocho = areaTotal * 0.25;
+            dist.maiz = areaTotal * 0.25;
+            dist.amaranto = areaTotal * 0.12;
+            dist.canihua = areaTotal * 0.08;
+        } else {
+            // Altura baja: Maíz y amaranto predominan
+            dist.maiz = areaTotal * 0.35;
+            dist.amaranto = areaTotal * 0.25;
+            dist.quinua = areaTotal * 0.20;
+            dist.chocho = areaTotal * 0.20;
+        }
+        
+        return dist;
+    }
+
+    function renderGraficaNutricion(proteina, calorias) {
+        const ctx = document.getElementById('nutricionChart').getContext('2d');
+        if (chartNutricion) chartNutricion.destroy();
+        
+        chartNutricion = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Proteína Cubierta', 'Proteína Faltante', 'Calorías Cubiertas', 'Calorías Faltantes'],
+                datasets: [{
+                    data: [proteina, 100 - proteina, calorias, 100 - calorias],
+                    backgroundColor: ['#28a745', '#444', '#daa520', '#333']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: '#aaa' } }
+                }
+            }
+        });
+    }
+
+    // --- CALENDARIO AGRÍCOLA ---
+    function renderCalendario() {
+        const cultivo = document.getElementById('cal-cultivo').value;
+        const altitudRef = document.getElementById('cal-altitud').value;
+        
+        let html = '<div class="calendar-grid">';
+        
+        MESES.forEach((mes, i) => {
+            const helada = HELADAS_RIESGO[i];
+            let actividades = [];
+            
+            if (cultivo === 'todos') {
+                Object.keys(CALENDARIO).forEach(c => {
+                    if (CALENDARIO[c][i] === 1) actividades.push({tipo: 'siembra', cultivo: c});
+                    if (CALENDARIO[c][i] === 4) actividades.push({tipo: 'cosecha', cultivo: c});
+                });
+            } else {
+                if (CALENDARIO[cultivo][i] === 1) actividades.push({tipo: 'siembra', cultivo: cultivo});
+                if (CALENDARIO[cultivo][i] === 4) actividades.push({tipo: 'cosecha', cultivo: cultivo});
+            }
+            
+            const mesActual = new Date().getMonth();
+            const esActual = i === mesActual;
+            
+            html += `<div class="calendar-month ${esActual ? 'active' : ''}">
+                <div class="month-name">${mes}</div>
+                <div class="calendar-activity">
+                    ${actividades.map(a => `<span class="activity-dot dot-${a.tipo}" title="${CULTIVOS[a.cultivo].nombre}: ${a.tipo}"></span>`).join('')}
+                    ${helada > 0 ? `<span class="activity-dot dot-helada" title="Riesgo helada: ${helada === 2 ? 'ALTO' : 'MEDIO'}"></span>` : ''}
+                </div>
+                <div style="font-size:0.7em; color:#666; margin-top:5px;">
+                    ${getActividadTexto(i, cultivo)}
+                </div>
+            </div>`;
+        });
+        
+        html += '</div>';
+        document.getElementById('calendario-visual').innerHTML = html;
+        
+        // Actividades del mes actual
+        renderActividadesMes();
+    }
+
+    function getActividadTexto(mes, cultivo) {
+        if (cultivo === 'todos') {
+            const actividades = [];
+            Object.keys(CALENDARIO).forEach(c => {
+                const fase = CALENDARIO[c][mes];
+                if (fase === 1) actividades.push(`${CULTIVOS[c].emoji} Siembra`);
+                if (fase === 4) actividades.push(`${CULTIVOS[c].emoji} Cosecha`);
+            });
+            return actividades.slice(0, 2).join('<br>') || '-';
+        } else {
+            const fase = CALENDARIO[cultivo][mes];
+            const fases = ['Descanso', 'Siembra', 'Desarrollo', 'Floración', 'Cosecha'];
+            return fases[fase] || '-';
+        }
+    }
+
+    function renderActividadesMes() {
+        const mesActual = new Date().getMonth();
+        const nombreMes = MESES[mesActual];
+        
+        let html = `<h4 style="color: var(--accent-gold);">📅 ${nombreMes} - Actividades Recomendadas</h4>`;
+        html += '<ul>';
+        
+        Object.keys(CALENDARIO).forEach(cultivo => {
+            const fase = CALENDARIO[cultivo][mesActual];
+            const c = CULTIVOS[cultivo];
+            
+            switch(fase) {
+                case 1:
+                    html += `<li>${c.emoji} <strong>${c.nombre}:</strong> SIEMBRA - Preparar surcos, sembrar con luna creciente</li>`;
+                    break;
+                case 2:
+                    html += `<li>${c.emoji} <strong>${c.nombre}:</strong> Desarrollo - Deshierbe, aporque, vigilar plagas</li>`;
+                    break;
+                case 3:
+                    html += `<li>${c.emoji} <strong>${c.nombre}:</strong> Floración - Evitar estrés hídrico, no fumigar</li>`;
+                    break;
+                case 4:
+                    html += `<li>${c.emoji} <strong>${c.nombre}:</strong> COSECHA - Cortar, secar, trillar</li>`;
+                    break;
+            }
+        });
+        
+        // Agregar alertas de heladas si corresponde
+        if (HELADAS_RIESGO[mesActual] === 2) {
+            html += `<li style="color: #2196F3;">❄️ <strong>ALERTA HELADAS:</strong> Riesgo ALTO. Preparar humo, coberturas.</li>`;
+        } else if (HELADAS_RIESGO[mesActual] === 1) {
+            html += `<li style="color: #2196F3;">❄️ <strong>Vigilar heladas:</strong> Riesgo medio. Monitorear noches despejadas.</li>`;
+        }
+        
+        html += '</ul>';
+        document.getElementById('actividades-mes').innerHTML = html;
+    }
+
+    // --- FICHAS DE CULTIVOS ---
+    function mostrarFicha(cultivo) {
+        const c = CULTIVOS[cultivo];
+        
+        let html = `
+            <h3 style="background: ${c.color}; color: #333; padding: 15px; border-radius: 8px;">
+                ${c.emoji} FICHA TÉCNICA: ${c.nombre.toUpperCase()}
+            </h3>
+            
+            <div class="grid-2" style="margin-top: 20px;">
+                <div>
+                    <h4>📊 Parámetros Básicos</h4>
+                    <table class="excel-table">
+                        <tr><td>Altitud óptima</td><td>${c.altMin} - ${c.altMax} msnm</td></tr>
+                        <tr><td>Ciclo de cultivo</td><td>${c.ciclo} días</td></tr>
+                        <tr><td>Rendimiento esperado</td><td>${c.rendimiento} kg/ha</td></tr>
+                        <tr><td>Proteína</td><td>${c.proteina}%</td></tr>
+                        <tr><td>Tolerancia heladas</td><td>Hasta ${c.toleranciaHelada}°C</td></tr>
+                        ${c.fijanitrogeno ? '<tr><td>Fija nitrógeno</td><td>✅ 100-200 kg N/ha</td></tr>' : ''}
+                    </table>
+                </div>
+                <div>
+                    <h4>📅 Calendario</h4>
+                    <table class="excel-table">
+                        <tr><td>Siembra</td><td>${getSiembraMeses(cultivo)}</td></tr>
+                        <tr><td>Cosecha</td><td>${getCosechaMeses(cultivo)}</td></tr>
+                        <tr><td>Desarrollo</td><td>${getDesarrolloMeses(cultivo)}</td></tr>
+                    </table>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <h4>🌱 Recomendaciones de Siembra</h4>
+                ${getRecomendacionesSiembra(cultivo)}
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <h4>⚠️ Problemas Comunes</h4>
+                ${getProblemasComunes(cultivo)}
+            </div>
+            
+            <button class="btn-outline" onclick="irAProtocoloCultivo('${cultivo}')" style="margin-top: 15px;">
+                <i class="fas fa-book"></i> Ver en Protocolo Completo
+            </button>
+        `;
+        
+        document.getElementById('ficha-cultivo').innerHTML = html;
+        document.getElementById('ficha-cultivo').style.display = 'block';
+    }
+
+    function getSiembraMeses(cultivo) {
+        return CALENDARIO[cultivo].map((fase, i) => fase === 1 ? MESES[i] : null).filter(m => m).join(', ') || 'N/A';
+    }
+
+    function getCosechaMeses(cultivo) {
+        return CALENDARIO[cultivo].map((fase, i) => fase === 4 ? MESES[i] : null).filter(m => m).join(', ') || 'N/A';
+    }
+
+    function getDesarrolloMeses(cultivo) {
+        return CALENDARIO[cultivo].map((fase, i) => (fase === 2 || fase === 3) ? MESES[i] : null).filter(m => m).join(', ') || 'N/A';
+    }
+
+    function getRecomendacionesSiembra(cultivo) {
+        const recomendaciones = {
+            quinua: `<ul>
+                <li>Profundidad: 1-2 cm (semilla pequeña)</li>
+                <li>Distancia entre surcos: 60-80 cm</li>
+                <li>Densidad: 8-10 kg/ha</li>
+                <li>Ralear a 10-15 cm entre plantas cuando tenga 4 hojas</li>
+            </ul>`,
+            chocho: `<ul>
+                <li>Profundidad: 3-5 cm (semilla grande)</li>
+                <li>Distancia entre surcos: 60-80 cm</li>
+                <li>2-3 semillas por golpe, cada 30-40 cm</li>
+                <li>NO requiere fertilización (fija su propio nitrógeno)</li>
+            </ul>`,
+            maiz: `<ul>
+                <li>Profundidad: 5-7 cm</li>
+                <li>Distancia entre surcos: 80-100 cm</li>
+                <li>3-4 semillas por golpe, cada 50 cm, ralear a 2</li>
+                <li>Asociar con fréjol trepador (15-20 días después)</li>
+            </ul>`,
+            amaranto: `<ul>
+                <li>Profundidad: 0.5-1 cm MÁXIMO (semilla diminuta)</li>
+                <li>Mezclar semilla con arena para distribuir</li>
+                <li>Distancia entre surcos: 60-80 cm</li>
+                <li>Ralear a 20-30 cm cuando tenga 10-15 cm altura</li>
+            </ul>`,
+            canihua: `<ul>
+                <li>Profundidad: 0.5-1 cm (semilla muy pequeña)</li>
+                <li>Generalmente al voleo</li>
+                <li>Casi no requiere cuidados</li>
+                <li>Ideal para páramo y suelos pobres</li>
+            </ul>`
+        };
+        return recomendaciones[cultivo] || '<p>Ver protocolo completo.</p>';
+    }
+
+    function getProblemasComunes(cultivo) {
+        const problemas = {
+            quinua: `<ul>
+                <li><strong>Mildiu (Peronospora):</strong> Manchas en hojas. Tratar con caldo bordelés. Rotar cultivos.</li>
+                <li><strong>Pájaros:</strong> Atacan grano maduro. Usar espantapájaros, cintas reflectivas.</li>
+                <li><strong>Exceso de humedad:</strong> Pudrición de raíz. Mejorar drenaje.</li>
+            </ul>`,
+            chocho: `<ul>
+                <li><strong>Antracnosis:</strong> Manchas oscuras. Usar semilla certificada, rotar.</li>
+                <li><strong>Mosca de la semilla:</strong> Ataca plántulas. Sembrar más profundo.</li>
+                <li><strong>⚠️ NUNCA olvidar el desamargado antes de consumir.</strong></li>
+            </ul>`,
+            maiz: `<ul>
+                <li><strong>Gusano cogollero:</strong> Come hojas jóvenes. Aplicar ceniza, Bt biológico.</li>
+                <li><strong>Carbón del maíz:</strong> Agallas negras. Eliminar plantas afectadas.</li>
+                <li><strong>Heladas:</strong> Muy sensible. Proteger plantas jóvenes.</li>
+            </ul>`,
+            amaranto: `<ul>
+                <li><strong>Trozadores:</strong> Cortan plántulas. Aplicar ceniza alrededor.</li>
+                <li><strong>Competencia con malezas:</strong> Crecimiento lento inicial. Deshierbar temprano.</li>
+            </ul>`,
+            canihua: `<ul>
+                <li><strong>Muy resistente:</strong> Pocas plagas a esa altitud.</li>
+                <li><strong>Dificultad de cosecha:</strong> Grano muy pequeño, usar mallas finas.</li>
+            </ul>`
+        };
+        return problemas[cultivo] || '<p>Ver protocolo completo.</p>';
+    }
+
+    // --- REGISTROS DE PRODUCCIÓN ---
+    function renderRegistros() {
+        const tbody = document.getElementById('body-registros');
+        
+        // Fila de nuevo registro
+        tbody.innerHTML = `<tr style="background:#1a2a1a;">
+            <td><input type="date" id="new-fecha"></td>
+            <td>
+                <select id="new-cultivo">
+                    <option value="quinua">🌾 Quinua</option>
+                    <option value="chocho">🫘 Chocho</option>
+                    <option value="maiz">🌽 Maíz</option>
+                    <option value="amaranto">🌿 Amaranto</option>
+                    <option value="canihua">❄️ Cañihua</option>
+                </select>
+            </td>
+            <td>
+                <select id="new-actividad">
+                    <option value="siembra">Siembra</option>
+                    <option value="cosecha">Cosecha</option>
+                    <option value="deshierbe">Deshierbe</option>
+                    <option value="aporque">Aporque</option>
+                    <option value="riego">Riego</option>
+                    <option value="fumigacion">Fumigación</option>
+                </select>
+            </td>
+            <td><input type="number" id="new-cantidad" placeholder="0" step="0.1"></td>
+            <td><input type="number" id="new-area" placeholder="0"></td>
+            <td><input type="text" id="new-notas" placeholder="Observaciones"></td>
+            <td><button onclick="agregarRegistro()">+</button></td>
+        </tr>`;
+        
+        // Mostrar registros existentes
+        let sumaProd = 0;
+        let sumaArea = 0;
+        
+        registrosDB.sort((a, b) => new Date(b.fecha) - new Date(a.fecha)).forEach((r, index) => {
+            const c = CULTIVOS[r.cultivo];
+            if (r.actividad === 'cosecha') sumaProd += parseFloat(r.cantidad) || 0;
+            sumaArea += parseFloat(r.area) || 0;
+            
+            tbody.innerHTML += `<tr>
+                <td>${r.fecha}</td>
+                <td><span class="cultivo-badge" style="background:${c ? c.color : '#666'}; color:#333;">
+                    ${c ? c.emoji : '🌱'} ${c ? c.nombre : r.cultivo}
+                </span></td>
+                <td>${r.actividad}</td>
+                <td>${r.cantidad || '-'} kg</td>
+                <td>${r.area || '-'} m²</td>
+                <td>${r.notas || '-'}</td>
+                <td><i class="fas fa-trash" style="cursor:pointer; color:#666;" onclick="eliminarRegistro(${index})"></i></td>
+            </tr>`;
+        });
+        
+        document.getElementById('sum-produccion').innerText = `${sumaProd.toFixed(1)} kg`;
+        document.getElementById('sum-area').innerText = `${sumaArea} m²`;
+        
+        // Fecha por defecto
+        document.getElementById('new-fecha').valueAsDate = new Date();
+        
+        // Actualizar gráfica comparativa
+        renderGraficaComparativa();
+    }
+
+    function agregarRegistro() {
+        const fecha = document.getElementById('new-fecha').value;
+        if (!fecha) { alert('Seleccione una fecha'); return; }
+        
+        registrosDB.push({
+            fecha: fecha,
+            cultivo: document.getElementById('new-cultivo').value,
+            actividad: document.getElementById('new-actividad').value,
+            cantidad: document.getElementById('new-cantidad').value,
+            area: document.getElementById('new-area').value,
+            notas: document.getElementById('new-notas').value
+        });
+        
+        localStorage.setItem('spag_registros', JSON.stringify(registrosDB));
+        renderRegistros();
+    }
+
+    function eliminarRegistro(index) {
+        if (confirm('¿Eliminar este registro?')) {
+            registrosDB.splice(index, 1);
+            localStorage.setItem('spag_registros', JSON.stringify(registrosDB));
+            renderRegistros();
+        }
+    }
+
+    function limpiarRegistros() {
+        if (confirm('¿Eliminar TODOS los registros? Esta acción no se puede deshacer.')) {
+            registrosDB = [];
+            localStorage.removeItem('spag_registros');
+            renderRegistros();
+        }
+    }
+
+    function exportarCSV() {
+        if (registrosDB.length === 0) {
+            alert('No hay registros para exportar');
+            return;
+        }
+        
+        let csv = 'Fecha,Cultivo,Actividad,Cantidad(kg),Area(m2),Notas\n';
+        registrosDB.forEach(r => {
+            csv += `${r.fecha},${r.cultivo},${r.actividad},${r.cantidad || ''},${r.area || ''},"${r.notas || ''}"\n`;
+        });
+        
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `SPAG_Registros_${new Date().toISOString().split('T')[0]}.csv`;
+        link.click();
+    }
+
+    function renderGraficaComparativa() {
+        // Calcular cosechas reales por cultivo
+        const cosechasReales = {};
+        registrosDB.filter(r => r.actividad === 'cosecha').forEach(r => {
+            cosechasReales[r.cultivo] = (cosechasReales[r.cultivo] || 0) + (parseFloat(r.cantidad) || 0);
+        });
+        
+        const ctx = document.getElementById('comparativaChart').getContext('2d');
+        if (chartComparativa) chartComparativa.destroy();
+        
+        const cultivos = Object.keys(CULTIVOS);
+        const datosReales = cultivos.map(c => cosechasReales[c] || 0);
+        
+        // Metas estimadas (ejemplo simplificado)
+        const metasEstimadas = cultivos.map(c => {
+            const res = document.getElementById(`res-${c === 'canihua' ? 'canihua' : c}`);
+            return res ? parseInt(res.innerText) || 0 : 0;
+        });
+        
+        chartComparativa = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: cultivos.map(c => CULTIVOS[c].emoji + ' ' + CULTIVOS[c].nombre),
+                datasets: [
+                    {
+                        label: 'Meta Planificada (kg)',
+                        data: metasEstimadas,
+                        backgroundColor: 'rgba(143, 188, 143, 0.5)',
+                        borderColor: 'rgba(143, 188, 143, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Cosecha Real (kg)',
+                        data: datosReales,
+                        backgroundColor: 'rgba(218, 165, 32, 0.7)',
+                        borderColor: 'rgba(218, 165, 32, 1)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, ticks: { color: '#888' } },
+                    x: { ticks: { color: '#888' } }
+                },
+                plugins: {
+                    legend: { labels: { color: '#aaa' } }
+                }
+            }
+        });
+    }
+
+    // --- CALCULADORA NUTRICIONAL ---
+    function calcularNutricion() {
+        const adultos = parseInt(document.getElementById('nut-adultos').value) || 0;
+        const ninos = parseInt(document.getElementById('nut-ninos').value) || 0;
+        const pequenos = parseInt(document.getElementById('nut-pequenos').value) || 0;
+        
+        const quinua = parseFloat(document.getElementById('nut-quinua').value) || 0;
+        const chocho = parseFloat(document.getElementById('nut-chocho').value) || 0;
+        const maiz = parseFloat(document.getElementById('nut-maiz').value) || 0;
+        
+        // Requerimientos anuales (kg proteína)
+        const reqAdulto = 50 * 365 / 1000; // 50g/día
+        const reqNino = 30 * 365 / 1000;   // 30g/día
+        const reqPequeno = 15 * 365 / 1000; // 15g/día
+        
+        const reqTotal = (adultos * reqAdulto) + (ninos * reqNino) + (pequenos * reqPequeno);
+        
+        // Aporte de proteína (kg)
+        const aporteQuinua = quinua * 0.16;
+        const aporteCho = chocho * 0.48;
+        const aporteMaiz = maiz * 0.09;
+        const aporteTotal = aporteQuinua + aporteCho + aporteMaiz;
+        
+        const cobertura = (aporteTotal / reqTotal) * 100;
+        
+        let estado, color, recomendacion;
+        if (cobertura >= 100) {
+            estado = '✅ EXCELENTE';
+            color = 'var(--success)';
+            recomendacion = 'La producción cubre las necesidades proteicas. Considerar reservas.';
+        } else if (cobertura >= 70) {
+            estado = '✅ ADECUADO';
+            color = 'var(--success)';
+            recomendacion = 'Buena cobertura. Complementar con cuyes o huevos para llegar al 100%.';
+        } else if (cobertura >= 50) {
+            estado = '⚠️ INSUFICIENTE';
+            color = 'var(--warning)';
+            recomendacion = 'Aumentar área de cultivo o integrar producción animal (cuyes, gallinas).';
+        } else {
+            estado = '🚨 CRÍTICO';
+            color = 'var(--danger)';
+            recomendacion = 'Necesita duplicar producción o buscar fuentes complementarias urgentes.';
+        }
+        
+        document.getElementById('resultado-nutricion').innerHTML = `
+            <h3><i class="fas fa-chart-pie"></i> Análisis de Seguridad Alimentaria</h3>
+            
+            <div class="grid-2">
+                <div>
+                    <h4>📊 Cálculo de Proteína</h4>
+                    <table class="excel-table">
+                        <tr><td>Requerimiento familiar anual</td><td><strong>${reqTotal.toFixed(1)} kg</strong></td></tr>
+                        <tr><td>Aporte Quinua (${quinua} kg × 16%)</td><td>${aporteQuinua.toFixed(1)} kg</td></tr>
+                        <tr><td>Aporte Chocho (${chocho} kg × 48%)</td><td>${aporteCho.toFixed(1)} kg</td></tr>
+                        <tr><td>Aporte Maíz (${maiz} kg × 9%)</td><td>${aporteMaiz.toFixed(1)} kg</td></tr>
+                        <tr><td><strong>TOTAL APORTE</strong></td><td><strong>${aporteTotal.toFixed(1)} kg</strong></td></tr>
+                    </table>
+                </div>
+                <div>
+                    <div class="stat-card" style="border-left: 4px solid ${color};">
+                        <div class="stat-value" style="color: ${color};">${cobertura.toFixed(0)}%</div>
+                        <div class="stat-label">Cobertura Proteica</div>
+                        <p style="font-size: 1.2em; margin-top: 10px;">${estado}</p>
+                    </div>
+                    <div style="margin-top: 15px; padding: 15px; background: #0f150f; border-radius: 8px;">
+                        <strong>💡 Recomendación:</strong><br>
+                        ${recomendacion}
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById('resultado-nutricion').style.display = 'block';
+    }
+
+    // --- GESTIÓN DE RIESGOS ---
+    function mostrarProtocolo(tipo) {
+        const protocolos = {
+            heladas: `
+                <h3 style="color: #2196F3;">❄️ PROTOCOLO CONTRA HELADAS</h3>
+                <h4>Predicción (24-48 horas antes):</h4>
+                <ul>
+                    <li>Cielo despejado al atardecer</li>
+                    <li>Ausencia de viento</li>
+                    <li>Baja humedad relativa</li>
+                    <li>Descenso rápido de temperatura después del ocaso</li>
+                </ul>
+                
+                <h4>Métodos de Protección:</h4>
+                <table class="excel-table">
+                    <tr><th>Método</th><th>Efectividad</th><th>Implementación</th></tr>
+                    <tr><td>🔥 Humo</td><td>Media</td><td>Quemar paja húmeda desde 3 AM. Crear cortina de humo.</td></tr>
+                    <tr><td>💧 Riego previo</td><td>Alta</td><td>Mojar suelo la tarde anterior. El agua libera calor al congelarse.</td></tr>
+                    <tr><td>🛡️ Coberturas</td><td>Alta</td><td>Paja, plástico o tela sobre cultivos críticos. Quitar por la mañana.</td></tr>
+                    <tr><td>🌿 Cortavientos</td><td>Preventiva</td><td>Cercos vivos de chilca, quinua alta, arbustos.</td></tr>
+                </table>
+                
+                <h4>Cultivos por Tolerancia:</h4>
+                <ul>
+                    <li>🟢 <strong>Cañihua:</strong> Hasta -8°C (extremadamente resistente)</li>
+                    <li>🟢 <strong>Quinua:</strong> Hasta -4°C (buena resistencia)</li>
+                    <li>🟢 <strong>Chocho:</strong> Hasta -4°C (buena resistencia)</li>
+                    <li>🟡 <strong>Amaranto:</strong> Hasta -2°C (sensible)</li>
+                    <li>🔴 <strong>Maíz:</strong> Hasta -2°C (muy sensible, especialmente joven)</li>
+                </ul>
+            `,
+            sequia: `
+                <h3 style="color: #FF9800;">🌵 PROTOCOLO CONTRA SEQUÍA</h3>
+                <h4>Estrategias Preventivas:</h4>
+                <ul>
+                    <li><strong>Mulch/Cobertura:</strong> Paja de 5-10 cm sobre suelo reduce evaporación 50%</li>
+                    <li><strong>Cosecha de agua:</strong> Reservorios, aljibes, techos canalizados</li>
+                    <li><strong>Siembra temprana:</strong> Aprovechar lluvias de octubre-noviembre</li>
+                </ul>
+                
+                <h4>Cultivos por Tolerancia a Sequía:</h4>
+                <table class="excel-table">
+                    <tr><th>Cultivo</th><th>Tolerancia</th><th>Mínimo agua</th></tr>
+                    <tr><td>🫘 Chocho</td><td>MUY ALTA</td><td>350 mm/ciclo</td></tr>
+                    <tr><td>❄️ Cañihua</td><td>ALTA</td><td>400 mm/ciclo</td></tr>
+                    <tr><td>🌾 Quinua</td><td>ALTA</td><td>400 mm/ciclo</td></tr>
+                    <tr><td>🌿 Amaranto</td><td>MEDIA</td><td>450 mm/ciclo</td></tr>
+                    <tr><td>🌽 Maíz</td><td>BAJA</td><td>500 mm/ciclo</td></tr>
+                </table>
+                
+                <h4>Riego de Emergencia:</h4>
+                <ul>
+                    <li>Priorizar etapas críticas: floración y llenado de grano</li>
+                    <li>Riego por surcos en horas de baja evaporación (tarde-noche)</li>
+                    <li>Mínimo 20-30 litros/m² por riego</li>
+                </ul>
+            `,
+            granizo: `
+                <h3 style="color: #9C27B0;">⛈️ PROTOCOLO CONTRA GRANIZADA</h3>
+                <h4>Alerta:</h4>
+                <ul>
+                    <li>Nubes muy oscuras con desarrollo vertical</li>
+                    <li>Descenso brusco de temperatura</li>
+                    <li>Viento fuerte repentino</li>
+                    <li>Épocas de riesgo: transiciones estacionales (Feb-Mar, Sep-Oct)</li>
+                </ul>
+                
+                <h4>Protección:</h4>
+                <ul>
+                    <li><strong>Malla antigranizo:</strong> Efectiva pero costosa. Para áreas pequeñas críticas.</li>
+                    <li><strong>Coberturas móviles:</strong> Lonas o plásticos que se pueden colocar rápidamente.</li>
+                    <li><strong>Diversificación:</strong> Siembras escalonadas reducen riesgo de pérdida total.</li>
+                </ul>
+                
+                <h4>Post-Granizada:</h4>
+                <ul>
+                    <li>Evaluar daño después de 24-48 horas</li>
+                    <li>Si daño < 50% en etapa vegetativa: cultivo puede recuperarse</li>
+                    <li>Aplicar abono foliar para acelerar recuperación</li>
+                    <li>Si daño en floración/grano: considerar resiembra si hay tiempo</li>
+                </ul>
+            `
+        };
+        
+        document.getElementById('protocolo-riesgo').innerHTML = protocolos[tipo] || '<p>Protocolo no encontrado.</p>';
+        document.getElementById('protocolo-riesgo').style.display = 'block';
+    }
+
+    function diagnosticarPlaga() {
+        const cultivo = document.getElementById('plaga-cultivo').value;
+        const sintoma = document.getElementById('plaga-sintoma').value;
+        
+        const diagnosticos = {
+            quinua: {
+                manchas: { nombre: 'Mildiu (Peronospora)', tratamiento: 'Caldo bordelés (100g sulfato cobre + 100g cal / 10L agua). Rotar cultivos. Eliminar plantas muy afectadas.' },
+                marchitez: { nombre: 'Pudrición de raíz', tratamiento: 'Mejorar drenaje. No regar en exceso. Aplicar ceniza en base.' },
+                insectos: { nombre: 'Pulgones / Trips', tratamiento: 'Extracto de ajo-ají (100g ajo + 50g ají / 1L agua, dejar 24h, diluir 1:10).' },
+                grano: { nombre: 'Polilla de la quinua', tratamiento: 'Cosechar a tiempo. Secar bien. Almacenar hermético.' }
+            },
+            chocho: {
+                manchas: { nombre: 'Antracnosis', tratamiento: 'Usar semilla certificada. Rotar cultivos. Eliminar residuos.' },
+                marchitez: { nombre: 'Fusarium', tratamiento: 'Rotación 4+ años. Mejorar drenaje. Sembrar en suelo sano.' },
+                insectos: { nombre: 'Mosca de la semilla', tratamiento: 'Sembrar más profundo. Tratar semilla con ceniza.' },
+                raiz: { nombre: 'Nematodos', tratamiento: 'Rotar con tagetes (flor de muerto). Aplicar compost maduro.' }
+            },
+            maiz: {
+                manchas: { nombre: 'Roya / Tizón', tratamiento: 'Caldo bordelés. Eliminar hojas afectadas. Mejorar ventilación.' },
+                insectos: { nombre: 'Gusano cogollero', tratamiento: 'Aplicar ceniza en cogollo. Bacillus thuringiensis. Revisar diario.' },
+                grano: { nombre: 'Gorgojo', tratamiento: 'Secar bien (12% humedad). Almacenar hermético. Mezclar con ceniza o arena.' },
+                raiz: { nombre: 'Gallina ciega', tratamiento: 'Preparar bien el suelo. Exposición al sol. Trampas de luz.' }
+            },
+            amaranto: {
+                manchas: { nombre: 'Alternaria', tratamiento: 'Caldo bordelés preventivo. Eliminar hojas basales afectadas.' },
+                insectos: { nombre: 'Trozadores', tratamiento: 'Cerco de ceniza alrededor de plantas. Revisar al anochecer.' },
+                marchitez: { nombre: 'Exceso de agua', tratamiento: 'Mejorar drenaje. Reducir riego. Hacer camellones.' }
+            }
+        };
+        
+        const diag = diagnosticos[cultivo]?.[sintoma];
+        
+        if (diag) {
+            document.getElementById('resultado-diagnostico').innerHTML = `
+                <div class="card" style="border-left: 4px solid var(--warning);">
+                    <h4 style="color: var(--warning); margin-top: 0;">🔍 Diagnóstico Probable: ${diag.nombre}</h4>
+                    <p><strong>Tratamiento Recomendado:</strong></p>
+                    <p>${diag.tratamiento}</p>
+                    <button class="btn-outline" onclick="irAProtocoloCultivo('${cultivo}')" style="margin-top: 10px;">
+                        Ver más en Protocolo
+                    </button>
+                </div>
+            `;
+        } else {
+            document.getElementById('resultado-diagnostico').innerHTML = `
+                <div class="card" style="border-left: 4px solid var(--text-muted);">
+                    <p>No se encontró diagnóstico específico. Consultar el protocolo completo o buscar asesoría local.</p>
+                </div>
+            `;
+        }
+    }
+
+    // --- PROTOCOLO E-BOOK ---
+    function cargarProtocolo() {
+        const contenido = document.getElementById('protocolo-contenido').textContent;
+        document.getElementById('proto-viewer').innerHTML = contenido;
+    }
+
+    function scrollToSection(id) {
+        const element = document.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            element.style.backgroundColor = 'rgba(143, 188, 143, 0.3)';
+            setTimeout(() => { element.style.backgroundColor = 'transparent'; }, 2000);
+        }
+    }
+
+    function irAProtocoloCultivo(cultivo) {
+        showSection('protocolo');
+        setTimeout(() => {
+            const mapeo = {
+                quinua: 'quinua-det',
+                chocho: 'chocho-det',
+                maiz: 'maiz-det',
+                amaranto: 'amaranto-det',
+                canihua: 'canihua-det'
+            };
+            scrollToSection(mapeo[cultivo] || 'granos');
+        }, 100);
+    }
+
+    // --- INICIALIZACIÓN ---
+    window.onload = function() {
+        cargarProtocolo();
+        renderCalendario();
+        renderRegistros();
+        
+        // Mostrar landing por defecto
+        // Si hay registros previos, calcular planificación
+        if (registrosDB.length > 0) {
+            // Datos previos encontrados
+        }
+    };
+    </script>
+</body>
+</html>

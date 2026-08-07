@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">RUTA DE REPLIEGUE FAMILIAR Y COMUNITARIA</text>
+  <text x="40" y="74" class="subtit">NTA-14.16.5 · IMG-04 · 🔴 VITAL · Señal · Núcleo vital · Punto alterno elevado · Conteo al llegar</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- Vista cenital -->
+  <g transform="translate(40,110)">
+    <rect width="780" height="580" fill="#F5F1DC" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="780" height="28" fill="#2C3338"/>
+    <text x="390" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">VISTA CENITAL · RUTA DE REPLIEGUE PLANIFICADA</text>
+
+    <g transform="translate(0,28)">
+      <rect width="780" height="552" fill="#E8DCB0"/>
+      
+      <!-- vegetación -->
+      <ellipse cx="100" cy="450" rx="55" ry="40" fill="#1E5A2E" opacity="0.5"/>
+      <ellipse cx="500" cy="100" rx="60" ry="45" fill="#229A4F" opacity="0.5"/>
+      <ellipse cx="650" cy="200" rx="50" ry="40" fill="#27AE60" opacity="0.5"/>
+
+      <!-- CAMPAMENTO actual (abajo izquierda) -->
+      <g transform="translate(180,420)">
+        <rect x="-90" y="-50" width="180" height="100" fill="#D5F0DE" opacity="0.4" stroke="#1E8449" stroke-width="2"/>
+        <text x="0" y="-58" text-anchor="middle" class="lbl" fill="#1E8449">CAMPAMENTO ACTUAL</text>
+        <g transform="translate(-50,-15)">
+          <polygon points="-15,15 15,15 0,-5" fill="#8B6F47" stroke="#2C3338" stroke-width="1.2"/>
+          <polygon points="-15,15 15,15 12,22 -12,22" fill="#6B5638" stroke="#2C3338" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(-15,-10)">
+          <polygon points="-15,15 15,15 0,-5" fill="#8B6F47" stroke="#2C3338" stroke-width="1.2"/>
+          <polygon points="-15,15 15,15 12,22 -12,22" fill="#6B5638" stroke="#2C3338" stroke-width="1.2"/>
+        </g>
+        <!-- SEÑAL INTERNA DISCRETA -->
+        <g transform="translate(40,5)">
+          <circle r="8" fill="#F4D03F" stroke="#B83227" stroke-width="2"/>
+          <text x="0" y="3" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">⚠</text>
+          <text x="0" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#B83227">señal discreta</text>
+          <text x="0" y="30" text-anchor="middle" font-size="8" font-style="italic" fill="#B83227">"REPLIEGUE"</text>
+        </g>
+      </g>
+
+      <!-- NÚCLEO VITAL: cuidadores con vulnerables + mochila núcleo -->
+      <g transform="translate(280,400)">
+        <rect x="-70" y="-30" width="130" height="60" fill="#FCF3CF" opacity="0.5" stroke="#B9770E" stroke-width="2"/>
+        <text x="-5" y="-37" text-anchor="middle" class="lbl" fill="#B9770E">NÚCLEO VITAL</text>
+        <!-- cuidador con niño -->
+        <g transform="translate(-45,5)">
+          <circle r="6" fill="#F5DEB3" stroke="#1E8449" stroke-width="1.5"/>
+          <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+          <circle cx="12" cy="3" r="4" fill="#F5DEB3" stroke="#2C3338" stroke-width="1"/>
+          <path d="M 8 7 L 7 18 L 17 18 L 16 7 Z" fill="#3498DB" stroke="#2C3338" stroke-width="1"/>
+        </g>
+        <!-- cuidador con anciano -->
+        <g transform="translate(10,5)">
+          <circle r="6" fill="#F5DEB3" stroke="#1E8449" stroke-width="1.5"/>
+          <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#1E8449" stroke="#2C3338" stroke-width="1.2"/>
+          <g transform="translate(14,0)">
+            <circle r="5" fill="#F5DEB3" stroke="#2C3338"/>
+            <path d="M -6 -6 q 6 -2 12 0" fill="none" stroke="#FBF7EA" stroke-width="2"/>
+            <path d="M -6 4 L -8 20 L 8 20 L 6 4 Z" fill="#7F8C8D" stroke="#2C3338" stroke-width="1"/>
+          </g>
+        </g>
+        <!-- MOCHILA NÚCLEO -->
+        <g transform="translate(45,10)">
+          <rect x="-7" y="-12" width="14" height="20" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+          <text x="0" y="20" text-anchor="middle" font-size="8" font-weight="bold" fill="#B9770E">núcleo</text>
+        </g>
+      </g>
+
+      <!-- RUTA SECUNDARIA marcada (no la habitual) -->
+      <g>
+        <path d="M 280 380 Q 380 290 500 200 Q 580 150 620 110" fill="none" stroke="#B9770E" stroke-width="3.5" stroke-dasharray="8,4"/>
+        <polygon points="618,108 628,104 628,114" fill="#B9770E"/>
+        <text x="450" y="240" font-size="11" font-weight="bold" fill="#B9770E" transform="rotate(-25 450 240)">RUTA SECUNDARIA →</text>
+      </g>
+      
+      <!-- Marcas en el camino -->
+      <g fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5">
+        <circle cx="340" cy="340" r="4"/>
+        <circle cx="345" cy="340" r="4"/>
+        <circle cx="350" cy="340" r="4"/>
+      </g>
+      <g fill="#7F8C8D" stroke="#2C3338" stroke-width="1.5">
+        <circle cx="445" cy="260" r="4"/>
+        <circle cx="450" cy="260" r="4"/>
+        <circle cx="455" cy="260" r="4"/>
+      </g>
+
+      <!-- PUNTO ALTERNO ELEVADO (arriba derecha) -->
+      <g transform="translate(640,110)">
+        <!-- promontorio (curvas concéntricas para elevación) -->
+        <ellipse cx="0" cy="0" rx="70" ry="35" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+        <ellipse cx="0" cy="-3" rx="55" ry="28" fill="#C9B98E" stroke="#5C3317" stroke-width="1.5"/>
+        <ellipse cx="0" cy="-6" rx="40" ry="20" fill="#D5C8A0"/>
+        <!-- refugio temporal arriba -->
+        <g transform="translate(0,-10)">
+          <polygon points="-12,5 12,5 0,-10" fill="#5C3317" stroke="#2C3338" stroke-width="1.5"/>
+          <polygon points="-12,5 12,5 10,10 -10,10" fill="#3D2817" stroke="#2C3338" stroke-width="1.5"/>
+        </g>
+        <text x="0" y="55" text-anchor="middle" class="lbl" fill="#1E8449">PUNTO ALTERNO</text>
+        <text x="0" y="68" text-anchor="middle" font-size="9" fill="#1E8449" font-style="italic">elevado · visible · seguro</text>
+      </g>
+
+      <!-- RETAGUARDIA cerrando (atrás del grupo) -->
+      <g transform="translate(180,360)">
+        <circle r="6" fill="#F5DEB3" stroke="#B83227" stroke-width="1.5"/>
+        <path d="M -7 5 L -9 22 L 9 22 L 7 5 Z" fill="#7F2A22" stroke="#2C3338" stroke-width="1.2"/>
+        <text x="0" y="-12" text-anchor="middle" font-size="14" fill="#B83227">👁</text>
+        <text x="0" y="35" text-anchor="middle" font-size="9" font-weight="bold" fill="#B83227">RETAGUARDIA</text>
+      </g>
+
+      <!-- CONTEO al llegar -->
+      <g transform="translate(630,200)">
+        <rect x="-50" y="-15" width="100" height="32" fill="#FBF7EA" stroke="#2C3338" stroke-width="2"/>
+        <text x="0" y="-2" text-anchor="middle" font-size="10" font-weight="bold" fill="#2C3338">CONTAR</text>
+        <text x="0" y="11" text-anchor="middle" font-size="10" font-weight="bold" fill="#2C3338">AL LLEGAR</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Reglas -->
+  <g transform="translate(840,110)">
+    <rect width="220" height="580" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <rect width="220" height="28" fill="#B83227"/>
+    <text x="110" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">PROTOCOLO REPLIEGUE</text>
+
+    <g transform="translate(15,55)">
+      <g><circle cx="12" cy="12" r="12" fill="#F4D03F"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C3338">1</text>
+        <text x="30" y="10" class="lbl">SEÑAL DISCRETA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">acordada · sin ruido</text></g>
+      <g transform="translate(0,45)"><circle cx="12" cy="12" r="12" fill="#B9770E"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">2</text>
+        <text x="30" y="10" class="lbl">NÚCLEO VITAL</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">cuidadores + vulnerables + mochila</text></g>
+      <g transform="translate(0,90)"><circle cx="12" cy="12" r="12" fill="#3498DB"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">3</text>
+        <text x="30" y="10" class="lbl">VULNERABLES PRIMERO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">niños, ancianos, heridos salen primero</text></g>
+      <g transform="translate(0,135)"><circle cx="12" cy="12" r="12" fill="#1E8449"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">4</text>
+        <text x="30" y="10" class="lbl">RUTA SECUNDARIA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">no la habitual · marcada antes</text></g>
+      <g transform="translate(0,180)"><circle cx="12" cy="12" r="12" fill="#A89070"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">5</text>
+        <text x="30" y="10" class="lbl">PUNTO ALTERNO</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">elevado · visible · agua cerca</text></g>
+      <g transform="translate(0,225)"><circle cx="12" cy="12" r="12" fill="#B83227"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">6</text>
+        <text x="30" y="10" class="lbl">RETAGUARDIA CIERRA</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">nadie atrás · borra señales</text></g>
+      <g transform="translate(0,270)"><circle cx="12" cy="12" r="12" fill="#2C3338"/><text x="12" y="17" text-anchor="middle" font-size="11" font-weight="bold" fill="#FBF7EA">7</text>
+        <text x="30" y="10" class="lbl">CONTEO AL LLEGAR</text>
+        <text x="30" y="22" font-size="9" fill="#5C6770">por nombre · 2 veces</text></g>
+
+      <g transform="translate(0,335)">
+        <rect x="-5" y="-12" width="210" height="220" fill="#FDF2E9" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="100" y="5" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9770E">★ ENSAYAR ANTES</text>
+        <line x1="0" y1="15" x2="200" y2="15" stroke="#B9770E" stroke-width="0.5"/>
+        <text x="0" y="34" font-size="10" fill="#2C3338" font-style="italic">El repliegue se ensaya</text>
+        <text x="0" y="48" font-size="10" fill="#2C3338" font-style="italic">en día tranquilo:</text>
+        <text x="0" y="68" font-size="10" fill="#2C3338" font-weight="bold">▸ Cada quien sabe quién</text>
+        <text x="0" y="82" font-size="10" fill="#2C3338" font-weight="bold">  le toca llevar</text>
+        <text x="0" y="100" font-size="10" fill="#2C3338" font-weight="bold">▸ La señal NO se confunde</text>
+        <text x="0" y="118" font-size="10" fill="#2C3338" font-weight="bold">▸ La ruta es transitable</text>
+        <text x="0" y="136" font-size="10" fill="#2C3338" font-weight="bold">▸ El punto alterno tiene</text>
+        <text x="0" y="148" font-size="10" fill="#2C3338" font-weight="bold">  reservas mínimas</text>
+        <text x="0" y="170" font-size="10" fill="#B83227" font-weight="bold">Sin ensayo: el repliegue</text>
+        <text x="0" y="184" font-size="10" fill="#B83227" font-weight="bold">se convierte en huida</text>
+        <text x="0" y="198" font-size="10" fill="#B83227" font-weight="bold">caótica.</text>
+      </g>
+    </g>
+  </g>
+</svg>

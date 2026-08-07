@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:12px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">DIAGNÓSTICO VISUAL DE FALLAS DE REFUGIO</text>
+  <text x="40" y="74" class="subtit">PC-14.6 · IMG-11 · 🔴 VITAL · 5 fallas detectables ANTES del colapso · cada una con corrección verificable</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ENCABEZADOS de columnas (FALLA vs CORRECCIÓN) -->
+  <rect x="40" y="100" width="495" height="32" fill="#B83227"/>
+  <text x="287" y="121" class="ttile" text-anchor="middle">✕ FALLA OBSERVABLE</text>
+  <rect x="565" y="100" width="495" height="32" fill="#1E8449"/>
+  <text x="812" y="121" class="ttile" text-anchor="middle">✓ CORRECCIÓN</text>
+
+  <!-- FILA 1: TECHO PLANO ACUMULANDO AGUA -->
+  <rect x="40" y="140" width="495" height="100" fill="#FBEFEA" stroke="#B83227" stroke-width="1.5"/>
+  <rect x="565" y="140" width="495" height="100" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+
+  <text x="55" y="160" class="h">① TECHO CASI PLANO + AGUA</text>
+  <g transform="translate(180,205)">
+    <!-- techo casi horizontal con agua acumulada -->
+    <rect x="-70" y="0" width="140" height="6" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- agua acumulada encima -->
+    <path d="M-65 0 Q0 -14 65 0 Z" fill="#5DADE2" stroke="#2874A6" stroke-width="1.5"/>
+    <!-- gotas cayendo dentro -->
+    <line x1="0" y1="6" x2="0" y2="20" stroke="#2874A6" stroke-width="1.5"/>
+    <line x1="-15" y1="6" x2="-15" y2="20" stroke="#2874A6" stroke-width="1.5"/>
+    <line x1="15" y1="6" x2="15" y2="20" stroke="#2874A6" stroke-width="1.5"/>
+    <!-- soportes -->
+    <line x1="-60" y1="6" x2="-60" y2="32" stroke="#5C3317" stroke-width="3"/>
+    <line x1="60" y1="6" x2="60" y2="32" stroke="#5C3317" stroke-width="3"/>
+    <!-- combado (línea curva del techo) -->
+    <path d="M-65 0 Q0 8 65 0" stroke="#B83227" stroke-width="1" fill="none" stroke-dasharray="2,2"/>
+    <text x="0" y="50" class="ts" text-anchor="middle" fill="#B83227" font-weight="bold">colapso inminente · goteo central</text>
+  </g>
+
+  <text x="580" y="160" class="h" fill="#1E8449">AUMENTAR PENDIENTE ≥ 30°</text>
+  <g transform="translate(720,205)">
+    <!-- techo a dos aguas -->
+    <polygon points="-70,10 0,-30 70,10" fill="#A89070" stroke="#5C3317" stroke-width="2"/>
+    <line x1="-65" y1="10" x2="-65" y2="36" stroke="#5C3317" stroke-width="3"/>
+    <line x1="65" y1="10" x2="65" y2="36" stroke="#5C3317" stroke-width="3"/>
+    <!-- gotas resbalando -->
+    <g stroke="#2874A6" stroke-width="1.5" fill="none">
+      <path d="M-50 -10 L-65 14"/>
+      <polygon points="-65,14 -62,7 -57,11" fill="#2874A6"/>
+      <path d="M50 -10 L65 14"/>
+      <polygon points="65,14 62,7 57,11" fill="#2874A6"/>
+    </g>
+    <!-- ángulo etiquetado -->
+    <path d="M-65 10 Q-55 6 -50 0" stroke="#1E8449" stroke-width="1" fill="none"/>
+    <text x="-48" y="6" class="ts" fill="#1E8449" font-weight="bold">≥30°</text>
+    <text x="0" y="50" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">agua resbala · sin acumular</text>
+  </g>
+
+  <!-- FILA 2: CAMA EN SUELO HÚMEDO -->
+  <rect x="40" y="247" width="495" height="100" fill="#FBEFEA" stroke="#B83227" stroke-width="1.5"/>
+  <rect x="565" y="247" width="495" height="100" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+
+  <text x="55" y="267" class="h">② CAMA EN SUELO HÚMEDO</text>
+  <g transform="translate(180,310)">
+    <!-- suelo mojado -->
+    <rect x="-70" y="10" width="140" height="20" fill="#3A2A1A"/>
+    <ellipse cx="-30" cy="14" rx="14" ry="2" fill="#2874A6" opacity="0.6"/>
+    <ellipse cx="20" cy="14" rx="20" ry="2" fill="#2874A6" opacity="0.6"/>
+    <!-- esterilla en el suelo (sin elevación) -->
+    <ellipse cx="0" cy="9" rx="55" ry="3" fill="#A89070" stroke="#5C3317" stroke-width="0.8"/>
+    <ellipse cx="0" cy="5" rx="50" ry="6" fill="#FBF7EA" stroke="#5C6770" stroke-width="1"/>
+    <!-- persona -->
+    <circle cx="-40" cy="0" r="7" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+    <!-- humedad subiendo -->
+    <g stroke="#2874A6" stroke-width="1" fill="none" stroke-dasharray="2,2">
+      <line x1="-15" y1="5" x2="-15" y2="-5"/>
+      <line x1="0" y1="5" x2="0" y2="-5"/>
+      <line x1="15" y1="5" x2="15" y2="-5"/>
+    </g>
+    <text x="0" y="48" class="ts" text-anchor="middle" fill="#B83227" font-weight="bold">conducción · hipotermia + hongos</text>
+  </g>
+
+  <text x="580" y="267" class="h" fill="#1E8449">ELEVAR CAMA ≥ 30 cm</text>
+  <g transform="translate(720,310)">
+    <!-- suelo -->
+    <rect x="-70" y="10" width="140" height="20" fill="#3A2A1A"/>
+    <!-- patas largas -->
+    <line x1="-50" y1="10" x2="-50" y2="-15" stroke="#5C3317" stroke-width="4"/>
+    <line x1="50" y1="10" x2="50" y2="-15" stroke="#5C3317" stroke-width="4"/>
+    <line x1="0" y1="10" x2="0" y2="-15" stroke="#5C3317" stroke-width="3"/>
+    <!-- plataforma -->
+    <rect x="-55" y="-22" width="110" height="8" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- esterilla -->
+    <ellipse cx="0" cy="-26" rx="50" ry="3" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.8"/>
+    <!-- persona -->
+    <circle cx="-40" cy="-30" r="7" fill="#FBF7EA" stroke="#2C3338" stroke-width="1"/>
+    <!-- cota -->
+    <line x1="60" y1="-22" x2="60" y2="10" stroke="#1E8449" stroke-width="1" stroke-dasharray="2,2"/>
+    <text x="68" y="-5" class="ts" fill="#1E8449" font-weight="bold">≥30 cm</text>
+    <text x="0" y="48" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">capa de aire · seco · sin bichos</text>
+  </g>
+
+  <!-- FILA 3: PLATAFORMA TRAVESAÑOS SEPARADOS -->
+  <rect x="40" y="354" width="495" height="100" fill="#FBEFEA" stroke="#B83227" stroke-width="1.5"/>
+  <rect x="565" y="354" width="495" height="100" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+
+  <text x="55" y="374" class="h">③ PLATAFORMA · TRAVESAÑOS MUY SEPARADOS</text>
+  <g transform="translate(180,415)">
+    <!-- vigas principales -->
+    <line x1="-60" y1="-10" x2="60" y2="-10" stroke="#5C3317" stroke-width="3"/>
+    <line x1="-60" y1="10" x2="60" y2="10" stroke="#5C3317" stroke-width="3"/>
+    <!-- travesaños separados -->
+    <line x1="-55" y1="-12" x2="-55" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="-20" y1="-12" x2="-20" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="20" y1="-12" x2="20" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="55" y1="-12" x2="55" y2="12" stroke="#A89070" stroke-width="5"/>
+    <!-- pie hundiéndose entre travesaños -->
+    <ellipse cx="0" cy="-2" rx="8" ry="5" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="-3" y1="2" x2="-3" y2="22" stroke="#B83227" stroke-width="2"/>
+    <line x1="3" y1="2" x2="3" y2="22" stroke="#B83227" stroke-width="2"/>
+    <!-- cota separación -->
+    <line x1="-20" y1="20" x2="20" y2="20" stroke="#B83227" stroke-width="1.5"/>
+    <text x="0" y="32" class="ts" text-anchor="middle" fill="#B83227" font-weight="bold">≥ 15 cm · pie cae</text>
+    <text x="0" y="48" class="ts" text-anchor="middle" fill="#B83227" font-weight="bold">torcedura segura</text>
+  </g>
+
+  <text x="580" y="374" class="h" fill="#1E8449">ACERCAR TRAVESAÑOS ≤ 8 cm</text>
+  <g transform="translate(720,415)">
+    <line x1="-60" y1="-10" x2="60" y2="-10" stroke="#5C3317" stroke-width="3"/>
+    <line x1="-60" y1="10" x2="60" y2="10" stroke="#5C3317" stroke-width="3"/>
+    <!-- travesaños juntos -->
+    <line x1="-55" y1="-12" x2="-55" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="-43" y1="-12" x2="-43" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="-31" y1="-12" x2="-31" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="-19" y1="-12" x2="-19" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="-7" y1="-12" x2="-7" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="5" y1="-12" x2="5" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="17" y1="-12" x2="17" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="29" y1="-12" x2="29" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="41" y1="-12" x2="41" y2="12" stroke="#A89070" stroke-width="5"/>
+    <line x1="53" y1="-12" x2="53" y2="12" stroke="#A89070" stroke-width="5"/>
+    <!-- pie firme encima -->
+    <ellipse cx="0" cy="-15" rx="14" ry="5" fill="#F5D5B5" stroke="#2C3338" stroke-width="1.5"/>
+    <line x1="-7" y1="20" x2="7" y2="20" stroke="#1E8449" stroke-width="1.5"/>
+    <text x="0" y="32" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">≤ 8 cm · superficie firme</text>
+    <text x="0" y="48" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">peso distribuido</text>
+  </g>
+
+  <!-- FILA 4: HUMO ATRAPADO -->
+  <rect x="40" y="461" width="495" height="100" fill="#FBEFEA" stroke="#B83227" stroke-width="1.5"/>
+  <rect x="565" y="461" width="495" height="100" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+
+  <text x="55" y="481" class="h">④ HUMO ATRAPADO EN REFUGIO CERRADO</text>
+  <g transform="translate(180,520)">
+    <!-- refugio cerrado -->
+    <polygon points="-50,15 0,-25 50,15" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="-50" y="15" width="100" height="20" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- humo dentro (denso) -->
+    <rect x="-46" y="-21" width="92" height="54" fill="#5C6770" opacity="0.7"/>
+    <!-- fogón dentro -->
+    <ellipse cx="-20" cy="30" rx="8" ry="3" fill="#3A2A1A"/>
+    <polygon points="-25,30 -15,30 -17,20 -23,20" fill="#E67E22"/>
+    <!-- persona mareada -->
+    <circle cx="25" cy="20" r="6" fill="#FBF7EA" stroke="#B83227" stroke-width="1.5"/>
+    <line x1="22" y1="19" x2="24" y2="20" stroke="#2C3338" stroke-width="0.8"/>
+    <line x1="26" y1="19" x2="28" y2="20" stroke="#2C3338" stroke-width="0.8"/>
+    <text x="0" y="50" class="ts" text-anchor="middle" fill="#B83227" font-weight="bold">CO sin olor · asfixia silenciosa</text>
+  </g>
+
+  <text x="580" y="481" class="h" fill="#1E8449">ABRIR SALIDA DE HUMO ALTA</text>
+  <g transform="translate(720,520)">
+    <!-- refugio con abertura superior -->
+    <polygon points="-50,15 0,-25 50,15" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="-50" y="15" width="100" height="20" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- abertura en techo -->
+    <rect x="-6" y="-25" width="12" height="6" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+    <!-- entrada de aire abajo (lado opuesto) -->
+    <rect x="-48" y="28" width="12" height="7" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+    <!-- flujo de aire entrando y humo saliendo -->
+    <g stroke="#5DADE2" stroke-width="1.5" fill="none">
+      <path d="M-44 32 L-15 25"/>
+      <polygon points="-15,25 -22,24 -19,30" fill="#5DADE2"/>
+    </g>
+    <g stroke="#5C6770" stroke-width="2" fill="none">
+      <path d="M0 5 Q-3 -10 0 -22"/>
+      <polygon points="0,-22 -3,-15 3,-15" fill="#5C6770"/>
+    </g>
+    <!-- fogón -->
+    <ellipse cx="-20" cy="30" rx="8" ry="3" fill="#3A2A1A"/>
+    <polygon points="-25,30 -15,30 -17,20 -23,20" fill="#E67E22"/>
+    <text x="0" y="50" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">aire entra ↓ · humo sale ↑</text>
+  </g>
+
+  <!-- FILA 5: DRENAJE HACIA ADENTRO -->
+  <rect x="40" y="568" width="495" height="80" fill="#FBEFEA" stroke="#B83227" stroke-width="1.5"/>
+  <rect x="565" y="568" width="495" height="80" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+
+  <text x="55" y="588" class="h">⑤ DRENAJE DIRIGIDO HACIA LA CAMA</text>
+  <g transform="translate(180,620)">
+    <!-- refugio -->
+    <rect x="-50" y="-5" width="100" height="14" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <!-- esterilla -->
+    <rect x="-30" y="-3" width="40" height="6" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+    <!-- zanja mal dirigida (hacia adentro) -->
+    <path d="M-70 22 L-50 5 L40 5 L60 22" stroke="#2874A6" stroke-width="3" fill="none"/>
+    <g stroke="#2874A6" stroke-width="1.5" fill="none">
+      <path d="M-65 18 L-45 8"/>
+      <polygon points="-45,8 -48,15 -41,12" fill="#2874A6"/>
+    </g>
+    <text x="0" y="22" class="ts" text-anchor="middle" fill="#B83227" font-weight="bold">agua va a la cama</text>
+  </g>
+
+  <text x="580" y="588" class="h" fill="#1E8449">DESVIAR DRENAJE HACIA FUERA</text>
+  <g transform="translate(720,620)">
+    <rect x="-50" y="-5" width="100" height="14" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <rect x="-30" y="-3" width="40" height="6" fill="#FBF7EA" stroke="#5C6770" stroke-width="0.6"/>
+    <!-- zanja perimetral en pendiente alejando agua -->
+    <path d="M-50 9 L-65 22 L-90 28" stroke="#2874A6" stroke-width="3" fill="none"/>
+    <path d="M50 9 L65 22 L90 28" stroke="#2874A6" stroke-width="3" fill="none"/>
+    <g stroke="#2874A6" stroke-width="1.5" fill="none">
+      <path d="M-70 24 L-90 28"/>
+      <polygon points="-90,28 -82,28 -86,33" fill="#2874A6"/>
+      <path d="M70 24 L90 28"/>
+      <polygon points="90,28 82,28 86,33" fill="#2874A6"/>
+    </g>
+    <text x="0" y="22" class="ts" text-anchor="middle" fill="#1E8449" font-weight="bold">agua se aleja del refugio</text>
+  </g>
+
+  <!-- banda inferior -->
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">DIAGNOSTICAR ANTES DEL COLAPSO · 5 SEÑALES VISUALES · CADA FALLA TIENE UNA CORRECCIÓN VERIFICABLE</text>
+</svg>

@@ -1,0 +1,16 @@
+﻿> flowchart TD
+>     A[Situación sin red] --> B{¿Sitio actual amenaza vida?}
+>     B -->|Sí| C[Mover corto a zona segura visible]
+>     B -->|No| D{¿Hay agua/refugio/señal posible?}
+>     D -->|Sí| E[Permanecer, mejorar refugio y señalizar]
+>     D -->|No| F{¿Ruta hacia recurso vital es conocida y con luz?}
+>     F -->|Sí| G[Dejar mensaje y mover por tramos]
+>     F -->|No| H{¿Último punto seguro conocido?}
+>     H -->|Sí| I[Retornar marcando ruta]
+>     H -->|No| J[Detener, refugio mínimo, señales persistentes]
+>     C --> K[Mensaje físico si hay tiempo]
+>     E --> L[Revisión cada ciclo de luz]
+>     G --> L
+>     I --> L
+>     J --> L
+>

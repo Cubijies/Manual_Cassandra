@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">DISTRIBUCIÓN DE PESO EN MOCHILA DE SUPERVIVENCIA</text>
+  <text x="40" y="74" class="subtit">PC-14.7 · IMG-02 · 🔴 VITAL · Peso cerca de la columna · Acceso rápido · Seco protegido</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL CORRECTO ============ -->
+  <g transform="translate(40,110)">
+    <rect width="500" height="580" fill="#F5F1DC" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#1E8449"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ DISTRIBUCIÓN CORRECTA · CORTE LATERAL</text>
+
+    <!-- escena -->
+    <g transform="translate(0,28)">
+      <rect width="500" height="552" fill="#E8DCB0"/>
+      
+      <!-- PERSONA caminando lado -->
+      <g transform="translate(150,330)">
+        <!-- pies -->
+        <ellipse cx="-5" cy="160" rx="20" ry="6" fill="#5C3317"/>
+        <ellipse cx="10" cy="170" rx="20" ry="6" fill="#5C3317"/>
+        <!-- piernas firmes -->
+        <line x1="-3" y1="80" x2="-5" y2="160" stroke="#34495E" stroke-width="9"/>
+        <line x1="6" y1="80" x2="10" y2="170" stroke="#34495E" stroke-width="9"/>
+        <!-- torso ERGUIDO -->
+        <path d="M -25 -40 L -22 80 L 22 80 L 25 -40 Z" fill="#1E5A2E" stroke="#2C3338" stroke-width="2"/>
+        <!-- cabeza ERGUIDA -->
+        <circle cx="0" cy="-60" r="16" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+        <!-- brazo natural -->
+        <line x1="-22" y1="-30" x2="-25" y2="40" stroke="#F5DEB3" stroke-width="7" stroke-linecap="round"/>
+        <!-- COLUMNA marcada -->
+        <line x1="0" y1="-30" x2="0" y2="75" stroke="#B83227" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="35" y="20" font-size="9" font-weight="bold" fill="#B83227">columna</text>
+      </g>
+
+      <!-- MOCHILA bien cargada (corte) -->
+      <g transform="translate(195,300)">
+        <!-- contorno mochila pegada a la espalda -->
+        <path d="M -10 -20 L 100 -20 L 105 -5 L 100 120 L 90 130 L -10 130 Z" fill="#5D6D7E" stroke="#2C3338" stroke-width="2"/>
+        <!-- correas pegadas a la persona -->
+        <line x1="-10" y1="0" x2="-10" y2="80" stroke="#34495E" stroke-width="3"/>
+        
+        <!-- sección zonas -->
+        <!-- 1. ARRIBA: yesca/documentos (impermeable) -->
+        <rect x="-5" y="-15" width="105" height="30" fill="#A569BD" stroke="#7D3C98" stroke-width="1.5"/>
+        <text x="48" y="3" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">YESCA · DOCS</text>
+        <text x="48" y="13" text-anchor="middle" font-size="8" fill="#FBF7EA">(impermeable)</text>
+        
+        <!-- 2. CERCA DE COLUMNA: peso pesado -->
+        <rect x="-5" y="20" width="40" height="60" fill="#B83227" stroke="#7F2A22" stroke-width="1.5"/>
+        <text x="15" y="40" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">PESADO</text>
+        <text x="15" y="52" text-anchor="middle" font-size="8" fill="#FBF7EA">agua · comida</text>
+        <text x="15" y="64" text-anchor="middle" font-size="8" fill="#FBF7EA">herramienta</text>
+        
+        <!-- flecha "cerca columna" -->
+        <path d="M 40 50 Q 15 50 -25 50" fill="none" stroke="#B83227" stroke-width="1.5" stroke-dasharray="2,2"/>
+        <polygon points="-23,47 -32,50 -23,53" fill="#B83227"/>
+        
+        <!-- 3. LIGEROS arriba y exteriores -->
+        <rect x="40" y="20" width="65" height="40" fill="#F1C40F" stroke="#B9770E" stroke-width="1.5"/>
+        <text x="72" y="36" text-anchor="middle" font-size="9" font-weight="bold" fill="#2C3338">LIGEROS</text>
+        <text x="72" y="48" text-anchor="middle" font-size="8" fill="#5C6770">ropa, tela</text>
+        
+        <!-- 4. BOTIQUÍN + AGUA ACCESIBLES (bolsillo lateral) -->
+        <rect x="40" y="65" width="65" height="35" fill="#B83227" stroke="#7F2A22" stroke-width="1.5"/>
+        <line x1="62" y1="75" x2="70" y2="75" stroke="#FBF7EA" stroke-width="2"/>
+        <line x1="66" y1="71" x2="66" y2="79" stroke="#FBF7EA" stroke-width="2"/>
+        <text x="72" y="92" text-anchor="middle" font-size="8" font-weight="bold" fill="#FBF7EA">BOTIQUÍN</text>
+        
+        <!-- 5. ABAJO: cosas que se usan al acampar -->
+        <rect x="-5" y="85" width="40" height="45" fill="#5C3317" stroke="#3D2817" stroke-width="1.5"/>
+        <text x="15" y="103" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">REFUGIO</text>
+        <text x="15" y="115" text-anchor="middle" font-size="8" fill="#FBF7EA">lona, cuerda</text>
+      </g>
+
+      <!-- etiquetas con líneas -->
+      <g font-size="9" font-weight="bold">
+        <line x1="300" y1="240" x2="380" y2="190" stroke="#A569BD" stroke-width="1"/>
+        <text x="385" y="187" fill="#7D3C98">SECO IMPERMEABLE</text>
+        <text x="385" y="200" fill="#5C6770" font-style="italic" font-weight="normal">arriba · acceso rápido</text>
+        
+        <line x1="320" y1="320" x2="395" y2="320" stroke="#B83227" stroke-width="1"/>
+        <text x="400" y="318" fill="#B83227">PESADO CERCA</text>
+        <text x="400" y="330" fill="#5C6770" font-style="italic" font-weight="normal">de la columna</text>
+        
+        <line x1="320" y1="390" x2="395" y2="430" stroke="#B83227" stroke-width="1"/>
+        <text x="400" y="430" fill="#B83227">ACCESO RÁPIDO</text>
+        <text x="400" y="442" fill="#5C6770" font-style="italic" font-weight="normal">botiquín · agua</text>
+        
+        <line x1="225" y1="445" x2="395" y2="490" stroke="#5C3317" stroke-width="1"/>
+        <text x="400" y="488" fill="#5C3317">ABAJO: REFUGIO</text>
+        <text x="400" y="500" fill="#5C6770" font-style="italic" font-weight="normal">uso al final del día</text>
+      </g>
+
+      <!-- equilibrio postura -->
+      <g transform="translate(70,490)">
+        <text x="0" y="0" font-size="10" font-weight="bold" fill="#1E8449">✓ POSTURA ERGUIDA</text>
+        <text x="0" y="14" font-size="9" fill="#1E8449">✓ Centro de gravedad alto y cerca</text>
+        <text x="0" y="28" font-size="9" fill="#1E8449">✓ Hombros no caen</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO ============ -->
+  <g transform="translate(560,110)">
+    <rect width="500" height="580" fill="#F5F1DC" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="500" height="28" fill="#B83227"/>
+    <text x="250" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ MALA DISTRIBUCIÓN · DOLOR Y CAÍDAS</text>
+
+    <g transform="translate(0,28)">
+      <rect width="500" height="552" fill="#E8DCB0"/>
+      
+      <!-- PERSONA INCLINADA HACIA ATRÁS -->
+      <g transform="translate(150,330)">
+        <ellipse cx="-10" cy="165" rx="20" ry="6" fill="#5C3317"/>
+        <ellipse cx="15" cy="170" rx="20" ry="6" fill="#5C3317"/>
+        <line x1="-5" y1="85" x2="-10" y2="165" stroke="#34495E" stroke-width="9"/>
+        <line x1="8" y1="85" x2="15" y2="170" stroke="#34495E" stroke-width="9"/>
+        <!-- torso INCLINADO hacia adelante (compensando peso atrás) -->
+        <g transform="rotate(-15)">
+          <path d="M -25 -40 L -22 85 L 22 85 L 25 -40 Z" fill="#1E5A2E" stroke="#B83227" stroke-width="2"/>
+          <circle cx="-5" cy="-65" r="16" fill="#F5DEB3" stroke="#2C3338" stroke-width="2"/>
+        </g>
+        <!-- línea columna doblada -->
+        <path d="M 5 -50 Q 0 0 5 75" fill="none" stroke="#B83227" stroke-width="2" stroke-dasharray="3,2"/>
+        <text x="35" y="20" font-size="9" font-weight="bold" fill="#B83227">columna doblada!</text>
+      </g>
+
+      <!-- MOCHILA MAL CARGADA (colgando atrás) -->
+      <g transform="translate(200,330)">
+        <!-- mochila inclinada hacia atrás -->
+        <g transform="rotate(15)">
+          <path d="M -5 -10 L 100 -10 L 110 130 L -5 130 Z" fill="#5D6D7E" stroke="#2C3338" stroke-width="2"/>
+          <!-- contenido pesado ABAJO Y LEJOS de la espalda -->
+          <rect x="40" y="80" width="60" height="45" fill="#B83227" stroke="#7F2A22" stroke-width="2"/>
+          <text x="70" y="100" text-anchor="middle" font-size="9" font-weight="bold" fill="#FBF7EA">PESADO</text>
+          <text x="70" y="115" text-anchor="middle" font-size="8" fill="#FBF7EA">¡ABAJO!</text>
+          <!-- objetos colgando sueltos -->
+          <line x1="50" y1="130" x2="55" y2="170" stroke="#5C3317" stroke-width="2"/>
+          <rect x="48" y="170" width="14" height="20" fill="#5D6D7E" stroke="#2C3338"/>
+          <line x1="80" y1="130" x2="90" y2="175" stroke="#5C3317" stroke-width="2"/>
+          <line x1="80" y1="175" x2="100" y2="175" stroke="#7F8C8D" stroke-width="4"/>
+          <text x="100" y="190" font-size="9" font-weight="bold" fill="#B83227">¡colgando suelto!</text>
+        </g>
+      </g>
+
+      <!-- flecha de fuerza tirando hacia atrás -->
+      <g transform="translate(300,400)">
+        <line x1="0" y1="0" x2="60" y2="20" stroke="#B83227" stroke-width="3"/>
+        <polygon points="58,17 68,20 60,28" fill="#B83227"/>
+        <text x="30" y="-5" font-size="10" font-weight="bold" fill="#B83227">peso tira atrás</text>
+      </g>
+
+      <!-- daño / dolor -->
+      <g transform="translate(70,480)">
+        <text x="0" y="0" font-size="10" font-weight="bold" fill="#B83227">✕ POSTURA ENCORVADA</text>
+        <text x="0" y="14" font-size="9" fill="#B83227">✕ Centro de gravedad atrás-bajo</text>
+        <text x="0" y="28" font-size="9" fill="#B83227">✕ Dolor lumbar en 2 h</text>
+        <text x="0" y="42" font-size="9" fill="#B83227">✕ Caídas en pendiente</text>
+        <text x="0" y="56" font-size="9" fill="#B83227">✕ Objetos sueltos = ruido/pérdida</text>
+      </g>
+
+      <!-- tachado mochila -->
+      <g transform="translate(245,395)">
+        <circle r="80" fill="none" stroke="#B83227" stroke-width="6" opacity="0.5"/>
+        <line x1="-56" y1="-56" x2="56" y2="56" stroke="#B83227" stroke-width="6" opacity="0.5"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ ESQUEMA Z (zonas) en la base ============ -->
+  <!-- ya está integrado en el panel izquierdo -->
+</svg>

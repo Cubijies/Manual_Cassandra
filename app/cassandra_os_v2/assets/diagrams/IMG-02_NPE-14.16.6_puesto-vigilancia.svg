@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .titulo{font-size:20px;font-weight:bold;letter-spacing:1px;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770;letter-spacing:.5px}
+      .lbl{font-size:11px;font-weight:bold;fill:#2C3338}
+    </style>
+    <linearGradient id="nocheV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F1924"/>
+      <stop offset="1" stop-color="#2C3E50"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+
+  <text x="40" y="55" class="titulo">PUESTO DE VIGILANCIA SEGURO</text>
+  <text x="40" y="74" class="subtit">NPE-14.16.6 · IMG-02 · 🔴 VITAL · No perseguir ruidos solo · Relevo a tiempo</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- ============ PANEL VERDE (correcto) ============ -->
+  <g transform="translate(40,110)">
+    <rect width="660" height="580" fill="url(#nocheV)" stroke="#1E8449" stroke-width="2.5"/>
+    <rect width="660" height="28" fill="#1E8449"/>
+    <text x="330" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✓ PUESTO BIEN UBICADO</text>
+
+    <!-- estrellas -->
+    <g fill="#FBF7EA">
+      <circle cx="80" cy="80" r="1"/>
+      <circle cx="200" cy="60" r="1.5"/>
+      <circle cx="350" cy="90" r="1"/>
+      <circle cx="500" cy="70" r="1.2"/>
+      <circle cx="600" cy="100" r="1"/>
+    </g>
+    <!-- luna -->
+    <circle cx="540" cy="80" r="20" fill="#F4D03F" opacity="0.85"/>
+    <circle cx="532" cy="76" r="17" fill="#0F1924"/>
+
+    <!-- terreno nocturno -->
+    <rect y="380" width="660" height="200" fill="#1B2631"/>
+
+    <!-- REFUGIO atrás con vulnerables (silueta) -->
+    <g transform="translate(160,360)">
+      <polygon points="-60,30 60,30 0,-30" fill="#3D2817" stroke="#FBF7EA" stroke-width="1.5"/>
+      <polygon points="-60,30 60,30 50,42 -50,42" fill="#2A1B0C" stroke="#FBF7EA" stroke-width="1.5"/>
+      <!-- siluetas durmiendo -->
+      <ellipse cx="-25" cy="25" rx="14" ry="4" fill="#5D6D7E" opacity="0.6"/>
+      <ellipse cx="0" cy="25" rx="14" ry="4" fill="#5D6D7E" opacity="0.6"/>
+      <ellipse cx="25" cy="25" rx="14" ry="4" fill="#5D6D7E" opacity="0.6"/>
+      <text x="0" y="60" text-anchor="middle" font-size="9" fill="#82E0AA" font-weight="bold">VULNERABLES PROTEGIDOS</text>
+    </g>
+
+    <!-- FUEGO CONTROLADO (entre vigía y refugio) -->
+    <g transform="translate(280,420)">
+      <polygon points="-10,15 -5,-5 0,8 3,-10 8,-3 12,12" fill="#E74C3C"/>
+      <polygon points="-8,12 -3,-3 1,5 5,-8 10,0 8,10" fill="#F39C12"/>
+      <line x1="-12" y1="18" x2="-5" y2="10" stroke="#5C3317" stroke-width="3"/>
+      <line x1="12" y1="18" x2="5" y2="10" stroke="#5C3317" stroke-width="3"/>
+      <circle r="35" fill="#E67E22" opacity="0.2"/>
+      <text x="0" y="50" text-anchor="middle" font-size="9" fill="#F39C12" font-weight="bold">FUEGO CONTROLADO</text>
+    </g>
+
+    <!-- ===== GUARDIA bien sentado, abrigado ===== -->
+    <g transform="translate(450,400)">
+      <!-- promontorio / piedra protectora atrás -->
+      <ellipse cx="0" cy="40" rx="50" ry="20" fill="#5D6D7E" stroke="#34495E" stroke-width="1.5"/>
+      <path d="M -40 30 q 0 -40 40 -50 q 40 10 40 50 Z" fill="#5D6D7E" stroke="#34495E" stroke-width="1.5"/>
+      
+      <!-- guardia sentado -->
+      <g transform="translate(0,5)">
+        <!-- manta sobre piernas -->
+        <path d="M -25 15 q 25 -10 50 0 L 50 35 L -25 35 Z" fill="#A93226" stroke="#7F2A22" stroke-width="1.5"/>
+        <!-- piernas debajo (sentado) -->
+        <rect x="-15" y="20" width="30" height="20" fill="#5D6D7E" opacity="0.3"/>
+        <!-- torso -->
+        <path d="M -15 -10 L -18 18 L 18 18 L 15 -10 Z" fill="#5D6D7E" stroke="#FBF7EA" stroke-width="1.5"/>
+        <!-- cabeza con gorro -->
+        <circle cx="0" cy="-22" r="11" fill="#F5DEB3" stroke="#FBF7EA" stroke-width="1.5"/>
+        <path d="M -12 -25 q 12 -10 24 0" fill="#34495E" stroke="#FBF7EA" stroke-width="1.2"/>
+        <!-- bufanda -->
+        <rect x="-12" y="-12" width="24" height="5" fill="#B83227"/>
+        <!-- silbato colgando del cuello -->
+        <line x1="0" y1="-7" x2="3" y2="5" stroke="#FBF7EA" stroke-width="0.8"/>
+        <circle cx="3" cy="6" r="3" fill="#F4D03F" stroke="#FBF7EA" stroke-width="1"/>
+        <!-- bastón al lado -->
+        <line x1="-30" y1="20" x2="-32" y2="-25" stroke="#5C3317" stroke-width="3"/>
+        <!-- agua a mano -->
+        <rect x="20" y="20" width="10" height="20" fill="#A9D8E8" stroke="#FBF7EA" stroke-width="1"/>
+        <text x="35" y="38" font-size="8" fill="#82E0AA" font-weight="bold">agua</text>
+      </g>
+    </g>
+
+    <!-- línea visual hacia el ACCESO -->
+    <g>
+      <line x1="450" y1="380" x2="630" y2="320" stroke="#F4D03F" stroke-width="1.5" stroke-dasharray="5,3" opacity="0.7"/>
+      <polygon points="628,317 638,320 630,328" fill="#F4D03F" opacity="0.7"/>
+      <text x="540" y="345" font-size="10" font-weight="bold" fill="#F4D03F">vista al acceso ↗</text>
+    </g>
+    
+    <!-- ACCESO (camino que entra) -->
+    <g transform="translate(620,310)">
+      <path d="M 0 0 q -20 20 -40 30 q -40 -10 -60 30" fill="none" stroke="#A89070" stroke-width="14" opacity="0.5"/>
+      <text x="-30" y="-5" font-size="9" fill="#F4D03F" font-style="italic">acceso</text>
+    </g>
+
+    <!-- elementos del guardia listados con flechas -->
+    <g transform="translate(20,520)">
+      <text x="0" y="0" font-size="10" font-weight="bold" fill="#82E0AA">✓ Posición protegida del viento</text>
+      <text x="220" y="0" font-size="10" font-weight="bold" fill="#82E0AA">✓ Manta y bufanda (abrigo)</text>
+      <text x="440" y="0" font-size="10" font-weight="bold" fill="#82E0AA">✓ Silbato al cuello</text>
+      <text x="0" y="16" font-size="10" font-weight="bold" fill="#82E0AA">✓ Agua y bastón a mano</text>
+      <text x="220" y="16" font-size="10" font-weight="bold" fill="#82E0AA">✓ Vista al acceso y fuego</text>
+      <text x="440" y="16" font-size="10" font-weight="bold" fill="#82E0AA">✓ Refugio detrás (cubre espalda)</text>
+    </g>
+  </g>
+
+  <!-- ============ PANEL ROJO ============ -->
+  <g transform="translate(720,110)">
+    <rect width="340" height="580" fill="url(#nocheV)" stroke="#B83227" stroke-width="2.5"/>
+    <rect width="340" height="28" fill="#B83227"/>
+    <text x="170" y="20" text-anchor="middle" font-size="13" font-weight="bold" fill="#FBF7EA">✕ GUARDIA SOLO HACIA RUIDO</text>
+
+    <!-- noche -->
+    <g fill="#FBF7EA">
+      <circle cx="50" cy="80" r="1"/>
+      <circle cx="200" cy="60" r="1.5"/>
+      <circle cx="280" cy="90" r="1"/>
+    </g>
+
+    <!-- bosque oscuro al fondo -->
+    <g fill="#0A0F18">
+      <polygon points="0,300 50,200 100,290 80,310"/>
+      <polygon points="80,290 130,180 180,280 150,310"/>
+      <polygon points="170,295 220,200 270,285 250,310"/>
+      <polygon points="240,300 290,210 340,290 340,310"/>
+    </g>
+    
+    <!-- refugio abandonado atrás (esquina) -->
+    <g transform="translate(60,470)">
+      <polygon points="-30,15 30,15 0,-15" fill="#3D2817" stroke="#FBF7EA" stroke-width="1"/>
+      <polygon points="-30,15 30,15 25,22 -25,22" fill="#2A1B0C" stroke="#FBF7EA" stroke-width="1"/>
+      <ellipse cx="-10" cy="12" rx="10" ry="3" fill="#5D6D7E" opacity="0.5"/>
+      <ellipse cx="12" cy="12" rx="10" ry="3" fill="#5D6D7E" opacity="0.5"/>
+      <text x="0" y="40" text-anchor="middle" font-size="9" fill="#B83227" font-weight="bold">SIN PROTECCIÓN</text>
+    </g>
+
+    <!-- guardia alejándose hacia el bosque -->
+    <g transform="translate(220,400)">
+      <!-- figura caminando hacia el ruido -->
+      <circle cx="0" cy="-12" r="8" fill="#F5DEB3" stroke="#B83227" stroke-width="1.5"/>
+      <path d="M -10 -3 L -12 18 L 12 18 L 10 -3 Z" fill="#5D6D7E" stroke="#B83227" stroke-width="1.5"/>
+      <!-- paso hacia adelante -->
+      <line x1="-4" y1="15" x2="-8" y2="35" stroke="#34495E" stroke-width="3"/>
+      <line x1="4" y1="15" x2="10" y2="32" stroke="#34495E" stroke-width="3"/>
+      <!-- brazo extendido buscando -->
+      <line x1="8" y1="-5" x2="22" y2="-12" stroke="#5D6D7E" stroke-width="3"/>
+      <!-- linterna apuntando al bosque -->
+      <circle cx="25" cy="-12" r="4" fill="#F4D03F"/>
+      <path d="M 28 -10 q 25 -5 50 5" fill="none" stroke="#F4D03F" stroke-width="2" opacity="0.5"/>
+    </g>
+
+    <!-- símbolo ruido en el bosque -->
+    <g transform="translate(290,300)">
+      <text x="0" y="0" font-size="22" font-weight="bold" fill="#B83227">?</text>
+      <text x="0" y="-20" text-anchor="middle" font-size="10" font-weight="bold" fill="#B83227">¿ruido?</text>
+      <!-- ondas -->
+      <path d="M -15 0 q -10 -10 0 -20" fill="none" stroke="#B83227" stroke-width="2" opacity="0.6"/>
+      <path d="M -25 5 q -15 -15 -5 -30" fill="none" stroke="#B83227" stroke-width="2" opacity="0.4"/>
+    </g>
+
+    <!-- tachado grande -->
+    <g transform="translate(230,420)">
+      <circle r="50" fill="none" stroke="#B83227" stroke-width="6" opacity="0.7"/>
+      <line x1="-35" y1="-35" x2="35" y2="35" stroke="#B83227" stroke-width="6" opacity="0.7"/>
+    </g>
+
+    <!-- errores listados -->
+    <g transform="translate(15,520)">
+      <text x="0" y="0" font-size="9" font-weight="bold" fill="#B83227">✕ Abandona refugio</text>
+      <text x="0" y="14" font-size="9" font-weight="bold" fill="#B83227">✕ Persigue ruido SOLO</text>
+      <text x="0" y="28" font-size="9" font-weight="bold" fill="#B83227">✕ Linterna delata posición</text>
+      <text x="0" y="42" font-size="9" font-weight="bold" fill="#B83227">✕ Sin avisar al relevo</text>
+      <text x="0" y="56" font-size="9" font-weight="bold" fill="#B83227">✕ Pierde vista del acceso</text>
+    </g>
+  </g>
+</svg>

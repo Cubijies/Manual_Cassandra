@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌧️ Simulador de Pluviómetro NTR-2.1.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .alert-banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .alert-banner h3 {
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .alert-banner a {
+            color: white;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .rain-gauge-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .rain-gauge {
+            position: relative;
+            width: 150px;
+            height: 400px;
+            background: linear-gradient(to bottom, #e0e7ff 0%, #c7d2fe 100%);
+            border: 4px solid #4c51bf;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(76, 81, 191, 0.3);
+        }
+
+        .water-level {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: linear-gradient(to top, #3b82f6 0%, #60a5fa 100%);
+            transition: height 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .scale {
+            position: absolute;
+            right: -50px;
+            top: 0;
+            height: 100%;
+            width: 40px;
+        }
+
+        .scale-mark {
+            position: absolute;
+            right: 0;
+            width: 100%;
+            border-top: 2px solid #4c51bf;
+            font-size: 12px;
+            color: #4c51bf;
+            font-weight: bold;
+        }
+
+        .controls {
+            margin-top: 20px;
+        }
+
+        .control-group {
+            margin-bottom: 20px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #4c51bf;
+        }
+
+        .control-group input[type="number"],
+        .control-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #c7d2fe;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .control-group input[type="number"]:focus,
+        .control-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f87171 0%, #ef4444 100%);
+        }
+
+        .result-box {
+            background: #f0f9ff;
+            border-left: 5px solid #0284c7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .result-box h4 {
+            color: #0284c7;
+            margin-bottom: 10px;
+        }
+
+        .result-box p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .success-box {
+            background: #dcfce7;
+            border-left: 5px solid #22c55e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .warning-box {
+            background: #fee2e2;
+            border-left: 5px solid #ef4444;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .data-table th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .data-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .data-table tr:hover {
+            background: #f3f4f6;
+        }
+
+        .chart-container {
+            margin-top: 20px;
+            height: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: #e5e7eb;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .amplification-display {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .calibration-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        footer {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .protocol-link {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .protocol-link h3 {
+            margin-bottom: 10px;
+        }
+
+        .protocol-link a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            display: inline-block;
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .protocol-link a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Aviso de Protocolo Completo -->
+        <div class="protocol-link">
+            <h3>📚 ¿Quieres el protocolo completo de construcción?</h3>
+            <p>Este simulador es solo una herramienta de práctica. Para aprender a construir tu propio pluviómetro desde cero con materiales reciclados, consulta:</p>
+            <a href="#protocolo-completo">👉 Protocolo NTR-2.1.1 Completo (Markdown)</a>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                Incluye: Construcción paso a paso, calibración, instalación, mantenimiento, análisis de datos y casos prácticos
+            </p>
+        </div>
+
+        <!-- Alerta Banner -->
+        <div class="alert-banner">
+            <h3>⚠️ AVISO IMPORTANTE - ESCENARIO POST-COLAPSO</h3>
+            <p>Este simulador está diseñado como herramienta educativa para el <strong>Protocolo NTR-2.1.1</strong> de construcción de pluviómetros de baja tecnología.</p>
+            <p style="margin-top: 10px;">
+                <strong>💡 Nota:</strong> En un escenario real sin electricidad, deberás construir un pluviómetro físico usando materiales reciclados (latas, frascos, tubos). Este simulador te ayuda a entender los conceptos antes de construir el tuyo.
+            </p>
+            <p style="margin-top: 10px;">
+                📖 <a href="#protocolo">Lee el protocolo completo</a> para aprender construcción, calibración e instalación con $0 de inversión.
+            </p>
+        </div>
+
+        <header>
+            <h1>🌧️ Simulador de Pluviómetro NTR-2.1.1</h1>
+            <p>Herramienta interactiva para aprender medición de precipitación sin tecnología compleja</p>
+        </header>
+
+        <!-- Tabs -->
+        <div class="card">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('simple')">�� Método Simple</button>
+                <button class="tab" onclick="switchTab('amplified')">🔬 Método Amplificado</button>
+                <button class="tab" onclick="switchTab('analysis')">📊 Análisis de Datos</button>
+                <button class="tab" onclick="switchTab('decisions')">🎯 Toma de Decisiones</button>
+            </div>
+        </div>
+
+        <!-- Contenido Método Simple -->
+        <div id="simple" class="tab-content active">
+            <div class="main-content">
+                <div class="card">
+                    <h2>🥫 Pluviómetro Simple (Método 1)</h2>
+                    
+                    <div class="rain-gauge-container">
+                        <div class="rain-gauge" id="simpleGauge">
+                            <div class="water-level" id="simpleWater" style="height: 0%;">
+                                <span id="simpleReading">0 mm</span>
+                            </div>
+                            <div class="scale">
+                                <div class="scale-mark" style="bottom: 100%;">100</div>
+                                <div class="scale-mark" style="bottom: 80%;">80</div>
+                                <div class="scale-mark" style="bottom: 60%;">60</div>
+                                <div class="scale-mark" style="bottom: 40%;">40</div>
+                                <div class="scale-mark" style="bottom: 20%;">20</div>
+                                <div class="scale-mark" style="bottom: 0%;">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>💧 Simular lluvia (mm):</label>
+                            <input type="number" id="simpleRain" min="0" max="100" value="10" step="0.5">
+                        </div>
+                        <button class="btn" onclick="addRain('simple')">☔ Añadir Lluvia</button>
+                        <button class="btn btn-danger" onclick="emptyGauge('simple')">🗑️ Vaciar Pluviómetro</button>
+                    </div>
+
+                    <div id="simpleResult" class="result-box" style="display: none;">
+                        <h4>📊 Resultado de Medición</h4>
+                        <p id="simpleResultText"></p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>💡 Cómo Funciona</h4>
+                        <p><strong>Recipiente cilíndrico simple:</strong></p>
+                        <p>• 1 mm de altura = 1 mm de lluvia</p>
+                        <p>• Lectura directa sin matemática compleja</p>
+                        <p>• Ideal para principiantes</p>
+                        <p>• Precisión: ±1 mm</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>🧮 Calculadora de Agua Captada</h2>
+                    
+                    <div class="control-group">
+                        <label>🏡 Área de captación (m²):</label>
+                        <input type="number" id="captureArea" value="50" min="1" max="10000">
+                    </div>
+
+                    <button class="btn btn-success" onclick="calculateWater()">💧 Calcular Agua Total</button>
+
+                    <div id="waterResult" style="display: none;">
+                        <div class="result-box">
+                            <h4>💦 Agua Captada</h4>
+                            <p id="waterResultText"></p>
+                        </div>
+                        
+                        <div class="success-box">
+                            <h4>🌾 Aplicación Agrícola</h4>
+                            <p id="agricultureText"></p>
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 20px;">
+                        <h4>📐 Fórmula Fundamental</h4>
+                        <p><strong>Agua (litros) = Lluvia (mm) × Área (m²)</strong></p>
+                        <p style="margin-top: 10px;">Ejemplo:</p>
+                        <p>20 mm × 50 m² = <strong>1,000 litros</strong></p>
+                        <p style="margin-top: 10px;">Esto significa que con 20 mm de lluvia en un techo de 50 m², puedes captar 1,000 litros de agua!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido Método Amplificado -->
+        <div id="amplified" class="tab-content">
+            <div class="main-content">
+                <div class="card">
+                    <h2>🔬 Pluviómetro Amplificado (Método 2)</h2>
+                    
+                    <div class="calibration-grid">
+                        <div class="control-group">
+                            <label>🎺 Diámetro embudo (mm):</label>
+                            <input type="number" id="funnelDiameter" value="183" min="50" max="300">
+                        </div>
+                        <div class="control-group">
+                            <label>🧪 Diámetro tubo (mm):</label>
+                            <input type="number" id="tubeDiameter" value="51" min="20" max="100">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="calculateAmplification()">🧮 Calcular Factor de Amplificación</button>
+
+                    <div id="amplificationResult" style="display: none;">
+                        <div class="amplification-display">
+                            Factor: <span id="factorDisplay">0</span>×
+                        </div>
+                        <div class="info-box">
+                            <h4>📊 Interpretación</h4>
+                            <p id="amplificationExplanation"></p>
+                        </div>
+                    </div>
+
+                    <div class="rain-gauge-container" style="margin-top: 30px;">
+                        <div class="rain-gauge" id="amplifiedGauge">
+                            <div class="water-level" id="amplifiedWater" style="height: 0%;">
+                                <span id="amplifiedReading">0 mm</span>
+                            </div>
+                            <div class="scale">
+                                <div class="scale-mark" style="bottom: 100%;">400</div>
+                                <div class="scale-mark" style="bottom: 75%;">300</div>
+                                <div class="scale-mark" style="bottom: 50%;">200</div>
+                                <div class="scale-mark" style="bottom: 25%;">100</div>
+                                <div class="scale-mark" style="bottom: 0%;">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>💧 Lluvia real (mm):</label>
+                            <input type="number" id="amplifiedRain" min="0" max="30" value="5" step="0.1">
+                        </div>
+                        <button class="btn" onclick="addRain('amplified')">☔ Añadir Lluvia</button>
+                        <button class="btn btn-danger" onclick="emptyGauge('amplified')">🗑️ Vaciar</button>
+                    </div>
+
+                    <div id="amplifiedResult" class="result-box" style="display: none;">
+                        <h4>📊 Medición Amplificada</h4>
+                        <p id="amplifiedResultText"></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>🧪 Verificación de Calibración</h2>
+                    
+                    <div class="control-group">
+                        <label>💧 Volumen de agua de prueba (ml):</label>
+                        <input type="number" id="testVolume" value="200" min="50" max="1000" step="50">
+                    </div>
+
+                    <button class="btn btn-success" onclick="verifyCalibration()">🔍 Verificar Calibración</button>
+
+                    <div id="calibrationResult" style="display: none;">
+                        <div class="result-box">
+                            <h4>✅ Resultado de Verificación</h4>
+                            <p id="calibrationText"></p>
+                        </div>
+
+                        <div class="success-box">
+                            <h4>📏 Cómo usar este dato</h4>
+                            <p id="calibrationUsage"></p>
+                        </div>
+                    </div>
+
+                    <div class="warning-box" style="margin-top: 20px;">
+                        <h4>⚠️ Importante</h4>
+                        <p><strong>Siempre verifica con agua conocida:</strong></p>
+                        <p>• La matemática puede tener errores</p>
+                        <p>• El recipiente puede estar deformado</p>
+                        <p>• Las mediciones pueden ser imprecisas</p>
+                        <p style="margin-top: 10px;"><strong>La prueba experimental es la verdad absoluta</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido Análisis de Datos -->
+        <div id="analysis" class="tab-content">
+            <div class="card">
+                <h2>📊 Simulador de Registro Anual</h2>
+                
+                <div class="control-group">
+                    <label>🌍 Tipo de clima a simular:</label>
+                    <select id="climateType" onchange="generateYearData()">
+                        <option value="humid">Húmedo (800-1200 mm/año)</option>
+                        <option value="subhumid" selected>Subhúmedo (500-800 mm/año)</option>
+                        <option value="semiarid">Semiárido (250-500 mm/año)</option>
+                        <option value="arid">Árido (<250 mm/año)</option>
+                    </select>
+                </div>
+
+                <button class="btn" onclick="generateYearData()">📈 Generar Datos de 1 Año</button>
+
+                <div id="yearDataDisplay" style="display: none;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Mes</th>
+                                <th>Precip. (mm)</th>
+                                <th>Días lluvia</th>
+                                <th>% del total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="yearDataBody">
+                        </tbody>
+                    </table>
+
+                    <div class="result-box" style="margin-top: 20px;">
+                        <h4>📊 Resumen Anual</h4>
+                        <p id="yearSummary"></p>
+                    </div>
+
+                    <div class="success-box">
+                        <h4>🌾 Recomendaciones Agrícolas</h4>
+                        <p id="cropRecommendations"></p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>💧 Gestión de Agua</h4>
+                        <p id="waterManagement"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido Toma de Decisiones -->
+        <div id="decisions" class="tab-content">
+            <div class="main-content">
+                <div class="card">
+                    <h2>🎯 Calculadora de Riego</h2>
+                    
+                    <div class="control-group">
+                        <label>🌾 Tipo de cultivo:</label>
+                        <select id="cropType">
+                            <option value="tomato">🍅 Tomate (5 mm cada 2 días)</option>
+                            <option value="corn">🌽 Maíz (7 mm cada 3 días)</option>
+                            <option value="lettuce">🥬 Lechuga (4 mm cada 2 días)</option>
+                            <option value="potato">🥔 Papa (6 mm cada 3 días)</option>
+                            <option value="bean">🫘 Frijol (5 mm cada 3 días)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>🏡 Área del cultivo (m²):</label>
+                        <input type="number" id="cropArea" value="30" min="1" max="10000">
+                    </div>
+
+                    <div class="control-group">
+                        <label>🌧️ Lluvia recibida hoy (mm):</label>
+                        <input type="number" id="rainToday" value="0" min="0" max="100" step="0.5">
+                    </div>
+
+                    <button class="btn btn-success" onclick="calculateIrrigation()">💧 ¿Debo Regar?</button>
+
+                    <div id="irrigationResult" style="display: none;"></div>
+                </div>
+
+                <div class="card">
+                    <h2>🏺 Dimensionador de Cisterna</h2>
+                    
+                    <div class="control-group">
+                        <label>👥 Número de personas:</label>
+                        <input type="number" id="numPeople" value="4" min="1" max="50">
+                    </div>
+
+                    <div class="control-group">
+                        <label>💧 Consumo por persona (L/día):</label>
+                        <input type="number" id="consumption" value="15" min="5" max="100">
+                    </div>
+
+                    <div class="control-group">
+                        <label>🏠 Área de techo (m²):</label>
+                        <input type="number" id="roofArea" value="60" min="10" max="500">
+                    </div>
+
+                    <div class="control-group">
+                        <label>🌧️ Precipitación anual promedio (mm):</label>
+                        <input type="number" id="annualRain" value="720" min="100" max="3000">
+                    </div>
+
+                    <div class="control-group">
+                        <label>☀️ Duración temporada seca (meses):</label>
+                        <input type="number" id="dryMonths" value="4" min="1" max="12">
+                    </div>
+
+                    <button class="btn btn-success" onclick="calculateCistern()">🏺 Calcular Tamaño de Cisterna</button>
+
+                    <div id="cisternResult" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>⚠️ Sistema de Alertas de Sequía</h2>
+                
+                <div class="control-group">
+                    <label>📊 Precipitación histórica promedio del mes (mm):</label>
+                    <input type="number" id="historicalAvg" value="70" min="0" max="500">
+                </div>
+
+                <div class="control-group">
+                    <label>🌧️ Precipitación del mes actual (mm):</label>
+                    <input type="number" id="currentMonth" value="70" min="0" max="500">
+                </div>
+
+                <div class="control-group">
+                    <label>⏳ Días consecutivos sin lluvia:</label>
+                    <input type="number" id="dryDays" value="0" min="0" max="365">
+                </div>
+
+                <div class="control-group">
+                    <label>💧 Reservas de agua actuales (%):</label>
+                    <input type="number" id="waterReserves" value="80" min="0" max="100">
+                </div>
+
+                <button class="btn" onclick="checkDroughtAlert()">🚨 Verificar Nivel de Alerta</button>
+
+                <div id="droughtResult" style="display: none;"></div>
+            </div>
+        </div>
+
+        <footer>
+            <h3>📚 Protocolo NTR-2.1.1</h3>
+            <p>Construcción y Calibración de Pluviómetro de Baja Tecnología</p>
+            <p style="margin-top: 10px; color: #666;">
+                💡 <strong>Recuerda:</strong> Este es un simulador educativo. En un escenario real, construirás tu pluviómetro con materiales reciclados siguiendo el protocolo completo.
+</p>
+<p style="margin-top: 10px; color: #666;">
+🌧️ "En un mundo sin pronósticos del tiempo, tú serás tu propio meteorólogo."
+</p>
+</footer>
+</div>
+<script>
+    // Variables globales
+    let amplificationFactor = 12.9;
+    let yearData = [];
+
+    // Función para cambiar de pestaña
+    function switchTab(tabName) {
+        // Ocultar todos los contenidos
+        document.querySelectorAll('.tab-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        
+        // Desactivar todos los tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        
+        // Activar el tab y contenido seleccionado
+        document.getElementById(tabName).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // Función para añadir lluvia
+    function addRain(type) {
+        if (type === 'simple') {
+            const rainAmount = parseFloat(document.getElementById('simpleRain').value);
+            const currentHeight = parseFloat(document.getElementById('simpleWater').style.height) || 0;
+            const newHeight = Math.min(currentHeight + rainAmount, 100);
+            
+            document.getElementById('simpleWater').style.height = newHeight + '%';
+            document.getElementById('simpleReading').textContent = newHeight.toFixed(1) + ' mm';
+            
+            // Mostrar resultado
+            const resultDiv = document.getElementById('simpleResult');
+            const resultText = document.getElementById('simpleResultText');
+            resultDiv.style.display = 'block';
+            
+            resultText.innerHTML = `
+                <strong>📏 Lectura actual: ${newHeight.toFixed(1)} mm</strong><br>
+                <span style="color: #059669;">✓ Añadidos ${rainAmount} mm de lluvia simulada</span><br><br>
+                <strong>💧 Equivalencia:</strong> En un área de 1 m², esto equivale a ${newHeight.toFixed(1)} litros de agua.
+            `;
+        } else if (type === 'amplified') {
+            const realRain = parseFloat(document.getElementById('amplifiedRain').value);
+            const amplifiedReading = realRain * amplificationFactor;
+            const currentHeight = parseFloat(document.getElementById('amplifiedWater').style.height) || 0;
+            const maxHeight = 400; // mm máximo en escala
+            const newHeight = Math.min(amplifiedReading, maxHeight);
+            const heightPercent = (newHeight / maxHeight) * 100;
+            
+            document.getElementById('amplifiedWater').style.height = heightPercent + '%';
+            document.getElementById('amplifiedReading').textContent = newHeight.toFixed(1) + ' mm';
+            
+            // Mostrar resultado
+            const resultDiv = document.getElementById('amplifiedResult');
+            const resultText = document.getElementById('amplifiedResultText');
+            resultDiv.style.display = 'block';
+            
+            resultText.innerHTML = `
+                <strong>🔬 Lluvia real: ${realRain.toFixed(1)} mm</strong><br>
+                <strong>📏 Lectura en tubo: ${newHeight.toFixed(1)} mm</strong><br>
+                <strong>⚙️ Factor aplicado: ${amplificationFactor.toFixed(1)}×</strong><br><br>
+                <span style="color: #059669;">✓ Cálculo: ${realRain.toFixed(1)} × ${amplificationFactor.toFixed(1)} = ${newHeight.toFixed(1)} mm en el tubo</span>
+            `;
+
+            if (newHeight >= maxHeight) {
+                resultText.innerHTML += `<br><br><span style="color: #ef4444;">⚠️ ¡ADVERTENCIA! El tubo se desbordó. Necesitas un tubo más alto o un factor de amplificación menor.</span>`;
+            }
+        }
+    }
+
+    // Función para vaciar el pluviómetro
+    function emptyGauge(type) {
+        if (type === 'simple') {
+            document.getElementById('simpleWater').style.height = '0%';
+            document.getElementById('simpleReading').textContent = '0 mm';
+            document.getElementById('simpleResult').style.display = 'none';
+        } else if (type === 'amplified') {
+            document.getElementById('amplifiedWater').style.height = '0%';
+            document.getElementById('amplifiedReading').textContent = '0 mm';
+            document.getElementById('amplifiedResult').style.display = 'none';
+        }
+    }
+
+    // Función para calcular agua captada
+    function calculateWater() {
+        const rainfall = parseFloat(document.getElementById('simpleReading').textContent);
+        const area = parseFloat(document.getElementById('captureArea').value);
+        const totalWater = rainfall * area;
+        
+        const resultDiv = document.getElementById('waterResult');
+        const resultText = document.getElementById('waterResultText');
+        const agricultureText = document.getElementById('agricultureText');
+        
+        resultDiv.style.display = 'block';
+        
+        resultText.innerHTML = `
+            <strong>🌧️ Lluvia medida: ${rainfall.toFixed(1)} mm</strong><br>
+            <strong>🏡 Área de captación: ${area} m²</strong><br><br>
+            <strong style="font-size: 1.3em; color: #0284c7;">💧 Agua total captada: ${totalWater.toFixed(0)} litros</strong>
+        `;
+
+        // Cálculos agrícolas
+        const irrigationDays = (totalWater / (5 * area)).toFixed(1);
+        const peopleWater = (totalWater / 15).toFixed(1);
+        
+        agricultureText.innerHTML = `
+            <strong>Si esta lluvia cae en tu huerto de ${area} m²:</strong><br><br>
+            🌱 <strong>Autonomía de riego:</strong> No necesitas regar durante aproximadamente ${irrigationDays} días (asumiendo consumo de 5 mm cada 3 días)<br><br>
+            👥 <strong>Agua para personas:</strong> Esta cantidad alcanza para ${peopleWater} días de consumo de una persona (15 L/día)<br><br>
+            🏺 <strong>Almacenamiento:</strong> Si capturas esta agua en cisterna, ahorras ${totalWater.toFixed(0)} litros de tus reservas
+        `;
+    }
+
+    // Función para calcular factor de amplificación
+    function calculateAmplification() {
+        const funnelDiameter = parseFloat(document.getElementById('funnelDiameter').value);
+        const tubeDiameter = parseFloat(document.getElementById('tubeDiameter').value);
+        
+        // Cálculo del factor: (D_embudo / D_tubo)²
+        const ratio = funnelDiameter / tubeDiameter;
+        amplificationFactor = Math.pow(ratio, 2);
+        
+        // Mostrar resultado
+        const resultDiv = document.getElementById('amplificationResult');
+        const factorDisplay = document.getElementById('factorDisplay');
+        const explanation = document.getElementById('amplificationExplanation');
+        
+        resultDiv.style.display = 'block';
+        factorDisplay.textContent = amplificationFactor.toFixed(1);
+        
+        explanation.innerHTML = `
+            <strong>📐 Cálculo matemático:</strong><br>
+            Factor = (${funnelDiameter} ÷ ${tubeDiameter})² = (${ratio.toFixed(2)})² = <strong>${amplificationFactor.toFixed(1)}×</strong><br><br>
+            <strong>🔍 Interpretación:</strong><br>
+            Cada 1 mm de lluvia real aparecerá como <strong>${amplificationFactor.toFixed(1)} mm</strong> en tu tubo de medición.<br><br>
+            <strong>Ejemplos prácticos:</strong><br>
+            • 0.5 mm de lluvia → ${(0.5 * amplificationFactor).toFixed(1)} mm en el tubo (¡detectable!)<br>
+            • 1.0 mm de lluvia → ${(1.0 * amplificationFactor).toFixed(1)} mm en el tubo<br>
+            • 5.0 mm de lluvia → ${(5.0 * amplificationFactor).toFixed(1)} mm en el tubo<br>
+            • 10.0 mm de lluvia → ${(10.0 * amplificationFactor).toFixed(1)} mm en el tubo
+        `;
+
+        // Evaluación del factor
+        if (amplificationFactor < 4) {
+            explanation.innerHTML += `<br><br><span style="color: #f59e0b;">⚠️ Factor bajo: Poca amplificación. Considera un embudo más grande o tubo más estrecho.</span>`;
+        } else if (amplificationFactor >= 4 && amplificationFactor <= 20) {
+            explanation.innerHTML += `<br><br><span style="color: #059669;">✅ Factor óptimo: Excelente para detectar lluvias ligeras sin desbordes frecuentes.</span>`;
+        } else {
+            explanation.innerHTML += `<br><br><span style="color: #ef4444;">⚠️ Factor muy alto: El tubo se llenará rápidamente con lluvias moderadas. Considera un tubo más ancho.</span>`;
+        }
+    }
+
+    // Función para verificar calibración
+    function verifyCalibration() {
+        const testVolume = parseFloat(document.getElementById('testVolume').value);
+        const funnelDiameter = parseFloat(document.getElementById('funnelDiameter').value);
+        
+        // Calcular lluvia equivalente que representa ese volumen
+        const funnelArea = Math.PI * Math.pow(funnelDiameter / 2, 2); // mm²
+        const equivalentRain = (testVolume * 1000) / funnelArea; // mm
+        
+        // Altura esperada en el tubo
+        const expectedHeight = equivalentRain * amplificationFactor;
+        
+        // Mostrar resultado
+        const resultDiv = document.getElementById('calibrationResult');
+        const calibrationText = document.getElementById('calibrationText');
+        const usageText = document.getElementById('calibrationUsage');
+        
+        resultDiv.style.display = 'block';
+        
+        calibrationText.innerHTML = `
+            <strong>🧪 Volumen de prueba: ${testVolume} ml</strong><br>
+            <strong>🎺 Área del embudo: ${funnelArea.toFixed(0)} mm²</strong><br>
+            <strong>🌧️ Lluvia equivalente: ${equivalentRain.toFixed(2)} mm</strong><br>
+            <strong>⚙️ Factor de amplificación: ${amplificationFactor.toFixed(1)}×</strong><br><br>
+            <strong style="font-size: 1.2em; color: #0284c7;">📏 Altura esperada en el tubo: ${expectedHeight.toFixed(1)} mm</strong>
+        `;
+        
+        usageText.innerHTML = `
+            <strong>Procedimiento de verificación:</strong><br><br>
+            1️⃣ Vierte exactamente ${testVolume} ml de agua en tu embudo real<br>
+            2️⃣ Mide la altura alcanzada en el tubo<br>
+            3️⃣ Debería marcar aproximadamente <strong>${expectedHeight.toFixed(1)} mm</strong><br>
+            4️⃣ Diferencia aceptable: ±${(expectedHeight * 0.1).toFixed(1)} mm (10%)<br><br>
+            <strong>Si difiere más del 10%:</strong><br>
+            • Remide los diámetros (pueden tener errores)<br>
+            • Verifica que no haya fugas<br>
+            • Comprueba que el recipiente sea perfectamente cilíndrico<br>
+            • Recalcula el factor con las medidas correctas
+        `;
+    }
+
+    // Función para generar datos anuales
+    function generateYearData() {
+        const climate = document.getElementById('climateType').value;
+        const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
+                       'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+        
+        // Definir rangos según clima
+        let baseRain, variance, seasonality;
+        
+        switch(climate) {
+            case 'humid':
+                baseRain = 1000;
+                variance = 200;
+                seasonality = 0.3;
+                break;
+            case 'subhumid':
+                baseRain = 650;
+                variance = 150;
+                seasonality = 0.4;
+                break;
+            case 'semiarid':
+                baseRain = 375;
+                variance = 125;
+                seasonality = 0.5;
+                break;
+            case 'arid':
+                baseRain = 150;
+                variance = 50;
+                seasonality = 0.6;
+                break;
+        }
+        
+        yearData = [];
+        let totalRain = 0;
+        
+        // Generar datos mensuales con estacionalidad
+        for (let i = 0; i < 12; i++) {
+            // Efecto estacional (más lluvia en meses 5-8)
+            const seasonFactor = 1 + seasonality * Math.sin((i - 2) * Math.PI / 6);
+            const monthlyBase = (baseRain / 12) * seasonFactor;
+            const monthlyRain = monthlyBase + (Math.random() - 0.5) * variance;
+            const rain = Math.max(0, monthlyRain);
+            const days = Math.floor(rain / 5) + Math.floor(Math.random() * 5);
+            
+            yearData.push({
+                month: months[i],
+                rain: Math.round(rain * 10) / 10,
+                days: days
+            });
+            
+            totalRain += rain;
+        }
+        
+        // Mostrar tabla
+        const tbody = document.getElementById('yearDataBody');
+        tbody.innerHTML = '';
+        
+        yearData.forEach(data => {
+            const percentage = ((data.rain / totalRain) * 100).toFixed(1);
+            const row = `
+                <tr>
+                    <td>${data.month}</td>
+                    <td><strong>${data.rain.toFixed(1)} mm</strong></td>
+                    <td>${data.days} días</td>
+                    <td>${percentage}%</td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+        
+        // Agregar fila de totales
+        const totalDays = yearData.reduce((sum, d) => sum + d.days, 0);
+        tbody.innerHTML += `
+            <tr style="background: #f3f4f6; font-weight: bold;">
+                <td>TOTAL ANUAL</td>
+                <td style="color: #667eea;">${totalRain.toFixed(1)} mm</td>
+                <td>${totalDays} días</td>
+                <td>100%</td>
+            </tr>
+        `;
+        
+        // Mostrar resumen
+        document.getElementById('yearDataDisplay').style.display = 'block';
+        
+        const wetMonth = yearData.reduce((max, d) => d.rain > max.rain ? d : max, yearData[0]);
+        const dryMonth = yearData.reduce((min, d) => d.rain < min.rain ? d : min, yearData[0]);
+        
+        document.getElementById('yearSummary').innerHTML = `
+            <strong>📊 Precipitación total anual: ${totalRain.toFixed(1)} mm</strong><br>
+            <strong>🌧️ Mes más lluvioso: ${wetMonth.month} (${wetMonth.rain.toFixed(1)} mm)</strong><br>
+            <strong>☀️ Mes más seco: ${dryMonth.month} (${dryMonth.rain.toFixed(1)} mm)</strong><br>
+            <strong>📅 Total días con lluvia: ${totalDays} días (${((totalDays/365)*100).toFixed(1)}% del año)</strong><br>
+            <strong>💧 Promedio diario: ${(totalRain/365).toFixed(2)} mm/día</strong>
+        `;
+        
+        // Recomendaciones agrícolas
+        let cropText = '';
+        if (totalRain > 800) {
+            cropText = `
+                <strong>🌾 Clima húmedo - Excelente para:</strong><br>
+                • Maíz, arroz, plátano (sin riego)<br>
+                • Hortalizas diversas todo el año<br>
+                • Frutales tropicales<br>
+                • Ganadería con pastos naturales<br><br>
+                <strong>⚠️ Precaución:</strong> Riesgo de hongos y exceso de humedad. Buen drenaje esencial.
+            `;
+        } else if (totalRain > 500) {
+            cropText = `
+                <strong>🌱 Clima subhúmedo - Viable para:</strong><br>
+                • Maíz, frijol, papa (temporada de lluvias)<br>
+                • Hortalizas con riego suplementario<br>
+                • Árboles frutales resistentes<br>
+                • Diversificación recomendada<br><br>
+                <strong>💡 Estrategia:</strong> Maximizar captación en temporada húmeda, almacenar para temporada seca.
+            `;
+        } else if (totalRain > 250) {
+            cropText = `
+                <strong>🌵 Clima semiárido - Limitado a:</strong><br>
+                • Cultivos resistentes (sorgo, mijo, cactáceas)<br>
+                • Riego OBLIGATORIO para cultivos convencionales<br>
+                • Ganadería extensiva con forrajes nativos<br>
+                • Sistemas de captación de agua críticos<br><br>
+                <strong>🚨 Advertencia:</strong> Cada gota cuenta. Prioriza eficiencia hídrica máxima.
+            `;
+        } else {
+            cropText = `
+                <strong>🏜️ Clima árido - Muy limitado:</strong><br>
+                • Solo cultivos con riego permanente<br>
+                • Hidroponía y sistemas cerrados recomendados<br>
+                • Captación de rocío y niebla si es posible<br>
+                • Considerar migración si no hay fuentes alternativas<br><br>
+                <strong>⚠️ Crítico:</strong> Supervivencia depende de fuentes de agua adicionales (ríos, pozos, etc.)
+            `;
+        }
+        document.getElementById('cropRecommendations').innerHTML = cropText;
+        
+        // Gestión de agua
+        const waterText = `
+            <strong>🏺 Tamaño de cisterna recomendado:</strong><br>
+            Para familia de 4 personas (60 L/día):<br>
+            • Cisterna mínima: ${Math.round(60 * 120 * 1.2 / 1000)} m³ (${Math.round(60 * 120 * 1.2)} litros)<br>
+            • Cisterna ideal: ${Math.round(60 * 120 * 1.5 / 1000)} m³ (${Math.round(60 * 120 * 1.5)} litros)<br><br>
+            <strong>🏠 Captación de techo de 60 m²:</strong><br>
+            • Agua anual captable: ${Math.round(totalRain * 60 * 0.7)} litros (70% eficiencia)<br>
+            • Suficiente para: ${Math.round((totalRain * 60 * 0.7) / (60))} días de consumo familiar<br><br>
+            <strong>💡 Estrategia:</strong> ${totalRain * 60 * 0.7 > 21900 ? 
+                'Agua suficiente. Construye cisterna para temporada seca.' : 
+                'Agua insuficiente. Necesitas fuentes adicionales o reducir consumo.'}
+        `;
+        document.getElementById('waterManagement').innerHTML = waterText;
+    }
+
+    // Función para calcular riego
+    function calculateIrrigation() {
+        const cropType = document.getElementById('cropType').value;
+        const area = parseFloat(document.getElementById('cropArea').value);
+        const rainToday = parseFloat(document.getElementById('rainToday').value);
+        
+        // Definir necesidades por cultivo
+        const crops = {
+            tomato: { name: '🍅 Tomate', need: 5, frequency: 2 },
+            corn: { name: '🌽 Maíz', need: 7, frequency: 3 },
+            lettuce: { name: '🥬 Lechuga', need: 4, frequency: 2 },
+            potato: { name: '🥔 Papa', need: 6, frequency: 3 },
+            bean: { name: '🫘 Frijol', need: 5, frequency: 3 }
+        };
+        
+        const crop = crops[cropType];
+        const waterReceived = rainToday * area; // litros
+        const waterNeeded = crop.need * area; // litros para un ciclo
+        const daysAutonomy = (waterReceived / waterNeeded) * crop.frequency;
+        
+        const resultDiv = document.getElementById('irrigationResult');
+        
+        let resultHTML = `
+            <div class="result-box">
+                <h4>📊 Análisis de Riego para ${crop.name}</h4>
+                <p><strong>🌧️ Lluvia recibida hoy: ${rainToday} mm</strong></p>
+                <p><strong>💧 Agua total en el cultivo: ${waterReceived.toFixed(0)} litros</strong></p>
+                <p><strong>🌱 Necesidad del cultivo: ${crop.need} mm cada ${crop.frequency} días</strong></p>
+                <p><strong>📅 Autonomía conseguida: ${daysAutonomy.toFixed(1)} días</strong></p>
+            </div>
+        `;
+        
+        if (daysAutonomy >= crop.frequency) {
+            resultHTML += `
+                <div class="success-box">
+                    <h4>✅ NO NECESITAS REGAR</h4>
+                    <p><strong>La lluvia fue suficiente.</strong></p>
+                    <p>Puedes esperar aproximadamente <strong>${Math.floor(daysAutonomy)} días</strong> antes del próximo riego.</p>
+                    <p><strong>💰 Ahorro:</strong> ${waterNeeded.toFixed(0)} litros de agua almacenada conservados</p>
+                    <p><strong>⏰ Ahorro:</strong> ~${Math.floor(area / 20)} horas de trabajo de riego</p>
+                </div>
+            `;
+        } else if (daysAutonomy >= crop.frequency * 0.7) {
+            resultHTML += `
+                <div class="info-box">
+                    <h4>⚠️ RIEGO LIGERO RECOMENDADO</h4>
+                    <p>La lluvia cubrió el ${((daysAutonomy/crop.frequency)*100).toFixed(0)}% de las necesidades.</p>
+                    <p><strong>Cantidad a regar:</strong> ${(waterNeeded - waterReceived).toFixed(0)} litros adicionales</p>
+                    <p><strong>Equivalente a:</strong> ${((waterNeeded - waterReceived) / area).toFixed(1)} mm de agua</p>
+                    <p>Riega mañana o pasado si no llueve más.</p>
+                </div>
+            `;
+        } else {
+            resultHTML += `
+                <div class="warning-box">
+                    <h4>🚨 RIEGO NECESARIO URGENTE</h4>
+                    <p>La lluvia solo cubrió el ${((daysAutonomy/crop.frequency)*100).toFixed(0)}% de las necesidades.</p>
+                    <p><strong>Cantidad a regar HOY:</strong> ${(waterNeeded - waterReceived).toFixed(0)} litros</p>
+                    <p><strong>Equivalente a:</strong> ${((waterNeeded - waterReceived) / area).toFixed(1)} mm de agua</p>
+                    <p><strong>⚠️ Sin riego:</strong> El cultivo sufrirá estrés hídrico y la cosecha se reducirá 20-40%</p>
+                </div>
+            `;
+        }
+        
+        resultDiv.innerHTML = resultHTML;
+        resultDiv.style.display = 'block';
+    }
+
+    // Función para calcular cisterna
+    function calculateCistern() {
+        const numPeople = parseInt(document.getElementById('numPeople').value);
+        const consumption = parseFloat(document.getElementById('consumption').value);
+        const roofArea = parseFloat(document.getElementById('roofArea').value);
+        const annualRain = parseFloat(document.getElementById('annualRain').value);
+        const dryMonths = parseInt(document.getElementById('dryMonths').value);
+        
+        // Cálculos
+        const dailyConsumption = numPeople * consumption; // L/día
+        const annualConsumption = dailyConsumption * 365; // L/año
+        const capturedWater = annualRain * roofArea * 0.7; // L/año (70% eficiencia)
+        const dryPeriodConsumption = dailyConsumption * (dryMonths * 30); // L
+        
+        // Precipitación en temporada seca (estimación: 20% del total)
+        const drySeasonRain = annualRain * 0.2;
+        const drySeasonCapture = drySeasonRain * roofArea * 0.7;
+        
+        // Déficit en temporada seca
+        const deficit = dryPeriodConsumption - drySeasonCapture;
+        const cisternSize = Math.max(deficit * 1.25, dailyConsumption * 30); // +25% margen
+        
+        const resultDiv = document.getElementById('cisternResult');
+        
+        let resultHTML = `
+            <div class="result-box">
+                <h4>📊 Análisis de Necesidades de Agua</h4>
+                <p><strong>👥 Población: ${numPeople} personas</strong></p>
+                <p><strong>💧 Consumo diario: ${dailyConsumption} L/día</strong></p>
+                <p><strong>📅 Consumo anual: ${annualConsumption.toFixed(0)} L/año</strong></p>
+                <p><strong>🏠 Captación anual: ${capturedWater.toFixed(0)} L/año</strong></p>
+                <p><strong>⚖️ Balance: ${(capturedWater - annualConsumption).toFixed(0)} L/año</strong></p>
+            </div>
+        `;
+        
+        if (capturedWater >= annualConsumption) {
+            resultHTML += `
+                <div class="success-box">
+                    <h4>✅ AUTOSUFICIENCIA HÍDRICA VIABLE</h4>
+                    <p>Tu techo puede captar más agua de la que necesitas.</p>
+                    <p><strong>Excedente anual:</strong> ${(capturedWater - annualConsumption).toFixed(0)} litros</p>
+                </div>
+            `;
+        } else {
+            resultHTML += `
+                <div class="warning-box">
+                    <h4>⚠️ CAPTACIÓN INSUFICIENTE</h4>
+                    <p>Tu techo NO puede captar toda el agua que necesitas.</p>
+                    <p><strong>Déficit anual:</strong> ${(annualConsumption - capturedWater).toFixed(0)} litros</p>
+                    <p><strong>💡 Necesitas:</strong> Fuentes adicionales (pozo, río, ampliar área de captación)</p>
+                </div>
+            `;
+        }
+        
+        resultHTML += `
+            <div class="result-box" style="background: #dbeafe; border-color: #2563eb;">
+                <h4>🏺 TAMAÑO DE CISTERNA RECOMENDADO</h4>
+                <p><strong style="font-size: 1.3em; color: #2563eb;">Capacidad mínima: ${Math.round(cisternSize)} litros (${(cisternSize/1000).toFixed(1)} m³)</strong></p>
+                <p><strong>Capacidad ideal: ${Math.round(cisternSize * 1.3)} litros (${(cisternSize*1.3/1000).toFixed(1)} m³)</strong></p>
+                <p style="margin-top: 15px;"><strong>📐 Dimensiones aproximadas (cubo):</strong></p>
+                <p>Largo: ${Math.round(Math.cbrt(cisternSize/1000) * 100)} cm × Ancho: ${Math.round(Math.cbrt(cisternSize/1000) * 100)} cm × Profundo: ${Math.round(Math.cbrt(cisternSize/1000) * 100)} cm</p>
+            </div>
+        `;
+        
+        resultHTML += `
+            <div class="info-box">
+                <h4>🎯 Estrategia de Gestión</h4>
+                <p><strong>Durante temporada húmeda (${12-dryMonths} meses):</strong></p>
+                <p>• Llenar cisterna al máximo</p>
+                <p>• Captura estimada: ${(capturedWater - drySeasonCapture).toFixed(0)} litros</p>
+                <p style="margin-top: 10px;"><strong>Durante temporada seca (${dryMonths} meses):</strong></p>
+                <p>• Consumir agua almacenada: ${dryPeriodConsumption.toFixed(0)} litros necesarios</p>
+                <p>• Captación mínima: ${drySeasonCapture.toFixed(0)} litros</p>
+                <p>• Déficit a cubrir con cisterna: ${Math.max(0, deficit).toFixed(0)} litros</p>
+            </div>
+        `;
+        
+        resultDiv.innerHTML = resultHTML;
+        resultDiv.style.display = 'block';
+    }
+
+    // Función para verificar alerta de sequía
+    function checkDroughtAlert() {
+        const historical = parseFloat(document.getElementById('historicalAvg').value);
+        const current = parseFloat(document.getElementById('currentMonth').value);
+        const dryDays = parseInt(document.getElementById('dryDays').value);
+const reserves = parseFloat(document.getElementById('waterReserves').value);
+        // Calcular porcentaje de precipitación
+        const rainPercentage = (current / historical) * 100;
+        
+        // Determinar nivel de alerta
+        let alertLevel = 'green';
+        let alertText = '🟢 NORMAL';
+        let alertClass = 'success-box';
+        let actions = [];
+        
+        // Criterios de alerta
+        if (rainPercentage < 50 || dryDays > 20 || reserves < 30) {
+            alertLevel = 'red';
+            alertText = '🔴 EMERGENCIA';
+            alertClass = 'warning-box';
+            actions = [
+                '🚨 Reducir consumo a mínimo vital: 10 L/persona/día',
+                '🌾 Decidir qué cultivos sacrificar',
+                '💧 Buscar fuentes alternativas de agua urgentemente',
+                '🗣️ Coordinar con comunidad para compartir recursos',
+                '📦 Preparar plan de migración si persiste',
+                '🚰 Eliminar TODO uso no esencial de agua'
+            ];
+        } else if (rainPercentage < 80 || (dryDays >= 10 && dryDays <= 20) || (reserves >= 30 && reserves < 50)) {
+            alertLevel = 'yellow';
+            alertText = '🟡 ALERTA';
+            alertClass = 'info-box';
+            actions = [
+                '💧 Reducir consumo 20%: de 15 L a 12 L/persona/día',
+                '🚿 Eliminar usos no esenciales',
+                '🌱 Regar solo cultivos prioritarios',
+                '🔍 Revisar y reparar todas las fugas',
+                '📊 Monitoreo diario estricto de reservas',
+                '👨‍👩‍👧 Reunión familiar sobre conservación'
+            ];
+        } else if (rainPercentage >= 80 && dryDays < 10 && reserves >= 50) {
+            alertLevel = 'green';
+            alertText = '🟢 NORMAL';
+            alertClass = 'success-box';
+            actions = [
+                '✅ Situación hídrica estable',
+                '💧 Uso normal de agua',
+                '📊 Mantener monitoreo regular',
+                '🏺 Verificar que cisternas estén llenándose',
+                '🌱 Todos los cultivos pueden regarse normalmente'
+            ];
+        }
+        
+        const resultDiv = document.getElementById('droughtResult');
+        
+        let resultHTML = `
+            <div class="${alertClass}">
+                <h3 style="font-size: 1.5em; margin-bottom: 15px;">${alertText}</h3>
+                <p><strong>📊 Análisis de Situación:</strong></p>
+                <p>• Precipitación actual: ${current} mm (${rainPercentage.toFixed(0)}% del promedio histórico)</p>
+                <p>• Días sin lluvia: ${dryDays} días consecutivos</p>
+                <p>• Reservas de agua: ${reserves}%</p>
+            </div>
+        `;
+        
+        // Evaluación por criterio
+        resultHTML += `
+            <div class="result-box" style="margin-top: 20px;">
+                <h4>🔍 Evaluación por Criterio</h4>
+        `;
+        
+        // Criterio 1: Precipitación
+        if (rainPercentage >= 80) {
+            resultHTML += `<p>✅ <strong>Precipitación:</strong> Normal (${rainPercentage.toFixed(0)}% del histórico)</p>`;
+        } else if (rainPercentage >= 50) {
+            resultHTML += `<p>⚠️ <strong>Precipitación:</strong> Reducida (${rainPercentage.toFixed(0)}% del histórico)</p>`;
+        } else {
+            resultHTML += `<p>🚨 <strong>Precipitación:</strong> Crítica (${rainPercentage.toFixed(0)}% del histórico)</p>`;
+        }
+        
+        // Criterio 2: Días secos
+        if (dryDays < 10) {
+            resultHTML += `<p>✅ <strong>Periodo seco:</strong> Normal (${dryDays} días)</p>`;
+        } else if (dryDays < 20) {
+            resultHTML += `<p>⚠️ <strong>Periodo seco:</strong> Preocupante (${dryDays} días)</p>`;
+        } else if (dryDays < 30) {
+            resultHTML += `<p>🚨 <strong>Periodo seco:</strong> Sequía moderada (${dryDays} días)</p>`;
+        } else {
+            resultHTML += `<p>⚫ <strong>Periodo seco:</strong> Sequía severa (${dryDays} días)</p>`;
+        }
+        
+        // Criterio 3: Reservas
+        if (reserves >= 50) {
+            resultHTML += `<p>✅ <strong>Reservas:</strong> Adecuadas (${reserves}%)</p>`;
+        } else if (reserves >= 30) {
+            resultHTML += `<p>⚠️ <strong>Reservas:</strong> Limitadas (${reserves}%)</p>`;
+        } else {
+            resultHTML += `<p>🚨 <strong>Reservas:</strong> Críticas (${reserves}%)</p>`;
+        }
+        
+        resultHTML += `</div>`;
+        
+        // Acciones recomendadas
+        resultHTML += `
+            <div class="result-box" style="margin-top: 20px; background: #f0f9ff; border-color: #0284c7;">
+                <h4>🎯 Acciones Recomendadas Inmediatas</h4>
+                <ol style="margin-left: 20px; margin-top: 10px;">
+        `;
+        
+        actions.forEach(action => {
+            resultHTML += `<li style="margin: 8px 0;">${action}</li>`;
+        });
+        
+        resultHTML += `
+                </ol>
+            </div>
+        `;
+        
+        // Proyección
+        const daysReserves = (reserves / 100) * 5000 / 60; // Asumiendo cisterna de 5000L y consumo de 60L/día
+        resultHTML += `
+            <div class="info-box" style="margin-top: 20px;">
+                <h4>📅 Proyección</h4>
+                <p><strong>Con las reservas actuales (${reserves}%) y sin lluvia:</strong></p>
+                <p>• Autonomía estimada: ~${Math.floor(daysReserves)} días</p>
+                <p>• Fecha crítica aproximada: ${new Date(Date.now() + daysReserves * 24 * 60 * 60 * 1000).toLocaleDateString('es-ES')}</p>
+                ${daysReserves < 30 ? '<p style="color: #ef4444; font-weight: bold; margin-top: 10px;">⚠️ MENOS DE 1 MES DE AUTONOMÍA - ACTÚA YA</p>' : ''}
+            </div>
+        `;
+        
+        // Contexto histórico
+        resultHTML += `
+            <div class="info-box" style="margin-top: 20px;">
+                <h4>📚 Contexto Histórico</h4>
+                <p>En condiciones normales, este mes debería recibir <strong>${historical} mm</strong> de lluvia.</p>
+                ${rainPercentage < 80 ? `
+                    <p style="margin-top: 10px;">Estás recibiendo <strong>${(100 - rainPercentage).toFixed(0)}% menos</strong> de lo esperado.</p>
+                    <p>Déficit acumulado: <strong>${(historical - current).toFixed(1)} mm = ${((historical - current) * 50).toFixed(0)} litros</strong> (en techo de 50m²)</p>
+                ` : `
+                    <p style="margin-top: 10px; color: #059669;">✅ La precipitación está dentro de los parámetros normales.</p>
+                `}
+            </div>
+        `;
+        
+        resultDiv.innerHTML = resultHTML;
+        resultDiv.style.display = 'block';
+    }
+
+    // Generar datos iniciales al cargar
+    window.addEventListener('load', function() {
+        calculateAmplification();
+    });
+</script>
+</body>
+</html>

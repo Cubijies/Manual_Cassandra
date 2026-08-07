@@ -1,0 +1,13 @@
+﻿> flowchart LR
+>     A[Agua cruda] --> B[Filtrado / hervido]
+>     B --> C[Agua tratada]
+>     C --> D{¿Recipiente limpio?}
+>     D -->|Sí| E[Reserva segura]
+>     D -->|No| F[Recontaminación]
+>     E --> G{¿Se sirve sin tocar?}
+>     G -->|Sí| H[Consumo seguro relativo]
+>     G -->|No| F
+>     F --> I[Diarrea / pérdida de agua]
+>     I --> J[Mayor necesidad de agua segura]
+>     J --> B
+>

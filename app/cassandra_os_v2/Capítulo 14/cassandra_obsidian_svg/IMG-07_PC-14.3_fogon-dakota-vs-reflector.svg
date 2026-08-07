@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:14px;font-weight:bold;fill:#fff}
+    </style>
+    <linearGradient id="tierra" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#7E5109"/>
+      <stop offset="1" stop-color="#3A2A1A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">FOGÓN DAKOTA vs FOGÓN REFLECTOR</text>
+  <text x="40" y="74" class="subtit">PC-14.3 · IMG-07 · 🔴 VITAL · estructuras y funciones distintas · cocinar/oculto vs calentar/dormir</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- PANEL IZQUIERDO: DAKOTA -->
+  <rect x="40" y="100" width="500" height="540" fill="#FBF7EA" stroke="#7E5109" stroke-width="2"/>
+  <rect x="40" y="100" width="500" height="32" fill="#7E5109"/>
+  <text x="290" y="121" class="ttile" text-anchor="middle">① DAKOTA · cocinar / fuego oculto</text>
+
+  <!-- suelo (corte) -->
+  <rect x="60" y="340" width="460" height="250" fill="url(#tierra)" stroke="#5C3317" stroke-width="1.5"/>
+  <!-- línea de suelo -->
+  <line x1="60" y1="340" x2="520" y2="340" stroke="#2C3338" stroke-width="2"/>
+  <text x="80" y="360" font-size="11" fill="#fff" font-weight="bold">SUELO</text>
+
+  <!-- HOYO DE FUEGO (izq) -->
+  <path d="M200 340 L195 480 Q195 500 215 500 L295 500 Q315 500 315 480 L310 340" fill="#1A1A1A" stroke="#000" stroke-width="2"/>
+  <!-- cenizas en el fondo -->
+  <ellipse cx="255" cy="495" rx="50" ry="6" fill="#3A2A1A"/>
+  <!-- llama en el hoyo (hacia abajo y arriba) -->
+  <polygon points="230,485 280,485 270,440 240,440" fill="#E67E22" stroke="#B83227" stroke-width="1.5"/>
+  <polygon points="240,460 270,460 264,420 246,420" fill="#F4D03F"/>
+  <polygon points="248,440 262,440 258,410 252,410" fill="#fff"/>
+
+  <!-- HOYO DE AIRE (der) -->
+  <path d="M410 340 L405 440 Q405 455 420 455 L470 455 Q485 455 485 440 L480 340" fill="#1A1A1A" stroke="#000" stroke-width="2"/>
+
+  <!-- TÚNEL inferior conectando -->
+  <path d="M295 500 Q360 510 405 455 L420 455 Q380 530 295 520 Z" fill="#000" stroke="#000" stroke-width="2"/>
+  <text x="365" y="540" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">túnel</text>
+
+  <!-- FLECHAS de oxígeno entrando por hoyo de aire -->
+  <g stroke="#5DADE2" stroke-width="2.5" fill="none">
+    <path d="M445 320 L445 350"/>
+    <polygon points="445,350 441,343 449,343" fill="#5DADE2"/>
+    <path d="M445 360 L445 430"/>
+    <polygon points="445,430 441,422 449,422" fill="#5DADE2"/>
+    <!-- flujo a través del túnel -->
+    <path d="M425 470 Q380 520 320 510"/>
+    <polygon points="320,510 327,505 326,514" fill="#5DADE2"/>
+  </g>
+  <text x="455" y="345" font-size="11" fill="#2874A6" font-weight="bold">O₂ ↓</text>
+
+  <!-- CALOR concentrado saliendo por el hoyo de fuego (vertical) -->
+  <g stroke="#E67E22" stroke-width="3" fill="none">
+    <path d="M255 410 L255 340"/>
+    <polygon points="255,340 250,348 260,348" fill="#E67E22"/>
+    <path d="M255 340 L255 280"/>
+    <polygon points="255,280 250,288 260,288" fill="#E67E22"/>
+  </g>
+  <text x="270" y="310" font-size="11" fill="#B83227" font-weight="bold">CALOR ↑</text>
+  <text x="270" y="324" class="ts" fill="#B83227">concentrado</text>
+
+  <!-- humo poco visible (DISCRETO arriba) -->
+  <path d="M255 285 Q252 260 258 240 Q264 220 256 200" fill="none" stroke="#5C6770" stroke-width="1.5" opacity="0.4"/>
+  <text x="290" y="220" class="ts" fill="#5C6770">humo MÍNIMO ✓</text>
+
+  <!-- olla sobre hoyo de fuego -->
+  <g transform="translate(255,300)">
+    <ellipse cx="0" cy="0" rx="36" ry="6" fill="#7E5109" stroke="#5C3317" stroke-width="1.5"/>
+    <path d="M-36 0 L-32 25 L32 25 L36 0 Z" fill="#A89070" stroke="#5C3317" stroke-width="1.5"/>
+    <ellipse cx="0" cy="0" rx="32" ry="4" fill="#5C3317"/>
+  </g>
+
+  <!-- etiquetas -->
+  <text x="255" y="335" class="t" text-anchor="middle" font-weight="bold">🔥 hoyo de fuego</text>
+  <text x="445" y="335" class="t" text-anchor="middle" font-weight="bold">💨 hoyo de aire</text>
+
+  <!-- profundidad cota -->
+  <line x1="65" y1="340" x2="65" y2="500" stroke="#B9770E" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="55" y="425" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E" transform="rotate(-90 55 425)">~30 cm</text>
+
+  <!-- distancia entre hoyos -->
+  <line x1="200" y1="525" x2="410" y2="525" stroke="#B9770E" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="305" y="540" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">~20-30 cm</text>
+
+  <!-- panel ventajas DAKOTA -->
+  <rect x="55" y="155" width="470" height="170" fill="#FCF8E8" stroke="#7E5109" stroke-width="1.5"/>
+  <text x="290" y="175" class="h" text-anchor="middle" fill="#7E5109">VENTAJAS · CUÁNDO USAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="70" y="198">✓ Concentra calor → cocina rápida con poca leña</text>
+    <text x="70" y="216">✓ Humo MÍNIMO (combustión completa)</text>
+    <text x="70" y="234">✓ Fuego OCULTO (no visible desde lejos)</text>
+    <text x="70" y="252">✓ Resistente a viento</text>
+    <text x="70" y="270">✓ Difícil de propagar incendio</text>
+    <text x="70" y="290" font-weight="bold" fill="#B9770E">▸ Ideal: cocinar · agua hervida · ocultar posición</text>
+    <text x="70" y="306" font-weight="bold" fill="#B83227">▸ NO USAR sobre turba/raíces (incendio subterráneo)</text>
+  </g>
+
+  <rect x="55" y="600" width="470" height="34" fill="#7E5109"/>
+  <text x="290" y="622" class="lbl" text-anchor="middle" font-size="11">CUANDO QUIERES COCINAR + NO SER VISTO</text>
+
+  <!-- PANEL DERECHO: REFLECTOR -->
+  <rect x="560" y="100" width="500" height="540" fill="#FBF7EA" stroke="#B83227" stroke-width="2"/>
+  <rect x="560" y="100" width="500" height="32" fill="#B83227"/>
+  <text x="810" y="121" class="ttile" text-anchor="middle">② REFLECTOR · calentar / dormir</text>
+
+  <!-- suelo -->
+  <rect x="580" y="490" width="460" height="100" fill="url(#tierra)" stroke="#5C3317" stroke-width="1.5"/>
+  <line x1="580" y1="490" x2="1040" y2="490" stroke="#2C3338" stroke-width="2"/>
+
+  <!-- PARED REFLECTORA (troncos verdes y/o piedras) -->
+  <g transform="translate(620,400)">
+    <!-- 4 troncos apilados -->
+    <rect x="0" y="0" width="22" height="90" fill="#5C7A48" stroke="#2C3338" stroke-width="1.5"/>
+    <rect x="0" y="0" width="22" height="90" fill="#7CA86A" opacity="0.4"/>
+    <!-- estacas verticales -->
+    <line x1="-4" y1="-15" x2="-4" y2="95" stroke="#5C3317" stroke-width="2.5"/>
+    <line x1="26" y1="-15" x2="26" y2="95" stroke="#5C3317" stroke-width="2.5"/>
+    <!-- líneas que separan troncos -->
+    <line x1="0" y1="22" x2="22" y2="22" stroke="#3A2A1A" stroke-width="1"/>
+    <line x1="0" y1="44" x2="22" y2="44" stroke="#3A2A1A" stroke-width="1"/>
+    <line x1="0" y1="66" x2="22" y2="66" stroke="#3A2A1A" stroke-width="1"/>
+    <text x="11" y="110" class="t" text-anchor="middle" font-weight="bold">PARED</text>
+    <text x="11" y="122" class="ts" text-anchor="middle">troncos verdes</text>
+  </g>
+
+  <!-- fogón al frente -->
+  <g transform="translate(720,470)">
+    <ellipse cx="0" cy="20" rx="30" ry="6" fill="#3A2A1A"/>
+    <polygon points="-20,20 20,20 14,-10 -14,-10" fill="#E67E22" stroke="#B83227" stroke-width="1.5"/>
+    <polygon points="-10,5 10,5 7,-15 -7,-15" fill="#F4D03F"/>
+    <polygon points="-4,-5 4,-5 2,-22 -2,-22" fill="#fff"/>
+  </g>
+
+  <!-- calor reflejado: flechas del muro hacia la persona -->
+  <g stroke="#E67E22" stroke-width="2.5" fill="none">
+    <path d="M650 425 L700 425"/>
+    <polygon points="700,425 693,421 693,429" fill="#E67E22"/>
+    <path d="M650 445 L820 445"/>
+    <polygon points="820,445 813,441 813,449" fill="#E67E22"/>
+    <path d="M650 465 L900 465"/>
+    <polygon points="900,465 893,461 893,469" fill="#E67E22"/>
+  </g>
+  <text x="660" y="415" class="ts" fill="#B83227" font-weight="bold">CALOR REFLEJADO →</text>
+
+  <!-- PERSONA acostada a distancia (refugio abierto) -->
+  <g transform="translate(900,480)">
+    <!-- esterilla -->
+    <ellipse cx="0" cy="10" rx="80" ry="6" fill="#A89070" stroke="#5C3317" stroke-width="1"/>
+    <!-- cuerpo -->
+    <ellipse cx="0" cy="4" rx="70" ry="10" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <circle cx="-60" cy="-2" r="11" fill="#FBF7EA" stroke="#2C3338" stroke-width="1.5"/>
+    <!-- techo refugio abierto al frente -->
+    <line x1="-70" y1="-30" x2="-65" y2="-15" stroke="#5C3317" stroke-width="3"/>
+    <line x1="70" y1="-30" x2="60" y2="-15" stroke="#5C3317" stroke-width="3"/>
+    <line x1="-70" y1="-30" x2="80" y2="-50" stroke="#5C3317" stroke-width="3"/>
+    <line x1="80" y1="-50" x2="70" y2="-30" stroke="#5C3317" stroke-width="2"/>
+    <!-- paja cubriendo techo (lado izq solamente, abierto al frente) -->
+    <g stroke="#A8852E" stroke-width="0.6">
+      <line x1="-65" y1="-30" x2="-67" y2="-44"/>
+      <line x1="-50" y1="-32" x2="-52" y2="-46"/>
+      <line x1="-35" y1="-34" x2="-37" y2="-48"/>
+      <line x1="-20" y1="-37" x2="-22" y2="-50"/>
+      <line x1="-5" y1="-39" x2="-7" y2="-53"/>
+      <line x1="10" y1="-41" x2="8" y2="-55"/>
+      <line x1="25" y1="-43" x2="23" y2="-57"/>
+    </g>
+  </g>
+
+  <!-- distancia cota -->
+  <line x1="755" y1="510" x2="830" y2="510" stroke="#B9770E" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="790" y="525" class="ts" text-anchor="middle" font-weight="bold" fill="#B9770E">≥ 1.5 m</text>
+
+  <!-- humo VISIBLE saliendo arriba -->
+  <path d="M720 450 Q717 420 723 390 Q729 360 720 330 Q714 300 723 270" fill="none" stroke="#5C6770" stroke-width="3" opacity="0.7"/>
+  <path d="M725 450 Q728 420 722 390 Q716 360 725 330" fill="none" stroke="#5C6770" stroke-width="2.5" opacity="0.5"/>
+  <text x="745" y="290" class="ts" fill="#5C6770" font-weight="bold">humo VISIBLE</text>
+
+  <!-- panel ventajas REFLECTOR -->
+  <rect x="575" y="155" width="470" height="170" fill="#FBEFEA" stroke="#B83227" stroke-width="1.5"/>
+  <text x="810" y="175" class="h" text-anchor="middle" fill="#B83227">VENTAJAS · CUÁNDO USAR</text>
+  <g font-size="11" fill="#2C3338">
+    <text x="590" y="198">✓ Calienta a distancia (radiación) sin asfixiar</text>
+    <text x="590" y="216">✓ Refugio puede dormir caliente con fuego FUERA</text>
+    <text x="590" y="234">✓ Doble función: pared corta viento</text>
+    <text x="590" y="252">✓ Permite ver llamas → señal nocturna</text>
+    <text x="590" y="270">✓ Cocina parrillas al frente</text>
+    <text x="590" y="290" font-weight="bold" fill="#1E8449">▸ Ideal: noche fría · enfermo · señal · grupo grande</text>
+    <text x="590" y="306" font-weight="bold" fill="#B83227">▸ MANTENER distancia ≥ 1.5 m al refugio (chispas)</text>
+  </g>
+
+  <rect x="575" y="600" width="470" height="34" fill="#B83227"/>
+  <text x="810" y="622" class="lbl" text-anchor="middle" font-size="11">CUANDO QUIERES DORMIR CALIENTE + SEÑAL</text>
+
+  <!-- banda inferior comparativa -->
+  <rect x="40" y="660" width="1020" height="30" fill="#2C3338"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">DAKOTA = cocina + ocultar · REFLECTOR = calentar + señal · NO USAR DAKOTA EN TURBA/RAÍCES · DISTANCIA REFLECTOR-REFUGIO</text>
+</svg>

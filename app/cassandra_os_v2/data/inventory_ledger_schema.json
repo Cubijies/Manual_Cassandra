@@ -1,0 +1,112 @@
+{
+  "id": "CASSANDRA-INVENTORY-LEDGER",
+  "title": "Libro Mayor de Recursos Cassandra",
+  "description": "Registro contable de entradas, salidas, consumos, pérdidas y auditorías de recursos críticos.",
+  "movement_types": [
+    {
+      "id": "entrada",
+      "label": "Entrada",
+      "effect": "increase"
+    },
+    {
+      "id": "uso",
+      "label": "Uso / Consumo",
+      "effect": "decrease"
+    },
+    {
+      "id": "perdida",
+      "label": "Pérdida / Daño",
+      "effect": "decrease"
+    },
+    {
+      "id": "traslado",
+      "label": "Traslado",
+      "effect": "neutral"
+    },
+    {
+      "id": "ajuste",
+      "label": "Ajuste / Auditoría",
+      "effect": "set"
+    }
+  ],
+  "fields": [
+    {
+      "id": "date",
+      "label": "Fecha",
+      "type": "date",
+      "required": true
+    },
+    {
+      "id": "category",
+      "label": "Categoría",
+      "type": "select",
+      "required": true
+    },
+    {
+      "id": "item_id",
+      "label": "Ítem",
+      "type": "select",
+      "required": true
+    },
+    {
+      "id": "movement_type",
+      "label": "Movimiento",
+      "type": "select",
+      "required": true
+    },
+    {
+      "id": "quantity_in",
+      "label": "Entrada",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "quantity_out",
+      "label": "Salida",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "unit",
+      "label": "Unidad",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "location",
+      "label": "Ubicación",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "responsible",
+      "label": "Responsable",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "reason",
+      "label": "Motivo",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "expiry_date",
+      "label": "Caducidad",
+      "type": "date",
+      "required": false
+    },
+    {
+      "id": "estimated_value",
+      "label": "Valor estimado",
+      "type": "number",
+      "required": false
+    },
+    {
+      "id": "notes",
+      "label": "Observaciones",
+      "type": "textarea",
+      "required": false
+    }
+  ]
+}

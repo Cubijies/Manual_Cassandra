@@ -1,0 +1,158 @@
+[
+  {
+    "id": "TRAIN-KIR-00",
+    "title": "Evaluación rápida en 3 minutos",
+    "category": "crisis",
+    "level": "sobreviviente",
+    "duration": "15 min",
+    "related_routes": ["ROUTE-KIR-00-ASSESSMENT"],
+    "related_notes": ["KIR-00"],
+    "objective": "Ejecutar una evaluación inicial sin leer el manual.",
+    "practice": [
+      "Simular una crisis inicial.",
+      "Detenerse y respirar.",
+      "Identificar amenazas inmediatas.",
+      "Contar personas.",
+      "Decidir la prioridad siguiente."
+    ],
+    "pass_condition": "La persona identifica amenaza, heridos, recursos y prioridad en menos de 3 minutos."
+  },
+  {
+    "id": "TRAIN-KIR-01",
+    "title": "Filtrado y desinfección de agua",
+    "category": "agua",
+    "level": "sobreviviente",
+    "duration": "45 min",
+    "related_routes": ["ROUTE-KIR-01-WATER"],
+  "related_notes": [
+  "KIR-01",
+  "PC-2.5",
+  "PC-2.6",
+  "NPE-2.5.1",
+  "NPE-2.5.2",
+  "NPE-2.5.3",
+  "NPE-2.5.4",
+  "NPE-2.5.5",
+  "NPE-2.5.6",
+  "NPE-2.5.7",
+  "NPE-2.5.8",
+  "NPE-2.5.9",
+"NTA-2.5.1",
+"NTA-2.5.2",
+"NTA-2.5.3",
+"NTA-2.5.4",
+"NTA-2.5.5",
+"NTR-2.5.1",
+"NTR-2.5.2",
+"NTR-2.5.3",
+"NTR-2.5.4",
+"NTR-2.5.5",
+"NTAG-2.5.1",
+"PC-14.2", 
+"PC-14.3"
+],
+    "objective": "Transformar agua turbia en agua más segura usando filtrado y desinfección.",
+    "practice": [
+      "Recolectar agua turbia de práctica.",
+      "Decantar o filtrar con tela.",
+      "Construir pre-filtro simple.",
+      "Hervir o clorar.",
+      "Marcar agua tratada y no tratada."
+    ],
+    "pass_condition": "Explica la diferencia entre filtrar y desinfectar, y ejecuta ambos pasos."
+  },
+  {
+    "id": "TRAIN-KIR-02",
+    "title": "Refugio inmediato y aislamiento del suelo",
+    "category": "refugio",
+    "level": "sobreviviente",
+    "duration": "30 min",
+    "related_routes": ["ROUTE-KIR-02-SHELTER-COLD"],
+    "related_notes": ["KIR-02", "PC-14.6"],
+    "objective": "Crear protección contra viento y suelo frío en menos de 10 minutos.",
+    "practice": [
+      "Elegir lugar protegido del viento.",
+      "Construir cortaviento con lona, ramas o mochila.",
+      "Crear aislamiento del suelo.",
+      "Simular persona mojada o con frío.",
+      "Evaluar mejoras posibles."
+    ],
+    "pass_condition": "Logra reducir viento y aislar del suelo en menos de 10 minutos."
+  },
+  {
+    "id": "TRAIN-KIR-03",
+    "title": "Fuego con yesca húmeda",
+    "category": "fuego",
+    "level": "sobreviviente",
+    "duration": "45 min",
+    "related_routes": ["ROUTE-KIR-03-FIRE"],
+    "related_notes": ["KIR-03"],
+    "objective": "Encender fuego pequeño usando combustible protegido de humedad.",
+    "practice": [
+      "Buscar yesca seca protegida.",
+      "Preparar tres tamaños de combustible.",
+      "Proteger del viento.",
+      "Encender fuego pequeño.",
+      "Conservar brasas."
+    ],
+    "pass_condition": "Logra llama estable o explica por qué falló y cómo corregir."
+  },
+  {
+    "id": "TRAIN-KIR-05",
+    "title": "ABCDE y control de hemorragia",
+    "category": "salud",
+    "level": "sobreviviente",
+    "duration": "60 min",
+    "related_routes": ["ROUTE-KIR-05-ABCDE"],
+    "related_notes": ["KIR-05"],
+    "objective": "Ejecutar secuencia ABCDE y control básico de hemorragia simulada.",
+    "practice": [
+      "Simular herida con sangrado.",
+      "Aplicar presión directa.",
+      "Revisar vía aérea.",
+      "Revisar respiración.",
+      "Evaluar shock.",
+      "Proteger del frío."
+    ],
+    "pass_condition": "Ejecuta ABCDE sin saltarse hemorragia masiva ni protección térmica."
+  },
+  {
+    "id": "TRAIN-KIR-06",
+    "title": "Detenerse y marcar último punto conocido",
+    "category": "orientacion",
+    "level": "sobreviviente",
+    "duration": "30 min",
+    "related_routes": ["ROUTE-KIR-06-ORIENTATION"],
+    "related_notes": [
+  "KIR-06",
+  "PC-14.1"
+],
+    "objective": "Evitar empeorar una pérdida de orientación.",
+    "practice": [
+      "Simular pérdida de ruta.",
+      "Detener movimiento.",
+      "Marcar último punto conocido.",
+      "Identificar tres referencias.",
+      "Decidir volver, esperar o avanzar."
+    ],
+    "pass_condition": "Marca punto y decide ruta sin caminar impulsivamente."
+  },
+  {
+    "id": "TRAIN-KIR-07",
+    "title": "Perfil bajo y señales silenciosas",
+    "category": "seguridad",
+    "level": "sobreviviente",
+    "duration": "45 min",
+    "related_routes": ["ROUTE-KIR-07-SECURITY"],
+    "related_notes": ["KIR-07"],
+    "objective": "Reducir exposición ante amenaza humana y coordinar señales básicas.",
+    "practice": [
+      "Definir tres señales silenciosas.",
+      "Practicar bajar ruido y luz.",
+      "Simular observación sin exposición.",
+      "Definir ruta de salida.",
+      "Agrupar vulnerables."
+    ],
+    "pass_condition": "El grupo ejecuta señales y baja perfil sin hablar en voz alta."
+  }
+]

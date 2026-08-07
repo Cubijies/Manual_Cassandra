@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .papel{fill:#F6F1E4}
+      .crema{fill:#FBF7EA}
+      .titulo{font-size:20px;font-weight:bold;fill:#2C3338}
+      .subtit{font-size:11px;fill:#5C6770}
+      .h{font-size:13px;font-weight:bold;fill:#2C3338}
+      .t{font-size:11px;fill:#2C3338}
+      .ts{font-size:10px;fill:#5C6770}
+      .lbl{font-size:10px;font-weight:bold;fill:#fff}
+      .ttile{font-size:14px;font-weight:bold;fill:#fff}
+    </style>
+  </defs>
+  <rect width="1100" height="720" class="papel"/>
+  <rect x="20" y="20" width="1060" height="680" fill="none" stroke="#2C3338" stroke-width="2"/>
+  <text x="40" y="55" class="titulo">CALENDARIO VISUAL DE MANTENIMIENTO PREVENTIVO</text>
+  <text x="40" y="74" class="subtit">PC-14.8 · IMG-10 · 🔴 VITAL · cuándo afilar, secar, engrasar, revisar · esta lámina = CUÁNDO (IMG-09 = QUÉ buscar)</text>
+  <line x1="40" y1="86" x2="1060" y2="86" stroke="#2C3338" stroke-width="1.5"/>
+
+  <!-- 3 columnas: DIARIO / SEMANAL / MENSUAL -->
+  <!-- DIARIO -->
+  <rect x="40" y="100" width="335" height="490" fill="#FBF7EA" stroke="#1E8449" stroke-width="2.5"/>
+  <rect x="40" y="100" width="335" height="40" fill="#1E8449"/>
+  <text x="207" y="125" class="ttile" text-anchor="middle">🌅 DIARIO (5-10 min)</text>
+
+  <g transform="translate(60,165)" font-size="11" fill="#2C3338">
+    <!-- secar herramientas -->
+    <g>
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#1E8449" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">SECAR HERRAMIENTAS</text>
+      <text x="35" y="24" class="ts">trapo + sol matinal</text>
+    </g>
+    <!-- revisar agua -->
+    <g transform="translate(0,55)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#1E8449" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">REVISAR AGUA</text>
+      <text x="35" y="24" class="ts">nivel + olor + tapa firme</text>
+    </g>
+    <!-- recipientes -->
+    <g transform="translate(0,110)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#1E8449" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">RECIPIENTES</text>
+      <text x="35" y="24" class="ts">lavar · escurrir invertidos</text>
+    </g>
+    <!-- colgar calzado -->
+    <g transform="translate(0,165)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#1E8449" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">COLGAR CALZADO</text>
+      <text x="35" y="24" class="ts">ventilar · revisar suelas</text>
+    </g>
+    <!-- revisar pies -->
+    <g transform="translate(0,220)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#1E8449" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">REVISAR PIES (todos)</text>
+      <text x="35" y="24" class="ts">2× al día · ampolla precoz</text>
+    </g>
+    <!-- fuego -->
+    <g transform="translate(0,275)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#1E8449" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">FUEGO / ENCENDIDO</text>
+      <text x="35" y="24" class="ts">yesca seca disponible</text>
+    </g>
+    <!-- bitácora -->
+    <g transform="translate(0,330)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#1E8449" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#1E8449" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">BITÁCORA</text>
+      <text x="35" y="24" class="ts">cierre del día (PC-14.13)</text>
+    </g>
+  </g>
+
+  <rect x="55" y="525" width="305" height="65" fill="#EAF4ED" stroke="#1E8449" stroke-width="1.5"/>
+  <text x="207" y="547" class="h" text-anchor="middle" fill="#1E8449">CUÁNDO</text>
+  <text x="207" y="567" class="t" text-anchor="middle">amanecer (5 min) + atardecer (5 min)</text>
+  <text x="207" y="582" class="ts" text-anchor="middle" font-style="italic">si lo dejas para "después", no se hace</text>
+
+  <!-- SEMANAL -->
+  <rect x="385" y="100" width="335" height="490" fill="#FBF7EA" stroke="#B9770E" stroke-width="2.5"/>
+  <rect x="385" y="100" width="335" height="40" fill="#B9770E"/>
+  <text x="552" y="125" class="ttile" text-anchor="middle">📅 SEMANAL (30-45 min)</text>
+
+  <g transform="translate(405,165)" font-size="11" fill="#2C3338">
+    <!-- afilar machete -->
+    <g>
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#B9770E" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">AFILAR MACHETE/CUCHILLO</text>
+      <text x="35" y="24" class="ts">piedra de afilar · ángulo 20°</text>
+    </g>
+    <!-- cuerdas -->
+    <g transform="translate(0,55)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#B9770E" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">REVISAR CUERDAS</text>
+      <text x="35" y="24" class="ts">deshilachado · rotar nudos</text>
+    </g>
+    <!-- coser roturas -->
+    <g transform="translate(0,110)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#B9770E" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">COSER ROTURAS</text>
+      <text x="35" y="24" class="ts">ropa · mochila · mosquitero</text>
+    </g>
+    <!-- aceitar metal -->
+    <g transform="translate(0,165)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#B9770E" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">ACEITAR METAL</text>
+      <text x="35" y="24" class="ts">filos · bisagras · alambres</text>
+    </g>
+    <!-- inspección del kit (IMG-09) -->
+    <g transform="translate(0,220)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#B9770E" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">INSPECCIÓN COMPLETA KIT</text>
+      <text x="35" y="24" class="ts">7 fallas visibles (IMG-09)</text>
+    </g>
+    <!-- limpiar refugio -->
+    <g transform="translate(0,275)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#B9770E" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">LIMPIAR REFUGIO</text>
+      <text x="35" y="24" class="ts">esterillas al sol · pisos</text>
+    </g>
+    <!-- letrina mantenim. -->
+    <g transform="translate(0,330)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#B9770E" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#B9770E" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">LETRINA · CAL/CENIZA</text>
+      <text x="35" y="24" class="ts">cubrir + medir profundidad</text>
+    </g>
+  </g>
+
+  <rect x="400" y="525" width="305" height="65" fill="#FCF8E8" stroke="#B9770E" stroke-width="1.5"/>
+  <text x="552" y="547" class="h" text-anchor="middle" fill="#B9770E">CUÁNDO</text>
+  <text x="552" y="567" class="t" text-anchor="middle">VIERNES por la tarde (día fijo)</text>
+  <text x="552" y="582" class="ts" text-anchor="middle" font-style="italic">"día de taller" comunitario</text>
+
+  <!-- MENSUAL -->
+  <rect x="730" y="100" width="330" height="490" fill="#FBF7EA" stroke="#2874A6" stroke-width="2.5"/>
+  <rect x="730" y="100" width="330" height="40" fill="#2874A6"/>
+  <text x="895" y="125" class="ttile" text-anchor="middle">🗓 MENSUAL (1-2 horas)</text>
+
+  <g transform="translate(750,165)" font-size="11" fill="#2C3338">
+    <!-- revisar mangos -->
+    <g>
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#2874A6" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#2874A6" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">REVISAR MANGOS</text>
+      <text x="35" y="24" class="ts">tarugos · cuñas · holgura</text>
+    </g>
+    <!-- plataformas -->
+    <g transform="translate(0,55)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#2874A6" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#2874A6" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">PLATAFORMAS / ESTRUCTURAS</text>
+      <text x="35" y="24" class="ts">amarres + prueba 50% (PC-14.8)</text>
+    </g>
+    <!-- contenedores -->
+    <g transform="translate(0,110)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#2874A6" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#2874A6" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">CONTENEDORES AGUA</text>
+      <text x="35" y="24" class="ts">vaciar + lavar + revisar fugas</text>
+    </g>
+    <!-- inventario repuestos -->
+    <g transform="translate(0,165)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#2874A6" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#2874A6" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">INVENTARIO REPUESTOS</text>
+      <text x="35" y="24" class="ts">contar · reponer · etiquetar</text>
+    </g>
+    <!-- medicinas rotación -->
+    <g transform="translate(0,220)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#2874A6" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#2874A6" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">MEDICINAS · ROTAR</text>
+      <text x="35" y="24" class="ts">vencimientos · stocks</text>
+    </g>
+    <!-- mantener rutas -->
+    <g transform="translate(0,275)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#2874A6" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#2874A6" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">RECONOCER RUTAS</text>
+      <text x="35" y="24" class="ts">caminar 2-3 alternativas</text>
+    </g>
+    <!-- simulacro -->
+    <g transform="translate(0,330)">
+      <rect x="0" y="0" width="24" height="24" fill="#FBF7EA" stroke="#2874A6" stroke-width="2"/>
+      <path d="M5 12 L10 17 L20 7" stroke="#2874A6" stroke-width="3" fill="none"/>
+      <text x="35" y="10" class="h">SIMULACRO EVACUACIÓN</text>
+      <text x="35" y="24" class="ts">checklist familiar (PC-14.14)</text>
+    </g>
+  </g>
+
+  <rect x="745" y="525" width="305" height="65" fill="#EAEEF2" stroke="#2874A6" stroke-width="1.5"/>
+  <text x="895" y="547" class="h" text-anchor="middle" fill="#2874A6">CUÁNDO</text>
+  <text x="895" y="567" class="t" text-anchor="middle">PRIMER DOMINGO del mes</text>
+  <text x="895" y="582" class="ts" text-anchor="middle" font-style="italic">marcar en bitácora + asamblea</text>
+
+  <!-- panel inferior: modificadores regionales -->
+  <rect x="40" y="610" width="1020" height="46" fill="#2C3338"/>
+  <text x="60" y="630" class="lbl" font-size="11">MODIFICADORES REGIONALES (revisar MÁS seguido si…)</text>
+  <g font-size="11">
+    <!-- Costa -->
+    <g transform="translate(80,646)">
+      <circle cx="0" cy="0" r="8" fill="#E67E22"/>
+      <text x="0" y="3" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">🌊</text>
+      <text x="14" y="3" fill="#F4D03F" font-weight="bold">COSTA · SAL</text>
+      <text x="120" y="3" fill="#FBF7EA">→ aceitar metales 2× semana</text>
+    </g>
+    <!-- Sierra -->
+    <g transform="translate(420,646)">
+      <circle cx="0" cy="0" r="8" fill="#5C6770"/>
+      <text x="0" y="3" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">⛰</text>
+      <text x="14" y="3" fill="#F4D03F" font-weight="bold">SIERRA · CENIZA</text>
+      <text x="135" y="3" fill="#FBF7EA">→ limpiar filtros / techo diario</text>
+    </g>
+    <!-- Amazonía -->
+    <g transform="translate(770,646)">
+      <circle cx="0" cy="0" r="8" fill="#1E8449"/>
+      <text x="0" y="3" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">🌳</text>
+      <text x="14" y="3" fill="#F4D03F" font-weight="bold">AMAZONÍA · HUMEDAD</text>
+      <text x="170" y="3" fill="#FBF7EA">→ ventilar todo diario</text>
+    </g>
+  </g>
+
+  <rect x="40" y="660" width="1020" height="30" fill="#1E8449"/>
+  <text x="550" y="680" class="lbl" text-anchor="middle" font-size="11">CALENDARIO FIJO · DÍA Y HORA ASIGNADOS · NO POR INSPIRACIÓN · LA RUTINA SALVA CUANDO EL CAOS LLEGA</text>
+</svg>

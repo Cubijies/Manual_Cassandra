@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC-6.0 - Simulador de Conservación de Alimentos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .header .version {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f7fafc;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .resource-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .resource-item label {
+            font-size: 0.95em;
+            margin-bottom: 5px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            display: block;
+            margin: 30px auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f6f9fc 0%, #e9f0f7 100%);
+            border-radius: 15px;
+            border: 3px solid #667eea;
+        }
+
+        .results.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-header h3 {
+            font-size: 2em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .efficiency-score {
+            display: inline-block;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+            margin-top: 10px;
+        }
+
+        .recommendation-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid #48bb78;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .recommendation-card h4 {
+            color: #2d3748;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .recommendation-card .method-name {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+
+        .stat-box .stat-label {
+            font-size: 0.9em;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .stat-box .stat-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .warning-box {
+            background: #fff5f5;
+            border: 2px solid #fc8181;
+            border-left: 5px solid #f56565;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .warning-box h4 {
+            color: #c53030;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .success-box {
+            background: #f0fff4;
+            border: 2px solid #68d391;
+            border-left: 5px solid #48bb78;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .success-box h4 {
+            color: #22543d;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            border: 2px solid #63b3ed;
+            border-left: 5px solid #4299e1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .info-box h4 {
+            color: #2c5282;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .process-steps {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .process-steps ol {
+            padding-left: 25px;
+        }
+
+        .process-steps li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .alternative-methods {
+            margin-top: 30px;
+        }
+
+        .alternative-methods h4 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .method-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .method-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .method-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .method-card h5 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .method-card .pros {
+            color: #48bb78;
+            margin-bottom: 5px;
+        }
+
+        .method-card .cons {
+            color: #f56565;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+            margin-top: 20px;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .stats-grid, .resource-grid, .method-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: #2d3748;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Simulador de Conservación PC-6.0</h1>
+            <p class="subtitle">Práctica decisiones de conservación sin desperdiciar alimentos</p>
+            <span class="version">Versión 1.0 | Sistema Post-Colapso</span>
+        </div>
+
+        <div class="main-content">
+            <!-- Sección 1: Materia Prima -->
+            <div class="section">
+                <h2><span class="emoji">🥬</span> 1. ¿Qué Tengo? (Materia Prima)</h2>
+                
+                <div class="form-group">
+                    <label for="foodType">Tipo de Alimento:</label>
+                    <select id="foodType" onchange="updateFoodDetails()">
+                        <option value="">-- Selecciona --</option>
+                        <optgroup label="🍎 Frutas Carnosas">
+                            <option value="manzanas">Manzanas</option>
+                            <option value="duraznos">Duraznos</option>
+                            <option value="ciruelas">Ciruelas</option>
+                            <option value="bayas">Bayas/Fresas</option>
+                        </optgroup>
+                        <optgroup label="🥒 Vegetales Carnosos">
+                            <option value="pepinos">Pepinos</option>
+                            <option value="calabacines">Calabacines</option>
+                            <option value="judias">Judías Verdes</option>
+                            <option value="pimientos">Pimientos</option>
+                        </optgroup>
+                        <optgroup label="🥕 Raíces y Tubérculos">
+                            <option value="papas">Papas</option>
+                            <option value="zanahorias">Zanahorias</option>
+                            <option value="remolachas">Remolachas</option>
+                        </optgroup>
+                        <optgroup label="🥩 Carnes">
+                            <option value="carne-magra">Carne Magra (vacuno, venado)</option>
+                            <option value="carne-grasa">Carne Grasa (cerdo)</option>
+                            <option value="pescado">Pescado</option>
+                        </optgroup>
+                        <optgroup label="🍅 Otros">
+                            <option value="tomates">Tomates</option>
+                            <option value="hierbas">Hierbas Aromáticas</option>
+                            <option value="huevos">Huevos</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Cantidad (kg):</label>
+                    <input type="number" id="quantity" min="1" max="200" value="10" placeholder="Ej: 10">
+                </div>
+
+                <div id="foodInfo" class="info-box" style="display:none;">
+                    <h4><span class="emoji">ℹ️</span> Características del Alimento</h4>
+                    <div id="foodCharacteristics"></div>
+                </div>
+            </div>
+
+            <!-- Sección 2: Objetivo -->
+            <div class="section">
+                <h2><span class="emoji">🎯</span> 2. ¿Qué Necesito? (Objetivo Final)</h2>
+                
+                <div class="form-group">
+                    <label for="objective">Objetivo de Conservación:</label>
+                    <select id="objective">
+                        <option value="">-- Selecciona --</option>
+                        <option value="inmediato">Consumo diferido (1-3 meses)</option>
+                        <option value="invierno">Reserva de invierno (6-12 meses)</option>
+                        <option value="estrategica">Reserva estratégica (1-3 años)</option>
+                        <option value="trueque">Producto de trueque (alto valor)</option>
+                        <option value="ingrediente">Ingrediente para cocina</option>
+                        <option value="portable">Alimento portable/viaje</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Sección 3: Recursos -->
+            <div class="section">
+                <h2><span class="emoji">💼</span> 3. ¿Qué Puedo Gastar? (Recursos Disponibles)</h2>
+                
+                <div class="form-group">
+                    <label for="season">Estación Actual:</label>
+                    <select id="season">
+                        <option value="primavera">🌱 Primavera (templado, incremento luz)</option>
+                        <option value="verano" selected>☀️ Verano (calor, sol intenso)</option>
+                        <option value="otono">🍂 Otoño (enfriando, días cortos)</option>
+                        <option value="invierno">❄️ Invierno (frío, días muy cortos)</option>
+                    </select>
+                </div>
+
+                <div class="resource-grid">
+                    <div class="resource-item">
+                        <label for="salt">Sal Disponible (kg):</label>
+                        <input type="number" id="salt" min="0" max="50" step="0.5" value="2">
+                    </div>
+                    <div class="resource-item">
+                        <label for="fuel">Combustible (kg leña):</label>
+                        <input type="number" id="fuel" min="0" max="100" step="1" value="10">
+                    </div>
+                    <div class="resource-item">
+                        <label for="vinegar">Vinagre (litros):</label>
+                        <input type="number" id="vinegar" min="0" max="20" step="0.5" value="1">
+                    </div>
+                    <div class="resource-item">
+                        <label for="sugar">Azúcar/Miel (kg):</label>
+                        <input type="number" id="sugar" min="0" max="20" step="0.5" value="0">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>
+                        <input type="checkbox" id="hasCellar" style="width: auto; margin-right: 10px;">
+                        Tengo bodega fría (&lt;15°C)
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="hasSmoker" style="width: auto; margin-right: 10px;">
+                        Tengo ahumador o puedo construir uno
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn" onclick="simulate()">
+                <span class="emoji">🎲</span> SIMULAR CONSERVACIÓN
+            </button>
+
+            <!-- Resultados -->
+            <div id="results" class="results">
+                <div class="result-header">
+                    <h3><span class="emoji">📊</span> Resultados de la Simulación</h3>
+                    <div id="efficiencyScore"></div>
+                </div>
+
+                <div id="recommendations"></div>
+
+                <div class="alternative-methods">
+                    <h4><span class="emoji">🔄</span> Métodos Alternativos</h4>
+                    <div id="alternatives" class="method-comparison"></div>
+                </div>
+
+                <button class="btn reset-btn" onclick="resetSimulator()">
+                    <span class="emoji">🔄</span> Nueva Simulación
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Base de datos de alimentos
+        const foodDatabase = {
+            manzanas: {
+                name: "Manzanas",
+                water: 85,
+                sugar: "alto",
+                acidity: "media",
+                fat: "bajo",
+                urgency: 7,
+                characteristics: "Alto contenido de azúcar y pectina natural. Acidez media (pH ~3.5). Excelente para múltiples métodos."
+            },
+            duraznos: {
+                name: "Duraznos",
+                water: 88,
+                sugar: "alto",
+                acidity: "media",
+                fat: "bajo",
+                urgency: 3,
+                characteristics: "Muy perecedero (3-5 días). Alto azúcar. Ideal para deshidratación rápida."
+            },
+            ciruelas: {
+                name: "Ciruelas",
+                water: 87,
+                sugar: "alto",
+                acidity: "alta",
+                fat: "bajo",
+                urgency: 5,
+                characteristics: "Alta acidez natural. Rico en azúcares. Se seca muy bien."
+            },
+            bayas: {
+                name: "Bayas/Fresas",
+                water: 90,
+                sugar: "medio",
+                acidity: "alta",
+                fat: "bajo",
+                urgency: 2,
+                characteristics: "URGENCIA MÁXIMA (2-3 días). Muy delicadas. Requieren procesamiento inmediato."
+            },
+            pepinos: {
+                name: "Pepinos",
+                water: 95,
+                sugar: "bajo",
+                acidity: "baja",
+                fat: "bajo",
+                urgency: 3,
+                characteristics: "95% agua. Baja acidez (pH >5). Ideal para fermentación láctica. Perece en 3-5 días en verano."
+            },
+            calabacines: {
+                name: "Calabacines",
+                water: 94,
+                sugar: "bajo",
+                acidity: "baja",
+                fat: "bajo",
+                urgency: 5,
+                characteristics: "Similar a pepino pero dura un poco más. Excelente para fermentación."
+            },
+            judias: {
+                name: "Judías Verdes",
+                water: 90,
+                sugar: "bajo",
+                acidity: "baja",
+                fat: "bajo",
+                urgency: 3,
+                characteristics: "Baja acidez. NUNCA sellar sin acidificar. Fermentación o deshidratación."
+            },
+            pimientos: {
+                name: "Pimientos",
+                water: 92,
+                sugar: "medio",
+                acidity: "baja",
+                fat: "bajo",
+                urgency: 7,
+                characteristics: "Duran más que otros vegetales. Excelentes para secar (pimentón en polvo)."
+            },
+            papas: {
+                name: "Papas",
+                water: 79,
+                sugar: "bajo",
+                acidity: "baja",
+                fat: "bajo",
+                urgency: 30,
+                characteristics: "Alto almidón. Almacenamiento natural es el mejor método. Oscuridad absoluta necesaria."
+            },
+            zanahorias: {
+                name: "Zanahorias",
+                water: 88,
+                sugar: "medio",
+                acidity: "baja",
+                fat: "bajo",
+                urgency: 21,
+                characteristics: "Almacenamiento en arena o fermentación. Duran bien en bodega."
+            },
+            remolachas: {
+                name: "Remolachas",
+                water: 87,
+                sugar: "alto",
+                acidity: "baja",
+                fat: "bajo",
+                urgency: 21,
+                characteristics: "Alto contenido de azúcar. Excelente para fermentación (color vibrante)."
+            },
+            "carne-magra": {
+                name: "Carne Magra",
+                water: 75,
+                sugar: "nulo",
+                acidity: "baja",
+                fat: "bajo",
+                urgency: 1,
+                characteristics: "URGENCIA MÁXIMA (1 día sin frío). Bajo contenido graso. Ideal para jerky."
+            },
+            "carne-grasa": {
+                name: "Carne Grasa (Cerdo)",
+                water: 72,
+                sugar: "nulo",
+                acidity: "baja",
+                fat: "alto",
+                urgency: 1,
+                characteristics: "URGENCIA MÁXIMA. Alto valor. Ideal para curado largo si hay temperatura adecuada."
+            },
+            pescado: {
+                name: "Pescado",
+                water: 78,
+                sugar: "nulo",
+                acidity: "baja",
+                fat: "variable",
+                urgency: 1,
+                characteristics: "MÁXIMA URGENCIA (horas). Más perecedero que carne. Salazón profunda o ahumado inmediato."
+            },
+            tomates: {
+                name: "Tomates",
+                water: 94,
+                sugar: "medio",
+                acidity: "media-alta",
+                fat: "bajo",
+                urgency: 7,
+                characteristics: "Acidez suficiente (pH ~4.2). Versátil. Deshidratación solar es óptima en verano."
+            },
+            hierbas: {
+                name: "Hierbas Aromáticas",
+                water: 85,
+                sugar: "bajo",
+                acidity: "variable",
+                fat: "bajo",
+                urgency: 2,
+                characteristics: "Secado simple. Colgar en manojos. Proteger de luz directa."
+            },
+            huevos: {
+                name: "Huevos",
+                water: 75,
+                sugar: "bajo",
+                acidity: "neutra",
+                fat: "medio",
+                urgency: 14,
+                characteristics: "Agua de cal permite conservación 6-12 meses. Método ancestral muy efectivo."
+            }
+        };
+
+        // Métodos de conservación disponibles
+        const preservationMethods = {
+            "deshidratacion-solar": {
+                name: "Deshidratación Solar",
+                duration: "5-7 días",
+                fuel: 0,
+                salt: 0,
+                vinegar: 0,
+                labor: "bajo",
+                result_duration: "2-3 años",
+                difficulty: "fácil",
+                season_ideal: ["verano", "primavera"],
+                food_types: ["manzanas", "duraznos", "ciruelas", "bayas", "calabacines", "pimientos", "tomates", "hierbas", "judias"],
+                pros: "Cero combustible, larga duración, portable",
+                cons: "Dependiente del clima, requiere días secos"
+            },
+            "fermentacion-lactica": {
+                name: "Fermentación Láctica",
+                duration: "1-4 semanas",
+                fuel: 0.5,
+                salt: 0.02, // 2% del peso
+                vinegar: 0,
+                labor: "muy bajo",
+                result_duration: "6-12+ meses",
+                difficulty: "fácil",
+                season_ideal: ["todas"],
+                food_types: ["pepinos", "calabacines", "judias", "zanahorias", "remolachas", "tomates"],
+                pros: "Probióticos, cero combustible, mínimo insumo",
+                cons: "Requiere temperatura 18-22°C, mínimo 2% sal obligatorio"
+            },
+            "almacenamiento-bodega": {
+                name: "Almacenamiento en Bodega",
+                duration: "inmediato",
+                fuel: 0,
+                salt: 0,
+                vinegar: 0,
+                labor: "muy bajo",
+                result_duration: "3-8 meses",
+                difficulty: "fácil",
+                season_ideal: ["otono", "invierno"],
+                food_types: ["papas", "zanahorias", "remolachas", "manzanas"],
+                pros: "Cero procesamiento, mantiene frescura, fácil acceso",
+                cons: "Requiere bodega fría, inspección regular necesaria",
+                requires_cellar: true
+            },
+            "salazón-secado": {
+                name: "Salazón y Secado (Jerky)",
+                duration: "3-7 días",
+                fuel: 1,
+                salt: 0.04, // 4% del peso
+                vinegar: 0,
+                labor: "medio",
+                result_duration: "6-12 meses",
+                difficulty: "intermedio",
+                season_ideal: ["todas"],
+                food_types: ["carne-magra", "pescado"],
+                pros: "Portable, alta proteína, sin refrigeración",
+                cons: "Sal obligatoria (mínimo 3%), trabajo de corte"
+            },
+            "curado-sal": {
+                name: "Curado en Sal (Jamón)",
+                duration: "3-6 meses",
+                fuel: 0,
+                salt: 0.05, // 5%salt: 0.05, // 5% del peso
+                vinegar: 0,
+                labor: "bajo",
+                result_duration: "12-24 meses",
+                difficulty: "muy difícil",
+                season_ideal: ["otono", "invierno"],
+                food_types: ["carne-grasa"],
+                pros: "Duración máxima, alto valor de trueque, sin combustible",
+                cons: "Requiere frío (<15°C), conocimiento técnico, nitrito recomendado",
+                requires_cellar: true
+            },
+            "encurtido-vinagre": {
+                name: "Encurtido en Vinagre",
+                duration: "1 día",
+                fuel: 2,
+                salt: 0.01,
+                vinegar: 0.5, // 0.5L por kg
+                labor: "medio",
+                result_duration: "1-2 años",
+                difficulty: "fácil-intermedio",
+                season_ideal: ["todas"],
+                food_types: ["pepinos", "calabacines", "judias", "zanahorias", "remolachas"],
+                pros: "Predecible, seguro, sabor consistente",
+                cons: "Requiere vinagre (5% acidez mínimo), combustible medio"
+            },
+            "ahumado-caliente": {
+                name: "Ahumado en Caliente",
+                duration: "8-12 horas",
+                fuel: 8,
+                salt: 0.03,
+                vinegar: 0,
+                labor: "alto",
+                result_duration: "2-4 semanas refrigerado, 3-5 días ambiente",
+                difficulty: "difícil",
+                season_ideal: ["todas"],
+                food_types: ["carne-magra", "pescado"],
+                pros: "Sabor excelente, cocción incluida",
+                cons: "Alto combustible, requiere control temperatura, duración corta sin frío",
+                requires_smoker: true
+            },
+            "conservacion-cal": {
+                name: "Conservación en Cal (Agua de Cal)",
+                duration: "1 día",
+                fuel: 0.5,
+                salt: 0,
+                vinegar: 0,
+                labor: "bajo",
+                result_duration: "6-12 meses",
+                difficulty: "intermedio",
+                season_ideal: ["primavera"],
+                food_types: ["huevos"],
+                pros: "Método ancestral efectivo, larga duración, huevos 'frescos'",
+                cons: "Requiere cal apagada, huevos deben estar frescos sin lavar"
+            },
+            "secado-hierbas": {
+                name: "Secado de Hierbas",
+                duration: "3-7 días",
+                fuel: 0,
+                salt: 0,
+                vinegar: 0,
+                labor: "muy bajo",
+                result_duration: "1-2 años",
+                difficulty: "muy fácil",
+                season_ideal: ["todas"],
+                food_types: ["hierbas"],
+                pros: "Simplicidad máxima, cero recursos",
+                cons: "Proteger de luz directa (pérdida de color/sabor)"
+            },
+            "salazón-pescado": {
+                name: "Salazón Profunda (Estilo Bacalao)",
+                duration: "2-4 semanas",
+                fuel: 1,
+                salt: 1.0, // 1:1 peso a peso
+                vinegar: 0,
+                labor: "medio",
+                result_duration: "6-12+ meses",
+                difficulty: "intermedio",
+                season_ideal: ["todas"],
+                food_types: ["pescado"],
+                pros: "Duración muy larga, técnica vikinga probada",
+                cons: "MUCHA sal necesaria (1:1), requiere desalar 24-48h antes de cocinar"
+            }
+        };
+
+        function updateFoodDetails() {
+            const foodType = document.getElementById('foodType').value;
+            const infoBox = document.getElementById('foodInfo');
+            const characteristics = document.getElementById('foodCharacteristics');
+            
+            if (foodType && foodDatabase[foodType]) {
+                const food = foodDatabase[foodType];
+                infoBox.style.display = 'block';
+                
+                let urgencyColor = food.urgency <= 3 ? '#f56565' : food.urgency <= 7 ? '#ed8936' : '#48bb78';
+                let urgencyText = food.urgency <= 3 ? 'URGENTE' : food.urgency <= 7 ? 'Media' : 'Baja';
+                
+                characteristics.innerHTML = `
+                    <p><strong>💧 Contenido de agua:</strong> ${food.water}%</p>
+                    <p><strong>🍯 Azúcar:</strong> ${food.sugar}</p>
+                    <p><strong>🍋 Acidez:</strong> ${food.acidity}</p>
+                    <p><strong>🥓 Grasa:</strong> ${food.fat}</p>
+                    <p><strong>⏰ Urgencia:</strong> <span style="color: ${urgencyColor}; font-weight: bold;">${urgencyText} (${food.urgency} días)</span></p>
+                    <p style="margin-top: 10px;"><em>${food.characteristics}</em></p>
+                `;
+            } else {
+                infoBox.style.display = 'none';
+            }
+        }
+
+        function calculateEfficiency(method, quantity, resources) {
+            // Fórmula: Duración del producto / (Combustible + Sal + Vinagre + Trabajo)
+            let durationMonths = {
+                "1-3 meses": 2,
+                "6-12 meses": 9,
+                "6-12+ meses": 9,
+                "12-24 meses": 18,
+                "2-3 años": 30,
+                "1-2 años": 18
+            };
+            
+            let duration = 0;
+            for (let key in durationMonths) {
+                if (method.result_duration.includes(key.split(' ')[0])) {
+                    duration = durationMonths[key];
+                    break;
+                }
+            }
+            
+            let laborCost = {
+                "muy bajo": 1,
+                "bajo": 2,
+                "medio": 5,
+                "alto": 10
+            };
+            
+            let cost = method.fuel + 
+                      (method.salt * quantity) * 2 + // Sal vale doble por ser crítica
+                      (method.vinegar * quantity) * 1.5 +
+                      laborCost[method.labor];
+            
+            return Math.round((duration / Math.max(cost, 0.1)) * 10);
+        }
+
+        function simulate() {
+            const foodType = document.getElementById('foodType').value;
+            const quantity = parseFloat(document.getElementById('quantity').value);
+            const objective = document.getElementById('objective').value;
+            const season = document.getElementById('season').value;
+            
+            const salt = parseFloat(document.getElementById('salt').value);
+            const fuel = parseFloat(document.getElementById('fuel').value);
+            const vinegar = parseFloat(document.getElementById('vinegar').value);
+            const sugar = parseFloat(document.getElementById('sugar').value);
+            const hasCellar = document.getElementById('hasCellar').checked;
+            const hasSmoker = document.getElementById('hasSmoker').checked;
+            
+            if (!foodType || !quantity || !objective) {
+                alert('⚠️ Por favor completa todos los campos obligatorios');
+                return;
+            }
+            
+            const food = foodDatabase[foodType];
+            const resources = { salt, fuel, vinegar, sugar, hasCellar, hasSmoker };
+            
+            // Filtrar métodos viables
+            let viableMethods = [];
+            for (let methodKey in preservationMethods) {
+                let method = preservationMethods[methodKey];
+                
+                // Verificar si es aplicable al tipo de alimento
+                if (!method.food_types.includes(foodType)) continue;
+                
+                // Verificar requisitos especiales
+                if (method.requires_cellar && !hasCellar) continue;
+                if (method.requires_smoker && !hasSmoker) continue;
+                
+                // Verificar recursos disponibles
+                let saltNeeded = method.salt * quantity;
+                let fuelNeeded = method.fuel;
+                let vinegarNeeded = method.vinegar * quantity;
+                
+                if (saltNeeded > salt || fuelNeeded > fuel || vinegarNeeded > vinegar) continue;
+                
+                // Calcular eficiencia
+                let efficiency = calculateEfficiency(method, quantity, resources);
+                
+                viableMethods.push({
+                    key: methodKey,
+                    method: method,
+                    efficiency: efficiency,
+                    saltNeeded: saltNeeded,
+                    fuelNeeded: fuelNeeded,
+                    vinegarNeeded: vinegarNeeded,
+                    seasonMatch: method.season_ideal.includes(season) || method.season_ideal.includes("todas")
+                });
+            }
+            
+            // Ordenar por eficiencia
+            viableMethods.sort((a, b) => b.efficiency - a.efficiency);
+            
+            if (viableMethods.length === 0) {
+                alert('❌ No hay métodos viables con los recursos disponibles. Considera:\n\n• Conseguir más sal o vinagre\n• Construir infraestructura (bodega, ahumador)\n• Elegir otro alimento');
+                return;
+            }
+            
+            displayResults(food, quantity, viableMethods, objective, season, resources);
+        }
+
+        function displayResults(food, quantity, viableMethods, objective, season, resources) {
+            const resultsDiv = document.getElementById('results');
+            const recommendationsDiv = document.getElementById('recommendations');
+            const alternativesDiv = document.getElementById('alternatives');
+            const efficiencyScoreDiv = document.getElementById('efficiencyScore');
+            
+            // Mostrar score de eficiencia del mejor método
+            let bestMethod = viableMethods[0];
+            let stars = '⭐'.repeat(Math.min(5, Math.floor(bestMethod.efficiency / 20)));
+            efficiencyScoreDiv.innerHTML = `
+                <div class="efficiency-score">
+                    Eficiencia: ${bestMethod.efficiency}/100 ${stars}
+                </div>
+            `;
+            
+            // Recomendación principal
+            let recommendation = bestMethod.method;
+            let resultKg = quantity * 0.85; // Estimado de rendimiento
+            if (recommendation.name.includes("Deshidratación") || recommendation.name.includes("Secado")) {
+                resultKg = quantity * 0.15; // Pierde ~85% de agua
+            }
+            
+            recommendationsDiv.innerHTML = `
+                <div class="recommendation-card">
+                    <h4>🏆 Mejor Opción: <span class="method-name">${recommendation.name}</span></h4>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">Tiempo Total</div>
+                            <div class="stat-value">${recommendation.duration}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Resultado</div>
+                            <div class="stat-value">~${resultKg.toFixed(1)} kg</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Duración</div>
+                            <div class="stat-value">${recommendation.result_duration}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">Dificultad</div>
+                            <div class="stat-value">${recommendation.difficulty}</div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid" style="margin-top: 15px;">
+                        <div class="stat-box">
+                            <div class="stat-label">🔥 Combustible</div>
+                            <div class="stat-value">${bestMethod.fuelNeeded.toFixed(1)} kg</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">🧂 Sal</div>
+                            <div class="stat-value">${bestMethod.saltNeeded.toFixed(2)} kg</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">🍶 Vinagre</div>
+                            <div class="stat-value">${bestMethod.vinegarNeeded.toFixed(2)} L</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">👷 Trabajo</div>
+                            <div class="stat-value">${recommendation.labor}</div>
+                        </div>
+                    </div>
+
+                    ${generateWarnings(food, recommendation, season, bestMethod.seasonMatch)}
+                    
+                    ${generateProcessSteps(recommendation, quantity, food)}
+                </div>
+            `;
+            
+            // Métodos alternativos
+            alternativesDiv.innerHTML = '';
+            viableMethods.slice(1, 4).forEach(item => {
+                alternativesDiv.innerHTML += `
+                    <div class="method-card">
+                        <h5>${item.method.name}</h5>
+                        <p class="pros">✅ ${item.method.pros}</p>
+                        <p class="cons">❌ ${item.method.cons}</p>
+                        <p style="margin-top: 10px;"><strong>Eficiencia:</strong> ${item.efficiency}/100</p>
+                        <p><strong>Duración:</strong> ${item.method.result_duration}</p>
+                        <p><strong>Recursos:</strong> 🔥${item.fuelNeeded.toFixed(1)}kg | 🧂${item.saltNeeded.toFixed(2)}kg</p>
+                    </div>
+                `;
+            });
+            
+            resultsDiv.classList.add('show');
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateWarnings(food, method, season, seasonMatch) {
+            let warnings = '';
+            
+            // Advertencia de urgencia
+            if (food.urgency <= 3) {
+                warnings += `
+                    <div class="warning-box">
+                        <h4>⚠️ URGENCIA MÁXIMA</h4>
+                        <p><strong>${food.name}</strong> perece en ${food.urgency} días o menos. Debes comenzar la conservación INMEDIATAMENTE.</p>
+                        <p>No esperes. Cada hora cuenta.</p>
+                    </div>
+                `;
+            }
+            
+            // Advertencia de temporada
+            if (!seasonMatch) {
+                warnings += `
+                    <div class="warning-box">
+                        <h4>⚠️ Temporada No Ideal</h4>
+                        <p>Este método funciona mejor en: <strong>${method.season_ideal.join(', ')}</strong></p>
+                        <p>Actualmente es <strong>${season}</strong>. Considera los métodos alternativos que pueden ser más apropiados.</p>
+                    </div>
+                `;
+            }
+            
+            // Advertencias específicas por método
+            if (method.name.includes("Fermentación Láctica")) {
+                warnings += `
+                    <div class="warning-box">
+                        <h4>🔴 CRÍTICO: Sal Mínima</h4>
+                        <p>NUNCA uses menos de 2% sal. Sin suficiente sal, las bacterias malas proliferan y el producto se pudre.</p>
+                        <p>Si parece muy salado, desalar antes de comer. NO escatimes sal en la fermentación.</p>
+                    </div>
+                `;
+            }
+            
+            if (method.name.includes("Curado") && method.name.includes("Jamón")) {
+                warnings += `
+                    <div class="warning-box">
+                        <h4>🔴 ADVERTENCIA: Técnica Avanzada</h4>
+                        <p>El curado de jamón requiere conocimiento preciso. Un error = pérdida total del producto.</p>
+                        <p><strong>Requisitos obligatorios:</strong></p>
+                        <ul style="margin-top: 10px; padding-left: 20px;">
+                            <li>Temperatura constante 10-15°C</li>
+                            <li>Humedad 60-70%</li>
+                            <li>Nitrito de sodio (156ppm) para prevenir botulismo</li>
+                            <li>Tiempo preciso según peso (2 días por kg)</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Recomendación:</strong> Hacer lote de prueba pequeño (2kg) antes de procesar pieza grande.</p>
+                    </div>
+                `;
+            }
+            
+            if (food.acidity === "baja" && method.name.includes("Sellado")) {
+                warnings += `
+                    <div class="warning-box">
+                        <h4>☠️ PELIGRO: Riesgo de Botulismo</h4>
+                        <p><strong>${food.name}</strong> tiene baja acidez (pH >4.6). NUNCA sellar sin acidificar.</p>
+                        <p>Clostridium botulinum puede crecer y producir toxina MORTAL sin olor ni sabor.</p>
+                        <p><strong>Solución:</strong> Fermentar (crea ácido) o añadir vinagre antes de sellar.</p>
+                    </div>
+                `;
+            }
+            
+            // Consejos de éxito
+            warnings += `
+                <div class="success-box">
+                    <h4>✅ Consejos para el Éxito</h4>
+                    <p><strong>Ventajas de este método:</strong> ${method.pros}</p>
+                    <p style="margin-top: 10px;"><strong>Ten en cuenta:</strong> ${method.cons}</p>
+                </div>
+            `;
+            
+            return warnings;
+        }
+
+        function generateProcessSteps(method, quantity, food) {
+            let steps = '<div class="process-steps"><h4>📝 Pasos del Proceso</h4><ol>';
+            
+            if (method.name.includes("Deshidratación Solar")) {
+                steps += `
+                    <li><strong>Preparación:</strong> Lavar ${food.name}, cortar en rodajas uniformes de 0.5cm de grosor</li>
+                    <li><strong>Pre-tratamiento (opcional):</strong> Sumergir en agua con sal (previene oxidación en frutas)</li>
+                    <li><strong>Secado:</strong> Extender en secadores solares, proteger con red de insectos</li>
+                    <li><strong>Mantenimiento:</strong> Voltear piezas 2 veces al día para secado uniforme</li>
+                    <li><strong>Prueba:</strong> Deben estar correosas/quebradizas, sin humedad al tacto (${method.duration})</li>
+                    <li><strong>Almacenamiento:</strong> Guardar en frascos herméticos en lugar seco y oscuro</li>
+                `;
+            } else if (method.name.includes("Fermentación Láctica")) {
+                let saltNeeded = (quantity * 0.025).toFixed(0); // 2.5%
+                steps += `
+                    <li><strong>Preparación:</strong> Lavar ${food.name} (NO pelar), cortar si es necesario</li>
+                    <li><strong>Salmuera:</strong> Disolver ${saltNeeded}g de sal en agua hervida fría (2-3% del peso)</li>
+                    <li><strong>Envasado:</strong> Colocar vegetales en frasco limpio, cubrir completamente con salmuera</li>
+                    <li><strong>Peso:</strong> Pesar con algo limpio para mantener vegetales sumergidos (CRÍTICO)</li>
+                    <li><strong>Cubierta:</strong> Cubrir con tela (permite salida de gases, no entrada de insectos)</li>
+                    <li><strong>Fermentación:</strong> Dejar a 18-22°C. Verás burbujas (normal). Espuma blanca (normal). Probar después de 1 semana</li>
+                    <li><strong>Almacenamiento:</strong> Cuando esté ácido a tu gusto, mover a lugar fresco para ralentizar fermentación</li>
+                `;
+            } else if (method.name.includes("Almacenamiento en Bodega")) {
+                if (food.name.includes("Papa")) {
+                    steps += `
+                        <li><strong>Cosecha:</strong> Cosechar en día seco, con cuidado (cortes = pudrición)</li>
+                        <li><strong>Curado:</strong> Extender en lugar ventilado 10-14 días a 15-20°C (endurece piel)</li>
+                        <li><strong>Selección:</strong> SOLO las perfectas (sin cortes, golpes, manchas verdes)</li>
+                        <li><strong>Almacenamiento:</strong> Bodega 4-8°C, humedad 80-90%, OSCURIDAD ABSOLUTA</li>
+                        <li><strong>Contenedor:</strong> Cajas madera con agujeros o sacos yute. NO lavar (tierra protege)</li>
+                        <li><strong>Inspección:</strong> Revisar semanalmente, retirar cualquier papa con deterioro INMEDIATAMENTE</li>
+                    `;
+                } else {
+                    steps += `
+                        <li><strong>Selección:</strong> Solo ejemplares perfectos, sin daños</li>
+                        <li><strong>Curado (opcional):</strong> Algunos requieren curado previo para endurecer piel</li>
+                        <li><strong>Almacenamiento:</strong> Bodega fría (0-10°C), humedad alta (80-90%)</li>
+                        <li><strong>Método de arena (raíces):</strong> Capa de arena húmeda, capa de vegetales (sin tocarse), capa de arena, repetir</li>
+                        <li><strong>Inspección:</strong> Revisar semanalmente, una pieza podrida contagia a las demás</li>
+                    `;
+                }
+            } else if (method.name.includes("Jerky") || method.name.includes("Salazón y Secado")) {
+                let saltNeeded = (quantity * 0.04).toFixed(0); // 4%
+                steps += `
+                    <li><strong>Preparación:</strong> Cortar carne en tiras de 0.5cm grosor, CON la fibra muscular</li>
+                    <li><strong>Marinado:</strong> Mezclar ${saltNeeded}g sal + especias, cubrir carne completamente</li>
+                    <li><strong>Refrigeración:</strong> Dejar 12-24 horas (sal penetra)</li>
+                    <li><strong>Secado:</strong> Colgar en lugar ventilado o extender en rejillas, proteger de insectos</li>
+                    <li><strong>Mantenimiento:</strong> Voltear cada 12h</li>
+                    <li><strong>Prueba:</strong> Debe doblarse sin romperse pero sin soltar humedad (3-7 días)</li>
+                    <li><strong>Almacenamiento:</strong> Frasco hermético en lugar seco</li>
+                `;
+            } else if (method.name.includes("Encurtido en Vinagre")) {
+                let vinegarNeeded = (quantity * 0.5).toFixed(1);
+                steps += `
+                    <li><strong>Preparación:</strong> Lavar y cortar ${food.name}</li>
+                    <li><strong>Salmuera de vinagre:</strong> Mezclar ${vinegarNeeded}L vinagre (5% acidez) + agua + sal + azúcar</li>
+                    <li><strong>Cocción:</strong> Hervir salmuera de vinagre</li>
+                    <li><strong>Envasado:</strong> Colocar vegetales en frascos esterilizados</li>
+                    <li><strong>Vertido:</strong> Verter salmuera caliente hasta cubrir completamente</li>
+                    <li><strong>Sellado:</strong> Cerrar inmediatamente, voltear frascos 5 minutos</li>
+                    <li><strong>Almacenamiento:</strong> Lugar fresco y oscuro. Esperar 2-3 semanas antes de consumir (sabores se desarrollan)</li>
+                `;
+            } else if (method.name.includes("Cal")) {
+                steps += `
+                    <li><strong>Preparación agua de cal:</strong> Disolver 30g cal apagada por litro de agua hervida fría</li>
+                    <li><strong>Reposo:</strong> Dejar reposar 24h (cal se asienta)</li>
+                    <li><strong>Selección de huevos:</strong> SOLO huevos FRESCOS, sin lavar, sin grietas en cáscara</li>
+                    <li><strong>Colocación:</strong> Colocar huevos cuidadosamente en recipiente (cerámica o vidrio, NO metal)</li>
+                    <li><strong>Cobertura:</strong> Verter agua de cal hasta cubrir completamente (2-3cm arriba de huevos)</li>
+                    <li><strong>Almacenamiento:</strong> Tapar (no hermético), lugar fresco y oscuro</li>
+                    <li><strong>Uso:</strong> Sacar huevo, enjuagar bien, usar como huevo fresco</li>
+                `;
+            } else if (method.name.includes("Secado de Hierbas")) {
+                steps += `
+                    <li><strong>Cosecha:</strong> Cortar en la mañana, después del rocío, ANTES de floración (máximo sabor)</li>
+                    <li><strong>Limpieza:</strong> Sacudir suciedad, NO lavar (pierde aceites esenciales)</li>
+                    <li><strong>Atado:</strong> Atar tallos con cuerda en manojos pequeños</li>
+                    <li><strong>Colgado:</strong> Colgar boca abajo en sombra ventilada (luz directa = pérdida sabor)</li>
+                    <li><strong>Secado:</strong> 3-7 días según humedad ambiental</li>
+                    <li><strong>Prueba:</strong> Hojas deben quebrarse fácilmente</li>
+                    <li><strong>Almacenamiento:</strong> Desmoronar hojas, guardar en frasco hermético oscuro</li>
+                `;
+            } else {
+                steps += `
+                    <li>Consultar el Protocolo PC-6.0 completo para instrucciones detalladas de este método</li>
+                    <li>Revisar sección específica del método: [[PC-6.${method.difficulty}]]</li>
+                    <li>Hacer lote de prueba pequeño (1-2 kg) antes de procesar cantidad completa</li>
+                `;
+            }
+            
+            steps += '</ol></div>';
+            return steps;
+        }
+
+        function resetSimulator() {
+            document.getElementById('foodType').value = '';
+            document.getElementById('quantity').value = '10';
+            document.getElementById('objective').value = '';
+            document.getElementById('season').value = 'verano';
+            document.getElementById('salt').value = '2';
+            document.getElementById('fuel').value = '10';
+            document.getElementById('vinegar').value = '1';
+            document.getElementById('sugar').value = '0';
+            document.getElementById('hasCellar').checked = false;
+            document.getElementById('hasSmoker').checked = false;
+            document.getElementById('foodInfo').style.display = 'none';
+            document.getElementById('results').classList.remove('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Compostaje PC-1.2</title>
+    
+    <!-- CDN Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    
+    <style>
+        :root {
+            --primary: #2d5016;
+            --primary-light: #4a7c2c;
+            --secondary: #8b4513;
+            --accent: #d4a574;
+            --bg-light: #f5f5f0;
+            --bg-dark: #1a1a1a;
+            --text-light: #333;
+            --text-dark: #e0e0e0;
+            --card-light: #ffffff;
+            --card-dark: #2a2a2a;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --info: #2196f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        .dark-mode .card {
+            background: var(--card-dark);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            background: rgba(255,255,255,0.1);
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+
+        .tab:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .tab.active {
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-light);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dark-mode .card-title {
+            color: var(--accent);
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .dark-mode .form-group label {
+            color: var(--accent);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .dark-mode input,
+        .dark-mode select,
+        .dark-mode textarea {
+            background: #333;
+            border-color: #555;
+            color: var(--text-dark);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .kpi-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .kpi-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .kpi-trend {
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .dark-mode th,
+        .dark-mode td {
+            border-bottom-color: #444;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: rgba(0,0,0,0.02);
+        }
+
+        .dark-mode tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid var(--success);
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid var(--warning);
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid var(--info);
+        }
+
+        /* Range Slider */
+        input[type="range"] {
+            height: 8px;
+            background: #ddd;
+            border: none;
+            border-radius: 4px;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        /* Formula Display */
+        .formula {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+        }
+
+        .dark-mode .formula {
+            background: #2a2a2a;
+            border-left-color: var(--accent);
+        }
+
+        /* Export Buttons */
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            padding: 20px;
+            background: var(--card-light);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            margin-left: 30px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .dark-mode .timeline-item {
+            background: var(--card-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                width: 100%;
+            }
+
+            .kpi-value {
+                font-size: 2rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            header, .tabs, .theme-toggle, .btn {
+                display: none;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Comparison Table */
+        .comparison-row.good {
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .comparison-row.warning {
+            background: rgba(255, 152, 0, 0.1);
+        }
+
+        .comparison-row.danger {
+            background: rgba(244, 67, 54, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>🌱 Sistema de Gestión de Compostaje PC-1.2</h1>
+            <p>Simulador, Registro y Análisis Integral para Compostaje Termofílico</p>
+            
+            <div class="header-controls">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab('simulator')">🧪 Simulador</button>
+                    <button class="tab" onclick="switchTab('registro')">📝 Registro Real</button>
+                    <button class="tab" onclick="switchTab('comparacion')">📊 Comparación</button>
+                    <button class="tab" onclick="switchTab('dashboard')">📈 Dashboard</button>
+                    <button class="tab" onclick="switchTab('exportar')">💾 Exportar</button>
+                    <button class="tab" onclick="switchTab('formulas')">🧮 Fórmulas</button>
+                </div>
+                
+                <button class="theme-toggle" onclick="toggleTheme()">🌓 Tema</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- TAB 1: SIMULADOR -->
+        <div id="simulator" class="tab-content active">
+            <div class="card">
+                <h2 class="card-title">🧪 Simulador de Compostaje</h2>
+                <p>Configura los parámetros iniciales de tu pila para proyectar su evolución</p>
+
+                <div class="grid-2">
+                    <div>
+                        <div class="form-group">
+                            <label>📦 Volumen Inicial (m³)</label>
+                            <input type="number" id="sim-volumen" value="1.0" step="0.1" min="0.5" max="5.0">
+                            <small>Recomendado: 1.0-1.5 m³</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🟤 Material Marrón (kg)</label>
+                            <input type="number" id="sim-marron" value="300" step="10" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>🟢 Material Verde (kg)</label>
+                            <input type="number" id="sim-verde" value="150" step="10" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>🐄 Estiércol (kg)</label>
+                            <input type="number" id="sim-estiercol" value="50" step="5" min="0">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group">
+                            <label>💧 Humedad Inicial (%)</label>
+                            <input type="range" id="sim-humedad" value="55" min="30" max="70">
+                            <output id="sim-humedad-val">55%</output>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🌡️ Temperatura Ambiente (°C)</label>
+                            <input type="number" id="sim-temp-amb" value="20" step="1" min="0" max="40">
+                        </div>
+
+                        <div class="form-group">
+                            <label>🔄 Frecuencia de Volteos</label>
+                            <select id="sim-volteos">
+                                <option value="activo">Activo (cada 7 días)</option>
+                                <option value="moderado">Moderado (cada 14 días)</option>
+                                <option value="pasivo">Pasivo (cada 30 días)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>🌦️ Condiciones Climáticas</label>
+                            <select id="sim-clima">
+                                <option value="optimo">Óptimas (templado)</option>
+                                <option value="humedo">Húmedo/Lluvioso</option>
+                                <option value="seco">Seco/Árido</option>
+                                <option value="frio">Frío (<10°C)</option>
+                                <option value="calido">Cálido (>30°C)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="runSimulation()">▶️ Ejecutar Simulación</button>
+                <button class="btn btn-info" onclick="resetSimulation()">🔄 Resetear</button>
+            </div>
+
+            <!-- Resultados Simulación -->
+            <div id="sim-results" style="display:none;">
+                <div class="card">
+                    <h3 class="card-title">📊 Resultados de la Simulación</h3>
+                    
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-label">Relación C:N</div>
+                            <div class="kpi-value" id="sim-cn">--</div>
+                            <div class="kpi-trend" id="sim-cn-status">--</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Peso Total</div>
+                            <div class="kpi-value" id="sim-peso-total">--</div>
+                            <div class="kpi-trend">kg inicial</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Tiempo Estimado</div>
+                            <div class="kpi-value" id="sim-tiempo">--</div>
+                            <div class="kpi-trend">semanas</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Rendimiento Final</div>
+                            <div class="kpi-value" id="sim-rendimiento">--</div>
+                            <div class="kpi-trend">kg compost</div>
+                        </div>
+                    </div>
+
+                    <div id="sim-alerts"></div>
+
+                    <div class="chart-container">
+                        <canvas id="sim-chart"></canvas>
+                    </div>
+
+                    <h4>Cronograma Proyectado</h4>
+                    <div id="sim-timeline" class="timeline"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: REGISTRO REAL -->
+        <div id="registro" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">📝 Registro de Pila Real</h2>
+                
+                <div class="grid-2">
+                    <div>
+                        <div class="form-group">
+                            <label>🏷️ Nombre/ID de Pila</label>
+                            <input type="text" id="reg-nombre" placeholder="Ej: Pila #1 Primavera 2024">
+                        </div>
+
+                        <div class="form-group">
+                            <label>📅 Fecha de Construcción</label>
+                            <input type="date" id="reg-fecha">
+                        </div>
+
+                        <div class="form-group">
+                            <label>📏 Dimensiones (largo × ancho × alto en cm)</label>
+                            <div class="grid-3">
+                                <input type="number" id="reg-largo" placeholder="100">
+                                <input type="number" id="reg-ancho" placeholder="100">
+                                <input type="number" id="reg-alto" placeholder="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group">
+                            <label>🟤 Marrones (kg estimado)</label>
+                            <input type="number" id="reg-marron" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>🟢 Verdes (kg estimado)</label>
+                            <input type="number" id="reg-verde" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>🐄 Estiércol (kg)</label>
+                            <input type="number" id="reg-estiercol" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="guardarPila()">💾 Crear Nueva Pila</button>
+            </div>
+
+            <!-- Lista de Pilas -->
+            <div class="card">
+                <h3 class="card-title">📚 Pilas Registradas</h3>
+                <div id="pilas-lista"></div>
+            </div>
+
+            <!-- Registro de Volteos -->
+            <div class="card" id="registro-volteos-card" style="display:none;">
+                <h3 class="card-title">🔄 Registro de Volteo</h3>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>📅 Fecha del Volteo</label>
+                        <input type="date" id="volteo-fecha">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🔢 Número de Volteo</label>
+                        <input type="number" id="volteo-numero" min="1" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label>🌡️ Temperatura (°C)</label>
+                        <input type="number" id="volteo-temp" step="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label>👃 Olor</label>
+                        <select id="volteo-olor">
+                            <option value="tierra">Tierra/Bosque ✅</option>
+                            <option value="fermentacion">Fermentación Activa</option>
+                            <option value="amoniaco">Amoniacal ⚠️</option>
+                            <option value="podrido">Podrido ❌</option>
+                            <option value="neutro">Neutro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>💧 Humedad</label>
+                        <select id="volteo-humedad">
+                            <option value="optima">Óptima (2-3 gotas) ✅</option>
+                            <option value="seca">Seca ⚠️</option>
+                            <option value="humeda">Muy húmeda ⚠️</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>🎨 Color Predominante</label>
+                        <select id="volteo-color">
+                            <option value="negro">Negro ✅</option>
+                            <option value="marron-oscuro">Marrón Oscuro ✅</option>
+                            <option value="mixto">Mixto</option>
+                            <option value="claro">Claro ⚠️</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>📝 Observaciones</label>
+                        <textarea id="volteo-obs" rows="3" placeholder="Ej: Material bien descompuesto, se ven algunas lombrices..."></textarea>
+                    </div>
+                </div>
+
+                <button class="btn btn-success" onclick="guardarVolteo()">➕ Añadir Volteo</button>
+            </div>
+        </div>
+
+        <!-- TAB 3: COMPARACIÓN -->
+        <div id="comparacion" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">📊 Comparación: Simulado vs Real</h2>
+                
+                <div class="form-group">
+                    <label>Seleccionar Pila</label>
+                    <select id="comp-pila-select" onchange="cargarComparacion()">
+                        <option value="">-- Seleccionar --</option>
+                    </select>
+                </div>
+
+                <div id="comp-content" style="display:none;">
+                    <div class="chart-container">
+                        <canvas id="comp-chart"></canvas>
+                    </div>
+
+                    <h3>Tabla Comparativa</h3>
+                    <table id="comp-table">
+                        <thead>
+                            <tr>
+                                <th>Parámetro</th>
+                                <th>Simulado</th>
+                                <th>Real</th>
+                                <th>Diferencia</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comp-table-body">
+                        </tbody>
+                    </table>
+
+                    <div id="comp-diagnostico" style="margin-top:20px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: DASHBOARD -->
+        <div id="dashboard" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">📈 Dashboard de Análisis</h2>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Pilas Activas</div>
+                        <div class="kpi-value" id="kpi-activas">0</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Pilas Madurando</div>
+                        <div class="kpi-value" id="kpi-madurando">0</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Compost Producido</div>
+                        <div class="kpi-value" id="kpi-producido">0</div>
+                        <div class="kpi-trend">kg total</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Tasa Éxito</div>
+                        <div class="kpi-value" id="kpi-exito">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title">📊 Evolución Temperaturas</h3>
+                    <div class="chart-container">
+                        <canvas id="dash-temp-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">⏱️ Tiempos de Maduración</h3>
+                    <div class="chart-container">
+                        <canvas id="dash-time-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">📋 Resumen General</h3>
+                <div id="dash-resumen"></div>
+            </div>
+        </div>
+
+        <!-- TAB 5: EXPORTAR -->
+        <div id="exportar" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">💾 Exportar Datos</h2>
+
+                <div class="export-buttons">
+                    <button class="btn btn-success" onclick="exportarCSV()">📄 Exportar CSV</button>
+                    <button class="btn btn-info" onclick="exportarJSON()">📦 Exportar JSON</button>
+                    <button class="btn btn-warning" onclick="exportarPDF()">📕 Exportar PDF</button>
+                    <button class="btn btn-primary" onclick="generarObsidian()">📝 Plantilla Obsidian</button>
+                </div>
+
+                <div style="margin-top:30px;">
+                    <h3>Importar Datos</h3>
+                    <input type="file" id="import-file" accept=".json,.csv">
+                    <button class="btn btn-primary" onclick="importarDatos()">📥 Importar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">🖨️ Plantillas para Registro Manual</h2>
+                
+                <h3>Plantilla de Construcción de Pila</h3>
+                <button class="btn btn-info" onclick="imprimirPlantilla('construccion')">🖨️ Imprimir</button>
+                
+                <div class="formula" style="margin-top:15px;">
+<pre>═══════════════════════════════════════════════════════
+REGISTRO DE PILA DE COMPOST
+═══════════════════════════════════════════════════════
+
+IDENTIFICACIÓN:
+Número de pila: #_____ 
+Fecha de inicio: ___/___/_______
+Ubicación: _________________________________________
+
+MATERIALES:
+□ Marrones: _____ kg  □ Verdes: _____ kg  □ Estiércol: _____ kg
+
+Proporción V:M (volumen): ___ : ___
+Humedad inicial: □ Óptima □ Seca □ Húmeda
+
+DIMENSIONES:
+Largo: _____ cm  Ancho: _____ cm  Alto: _____ cm
+Volumen calculado: _____ m³
+
+═══════════════════════════════════════════════════════
+</pre>
+                </div>
+
+                <h3 style="margin-top:30px;">Plantilla de Volteo</h3>
+                <button class="btn btn-info" onclick="imprimirPlantilla('volteo')">🖨️ Imprimir</button>
+                
+                <div class="formula" style="margin-top:15px;">
+<pre>═══════════════════════════════════════════════════════
+REGISTRO DE VOLTEO
+═══════════════════════════════════════════════════════
+
+Pila: #_____  |  Volteo #: _____  |  Fecha: ___/___/_______
+
+Temperatura: _____ °C
+Olor: □ Tierra  □ Fermentación  □ Amoníaco  □ Podrido
+Humedad: □ Óptima  □ Seca  □ Húmeda
+Color: □ Negro  □ Marrón oscuro  □ Mixto  □ Claro
+
+Observaciones:
+_____________________________________________________
+_____________________________________________________
+
+═══════════════════════════════════════════════════════
+</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 6: FÓRMULAS -->
+        <div id="formulas" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">🧮 Fórmulas y Calculadoras</h2>
+
+                <h3>1. Cálculo de Relación C:N</h3>
+                <div class="formula">
+C:N = (Peso_Marrones × CN_Marrones + Peso_Verdes × CN_Verdes + Peso_Estiércol × CN_Estiércol) 
+      / (Peso_Marrones + Peso_Verdes + Peso_Estiércol)
+
+Donde:
+- CN_Marrones ≈ 60:1 (hojas/paja promedio)
+- CN_Verdes ≈ 20:1 (hierba/cocina promedio)  
+- CN_Estiércol ≈ 18:1 (vaca/caballo promedio)
+
+IDEAL: 25-30:1
+                </div>
+
+                <div class="grid-2" style="margin-top:20px;">
+                    <div>
+                        <h4>Calculadora C:N</h4>
+                        <div class="form-group">
+                            <label>Marrones (kg)</label>
+                            <input type="number" id="calc-marron" value="300">
+                        </div>
+                        <div class="form-group">
+                            <label>Verdes (kg)</label>
+                            <input type="number" id="calc-verde" value="150">
+                        </div>
+                        <div class="form-group">
+                            <label>Estiércol (kg)</label>
+                            <input type="number" id="calc-estiercol" value="50">
+                        </div>
+                        <button class="btn btn-primary" onclick="calcularCN()">Calcular</button>
+                        <div id="calc-cn-result" style="margin-top:15px; font-size:1.3rem; font-weight:bold;"></div>
+                    </div>
+
+                    <div>
+                        <h4>2. Cálculo de Volumen</h4>
+                        <div class="formula">
+Volumen (m³) = (Largo × Ancho × Alto) / 1,000,000
+
+Ejemplo:
+Pila de 100×100×100 cm = 1 m³
+                        </div>
+
+                        <div class="form-group">
+                            <label>Largo (cm)</label>
+                            <input type="number" id="calc-largo" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Ancho (cm)</label>
+                            <input type="number" id="calc-ancho" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Alto (cm)</label>
+                            <input type="number" id="calc-alto" value="100">
+                        </div>
+                        <button class="btn btn-primary" onclick="calcularVolumen()">Calcular</button>
+                        <div id="calc-vol-result" style="margin-top:15px; font-size:1.3rem; font-weight:bold;"></div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top:30px;">3. Proyección de Tiempo</h3>
+                <div class="formula">
+Tiempo_Base = 12 semanas (método Howard estándar)
+
+Ajustes:
+- Volteos frecuentes (cada 7 días): -20% tiempo
+- Volteos moderados (cada 14 días): +0% tiempo
+- Volteos escasos (cada 30 días): +40% tiempo
+- Clima frío (<10°C): +30% tiempo
+- Clima cálido (>30°C): -10% tiempo
+- C:N incorrecto (<20 o >35): +50% tiempo
+- Humedad inadecuada: +30% tiempo
+
+Tiempo_Final = Tiempo_Base × (1 + Σ Ajustes)
+                </div>
+
+                <h3 style="margin-top:30px;">4. Rendimiento Final Estimado</h3>
+                <div class="formula">
+Peso_Compost_Final = Peso_Inicial × Factor_Reducción
+
+Factor_Reducción típico:
+- Método caliente activo: 0.35-0.40 (35-40% del peso inicial)
+- Método semi-pasivo: 0.30-0.35 (30-35%)
+- Método frío: 0.25-0.30 (25-30%)
+
+Volumen_Compost_Final = Volumen_Inicial × 0.25-0.30
+
+Ejemplo:
+500 kg iniciales → 175-200 kg finales (método activo)
+1000 L iniciales → 250-300 L finales
+                </div>
+
+                <h3 style="margin-top:30px;">5. Test de Humedad Cuantitativo</h3>
+                <div class="formula">
+Método gravimétrico (opcional):
+
+Humedad (%) = ((Peso_Húmedo - Peso_Seco) / Peso_Húmedo) × 100
+
+Procedimiento:
+1. Pesar muestra húmeda: W_h
+2. Secar en horno 105°C por 24h (o sol 3-5 días)
+3. Pesar muestra seca: W_s
+4. Calcular: H% = ((W_h - W_s) / W_h) × 100
+
+IDEAL: 50-60%
+                </div>
+
+                <h3 style="margin-top:30px;">6. Cálculo de Necesidades de Agua</h3>
+                <div class="formula">
+Agua_Necesaria (L) = Peso_Material_Seco × (Humedad_Objetivo - Humedad_Actual)
+
+Ejemplo:
+Material: 300 kg con 30% humedad actual
+Objetivo: 55% humedad
+
+Peso_Seco = 300 × (1 - 0.30) = 210 kg
+Agua = 210 × (0.55 - 0.30) = 52.5 L
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================
+        // VARIABLES GLOBALES Y ESTADO
+        // ============================================
+        
+        let pilas = JSON.parse(localStorage.getItem('pilas_compost')) || [];
+        let currentSimulation = null;
+        let charts = {};
+
+        // ============================================
+        // UTILIDADES GENERALES
+        // ============================================
+
+        function switchTab(tabId) {
+            // Ocultar todos los tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Mostrar tab seleccionado
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+
+            // Cargar datos si es necesario
+            if (tabId === 'registro') cargarPilas();
+            if (tabId === 'comparacion') cargarSelectComparacion();
+            if (tabId === 'dashboard') cargarDashboard();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        function guardarPilas() {
+            localStorage.setItem('pilas_compost', JSON.stringify(pilas));
+        }
+
+        // ============================================
+        // SIMULADOR
+        // ============================================
+
+        document.getElementById('sim-humedad').addEventListener('input', function(e) {
+            document.getElementById('sim-humedad-val').textContent = e.target.value + '%';
+        });
+
+        function calcularRelacionCN(marron, verde, estiercol) {
+            const CN_MARRON = 60;
+            const CN_VERDE = 20;
+            const CN_ESTIERCOL = 18;
+
+            const totalPeso = marron + verde + estiercol;
+            if (totalPeso === 0) return 0;
+
+            const cn = (marron * CN_MARRON + verde * CN_VERDE + estiercol * CN_ESTIERCOL) / totalPeso;
+            return cn;
+        }
+
+        function evaluarCN(cn) {
+            if (cn >= 25 && cn <= 30) return { status: '✅ Óptimo', class: 'success' };
+            if (cn >= 20 && cn < 25) return { status: '✅ Bueno', class: 'success' };
+            if (cn > 30 && cn <= 35) return { status: '⚠️ Alto (lento)', class: 'warning' };
+            if (cn < 20) return { status: '⚠️ Bajo (amoníaco)', class: 'warning' };
+            return { status: '❌ Muy desbalanceado', class: 'danger' };
+        }
+
+        function runSimulation() {
+            const volumen = parseFloat(document.getElementById('sim-volumen').value);
+            const marron = parseFloat(document.getElementById('sim-marron').value);
+            const verde = parseFloat(document.getElementById('sim-verde').value);
+            const estiercol = parseFloat(document.getElementById('sim-estiercol').value);
+            const humedad = parseFloat(document.getElementById('sim-humedad').value);
+            const tempAmb = parseFloat(document.getElementById('sim-temp-amb').value);
+            const volteos = document.getElementById('sim-volteos').value;
+            const clima = document.getElementById('sim-clima').value;
+
+            // Validaciones
+            if (volumen < 0.8) {
+                alert('⚠️ Volumen muy pequeño. Mínimo recomendado: 0.8 m³');
+            }
+
+            const pesoTotal = marron + verde + estiercol;
+            const cn = calcularRelacionCN(marron, verde, estiercol);
+            const cnEval = evaluarCN(cn);
+
+            // Calcular tiempo estimado
+            let tiempoBase = 12; // semanas
+            
+            // Ajustes por volteos
+            if (volteos === 'activo') tiempoBase *= 0.8;
+            if (volteos === 'pasivo') tiempoBase *= 1.4;
+
+            // Ajustes por clima
+            const ajustesClima = {
+                'humedo': 1.1,
+                'seco': 1.2,
+                'frio': 1.3,
+                'calido': 0.9,
+                'optimo': 1.0
+            };
+            tiempoBase *= ajustesClima[clima];
+
+            // Ajustes por C:N
+            if (cn < 20 || cn > 35) tiempoBase *= 1.5;
+
+            // Ajustes por humedad
+            if (humedad < 45 || humedad > 65) tiempoBase *= 1.3;
+
+            const tiempoFinal = Math.round(tiempoBase);
+
+            // Calcular rendimiento
+            let factorReduccion = 0.38; // Base
+            if (volteos === 'pasivo') factorReduccion = 0.30;
+            if (cn > 35) factorReduccion = 0.32;
+
+            const rendimiento = Math.round(pesoTotal * factorReduccion);
+
+            // Guardar simulación
+            currentSimulation = {
+                volumen,
+                marron,
+                verde,
+                estiercol,
+                pesoTotal,
+                humedad,
+                tempAmb,
+                volteos,
+                clima,
+                cn,
+                tiempoFinal,
+                rendimiento,
+                fecha: new Date().toISOString()
+            };
+
+            // Mostrar resultados
+            document.getElementById('sim-results').style.display = 'block';
+            document.getElementById('sim-cn').textContent = cn.toFixed(1) + ':1';
+            document.getElementById('sim-cn-status').textContent = cnEval.status;
+            document.getElementById('sim-peso-total').textContent = pesoTotal;
+            document.getElementById('sim-tiempo').textContent = tiempoFinal;
+            document.getElementById('sim-rendimiento').textContent = rendimiento;
+
+            // Generar alertas
+            generarAlertasSimulacion(cn, humedad, volumen, pesoTotal);
+
+            // Generar gráfico
+            generarGraficoSimulacion(tiempoFinal, tempAmb);
+
+            // Generar timeline
+            generarTimelineSimulacion(tiempoFinal, volteos);
+
+            // Scroll a resultados
+            document.getElementById('sim-results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generarAlertasSimulacion(cn, humedad, volumen, pesoTotal) {
+            const alertsDiv = document.getElementById('sim-alerts');
+            let alerts = [];
+
+            // Evaluar C:N
+            if (cn < 20) {
+                alerts.push({
+                    type: 'warning',
+                    msg: '⚠️ Relación C:N baja. Riesgo de olor amoniacal. Recomendación: Añadir más material marrón (paja, hojas).'
+                });
+            } else if (cn > 35) {
+                alerts.push({
+                    type: 'warning',
+                    msg: '⚠️ Relación C:N alta. Compostaje será muy lento. Recomendación: Añadir más material verde o estiércol.'
+                });
+            } else if (cn >= 25 && cn <= 30) {
+                alerts.push({
+                    type: 'success',
+                    msg: '✅ Relación C:N óptima. Excelente balance para compostaje rápido.'
+                });
+            }
+
+            // Evaluar humedad
+            if (humedad < 45) {
+                alerts.push({
+                    type: 'warning',
+                    msg: '⚠️ Humedad baja. El proceso será lento. Regar hasta alcanzar 50-60%.'
+                });
+            } else if (humedad > 65) {
+                alerts.push({
+                    type: 'warning',
+                    msg: '⚠️ Humedad muy alta. Riesgo de anaerobiosis. Añadir material seco absorbente.'
+                });
+            } else {
+                alerts.push({
+                    type: 'success',
+                    msg: '✅ Humedad en rango óptimo (50-60%).'
+                });
+            }
+
+            // Evaluar volumen
+            if (volumen < 0.8) {
+                alerts.push({
+                    type: 'danger',
+                    msg: '❌ Volumen muy pequeño (<0.8 m³). La pila probablemente NO alcanzará temperatura termofílica.'
+                });
+            } else if (volumen >= 1.0 && volumen <= 1.5) {
+                alerts.push({
+                    type: 'success',
+                    msg: '✅ Volumen ideal (1-1.5 m³). Generará calor suficiente.'
+                });
+            }
+
+            // Densidad
+            const densidad = pesoTotal / volumen;
+            if (densidad < 400) {
+                alerts.push({
+                    type: 'info',
+                    msg: 'ℹ️ Densidad baja. Considerar compactar ligeramente o añadir más material.'
+                });
+            }
+
+            // Renderizar alertas
+            alertsDiv.innerHTML = alerts.map(a => 
+                `<div class="alert alert-${a.type}">${a.msg}</div>`
+            ).join('');
+        }
+
+        function generarGraficoSimulacion(semanas, tempAmb) {
+            const ctx = document.getElementById('sim-chart');
+            
+            // Destruir gráfico anterior si existe
+            if (charts.simulation) charts.simulation.destroy();
+
+            // Generar datos de temperatura proyectada
+            const dias = semanas * 7;
+            const labels = [];
+            const tempData = [];
+
+            for (let d = 0; d <= dias; d++) {
+                if (d % 7 === 0 || d === 1 || d === 3) { // Días clave
+                    labels.push(`Día ${d}`);
+                    
+                    // Modelo de temperatura
+                    let temp = tempAmb;
+                    
+                    if (d <= 3) {
+                        // Activación
+                        temp = tempAmb + (d / 3) * (60 - tempAmb);
+                    } else if (d <= 7) {
+                        // Pico termofílico
+                        temp = 60 + Math.random() * 10;
+                    } else if (d <= 14) {
+                        // Post-volteo 1
+                        temp = 55 + Math.random() * 8;
+                    } else if (d <= 21) {
+                        // Descenso mesofílico
+                        temp = 45 + Math.random() * 10;
+                    } else if (d <= 28) {
+                        // Post-volteo 2
+                        temp = 40 + Math.random() * 8;
+                    } else {
+                        // Maduración
+                        const progreso = (d - 28) / (dias - 28);
+                        temp = 40 - (progreso * (40 - tempAmb));
+                    }
+
+                    tempData.push(Math.round(temp));
+                }
+            }
+
+            charts.simulation = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Temperatura Proyectada (°C)',
+                        data: tempData,
+                        borderColor: '#4a7c2c',
+                        backgroundColor: 'rgba(74, 124, 44, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }, {
+                        label: 'Zona Termofílica (55-70°C)',
+                        data: Array(labels.length).fill(55),
+                        borderColor: '#ff9800',
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Evolución de Temperatura Proyectada'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Temperatura (°C)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function generarTimelineSimulacion(semanas, volteos) {
+            const timelineDiv = document.getElementById('sim-timeline');
+            
+            const eventos = [
+                { dia: 0, titulo: '🏗️ Construcción', desc: 'Pila completa construida' },
+                { dia: 3, titulo: '🔥 Activación', desc: 'Temperatura alcanza 55-65°C' },
+                { dia: 7, titulo: '🔄 Volteo #1', desc: 'Primer volteo - invertir material' },
+                { dia: 14, titulo: '🔄 Volteo #2', desc: 'Segundo volteo' },
+                { dia: 21, titulo: '🔄 Volteo #3', desc: 'Tercer volteo' },
+                { dia: 28, titulo: '🔄 Volteo #4', desc: 'Último volteo activo' }
+            ];
+
+            if (volteos === 'pasivo') {
+                eventos.splice(3, 3); // Remover algunos volteos
+            }
+
+            const diasFinal = semanas * 7;
+            eventos.push({ 
+                dia: Math.round(diasFinal * 0.7), 
+                titulo: '🧪 Test Madurez', 
+                desc: 'Realizar tests de germinación' 
+            });
+            eventos.push({ 
+                dia: diasFinal, 
+                titulo: '✅ Cosecha', 
+                desc: 'Compost maduro listo para usar' 
+            });
+
+            timelineDiv.innerHTML = eventos.map(e => `
+                <div class="timeline-item">
+                    <strong>Día ${e.dia}: ${e.titulo}</strong>
+                    <p>${e.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function resetSimulation() {
+            document.getElementById('sim-results').style.display = 'none';
+            currentSimulation = null;
+        }
+
+        // ============================================
+        // REGISTRO REAL
+        // ============================================
+
+        function guardarPila() {
+            const pila = {
+                id: Date.now(),
+                nombre: document.getElementById('reg-nombre').value || 'Pila sin nombre',
+                fecha: document.getElementById('reg-fecha').value || new Date().toISOString().split('T')[0],
+                largo: parseFloat(document.getElementById('reg-largo').value) || 0,
+                ancho: parseFloat(document.getElementById('reg-ancho').value) || 0,
+                alto: parseFloat(document.getElementById('reg-alto').value) || 0,
+                marron: parseFloat(document.getElementById('reg-marron').value) || 0,
+                verde: parseFloat(document.getElementById('reg-verde').value) || 0,
+                estiercol: parseFloat(document.getElementById('reg-estiercol').value) || 0,
+                volteos: [],
+                estado: 'activa'
+            };
+
+            pila.volumen = (pila.largo * pila.ancho * pila.alto) / 1000000; // m³
+            pila.pesoTotal = pila.marron + pila.verde + pila.estiercol;
+            pila.cn = calcularRelacionCN(pila.marron, pila.verde, pila.estiercol);
+
+            pilas.push(pila);
+            guardarPilas();
+
+            alert('✅ Pila guardada exitosamente');
+            
+            // Limpiar formulario
+            document.getElementById('reg-nombre').value = '';
+            document.getElementById('reg-fecha').value = '';
+            document.getElementById('reg-largo').value = '';
+            document.getElementById('reg-ancho').value = '';
+            document.getElementById('reg-alto').value = '';
+            document.getElementById('reg-marron').value = '0';
+            document.getElementById('reg-verde').value = '0';
+            document.getElementById('reg-estiercol').value = '0';
+
+            cargarPilas();
+        }
+
+        function cargarPilas() {
+            const listaDiv = document.getElementById('pilas-lista');
+            
+            if (pilas.length === 0) {
+                listaDiv.innerHTML = '<p>No hay pilas registradas. Crea tu primera pila arriba.</p>';
+                return;
+            }
+
+            listaDiv.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Fecha</th>
+                            <th>Volumen</th>
+                            <th>C:N</th>
+                            <th>Volteos</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${pilas.map(p => `
+                            <tr>
+                                <td><strong>${p.nombre}</strong></td>
+                                <td>${new Date(p.fecha).toLocaleDateString()}</td>
+                                <td>${p.volumen.toFixed(2)} m³</td>
+                                <td>${p.cn.toFixed(1)}:1</td>
+                                <td>${p.volteos.length}</td>
+                                <td>
+                                    <select onchange="cambiarEstadoPila(${p.id}, this.value)">
+                                        <option value="activa" ${p.estado === 'activa' ? 'selected' : ''}>Activa</option>
+                                        <option value="madurando" ${p.estado === 'madurando' ? 'selected' : ''}>Madurando</option>
+                                        <option value="lista" ${p.estado === 'lista' ? 'selected' : ''}>Lista</option>
+                                        <option value="cosechada" ${p.estado === 'cosechada' ? 'selected' : ''}>Cosechada</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button class="btn btn-success" onclick="abrirRegistroVolteo(${p.id})">➕ Volteo</button>
+                                    <button class="btn btn-info" onclick="verDetallePila(${p.id})">👁️</button>
+                                    <button class="btn btn-danger" onclick="eliminarPila(${p.id})">🗑️</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function cambiarEstadoPila(id, nuevoEstado) {
+            const pila = pilas.find(p => p.id === id);
+            if (pila) {
+                pila.estado = nuevoEstado;
+                guardarPilas();
+            }
+        }
+
+        function eliminarPila(id) {
+            if (confirm('¿Seguro que deseas eliminar esta pila?')) {
+                pilas = pilas.filter(p => p.id !== id);
+                guardarPilas();
+                cargarPilas();
+            }
+        }
+
+        let pilaActualVolteo = null;
+
+        function abrirRegistroVolteo(id) {
+            pilaActualVolteo = id;
+            document.getElementById('registro-volteos-card').style.display = 'block';
+            document.getElementById('volteo-fecha').value = new Date().toISOString().split('T')[0];
+            
+            const pila = pilas.find(p => p.id === id);
+            document.getElementById('volteo-numero').value = pila.volteos.length + 1;
+
+            document.getElementById('registro-volteos-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function guardarVolteo() {
+            if (!pilaActualVolteo) return;
+
+            const pila = pilas.find(p => p.id === pilaActualVolteo);
+            if (!pila) return;
+
+            const volteo = {
+                fecha: document.getElementById('volteo-fecha').value,
+                numero: parseInt(document.getElementById('volteo-numero').value),
+                temperatura: parseFloat(document.getElementById('volteo-temp').value),
+                olor: document.getElementById('volteo-olor').value,
+                humedad: document.getElementById('volteo-humedad').value,
+                color: document.getElementById('volteo-color').value,
+                observaciones: document.getElementById('volteo-obs').value
+            };
+
+            pila.volteos.push(volteo);
+            guardarPilas();
+
+            alert('✅ Volteo registrado');
+            
+            // Limpiar
+            document.getElementById('volteo-temp').value = '';
+            document.getElementById('volteo-obs').value = '';
+            document.getElementById('registro-volteos-card').style.display = 'none';
+            
+            cargarPilas();
+        }
+
+        function verDetallePila(id) {
+            const pila = pilas.find(p => p.id === id);
+            if (!pila) return;
+
+            let html = `
+                <div style="padding:20px; max-width:800px;">
+                    <h2>${pila.nombre}</h2>
+                    <p><strong>Fecha:</strong> ${new Date(pila.fecha).toLocaleDateString()}</p>
+                    <p><strong>Dimensiones:</strong> ${pila.largo}×${pila.ancho}×${pila.alto} cm</p>
+                    <p><strong>Volumen:</strong> ${pila.volumen.toFixed(2)} m³</p>
+                    <p><strong>Materiales:</strong></p>
+                    <ul>
+                        <li>Marrones: ${pila.marron} kg</li>
+                        <li>Verdes: ${pila.verde} kg</li>
+                        <li>Estiércol: ${pila.estiercol} kg</li>
+                        <li><strong>Total: ${pila.pesoTotal} kg</strong></li>
+                    </ul>
+                    <p><strong>C:N:</strong> ${pila.cn.toFixed(1)}:1</p>
+                    
+                    <h3>Volteos Registrados (${pila.volteos.length})</h3>
+            `;
+
+            if (pila.volteos.length > 0) {
+                html += '<table><thead><tr><th>Fecha</th><th>#</th><th>Temp</th><th>Olor</th><th>Humedad</th><th>Color</th></tr></thead><tbody>';
+                pila.volteos.forEach(v => {
+                    html += `<tr>
+                        <td>${new Date(v.fecha).toLocaleDateString()}</td>
+                        <td>${v.numero}</td>
+                        <td>${v.temperatura}°C</td>
+                        <td>${v.olor}</td>
+                        <td>${v.humedad}</td>
+                        <td>${v.color}</td>
+                    </tr>`;
+                });
+                html += '</tbody></table>';
+            } else {
+                html += '<p>Sin volteos registrados aún.</p>';
+            }
+
+            html += '</div>';
+
+            const ventana = window.open('', '_blank', 'width=900,height=700');
+            ventana.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Detalle Pila - ${pila.nombre}</title>
+                    <style>
+                        body { font-family: Arial; padding: 20px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+                        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+                        th { background: #2d5016; color: white; }
+                    </style>
+                </head>
+                <body>${html}</body>
+                </html>
+            `);
+        }
+
+        // ============================================
+        // COMPARACIÓN
+        // ============================================
+
+        function cargarSelectComparacion() {
+            const select = document.getElementById('comp-pila-select');
+            select.innerHTML = '<option value="">-- Seleccionar --</option>' +
+                pilas.map(p => `<option value="${p.id}">${p.nombre}</option>`).join('');
+        }
+
+        function cargarComparacion() {
+            const pilaId = parseInt(document.getElementById('comp-pila-select').value);
+            if (!pilaId) {
+                document.getElementById('comp-content').style.display = 'none';
+                return;
+            }
+
+            const pila = pilas.find(p => p.id === pilaId);
+            if (!pila) return;
+
+            document.getElementById('comp-content').style.display = 'block';
+
+            // Crear simulación equivalente
+            const sim = {
+                cn: pila.cn,
+                pesoTotal: pila.pesoTotal,
+                volumen: pila.volumen
+            };
+
+            // Datos reales
+            const real = {
+                volteos: pila.volteos.length,
+                tempPromedio: pila.volteos.length > 0 ? 
+                    pila.volteos.reduce((sum, v) => sum + v.temperatura, 0) / pila.volteos.length : 0,
+                diasTranscurridos: Math.floor((new Date() - new Date(pila.fecha)) / (1000*60*60*24))
+            };
+
+            // Generar tabla comparativa
+            const tbody = document.getElementById('comp-table-body');
+            tbody.innerHTML = `
+                <tr class="${evaluarDiferencia(sim.cn, pila.cn, 'cn')}">
+                    <td>Relación C:N</td>
+                    <td>${sim.cn.toFixed(1)}:1</td>
+                    <td>${pila.cn.toFixed(1)}:1</td>
+                    <td>${(pila.cn - sim.cn).toFixed(1)}</td>
+                    <td>${Math.abs(pila.cn - sim.cn) < 3 ? '✅' : '⚠️'}</td>
+                </tr>
+                <tr>
+                    <td>Volteos Realizados</td>
+                    <td>4 (estándar)</td>
+                    <td>${real.volteos}</td>
+                    <td>${real.volteos - 4}</td>
+                    <td>${real.volteos >= 3 ? '✅' : '⚠️'}</td>
+                </tr>
+                <tr>
+                    <td>Temperatura Promedio</td>
+                    <td>55°C</td>
+                    <td>${real.tempPromedio.toFixed(1)}°C</td>
+                    <td>${(real.tempPromedio - 55).toFixed(1)}°C</td>
+                    <td>${real.tempPromedio >= 50 ? '✅' : '⚠️'}</td>
+                </tr>
+                <tr>
+                    <td>Días Transcurridos</td>
+                    <td>84 días (12 sem)</td>
+                    <td>${real.diasTranscurridos} días</td>
+                    <td>${real.diasTranscurridos - 84} días</td>
+                    <td>${real.diasTranscurridos >= 60 ? '✅' : 'ℹ️ En progreso'}</td>
+                </tr>
+            `;
+
+            // Gráfico de comparación
+            generarGraficoComparacion(pila);
+
+            // Diagnóstico
+            generarDiagnostico(pila, real);
+        }
+
+        function evaluarDiferencia(esperado, real, tipo) {
+            const diff = Math.abs(esperado - real);
+            
+            if (tipo === 'cn') {
+                if (diff < 3) return 'comparison-row good';
+                if (diff < 7) return 'comparison-row warning';
+                return 'comparison-row danger';
+            }
+
+            return '';
+        }
+
+        function generarGraficoComparacion(pila) {
+            const ctx = document.getElementById('comp-chart');
+            
+            if (charts.comparacion) charts.comparacion.destroy();
+
+            const labels = pila.volteos.map((v, i) => `Volteo ${v.numero}`);
+            const temps = pila.volteos.map(v => v.temperatura);
+
+            // Temperatura ideal proyectada
+            const idealTemps = pila.volteos.map((v, i) => {
+                if (i === 0) return 65;
+                if (i === 1) return 58;
+                if (i === 2) return 48;
+                return 35;
+            });
+
+            charts.comparacion = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Temperatura Real',
+                        data: temps,
+                        borderColor: '#2196f3',
+                        backgroundColor: 'rgba(33, 150, 243, 0.1)',
+                        tension: 0.3
+                    }, {
+                        label: 'Temperatura Ideal',
+                        data: idealTemps,
+                        borderColor: '#4caf50',
+                        borderDash: [5, 5],
+                        tension: 0.3,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Comparación de Temperaturas: Real vs Ideal'
+                        }
+                    }
+                }
+            });
+        }
+
+        function generarDiagnostico(pila, real) {
+            const diagDiv = document.getElementById('comp-diagnostico');
+            let diagnostico = [];
+
+            // Evaluar C:N
+            if (pila.cn < 20) {
+                diagnostico.push({
+                    type: 'warning',
+                    msg: 'C:N bajo. Probable exceso de nitrógeno. ¿Hubo olor amoniacal?'
+                });
+            } else if (pila.cn > 35) {
+                diagnostico.push({
+                    type: 'warning',
+                    msg: 'C:N alto. Proceso probablemente lento. Considera añadir activadores.'
+                });
+            } else {
+                diagnostico.push({
+                    type: 'success',
+                    msg: 'C:N en rango óptimo. Buen balance de materiales.'
+                });
+            }
+
+            // Evaluar temperatura
+            if (real.tempPromedio < 45) {
+                diagnostico.push({
+                    type: 'danger',
+                    msg: 'Temperaturas bajas. Pila no alcanzó fase termofílica adecuadamente. Posibles causas: volumen pequeño, muy seco, o C:N incorrecto.'
+                });
+            } else if (real.tempPromedio >= 55) {
+                diagnostico.push({
+                    type: 'success',
+                    msg: 'Temperaturas excelentes. Fase termofílica exitosa - patógenos y semillas eliminados.'
+                });
+            }
+
+            // Evaluar volteos
+            if (real.volteos < 3) {
+                diagnostico.push({
+                    type: 'info',
+                    msg: 'Pocos volteos. El compost tardará más pero seguirá funcionando.'
+                });
+            } else if (real.volteos >= 4) {
+                diagnostico.push({
+                    type: 'success',
+                    msg: 'Frecuencia de volteos adecuada para compostaje activo.'
+                });
+            }
+
+            diagDiv.innerHTML = diagnostico.map(d => 
+                `<div class="alert alert-${d.type}">${d.msg}</div>`
+            ).join('');
+        }
+
+        // ============================================
+        // DASHBOARD
+        // ============================================
+
+        function cargarDashboard() {
+            // KPIs
+            const activas = pilas.filter(p => p.estado === 'activa').length;
+            const madurando = pilas.filter(p => p.estado === 'madurando').length;
+            const cosechadas = pilas.filter(p => p.estado === 'cosechada');
+            
+            const totalProducido = cosechadas.reduce((sum, p) => {
+                const rendimiento = p.pesoTotal * 0.35; // Estimado
+                return sum + rendimiento;
+            }, 0);
+
+            const tasaExito = pilas.length > 0 ? 
+                ((cosechadas.length / pilas.length) * 100).toFixed(0) : 0;
+
+            document.getElementById('kpi-activas').textContent = activas;
+            document.getElementById('kpi-madurando').textContent = madurando;
+            document.getElementById('kpi-producido').textContent = Math.round(totalProducido);
+            document.getElementById('kpi-exito').textContent = tasaExito + '%';
+
+            // Gráfico de temperaturas
+            generarGraficoDashTemp();
+
+            // Gráfico de tiempos
+            generarGraficoDashTime();
+
+            // Resumen
+            generarResumenDash();
+        }
+
+        function generarGraficoDashTemp() {
+            const ctx = document.getElementById('dash-temp-chart');
+            
+            if (charts.dashTemp) charts.dashTemp.destroy();
+
+            // Recopilar todas las temperaturas de todas las pilas
+            const allTemps = [];
+            pilas.forEach(p => {
+                p.volteos.forEach(v => {
+                    allTemps.push(v.temperatura);
+                });
+            });
+
+            if (allTemps.length === 0) {
+                ctx.parentElement.innerHTML = '<p>Sin datos de temperatura aún.</p>';
+                return;
+            }
+
+            // Distribución de temperaturas
+            const rangos = {
+                'Frío (<30°C)': allTemps.filter(t => t < 30).length,
+                'Mesofílico (30-45°C)': allTemps.filter(t => t >= 30 && t < 45).length,
+                'Termofílico (45-60°C)': allTemps.filter(t => t >= 45 && t < 60).length,
+                'Alto (60-75°C)': allTemps.filter(t => t >= 60 && t <= 75).length,
+                'Muy alto (>75°C)': allTemps.filter(t => t > 75).length
+            };
+
+            charts.dashTemp = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(rangos),
+                    datasets: [{
+                        label: 'Número de Mediciones',
+                        data: Object.values(rangos),
+                        backgroundColor: [
+                            'rgba(33, 150, 243, 0.6)',
+                            'rgba(255, 193, 7, 0.6)',
+                            'rgba(76, 175, 80, 0.6)',
+                            'rgba(255, 152, 0, 0.6)',
+                            'rgba(244, 67, 54, 0.6)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Distribución de Temperaturas Registradas'
+                        }
+                    }
+                }
+            });
+        }
+
+        function generarGraficoDashTime() {
+            const ctx = document.getElementById('dash-time-chart');
+            
+            if (charts.dashTime) charts.dashTime.destroy();
+
+            const pilasConTiempo = pilas.filter(p => p.estado === 'cosechada' || p.estado === 'lista').map(p => {
+                const dias = Math.floor((new Date() - new Date(p.fecha)) / (1000*60*60*24));
+                return {
+                    nombre: p.nombre,
+                    dias: dias,
+                    semanas: Math.round(dias / 7)
+                };
+            });
+
+            if (pilasConTiempo.length === 0) {
+                ctx.parentElement.innerHTML = '<p>Sin pilas completadas aún.</p>';
+                return;
+            }
+
+            charts.dashTime = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: pilasConTiempo.map(p => p.nombre),
+                    datasets: [{
+                        label: 'Semanas hasta madurez',
+                        data: pilasConTiempo.map(p => p.semanas),
+                        backgroundColor: 'rgba(74, 124, 44, 0.6)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Tiempo de Maduración por Pila'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Semanas'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function generarResumenDash() {
+            const resumenDiv = document.getElementById('dash-resumen');
+            
+            const totalPilas = pilas.length;
+            const totalVolteos = pilas.reduce((sum, p) => sum + p.volteos.length, 0);
+            const cnPromedio = totalPilas > 0 ? 
+                pilas.reduce((sum, p) => sum + p.cn, 0) / totalPilas : 0;
+
+            resumenDiv.innerHTML = `
+                <div class="grid-3">
+                    <div>
+                        <h4>📊 Estadísticas Generales</h4>
+                        <ul>
+                            <li>Total pilas creadas: <strong>${totalPilas}</strong></li>
+                            <li>Total volteos registrados: <strong>${totalVolteos}</strong></li>
+                            <li>C:N promedio: <strong>${cnPromedio.toFixed(1)}:1</strong></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>🎯 Mejores Prácticas Observadas</h4>
+                        <ul>
+                            <li>${cnPromedio >= 25 && cnPromedio <= 30 ? '✅' : '⚠️'} Balance C:N general</li>
+                            <li>${totalVolteos / totalPilas >= 3 ? '✅' : '⚠️'} Frecuencia de volteos</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>📈 Tendencias</h4>
+                        <p>Continúa registrando datos para ver tendencias de mejora en tu proceso de compostaje.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================
+        // EXPORTACIÓN E IMPORTACIÓN
+        // ============================================
+
+        function exportarCSV() {
+            let csv = 'Nombre,Fecha,Volumen_m3,Marron_kg,Verde_kg,Estiercol_kg,CN,Estado,Num_Volteos\n';
+            
+            pilas.forEach(p => {
+                csv += `"${p.nombre}",${p.fecha},${p.volumen},${p.marron},${p.verde},${p.estiercol},${p.cn.toFixed(1)},${p.estado},${p.volteos.length}\n`;
+            });
+
+            // Volteos
+            csv += '\n\nVOLTEOS\n';
+            csv += 'Pila,Fecha,Numero,Temperatura,Olor,Humedad,Color,Observaciones\n';
+            
+            pilas.forEach(p => {
+                p.volteos.forEach(v => {
+                    csv += `"${p.nombre}",${v.fecha},${v.numero},${v.temperatura},${v.olor},${v.humedad},${v.color},"${v.observaciones}"\n`;
+                });
+            });
+
+            descargarArchivo(csv, 'compost_datos.csv', 'text/csv');
+        }
+
+        function exportarJSON() {
+            const data = {
+                version: '1.0',
+                fecha_exportacion: new Date().toISOString(),
+                pilas: pilas,
+                simulacion_actual: currentSimulation
+            };
+
+            const json = JSON.stringify(data, null, 2);
+            descargarArchivo(json, 'compost_datos.json', 'application/json');
+        }
+
+        function exportarPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            let y = 20;
+
+            doc.setFontSize(18);
+            doc.text('Registro de Compostaje PC-1.2', 20, y);
+            y += 15;
+
+            doc.setFontSize(11);
+            doc.text(`Fecha: ${new Date().toLocaleDateString()}`, 20, y);
+            y += 10;
+            doc.text(`Total pilas: ${pilas.length}`, 20, y);
+            y += 15;
+
+            // Tabla de pilas
+            const pilasData = pilas.map(p => [
+                p.nombre,
+                new Date(p.fecha).toLocaleDateString(),
+                p.volumen.toFixed(2),
+                p.cn.toFixed(1),
+                p.volteos.length,
+                p.estado
+            ]);
+
+            doc.autoTable({
+                startY: y,
+                head: [['Nombre', 'Fecha', 'Volumen (m³)', 'C:N', 'Volteos', 'Estado']],
+                body: pilasData,
+                theme: 'grid',
+                headStyles: { fillColor: [45, 80, 22] }
+            });
+
+            doc.save('compost_registro.pdf');
+        }
+
+        function generarObsidian() {
+            let md = `# Registro de Compostaje\n\n`;
+            md += `> Exportado: ${new Date().toLocaleString()}\n\n`;
+            md += `## Pilas Activas\n\n`;
+
+            pilas.forEach(p => {
+                md += `### ${p.nombre}\n\n`;
+                md += `- **Fecha inicio:** ${p.fecha}\n`;
+                md += `- **Dimensiones:** ${p.largo}×${p.ancho}×${p.alto} cm (${p.volumen.toFixed(2)} m³)\n`;
+                md += `- **Materiales:**\n`;
+                md += `  - Marrones: ${p.marron} kg\n`;
+                md += `  - Verdes: ${p.verde} kg\n`;
+                md += `  - Estiércol: ${p.estiercol} kg\n`;
+                md += `- **C:N:** ${p.cn.toFixed(1)}:1\n`;
+                md += `- **Estado:** ${p.estado}\n\n`;
+
+                if (p.volteos.length > 0) {
+                    md += `#### Volteos (${p.volteos.length})\n\n`;
+                    md += `| Fecha | # | Temp | Olor | Humedad | Color |\n`;
+                    md += `|-------|---|------|------|---------|-------|\n`;
+                    p.volteos.forEach(v => {
+                        md += `| ${v.fecha} | ${v.numero} | ${v.temperatura}°C | ${v.olor} | ${v.humedad} | ${v.color} |\n`;
+                    });
+                    md += `\n`;
+                }
+
+                md += `---\n\n`;
+            });
+
+            md += `## Fórmulas de Referencia\n\n`;
+            md += '```\n';
+            md += 'C:N = (Peso_Marrones × 60 + Peso_Verdes × 20 + Peso_Estiércol × 18) / Peso_Total\n';
+            md += 'Volumen (m³) = (Largo × Ancho × Alto) / 1,000,000\n';
+            md += 'Rendimiento ≈ Peso_Inicial × 0.35\n';
+            md += '```\n\n';
+
+            md += `\n\n---\n*Generado por Sistema PC-1.2*`;
+
+            descargarArchivo(md, 'compost_obsidian.md', 'text/markdown');
+        }
+
+        function descargarArchivo(contenido, nombre, tipo) {
+            const blob = new Blob([contenido], { type: tipo });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = nombre;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importarDatos() {
+            const file = document.getElementById('import-file').files[0];
+            if (!file) {
+                alert('Selecciona un archivo primero');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.pilas) {
+                        if (confirm(`¿Importar ${data.pilas.length} pilas? Esto AGREGARÁ a las existentes.`)) {
+                            pilas = [...pilas, ...data.pilas];
+                            guardarPilas();
+                            alert('✅ Datos importados exitosamente');
+                            cargarPilas();
+                        }
+                    }
+                } catch (err) {
+                    alert('❌ Error al importar: archivo no válido');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function imprimirPlantilla(tipo) {
+            window.print();
+        }
+
+        // ============================================
+        // CALCULADORAS
+        // ============================================
+
+        function calcularCN() {
+            const marron = parseFloat(document.getElementById('calc-marron').value);
+            const verde = parseFloat(document.getElementById('calc-verde').value);
+            const estiercol = parseFloat(document.getElementById('calc-estiercol').value);
+
+            const cn = calcularRelacionCN(marron, verde, estiercol);
+            const eval = evaluarCN(cn);
+
+            document.getElementById('calc-cn-result').innerHTML = `
+                <div style="padding:15px; background:#f0f0f0; border-radius:8px;">
+                    <strong>C:N = ${cn.toFixed(1)}:1</strong><br>
+                    ${eval.status}
+                </div>
+            `;
+        }
+
+        function calcularVolumen() {
+            const largo = parseFloat(document.getElementById('calc-largo').value);
+            const ancho = parseFloat(document.getElementById('calc-ancho').value);
+            const alto = parseFloat(document.getElementById('calc-alto').value);
+
+            const volumen = (largo * ancho * alto) / 1000000;
+
+            let evaluacion = '';
+            if (volumen < 0.8) evaluacion = '⚠️ Muy pequeño';
+            else if (volumen >= 1.0 && volumen <= 1.5) evaluacion = '✅ Ideal';
+            else if (volumen > 1.5) evaluacion = 'ℹ️ Grande (difícil voltear)';
+
+            document.getElementById('calc-vol-result').innerHTML = `
+                <div style="padding:15px; background:#f0f0f0; border-radius:8px;">
+                    <strong>${volumen.toFixed(3)} m³</strong><br>
+                    ${evaluacion}
+                </div>
+            `;
+        }
+
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+
+        window.onload = function() {
+            // Cargar tema guardado
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+
+            // Cargar pilas
+            cargarPilas();
+
+            // Fecha actual en inputs
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('reg-fecha').value = today;
+            document.getElementById('volteo-fecha').value = today;
+        };
+
+    </script>
+
+</body>
+</html>

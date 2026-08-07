@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWALE MASTER - Sistema Integrado Completo</title>
+    <style>
+        /* ==================== VARIABLES CSS (MISMO ANTERIOR) ==================== */
+        :root {
+            --primary-color: #2c5f2d;
+            --secondary-color: #97bc62;
+            --accent-color: #f4a259;
+            --danger-color: #e63946;
+            --success-color: #06d6a0;
+            --bg-light: #f8f9fa;
+            --bg-dark: #212529;
+            --text-dark: #212529;
+            --text-light: #6c757d;
+            --border-color: #dee2e6;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-lg: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        /* [TODOS LOS ESTILOS ANTERIORES SE MANTIENEN IGUAL] */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a3a1b 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .version {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--bg-light);
+            border-bottom: 3px solid var(--border-color);
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .tab-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 18px 25px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab-button:hover {
+            background: rgba(44, 95, 45, 0.05);
+            color: var(--primary-color);
+        }
+
+        .tab-button.active {
+            background: white;
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        .tab-icon {
+            font-size: 1.2em;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            background: var(--bg-light);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .form-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.1);
+        }
+
+        .form-group .help-text {
+            font-size: 0.85em;
+            color: var(--text-light);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .button-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background: #1a3a1b;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .button-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .button-secondary:hover {
+            background: #7a9b4f;
+            transform: translateY(-2px);
+        }
+
+        .button-accent {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .button-accent:hover {
+            background: #d88744;
+        }
+
+        .button-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .button-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .results-container {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border: 2px solid var(--border-color);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .result-label {
+            font-size: 0.9em;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-value {
+            font-size: 2em;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .result-unit {
+            font-size: 0.6em;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-left: 5px;
+        }
+
+        .result-detail {
+            margin-top: 10px;
+            font-size: 0.85em;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .alert-info {
+            background: #cfe2ff;
+            color: #084298;
+            border-left: 4px solid #0d6efd;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #664d03;
+            border-left: 4px solid #ffc107;
+        }
+
+        .alert-success {
+            background: #d1e7dd;
+            color: #0f5132;
+            border-left: 4px solid #198754;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #842029;
+            border-left: 4px solid #dc3545;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-light);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ==================== NUEVOS ESTILOS PARA REGISTRO ==================== */
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: var(--bg-light);
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .comparison-row:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-label {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .comparison-value {
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .comparison-value.simulado {
+            color: #0d6efd;
+        }
+
+        .comparison-value.real {
+            color: var(--primary-color);
+        }
+
+        .comparison-difference {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .comparison-difference.positive {
+            color: var(--success-color);
+        }
+
+        .comparison-difference.negative {
+            color: var(--danger-color);
+        }
+
+        .comparison-difference.neutral {
+            color: var(--text-light);
+        }
+
+        .phase-indicator {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .phase-pending {
+            background: #e9ecef;
+            color: var(--text-light);
+        }
+
+        .phase-progress {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .phase-complete {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .metric-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+
+        .metric-excellent {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .metric-good {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .metric-warning {
+            background: #fff3cd;
+            color: #664d03;
+        }
+
+        .metric-poor {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                min-width: unset;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .comparison-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .comparison-value,
+            .comparison-difference {
+                text-align: left;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .tabs, .button, .header .version {
+                display: none;
+            }
+
+            .tab-content {
+                display: block !important;
+                page-break-after: always;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <span class="version">v1.0 - Post-Colapso</span>
+            <h1>🌿 SWALE MASTER</h1>
+            <p>Sistema Integrado de Diseño, Registro y Seguimiento de Swales</p>
+        </div>
+
+        <!-- NAVEGACIÓN -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="simulador">
+                <span class="tab-icon">🧮</span> Simulador
+            </button>
+            <button class="tab-button" data-tab="registro">
+                <span class="tab-icon">📝</span> Registro
+            </button>
+            <button class="tab-button" data-tab="comparacion">
+                <span class="tab-icon">📊</span> Comparación
+            </button>
+            <button class="tab-button" data-tab="plantillas">
+                <span class="tab-icon">📄</span> Plantillas
+            </button>
+            <button class="tab-button" data-tab="exportar">
+                <span class="tab-icon">💾</span> Exportar
+            </button>
+        </div>
+
+        <!-- TAB 1: SIMULADOR (CÓDIGO ANTERIOR SE MANTIENE COMPLETO) -->
+        <div id="tab-simulador" class="tab-content active">
+            <!-- [TODO EL CÓDIGO DEL SIMULADOR ANTERIOR] -->
+            <div class="alert alert-info">
+                <span>ℹ️</span>
+                <div>
+                    <strong>Simulador de Diseño:</strong> Ingresa los parámetros de tu terreno y obtén cálculos precisos de materiales, dimensiones y cronograma.
+                </div>
+            </div>
+
+            <form id="simulador-form">
+                <div class="form-grid">
+                    <div class="form-section">
+                        <h3>🗺️ Datos del Terreno</h3>
+                        <div class="form-group">
+                            <label for="longitud-swale">Longitud del Swale (metros)</label>
+                            <input type="number" id="longitud-swale" min="5" max="200" step="0.5" value="20" required>
+                            <span class="help-text">Típico: 10-50m para principiantes</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="pendiente">Pendiente del Terreno (%)</label>
+                            <input type="number" id="pendiente" min="1" max="50" step="0.5" value="10" required>
+                            <span class="help-text">Mide con Nivel A o clinómetro</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo-suelo">Tipo de Suelo</label>
+                            <select id="tipo-suelo" required>
+                                <option value="arenoso">Arenoso (drena rápido)</option>
+                                <option value="franco" selected>Franco (equilibrado)</option>
+                                <option value="arcilloso">Arcilloso (retiene agua)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="precipitacion">Precipitación Anual (mm)</label>
+                            <input type="number" id="precipitacion" min="100" max="5000" step="50" value="800" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>📏 Dimensiones del Swale</h3>
+                        <div class="form-group">
+                            <label for="profundidad">Profundidad de Excavación (cm)</label>
+                            <input type="number" id="profundidad" min="15" max="60" step="5" value="35" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ancho">Ancho del Swale (cm)</label>
+                            <input type="number" id="ancho" min="20" max="100" step="5" value="40" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="altura-berma">Altura Berma Deseada (cm)</label>
+                            <input type="number" id="altura-berma" min="20" max="80" step="5" value="45" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ancho-berma">Ancho Base Berma (cm)</label>
+                            <input type="number" id="ancho-berma" min="30" max="120" step="5" value="60" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>🛠️ Recursos Disponibles</h3>
+                        <div class="form-group">
+                            <label for="nivel-recursos">Nivel de Recursos</label>
+                            <select id="nivel-recursos" required>
+                                <option value="crisis">🔴 Crisis Total</option>
+                                <option value="limitados" selected>🟡 Recursos Limitados</option>
+                                <option value="moderados">🟢 Recursos Moderados</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="personas">Número de Personas</label>
+                            <input type="number" id="personas" min="1" max="20" value="2" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="experiencia">Nivel de Experiencia</label>
+                            <select id="experiencia" required>
+                                <option value="principiante" selected>Principiante</option>
+                                <option value="intermedio">Intermedio</option>
+                                <option value="experimentado">Experimentado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="material-relleno">Material de Relleno</label>
+                            <select id="material-relleno" required>
+                                <option value="madera">Nivel 1: Madera/Troncos</option>
+                                <option value="paja" selected>Nivel 2: Paja/Heno</option>
+                                <option value="triturado">Nivel 3: Tallos/Hojarasca</option>
+                                <option value="maleza">Nivel 4: Maleza/Compost</option>
+                                <option value="papel">Nivel 5: Papel/Cartón</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="button button-primary">
+                        <span>🧮</span> Calcular Diseño
+                    </button>
+                    <button type="button" class="button button-secondary" onclick="resetearSimulador()">
+                        <span>🔄</span> Resetear
+                    </button>
+                    <button type="button" class="button button-accent" onclick="guardarDiseno()">
+                        <span>💾</span> Guardar Diseño
+                    </button>
+                </div>
+            </form>
+
+            <div id="resultados-simulador" class="results-container hidden">
+                <h2 style="color: var(--primary-color); margin-bottom: 25px; text-align: center;">
+                    📊 Resultados del Diseño
+                </h2>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-label">Volumen Excavación</div>
+                        <div class="result-value"><span id="vol-excavacion">0</span><span class="result-unit">m³</span></div>
+                        <div class="result-detail" id="peso-tierra">0 kg de tierra</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Material Orgánico</div>
+                        <div class="result-value"><span id="material-total">0</span><span class="result-unit">kg</span></div>
+                        <div class="result-detail" id="material-detalle">-</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Tiempo Estimado</div>
+                        <div class="result-value"><span id="tiempo-total">0</span><span class="result-unit">horas</span></div>
+                        <div class="result-detail" id="tiempo-detalle">-</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Capacidad de Agua</div>
+                        <div class="result-value"><span id="capacidad-agua">0</span><span class="result-unit">L</span></div>
+                        <div class="result-detail" id="agua-detalle">-</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">📦 Lista de Materiales</h3>
+                    <table id="tabla-materiales">
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Cantidad</th>
+                                <th>Unidad</th>
+                                <th>Notas</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="table-container mt-20">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">📅 Cronograma</h3>
+                    <table id="tabla-cronograma">
+                        <thead>
+                            <tr>
+                                <th>Fase</th>
+                                <th>Actividad</th>
+                                <th>Duración</th>
+                                <th>Recursos</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="mt-20">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">📐 Perfil del Swale</h3>
+                    <pre id="diagrama-swale" style="background: #1e1e1e; color: #d4d4d4; padding: 20px; border-radius: 8px; overflow-x: auto; font-family: 'Courier New', monospace;"></pre>
+                </div>
+
+                <div class="mt-20">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">💡 Recomendaciones</h3>
+                    <div id="recomendaciones"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: REGISTRO DE CONSTRUCCIÓN REAL -->
+        <div id="tab-registro" class="tab-content">
+            <div class="alert alert-success">
+                <span>📝</span>
+                <div>
+                    <strong>Registro de Construcción:</strong> Documenta cada fase de tu construcción real. Estos datos se compararán automáticamente con el diseño simulado.
+                </div>
+            </div>
+
+            <div id="sin-diseno-warning" class="alert alert-warning">
+                <span>⚠️</span>
+                <div>
+                    <strong>No hay diseño simulado cargado.</strong> Ve a la pestaña "Simulador" y calcula un diseño primero, o carga uno guardado anteriormente.
+                </div>
+            </div>
+
+            <!-- Progreso General -->
+            <div class="mb-20">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">📊 Progreso de Construcción</h3>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill" style="width: 0%;">0% Completado</div>
+                </div>
+            </div>
+
+            <!-- Formulario por Fases -->
+            <form id="registro-form">
+                <!-- FASE 0: Datos Generales -->
+                <div class="form-section">
+                    <h3>📋 Datos Generales del Proyecto</h3>
+                    
+                    <div class="form-group">
+                        <label for="reg-nombre">Nombre del Swale</label>
+                        <input type="text" id="reg-nombre" placeholder="Ej: Swale Huerto Norte" required>
+                        <span class="help-text">Identificador para tus registros</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-fecha-inicio">Fecha de Inicio Construcción</label>
+                        <input type="date" id="reg-fecha-inicio" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-ubicacion">Ubicación/Descripción</label>
+                        <textarea id="reg-ubicacion" rows="2" placeholder="Ej: Ladera este, cerca del gallinero"></textarea>
+                    </div>
+                </div>
+
+                <!-- FASE 1: Excavación -->
+                <div class="form-section">
+                    <h3><span class="phase-indicator phase-pending">Fase 1</span> ⛏️ Excavación</h3>
+                    
+                    <div class="form-group">
+                        <label for="reg-vol-real">Volumen Excavado Real (m³)</label>
+                        <input type="number" id="reg-vol-real" step="0.01" min="0" placeholder="0.00">
+                        <span class="help-text">Si no mediste: Longitud × Ancho × Profundidad promedio</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-tiempo-excavacion">Tiempo de Excavación (horas)</label>
+                        <input type="number" id="reg-tiempo-excavacion" step="0.5" min="0" placeholder="0.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-personas-excavacion">Personas que Trabajaron</label>
+                        <input type="number" id="reg-personas-excavacion" min="1" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-dificultades-excavacion">Dificultades Encontradas</label>
+                        <textarea id="reg-dificultades-excavacion" rows="2" placeholder="Ej: Suelo muy rocoso, muchas raíces, etc."></textarea>
+                    </div>
+                </div>
+
+                <!-- FASE 2: Berma -->
+                <div class="form-section">
+                    <h3><span class="phase-indicator phase-pending">Fase 2</span> 🏔️ Formación de Berma</h3>
+                    
+                    <div class="form-group">
+                        <label for="reg-altura-berma-real">Altura Berma Real (cm)</label>
+                        <input type="number" id="reg-altura-berma-real" min="0" step="1" placeholder="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-ancho-berma-real">Ancho Base Berma Real (cm)</label>
+                        <input type="number" id="reg-ancho-berma-real" min="0" step="1" placeholder="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-tiempo-berma">Tiempo Formación Berma (horas)</label>
+                        <input type="number" id="reg-tiempo-berma" step="0.5" min="0" placeholder="0.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-compactacion">Método de Compactación Usado</label>
+                        <select id="reg-compactacion">
+                            <option value="">Seleccionar...</option>
+                            <option value="pisoteo">Pisoteo manual</option>
+                            <option value="apisonador">Apisonador/mazo</option>
+                            <option value="agua">Compactación con agua</option>
+                            <option value="animal">Animales (cabras, etc)</option>
+                            <option value="ninguno">Sin compactación</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- FASE 3: Relleno -->
+                <div class="form-section">
+                    <h3><span class="phase-indicator phase-pending">Fase 3</span> 🌿 Relleno Orgánico</h3>
+                    
+                    <div class="form-group">
+                        <label for="reg-material-usado">Material de Relleno Usado</label>
+                        <select id="reg-material-usado">
+                            <option value="">Seleccionar...</option>
+                            <option value="madera">Madera/Troncos</option>
+                            <option value="paja">Paja/Heno</option>
+                            <option value="triturado">Tallos/Hojarasca</option>
+                            <option value="maleza">Maleza/Compost</option>
+                            <option value="papel">Papel/Cartón</option>
+                            <option value="mixto">Mixto (varios)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-cantidad-material">Cantidad Material Usado (kg estimado)</label>
+                        <input type="number" id="reg-cantidad-material" min="0" step="1" placeholder="0">
+                        <span class="help-text">Estimación aproximada</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-tiempo-relleno">Tiempo Aplicación Relleno (horas)</label>
+                        <input type="number" id="reg-tiempo-relleno" step="0.5" min="0" placeholder="0.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-notas-relleno">Notas sobre Relleno</label>
+                        <textarea id="reg-notas-relleno" rows="2" placeholder="Ej: Usé 60% paja, 40% hojas. Faltó material, relleno solo al 70%"></textarea>
+                    </div>
+                </div>
+
+                <!-- FASE 4: Estabilización -->
+                <div class="form-section">
+                    <h3><span class="phase-indicator phase-pending">Fase 4</span> 🛡️ Estabilización</h3>
+                    
+                    <div class="form-group">
+                        <label for="reg-estabilizacion-tipo">Método de Estabilización</label>
+                        <select id="reg-estabilizacion-tipo" multiple size="5">
+                            <option value="piedra">Piedra en berma</option>
+                            <option value="troncos">Troncos transversales</option>
+                            <option value="vetiver">Plantación vetiver</option>
+                            <option value="leguminosas">Siembra leguminosas</option>
+                            <option value="mulch">Mulch grueso</option>
+                            <option value="sacos">Sacos rellenos</option>
+                            <option value="ninguno">Ninguno (aún)</option>
+                        </select>
+                        <span class="help-text">Mantén Ctrl (Cmd en Mac) para seleccionar varios</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-plantas-vetiver">Número de Plantas (si aplica)</label>
+                        <input type="number" id="reg-plantas-vetiver" min="0" placeholder="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-tiempo-estabilizacion">Tiempo Estabilización (horas)</label>
+                        <input type="number" id="reg-tiempo-estabilizacion" step="0.5" min="0" placeholder="0.0">
+                    </div>
+                </div>
+
+                <!-- FASE 5: Finalización -->
+                <div class="form-section">
+                    <h3><span class="phase-indicator phase-pending">Fase 5</span> ✅ Finalización</h3>
+                    
+                    <div class="form-group">
+                        <label for="reg-fecha-fin">Fecha de Finalización</label>
+                        <input type="date" id="reg-fecha-fin">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-tiempo-total-real">Tiempo Total Invertido (horas)</label>
+                        <input type="number" id="reg-tiempo-total-real" step="0.5" min="0" placeholder="0.0">
+                        <span class="help-text">Suma de todas las fases</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-nivel-satisfaccion">Nivel de Satisfacción con Resultado</label>
+                        <select id="reg-nivel-satisfaccion">
+                            <option value="">No evaluado</option>
+                            <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                            <option value="4">⭐⭐⭐⭐ Bueno</option>
+                            <option value="3">⭐⭐⭐ Aceptable</option>
+                            <option value="2">⭐⭐ Regular</option>
+                            <option value="1">⭐ Necesita mejoras</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reg-observaciones-finales">Observaciones Finales / Lecciones Aprendidas</label>
+                        <textarea id="reg-observaciones-finales" rows="4" placeholder="¿Qué harías diferente la próxima vez? ¿Qué funcionó muy bien?"></textarea>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="button button-success">
+                        <span>💾</span> Guardar Registro
+                    </button>
+                    <button type="button" class="button button-secondary" onclick="autoCalcularTotales()">
+                        <span>🧮</span> Auto-Calcular Totales
+                    </button>
+                    <button type="button" class="button button-accent" onclick="verComparacion()">
+                        <span>📊</span> Ver Comparación
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- TAB 3: COMPARACIÓN -->
+        <div id="tab-comparacion" class="tab-content">
+            <div class="alert alert-info">
+                <span>📊</span>
+                <div>
+                    <strong>Comparación Simulado vs Real:</strong> Analiza las desviaciones entre tu diseño y la construcción real. Identifica áreas de mejora para futuros proyectos.
+                </div>
+            </div>
+
+            <div id="sin-datos-comparacion" class="alert alert-warning">
+                <span>⚠️</span>
+                <div>
+                    <strong>Datos incompletos.</strong> Necesitas: (1) Diseño simulado guardado, y (2) Registro de construcción real completado.
+                </div>
+            </div>
+
+            <div id="comparacion-contenido" class="hidden">
+                <!-- KPIs Generales -->
+                <div class="results-container mb-20">
+                    <h2 style="color: var(--primary-color); margin-bottom: 20px; text-align: center;">
+                        🎯 Métricas de Precisión del Proyecto
+                    </h2>
+                    <div class="text-center mb-20">
+                        <span id="kpi-precision-general" class="metric-badge metric-excellent">Precisión General: 95%</span>
+                        <span id="kpi-eficiencia-tiempo" class="metric-badge metric-good">Eficiencia Tiempo: 87%</span>
+                        <span id="kpi-materiales" class="metric-badge metric-good">Materiales: 92%</span>
+                    </div>
+                </div>
+
+                <!-- Comparación Detallada -->
+                <div class="comparison-card">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;">📐 Dimensiones</h3>
+                    <div id="comparacion-dimensiones">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="comparison-card mt-20">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;">⏱️ Tiempos de Construcción</h3>
+                    <div id="comparacion-tiempos">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+
+                <div class="comparison-card mt-20">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;">📦 Materiales</h3>
+                    <div id="comparacion-materiales">
+                        <!-- Se llenará dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Análisis y Recomendaciones -->
+                <div class="mt-20">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">💡 Análisis y Aprendizajes</h3>
+                    <div id="analisis-comparacion"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: PLANTILLAS -->
+        <div id="tab-plantillas" class="tab-content">
+            <div class="alert alert-info">
+                <span>📄</span>
+                <div>
+                    <strong>Plantillas Imprimibles:</strong> Genera hojas de registro para llevar al campo. Imprime y completa a mano durante la construcción.
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>📋 Selecciona Plantillas a Generar</h3>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="plantilla-diseno" checked> Hoja de Diseño Calculado
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="plantilla-materiales" checked> Lista de Materiales
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="plantilla-cronograma" checked> Cronograma de Construcción
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="plantilla-registro-campo" checked> Hojas de Registro de Campo
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="plantilla-inspeccion" checked> Checklist de Inspección
+                    </label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="button button-primary" onclick="imprimirPlantillas()">
+                    <span>🖨️</span> Imprimir Plantillas
+                </button>
+                <button class="button button-accent" onclick="generarPDFPlantillas()">
+                    <span>📄</span> Generar PDF
+                </button>
+                <button class="button button-secondary" onclick="generarMarkdownObsidian()">
+                    <span>📝</span> Exportar para Obsidian
+                </button>
+            </div>
+
+            <div id="vista-previa-plantillas" class="mt-20 hidden">
+                <h3 style="color: var(--primary-color); margin-bottom: 15px;">👁️ Vista Previa</h3>
+                <div id="contenido-plantillas" style="background: white; padding: 30px; border: 2px solid var(--border-color); border-radius: 8px;"></div>
+            </div>
+        </div>
+
+        <!-- TAB 5: EXPORTAR -->
+        <div id="tab-exportar" class="tab-content">
+            <div class="alert alert-info">
+                <span>💾</span>
+                <div>
+                    <strong>Exportar Datos:</strong> Guarda tus diseños y registros en diferentes formatos para backup o análisis posterior.
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>📊 Exportar Datos del Proyecto</h3>
+                
+                <div class="button-group">
+                    <button class="button button-primary" onclick="exportarCSV()">
+                        <span>📊</span> Exportar CSV (Excel/Sheets)
+                    </button>
+                    <button class="button button-accent" onclick="exportarJSON()">
+                        <span>💾</span> Exportar JSON (Datos Completos)
+                    </button>
+                    <button class="button button-secondary" onclick="exportarMarkdown()">
+                        <span>📝</span> Exportar Markdown (Obsidian)
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-section mt-20">
+                <h3>📥 Importar Datos Guardados</h3>
+                
+                <div class="form-group">
+                    <label for="archivo-importar">Seleccionar Archivo JSON</label>
+                    <input type="file" id="archivo-importar" accept=".json">
+                </div>
+                
+                <button class="button button-success" onclick="importarJSON()">
+                    <span>📥</span> Importar Datos
+                </button>
+            </div>
+
+            <div class="form-section mt-20">
+                <h3>🗑️ Gestión de Datos Locales</h3>
+                
+                <p>Datos almacenados en tu navegador:</p>
+                <ul style="margin: 15px 0; padding-left: 20px;">
+                    <li id="info-diseno">Diseño simulado: <strong>No guardado</strong></li>
+                    <li id="info-registro">Registro real: <strong>No guardado</strong></li>
+                </ul>
+                
+                <div class="button-group">
+                    <button class="button button-danger" onclick="limpiarDatosLocales()">
+                        <span>🗑️</span> Limpiar Todos los Datos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ==================== VARIABLES GLOBALES ====================
+        let disenoActual = null;
+        let registroActual = null;
+
+        // ==================== NAVEGACIÓN TABS ====================
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                this.classList.add('active');
+                const tabId = 'tab-' + this.dataset.tab;
+                document.getElementById(tabId).classList.add('active');
+                
+                // Actualizar vista según tab
+                if (this.dataset.tab === 'registro') {
+                    verificarDisenoParaRegistro();
+                } else if (this.dataset.tab === 'comparacion') {
+                    generarComparacion();
+                } else if (this.dataset.tab === 'exportar') {
+                    actualizarInfoExportar();
+                }
+            });
+        });
+
+        // ==================== SIMULADOR (CÓDIGO ANTERIOR) ====================
+        document.getElementById('simulador-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            calcularDiseno();
+        });
+
+        function calcularDiseno() {
+            const datos = {
+                longitud: parseFloat(document.getElementById('longitud-swale').value),
+                pendiente: parseFloat(document.getElementById('pendiente').value),
+                tipoSuelo: document.getElementById('tipo-suelo').value,
+                precipitacion: parseFloat(document.getElementById('precipitacion').value),
+                profundidad: parseFloat(document.getElementById('profundidad').value) / 100,
+                ancho: parseFloat(document.getElementById('ancho').value) / 100,
+                alturaBerma: parseFloat(document.getElementById('altura-berma').value) / 100,
+                anchoBerma: parseFloat(document.getElementById('ancho-berma').value) / 100,
+                nivelRecursos: document.getElementById('nivel-recursos').value,
+                personas: parseInt(document.getElementById('personas').value),
+                experiencia: document.getElementById('experiencia').value,
+                materialRelleno: document.getElementById('material-relleno').value
+            };
+
+            const volumenExcavacion = datos.longitud * datos.ancho * datos.profundidad;
+            const pesoTierra = volumenExcavacion * 1300;
+            const capacidadAgua = datos.longitud * datos.ancho * (datos.profundidad * 0.8) * 1000;
+            const materialesOrganicos = calcularMaterialesOrganicos(datos, volumenExcavacion);
+            const tiempoEstimado = calcularTiempo(datos, volumenExcavacion);
+            const materialesBerma = calcularMaterialesBerma(datos);
+
+            disenoActual = {
+                datos: datos,
+                resultados: {
+                    volumenExcavacion: volumenExcavacion,
+                    pesoTierra: pesoTierra,
+                    capacidadAgua: capacidadAgua,
+                    materialesOrganicos: materialesOrganicos,
+                    tiempoEstimado: tiempoEstimado,
+                    materialesBerma: materialesBerma
+                },
+                fecha: new Date().toISOString()
+            };
+
+            mostrarResultados(disenoActual);
+        }
+
+        function calcularMaterialesOrganicos(datos, volumen) {
+            const volumenRelleno = volumen * 0.6;
+            let materiales = {};
+            
+            switch(datos.materialRelleno) {
+                case 'madera':
+                    materiales.principal = {
+                        nombre: 'Troncos y ramas grandes',
+                        cantidad: Math.round(volumenRelleno * 500),
+                        unidad: 'kg',
+                        equivalente: 'Aprox. ' + Math.ceil((datos.longitud / 3)) + ' troncos de 2-3m'
+                    };
+                    materiales.secundario = {
+                        nombre: 'Ramas medianas',
+                        cantidad: Math.round(volumenRelleno * 0.3 * 350),
+                        unidad: 'kg'
+                    };
+                    break;
+                case 'paja':
+                    materiales.principal = {
+                        nombre: 'Paja/heno compactado',
+                        cantidad: Math.round(volumenRelleno * 100),
+                        unidad: 'kg',
+                        equivalente: 'Aprox. ' + Math.ceil((volumenRelleno * 100) / 15) + ' fardos pequeños'
+                    };
+                    break;
+                case 'triturado':
+                    materiales.principal = {
+                        nombre: 'Tallos de maíz/hojarasca',
+                        cantidad: Math.round(volumenRelleno * 120),
+                        unidad: 'kg',
+                        equivalente: 'Aprox. ' + Math.ceil((volumenRelleno * 120) / 20) + ' sacos de 20kg'
+                    };
+                    break;
+                case 'maleza':
+                    materiales.principal = {
+                        nombre: 'Maleza marchita/seca',
+                        cantidad: Math.round(volumenRelleno * 80),
+                        unidad: 'kg',
+                        equivalente: 'Limpiar aprox. ' + Math.round(datos.longitud * 8) + 'm² de terreno'
+                    };
+                    break;
+                case 'papel':
+                    materiales.principal = {
+                        nombre: 'Cartón remojado',
+                        cantidad: Math.round(volumenRelleno * 150),
+                        unidad: 'kg',
+                        equivalente: 'Aprox. ' + Math.round((volumenRelleno * 150) / 0.5) + ' cajas medianas'
+                    };
+                    materiales.advertencia = 'Requiere remojo 48hrs';
+                    break;
+            }
+            
+            materiales.tierraProtectora = {
+                nombre: 'Tierra vegetal (capa protectora)',
+                cantidad: Math.round(datos.longitud * datos.ancho * 0.08 * 1300),
+                unidad: 'kg'
+            };
+
+            return materiales;
+        }
+
+        function calcularTiempo(datos, volumen) {
+            let tiempoPorM3 = {
+                'principiante': 8,
+                'intermedio': 5,
+                'experimentado': 3.5
+            };
+
+            let factorSuelo = {
+                'arenoso': 0.8,
+                'franco': 1.0,
+                'arcilloso': 1.3
+            };
+
+            let tiempoExcavacion = volumen * tiempoPorM3[datos.experiencia] * factorSuelo[datos.tipoSuelo];
+            let tiempoBerma = tiempoExcavacion * 0.3;
+            let tiempoRelleno = tiempoExcavacion * 0.2;
+            let tiempoEstabilizacion = tiempoExcavacion * 0.25;
+            let tiempoTotal = tiempoExcavacion + tiempoBerma + tiempoRelleno + tiempoEstabilizacion;
+            
+            if (datos.personas > 1) {
+                let eficiencia = 1 + ((datos.personas - 1) * 0.6);
+                tiempoTotal = tiempoTotal / eficiencia;
+            }
+
+            return {
+                excavacion: Math.round(tiempoExcavacion),
+                berma: Math.round(tiempoBerma),
+                relleno: Math.round(tiempoRelleno),
+                estabilizacion: Math.round(tiempoEstabilizacion),
+                total: Math.round(tiempoTotal),
+                dias: Math.ceil(tiempoTotal / (datos.personas * 8))
+            };
+        }
+
+        function calcularMaterialesBerma(datos) {
+            let materiales = {};
+
+            if (datos.nivelRecursos === 'moderados') {
+                let volumenBerma = datos.longitud * datos.anchoBerma * datos.alturaBerma * 0.3;
+                materiales.piedra = {
+                    cantidad: Math.round(volumenBerma * 1400),
+                    unidad: 'kg',
+                    equivalente: 'Aprox. ' + Math.ceil(volumenBerma * 1400 / 50) + ' carretillas'
+                };
+            }
+
+            let plantasPorMetro = 7;
+            materiales.vetiver = {
+                cantidad: Math.round(datos.longitud * plantasPorMetro),
+                unidad: 'plantas',
+                equivalente: 'Aprox. ' + Math.ceil((datos.longitud * plantasPorMetro) / 20) + ' cepas madre'
+            };
+
+            let volumenMulch = datos.longitud * datos.anchoBerma * 0.08;
+            materiales.mulch = {
+                cantidad: Math.round(volumenMulch * 80),
+                unidad: 'kg',
+                equivalente: 'Aprox. ' + Math.ceil((volumenMulch * 80) / 15) + ' fardos'
+            };
+
+            return materiales;
+        }
+
+        function mostrarResultados(diseno) {
+            const res = diseno.resultados;
+            const datos = diseno.datos;
+
+            document.getElementById('resultados-simulador').classList.remove('hidden');
+            document.getElementById('vol-excavacion').textContent = res.volumenExcavacion.toFixed(2);
+            document.getElementById('peso-tierra').textContent = Math.round(res.pesoTierra).toLocaleString() + ' kg de tierra';
+            document.getElementById('material-total').textContent = Math.round(res.materialesOrganicos.principal.cantidad).toLocaleString();
+            document.getElementById('material-detalle').textContent = res.materialesOrganicos.principal.equivalente || res.materialesOrganicos.principal.nombre;
+            document.getElementById('tiempo-total').textContent = res.tiempoEstimado.total;
+            document.getElementById('tiempo-detalle').textContent = res.tiempoEstimado.dias + ' días (' + datos.personas + ' persona' + (datos.personas > 1 ? 's' : '') + ')';
+            document.getElementById('capacidad-agua').textContent = Math.round(res.capacidadAgua).toLocaleString();
+
+            llenarTablaMateriales(res);
+            llenarCronograma(res);
+            generarDiagrama(datos);
+            generarRecomendaciones(datos, res);
+
+            document.getElementById('resultados-simulador').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function llenarTablaMateriales(res) {
+            const tbody = document.querySelector('#tabla-materiales tbody');
+            tbody.innerHTML = '';
+
+            const materiales = [
+                { material: res.materialesOrganicos.principal.nombre, cantidad: res.materialesOrganicos.principal.cantidad, unidad: res.materialesOrganicos.principal.unidad, notas: res.materialesOrganicos.principal.equivalente || '-' },
+            ];
+
+            if (res.materialesOrganicos.secundario) {
+                materiales.push({ material: res.materialesOrganicos.secundario.nombre, cantidad: res.materialesOrganicos.secundario.cantidad, unidad: res.materialesOrganicos.secundario.unidad, notas: '-' });
+            }
+
+            materiales.push({ material: res.materialesOrganicos.tierraProtectora.nombre, cantidad: res.materialesOrganicos.tierraProtectora.cantidad, unidad: res.materialesOrganicos.tierraProtectora.unidad, notas: 'De la excavación' });
+
+            if (res.materialesBerma.piedra) {
+                materiales.push({ material: 'Piedra para berma', cantidad: res.materialesBerma.piedra.cantidad, unidad: res.materialesBerma.piedra.unidad, notas: res.materialesBerma.piedra.equivalente });
+            }
+
+            materiales.push({ material: 'Plantas (Vetiver)', cantidad: res.materialesBerma.vetiver.cantidad, unidad: res.materialesBerma.vetiver.unidad, notas: res.materialesBerma.vetiver.equivalente });
+            materiales.push({ material: 'Mulch para berma', cantidad: res.materialesBerma.mulch.cantidad, unidad: res.materialesBerma.mulch.unidad, notas: res.materialesBerma.mulch.equivalente });
+
+            materiales.forEach(m => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${m.material}</strong></td>
+                    <td>${Math.round(m.cantidad).toLocaleString()}</td>
+                    <td>${m.unidad}</td>
+                    <td>${m.notas}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function llenarCronograma(res) {
+            const tbody = document.querySelector('#tabla-cronograma tbody');
+            tbody.innerHTML = '';
+
+            const fases = [
+                { fase: 'Fase 1', actividad: 'Marcado y preparación', duracion: '2-4 horas', recursos: 'Nivel A, estacas' },
+                { fase: 'Fase 2', actividad: 'Excavación', duracion: res.tiempoEstimado.excavacion + ' horas', recursos: 'Pala, pico' },
+                { fase: 'Fase 3', actividad: 'Formación berma', duracion: res.tiempoEstimado.berma + ' horas', recursos: 'Pala, apisonador' },
+                { fase: 'Fase 4', actividad: 'Relleno', duracion: res.tiempoEstimado.relleno + ' horas', recursos: 'Material orgánico' },
+                { fase: 'Fase 5', actividad: 'Estabilización', duracion: res.tiempoEstimado.estabilizacion + ' horas', recursos: 'Piedra, plantas' },
+                { fase: 'TOTAL', actividad: 'Construcción completa', duracion: res.tiempoEstimado.total + ' horas (' + res.tiempoEstimado.dias + ' días)', recursos: 'Ver materiales' }
+            ];
+
+            fases.forEach(f => {
+                const tr = document.createElement('tr');
+                if (f.fase === 'TOTAL') {
+                    tr.style.background = 'var(--bg-light)';
+                    tr.style.fontWeight = 'bold';
+                }
+                tr.innerHTML = `
+                    <td>${f.fase}</td>
+                    <td>${f.actividad}</td>
+                    <td>${f.duracion}</td>
+                    <td>${f.recursos}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function generarDiagrama(datos) {
+            const profCm = Math.round(datos.profundidad * 100);
+            const anchoCm = Math.round(datos.ancho * 100);
+            const alturaBermaCm = Math.round(datos.alturaBerma * 100);
+            const anchoBermaCm = Math.round(datos.anchoBerma * 100);
+
+            const diagrama = `
+PERFIL TRANSVERSAL DEL SWALE DISEÑADO
+═══════════════════════════════════════════════════════════
+
+Pendiente →
+    ↓
+                   Berma (${alturaBermaCm}cm altura)
+                  ╱▔▔▔▔▔▔▔╲
+                 ▓▓▓▓▓▓▓▓▓▓▓
+                ▓▓▓▓▓▓▓▓▓▓▓▓▓
+               ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+              ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
+═══════════════════════════════════  ← Nivel original
+              
+              ┌────────────────┐
+              │   ${profCm}cm prof.   │
+              │                │
+              └────────────────┘
+                ${anchoCm}cm ancho
+
+←──── ${anchoBermaCm}cm ────→  Base berma
+
+Volumen: ${disenoActual.resultados.volumenExcavacion.toFixed(2)} m³
+Capacidad agua: ${Math.round(disenoActual.resultados.capacidadAgua)} L
+Longitud: ${datos.longitud} m
+            `.trim();
+
+            document.getElementById('diagrama-swale').textContent = diagrama;
+        }
+
+        function generarRecomendaciones(datos, res) {
+            const container = document.getElementById('recomendaciones');
+            let recomendaciones = [];
+
+            if (datos.pendiente > 20) {
+                recomendaciones.push({
+                    tipo: 'warning',
+                    icono: '⚠️',
+                    titulo: 'Pendiente Pronunciada',
+                    texto: 'Pendiente >20%. Considera berma MÁS ANCHA, estabilización INMEDIATA con piedra/troncos, plantación vetiver mismo día.'
+                });
+            }
+
+            if (datos.tipoSuelo === 'arcilloso') {
+                recomendaciones.push({
+                    tipo: 'info',
+                    icono: 'ℹ️',
+                    titulo: 'Suelo Arcilloso',
+                    texto: 'Suelo retiene agua pero difícil excavar. Recomendación: Excava 24-48hrs después de lluvia. Considera "chimeneas de drenaje" si agua se estanca >72hrs.'
+                });
+            } else if (datos.tipoSuelo === 'arenoso') {
+                recomendaciones.push({
+                    tipo: 'info',
+                    icono: 'ℹ️',
+                    titulo: 'Suelo Arenoso',
+                    texto: 'Berma inestable en suelo arenoso. Berma más ANCHA y BAJA (reduce altura 20%, aumenta ancho 30%). Estabilización INMEDIATA.'
+                });
+            }
+
+            if (datos.materialRelleno === 'papel') {
+                recomendaciones.push({
+                    tipo: 'warning',
+                    icono: '📄',
+                    titulo: 'Uso de Papel/Cartón',
+                    texto: 'Material de último recurso. CRÍTICO: Remoja 48hrs, cambia agua cada 24h, mezcla con 30% compost. NUNCA papel satinado o térmico.'
+                });
+            }
+
+            if (datos.nivelRecursos === 'crisis') {
+                recomendaciones.push({
+                    tipo: 'success',
+                    icono: '💪',
+                    titulo: 'Modo Crisis',
+                    texto: 'Recursos mínimos. Enfócate: Swale MÁS CORTO pero bien hecho, usa CUALQUIER biomasa, relleno PROGRESIVO, prioriza estabilización biológica.'
+                });
+            }
+
+            recomendaciones.push({
+                tipo: 'info',
+                icono: '🌧️',
+                titulo: 'Primera Lluvia',
+                texto: 'Instala estaca medidora ANTES de lluvia. Durante: observa entrada agua, llenado, desborde. Después 24-48hrs: mide sedimento, verifica infiltración, inspecciona berma.'
+            });
+
+            container.innerHTML = recomendaciones.map(r => `
+                <div class="alert alert-${r.tipo}">
+                    <span style="font-size: 1.5em;">${r.icono}</span>
+                    <div>
+                        <strong>${r.titulo}:</strong> ${r.texto}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function resetearSimulador() {
+            document.getElementById('simulador-form').reset();
+            document.getElementById('resultados-simulador').classList.add('hidden');
+            disenoActual = null;
+        }
+
+        function guardarDiseno() {
+            if (!disenoActual) {
+                alert('⚠️ Primero calcula un diseño.');
+                return;
+            }
+            localStorage.setItem('swale_diseno_actual', JSON.stringify(disenoActual));
+            alert('✅ Diseño guardado correctamente.');
+        }
+
+        // ==================== REGISTRO ====================
+        document.getElementById('registro-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            guardarRegistro();
+        });
+
+        function verificarDisenoParaRegistro() {
+            const warning = document.getElementById('sin-diseno-warning');
+            if (!disenoActual) {
+                warning.classList.remove('hidden');
+            } else {
+                warning.classList.add('hidden');
+            }
+        }
+
+        function guardarRegistro() {
+            registroActual = {
+                general: {
+                    nombre: document.getElementById('reg-nombre').value,
+                    fechaInicio: document.getElementById('reg-fecha-inicio').value,
+                    ubicacion: document.getElementById('reg-ubicacion').value,
+                    fechaFin: document.getElementById('reg-fecha-fin').value
+                },
+                excavacion: {
+                    volumen: parseFloat(document.getElementById('reg-vol-real').value) || 0,
+                    tiempo: parseFloat(document.getElementById('reg-tiempo-excavacion').value) || 0,
+                    personas: parseInt(document.getElementById('reg-personas-excavacion').value) || 1,
+                    dificultades: document.getElementById('reg-dificultades-excavacion').value
+                },
+                berma: {
+                    altura: parseFloat(document.getElementById('reg-altura-berma-real').value) || 0,
+                    ancho: parseFloat(document.getElementById('reg-ancho-berma-real').value) || 0,
+                    tiempo: parseFloat(document.getElementById('reg-tiempo-berma').value) || 0,
+                    compactacion: document.getElementById('reg-compactacion').value
+                },
+                relleno: {
+                    material: document.getElementById('reg-material-usado').value,
+                    cantidad: parseFloat(document.getElementById('reg-cantidad-material').value) || 0,
+                    tiempo: parseFloat(document.getElementById('reg-tiempo-relleno').value) || 0,
+                    notas: document.getElementById('reg-notas-relleno').value
+                },
+                estabilizacion: {
+                    tipo: Array.from(document.getElementById('reg-estabilizacion-tipo').selectedOptions).map(o => o.value),
+                    plantas: parseInt(document.getElementById('reg-plantas-vetiver').value) || 0,
+                    tiempo: parseFloat(document.getElementById('reg-tiempo-estabilizacion').value) || 0
+                },
+                finalizacion: {
+                    tiempoTotal: parseFloat(document.getElementById('reg-tiempo-total-real').value) || 0,
+                    satisfaccion: document.getElementById('reg-nivel-satisfaccion').value,
+                    observaciones: document.getElementById('reg-observaciones-finales').value
+                },
+                fecha: new Date().toISOString()
+            };
+
+            localStorage.setItem('swale_registro_actual', JSON.stringify(registroActual));
+            alert('✅ Registro guardado correctamente.');
+            actualizarProgreso();
+        }
+
+        function autoCalcularTotales() {
+            const tiempoExc = parseFloat(document.getElementById('reg-tiempo-excavacion').value) || 0;
+            const tiempoBerma = parseFloat(document.getElementById('reg-tiempo-berma').value) || 0;
+            const tiempoRelleno = parseFloat(document.getElementById('reg-tiempo-relleno').value) || 0;
+            const tiempoEst = parseFloat(document.getElementById('reg-tiempo-estabilizacion').value) || 0;
+            
+            const total = tiempoExc + tiempoBerma + tiempoRelleno + tiempoEst;
+            document.getElementById('reg-tiempo-total-real').value = total.toFixed(1);
+            
+            alert(`✅ Tiempo total calculado: ${total.toFixed(1)} horas`);
+        }
+
+        function actualizarProgreso() {
+            if (!registroActual) return;
+            
+            let completado = 0;
+            let total = 5;
+            
+            if (registroActual.excavacion.volumen > 0) completado++;
+            if (registroActual.berma.altura > 0) completado++;
+            if (registroActual.relleno.material) completado++;
+            if (registroActual.estabilizacion.tipo.length > 0) completado++;
+            if (registroActual.general.fechaFin) completado++;
+            
+            const porcentaje = Math.round((completado / total) * 100);
+            const fill = document.getElementById('progress-fill');
+            fill.style.width = porcentaje + '%';
+            fill.textContent = porcentaje + '% Completado';
+        }
+
+        function verComparacion() {
+            document.querySelectorAll('.tab-button')[2].click();
+        }
+
+        // ==================== COMPARACIÓN ====================
+        function generarComparacion() {
+            if (!disenoActual || !registroActual) {
+                document.getElementById('sin-datos-comparacion').classList.remove('hidden');
+                document.getElementById('comparacion-contenido').classList.add('hidden');
+                return;
+            }
+
+            document.getElementById('sin-datos-comparacion').classList.add('hidden');
+            document.getElementById('comparacion-contenido').classList.remove('hidden');
+
+            // Comparar dimensiones
+            const compDim = document.getElementById('comparacion-dimensiones');
+            compDim.innerHTML = '';
+            
+            agregarComparacion(compDim, 'Volumen Excavación', 
+                disenoActual.resultados.volumenExcavacion.toFixed(2) + ' m³',
+                registroActual.excavacion.volumen.toFixed(2) + ' m³',
+                calcularDiferencia(disenoActual.resultados.volumenExcavacion, registroActual.excavacion.volumen)
+            );
+
+            agregarComparacion(compDim, 'Altura Berma',
+                (disenoActual.datos.alturaBerma * 100).toFixed(0) + ' cm',
+                registroActual.berma.altura + ' cm',
+                calcularDiferencia(disenoActual.datos.alturaBerma * 100, registroActual.berma.altura)
+            );
+
+            // Comparar tiempos
+            const compTiempos = document.getElementById('comparacion-tiempos');
+            compTiempos.innerHTML = '';
+
+            agregarComparacion(compTiempos, 'Tiempo Total',
+                disenoActual.resultados.tiempoEstimado.total + ' hrs',
+                registroActual.finalizacion.tiempoTotal + ' hrs',
+                calcularDiferencia(disenoActual.resultados.tiempoEstimado.total, registroActual.finalizacion.tiempoTotal)
+            );
+
+            agregarComparacion(compTiempos, 'Tiempo Excavación',
+                disenoActual.resultados.tiempoEstimado.excavacion + ' hrs',
+                registroActual.excavacion.tiempo + ' hrs',
+                calcularDiferencia(disenoActual.resultados.tiempoEstimado.excavacion, registroActual.excavacion.tiempo)
+            );
+
+            // Comparar materiales
+            const compMat = document.getElementById('comparacion-materiales');
+            compMat.innerHTML = '';
+
+            agregarComparacion(compMat, 'Material Orgánico',
+                disenoActual.resultados.materialesOrganicos.principal.cantidad + ' kg',
+                registroActual.relleno.cantidad + ' kg',
+                calcularDiferencia(disenoActual.resultados.materialesOrganicos.principal.cantidad, registroActual.relleno.cantidad)
+            );
+
+            if (disenoActual.resultados.materialesBerma.vetiver) {
+                agregarComparacion(compMat, 'Plantas Vetiver',
+                    disenoActual.resultados.materialesBerma.vetiver.cantidad + ' unidades',
+                    registroActual.estabilizacion.plantas + ' unidades',
+                    calcularDiferencia(disenoActual.resultados.materialesBerma.vetiver.cantidad, registroActual.estabilizacion.plantas)
+                );
+            }
+
+            // Calcular KPIs
+            calcularKPIs();
+
+            // Generar análisis
+            generarAnalisis();
+        }
+
+        function agregarComparacion(container, label, simulado, real, diferencia) {
+            const row = document.createElement('div');
+            row.className = 'comparison-row';
+            
+            const difClass = diferencia.valor === 0 ? 'neutral' : (diferencia.esMejor ? 'positive' : 'negative');
+            const difIcono = diferencia.valor === 0 ? '=' : (diferencia.esMejor ? '✓' : '⚠');
+            
+            row.innerHTML = `
+                <div class="comparison-label">${label}</div>
+                <div class="comparison-value simulado">Simulado: ${simulado}</div>
+                <div class="comparison-value real">Real: ${real}</div>
+                <div class="comparison-difference ${difClass}">${difIcono} ${diferencia.texto}</div>
+            `;
+            
+            container.appendChild(row);
+        }
+
+        function calcularDiferencia(simulado, real) {
+            const dif = real - simulado;
+            const porcentaje = simulado !== 0 ? ((dif / simulado) * 100).toFixed(1) : 0;
+            
+            return {
+                valor: dif,
+                porcentaje: Math.abs(porcentaje),
+                esMejor: Math.abs(porcentaje) < 15, // Menos de 15% diferencia es bueno
+                texto: dif === 0 ? 'Exacto' : (dif > 0 ? `+${porcentaje}%` : `${porcentaje}%`)
+            };
+        }
+
+        function calcularKPIs() {
+            // KPI Precisión General (promedio de desviaciones)
+            const difVol = calcularDiferencia(disenoActual.resultados.volumenExcavacion, registroActual.excavacion.volumen);
+            const difTiempo = calcularDiferencia(disenoActual.resultados.tiempoEstimado.total, registroActual.finalizacion.tiempoTotal);
+            const difMaterial = calcularDiferencia(disenoActual.resultados.materialesOrganicos.principal.cantidad, registroActual.relleno.cantidad);
+
+            const precisionProm = 100 - ((parseFloat(difVol.porcentaje) + parseFloat(difTiempo.porcentaje) + parseFloat(difMaterial.porcentaje)) / 3);
+            
+            actualizarKPI('kpi-precision-general', precisionProm, 'Precisión General');
+            actualizarKPI('kpi-eficiencia-tiempo', 100 - parseFloat(difTiempo.porcentaje), 'Eficiencia Tiempo');
+            actualizarKPI('kpi-materiales', 100 - parseFloat(difMaterial.porcentaje), 'Materiales');
+        }
+
+        function actualizarKPI(id, valor, label) {
+            const elem = document.getElementById(id);
+            const valorRedondeado = Math.max(0, Math.min(100, valor)).toFixed(0);
+            
+            let clase = 'metric-excellent';
+            if (valorRedondeado < 70) clase = 'metric-poor';
+            else if (valorRedondeado < 85) clase = 'metric-warning';
+            else if (valorRedondeado < 95) clase = 'metric-good';
+            
+            elem.className = `metric-badge ${clase}`;
+            elem.textContent = `${label}: ${valorRedondeado}%`;
+        }
+
+        function generarAnalisis() {
+            const container = document.getElementById('analisis-comparacion');
+            let analisis = [];
+
+            // Análisis de tiempo
+            const difTiempo = calcularDiferencia(disenoActual.resultados.tiempoEstimado.total, registroActual.finalizacion.tiempoTotal);
+            if (Math.abs(difTiempo.porcentaje) > 20) {
+                analisis.push({
+                    tipo: difTiempo.valor > 0 ? 'warning' : 'success',
+                    titulo: difTiempo.valor > 0 ? 'Construcción tomó más tiempo de lo estimado' : 'Construcción más rápida de lo estimado',
+                    texto: `Diferencia: ${difTiempo.texto}. ${difTiempo.valor > 0 ? 
+                        'Posibles causas: Suelo más difícil, interrupciones, menos experiencia del equipo. Para futuros proyectos: ajusta el factor de experiencia en el simulador.' :
+                        'Excelente eficiencia. El equipo trabajó mejor de lo esperado o el suelo era más fácil de trabajar.'}`
+                });
+            }
+
+            // Análisis de materiales
+            const difMat = calcularDiferencia(disenoActual.resultados.materialesOrganicos.principal.cantidad, registroActual.relleno.cantidad);
+            if (Math.abs(difMat.porcentaje) > 15) {
+                analisis.push({
+                    tipo: 'info',
+                    titulo: difMat.valor < 0 ? 'Usaste menos material orgánico' : 'Usaste más material orgánico',
+                    texto: `Diferencia: ${difMat.texto}. ${difMat.valor < 0 ?
+                        'Esto puede afectar la capacidad de retención de agua a largo plazo. Considera agregar más material progresivamente en los próximos meses.' :
+                        'Excelente. El relleno adicional mejorará la estructura del suelo y retención de agua.'}`
+                });
+            }
+
+            // Recomendaciones basadas en satisfacción
+            if (registroActual.finalizacion.satisfaccion && parseInt(registroActual.finalizacion.satisfaccion) < 4) {
+                analisis.push({
+                    tipo: 'warning',
+                    titulo: 'Nivel de satisfacción moderado',
+                    texto: 'Revisa las observaciones finales que registraste. Identifica qué aspectos no cumplieron expectativas para mejorar en futuros swales.'
+                });
+            }
+
+            container.innerHTML = analisis.map(a => `
+                <div class="alert alert-${a.tipo}">
+                    <div>
+                        <strong>${a.titulo}:</strong> ${a.texto}
+                    </div>
+                </div>
+            `).join('');
+
+            if (analisis.length === 0) {
+                container.innerHTML = '<div class="alert alert-success"><strong>¡Excelente ejecución!</strong> Tu construcción se alineó muy bien con el diseño simulado. Las pequeñas variaciones son normales y aceptables.</div>';
+            }
+        }
+
+        // ==================== PLANTILLAS ====================
+        function imprimirPlantillas() {
+            window.print();
+        }
+
+        function generarPDFPlantillas() {
+            alert('📄 Función de generación PDF en desarrollo.\n\nPor ahora, usa Ctrl+P (Cmd+P en Mac) y selecciona "Guardar como PDF" en tu navegador.');
+        }
+
+        function generarMarkdownObsidian() {
+            if (!disenoActual) {
+                alert('⚠️ Necesitas un diseño calculado primero.');
+                return;
+            }
+
+            const md = `---
+tipo: swale
+fecha_diseno: ${new Date().toISOString().split('T')[0]}
+longitud: ${disenoActual.datos.longitud}m
+pendiente: ${disenoActual.datos.pendiente}%
+---
+
+# Swale - Diseño y Registro
+
+## 📊 Datos del Diseño
+
+- **Longitud:** ${disenoActual.datos.longitud} metros
+- **Pendiente:** ${disenoActual.datos.pendiente}%
+- **Tipo de suelo:** ${disenoActual.datos.tipoSuelo}
+- **Profundidad:** ${(disenoActual.datos.profundidad * 100).toFixed(0)} cm
+- **Ancho:** ${(disenoActual.datos.ancho * 100).toFixed(0)} cm
+
+## 📦 Materiales Necesarios
+
+- **Material orgánico:** ${disenoActual.resultados.materialesOrganicos.principal.cantidad} kg
+- **Plantas vetiver:** ${disenoActual.resultados.materialesBerma.vetiver.cantidad} unidades
+- **Mulch:** ${disenoActual.resultados.materialesBerma.mulch.cantidad} kg
+
+## ⏱️ Tiempo Estimado
+
+- **Total:** ${disenoActual.resultados.tiempoEstimado.total} horas (${disenoActual.resultados.tiempoEstimado.dias} días)
+- **Excavación:** ${disenoActual.resultados.tiempoEstimado.excavacion} hrs
+- **Berma:** ${disenoActual.resultados.tiempoEstimado.berma} hrs
+- **Relleno:** ${disenoActual.resultados.tiempoEstimado.relleno} hrs
+- **Estabilización:** ${disenoActual.resultados.tiempoEstimado.estabilizacion} hrs
+
+## 📝 Registro de Construcción
+
+### Fecha inicio: ___/___/___
+### Fecha fin: ___/___/___
+
+### Fase 1: Excavación
+- Volumen real: _______ m³
+- Tiempo real: _______ hrs
+- Observaciones:
+
+### Fase 2: Berma
+- Altura: _______ cm
+- Tiempo: _______ hrs
+- Observaciones:
+
+### Fase 3: Relleno
+- Material usado: _____________
+- Cantidad: _______ kg
+- Observaciones:
+
+### Fase 4: Estabilización
+- Métodos: _____________
+- Tiempo: _______ hrs
+- Observaciones:
+
+## 📸 Fotos
+
+- [ ] Antes construcción
+- [ ] Durante excavación
+- [ ] Berma formada
+- [ ] Relleno aplicado
+- [ ] Resultado final
+
+## 🔗 Enlaces
+- [[Protocolo PC-2.3]]
+- [[Mantenimiento Swales]]
+`;
+
+            descargarArchivo('swale_diseno.md', md, 'text/markdown');
+            alert('✅ Archivo Markdown generado y descargado.');
+        }
+
+        // ==================== EXPORTAR ====================
+        function exportarCSV() {
+            if (!disenoActual && !registroActual) {
+                alert('⚠️ No hay datos para exportar.');
+                return;
+            }
+
+            let csv = 'Categoría,Parámetro,Simulado,Real,Diferencia\n';
+            
+            if (disenoActual && registroActual) {
+                csv += `Dimensiones,Volumen (m³),${disenoActual.resultados.volumenExcavacion.toFixed(2)},${registroActual.excavacion.volumen},${(registroActual.excavacion.volumen - disenoActual.resultados.volumenExcavacion).toFixed(2)}\n`;
+                csv += `Tiempos,Total (hrs),${disenoActual.resultados.tiempoEstimado.total},${registroActual.finalizacion.tiempoTotal},${(registroActual.finalizacion.tiempoTotal - disenoActual.resultados.tiempoEstimado.total).toFixed(1)}\n`;
+                csv += `Materiales,Orgánico (kg),${disenoActual.resultados.materialesOrganicos.principal.cantidad},${registroActual.relleno.cantidad},${(registroActual.relleno.cantidad - disenoActual.resultados.materialesOrganicos.principal.cantidad).toFixed(0)}\n`;
+            }
+
+            descargarArchivo('swale_datos.csv', csv, 'text/csv');
+        }
+
+        function exportarJSON() {
+            const datos = {
+                diseno: disenoActual,
+                registro: registroActual,
+                exportado: new Date().toISOString()
+            };
+
+            descargarArchivo('swale_completo.json', JSON.stringify(datos, null, 2), 'application/json');
+        }
+
+        function exportarMarkdown() {
+            generarMarkdownObsidian();
+        }
+
+        function importarJSON() {
+            const input = document.getElementById('archivo-importar');
+            if (!input.files.length) {
+                alert('⚠️ Selecciona un archivo primero.');
+                return;
+            }
+
+            const file = input.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                try {
+                    const datos = JSON.parse(e.target.result);
+                    if (datos.diseno) {
+                        disenoActual = datos.diseno;
+                        localStorage.setItem('swale_diseno_actual', JSON.stringify(disenoActual));
+                    }
+                    if (datos.registro) {
+                        registroActual = datos.registro;
+                        localStorage.setItem('swale_registro_actual', JSON.stringify(registroActual));
+                    }
+                    alert('✅ Datos importados correctamente.');
+                    location.reload();
+                } catch (error) {
+                    alert('❌ Error al importar archivo: ' + error.message);
+                }
+            };
+
+            reader.readAsText(file);
+        }
+
+        function limpiarDatosLocales() {
+            if (confirm('⚠️ ¿Estás seguro? Esto eliminará TODOS los datos guardados.')) {
+                localStorage.removeItem('swale_diseno_actual');
+                localStorage.removeItem('swale_registro_actual');
+                alert('✅ Datos eliminados.');
+                location.reload();
+            }
+        }
+
+        function actualizarInfoExportar() {
+            document.getElementById('info-diseno').innerHTML = disenoActual ? 
+                'Diseño simulado: <strong>✅ Guardado</strong>' : 
+                'Diseño simulado: <strong>❌ No guardado</strong>';
+            
+            document.getElementById('info-registro').innerHTML = registroActual ? 
+                'Registro real: <strong>✅ Guardado</strong>' : 
+                'Registro real: <strong>❌ No guardado</strong>';
+        }
+
+        function descargarArchivo(nombre, contenido, tipo) {
+            const blob = new Blob([contenido], { type: tipo });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = nombre;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // ==================== INICIALIZACIÓN ====================
+        window.addEventListener('DOMContentLoaded', function() {
+            const disenoGuardado = localStorage.getItem('swale_diseno_actual');
+            if (disenoGuardado) {
+                try {
+                    disenoActual = JSON.parse(disenoGuardado);
+                    Object.keys(disenoActual.datos).forEach(key => {
+                        const input = document.getElementById(key.replace(/([A-Z])/g, '-$1').toLowerCase());
+                        if (input) {
+                            if (key === 'profundidad' || key === 'ancho' || key === 'alturaBerma' || key === 'anchoBerma') {
+                                input.value = disenoActual.datos[key] * 100;
+                            } else {
+                                input.value = disenoActual.datos[key];
+                            }
+                        }
+                    });
+                    mostrarResultados(disenoActual);
+                } catch (e) {
+                    console.error('Error cargando diseño:', e);
+                }
+            }
+
+            const registroGuardado = localStorage.getItem('swale_registro_actual');
+            if (registroGuardado) {
+                try {
+                    registroActual = JSON.parse(registroGuardado);
+                    actualizarProgreso();
+                } catch (e) {
+                    console.error('Error cargando registro:', e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

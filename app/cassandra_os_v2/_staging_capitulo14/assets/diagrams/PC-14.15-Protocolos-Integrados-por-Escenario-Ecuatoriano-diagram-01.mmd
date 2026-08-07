@@ -1,0 +1,17 @@
+﻿> flowchart TD
+>     A[Evento crítico] --> B[Detener y contar personas]
+>     B --> C[Identificar escenario dominante]
+>     C --> D{¿Amenaza inmediata?}
+>     D -->|Sí| E[Retirar cuerpo del peligro]
+>     D -->|No| F[Evaluar cuerpo, agua, luz, clima, terreno]
+>     E --> F
+>     F --> G{Decisión primaria}
+>     G -->|Permanecer| H[Refugio, agua, señal, rutina]
+>     G -->|Mover corto| I[Mensaje físico, ruta marcada, objetivo vital]
+>     G -->|Replegarse| J[Volver a último punto seguro]
+>     G -->|Dividir tareas sin dividir grupo| K[Roles cercanos con punto de reunión]
+>     H --> L[Revisión por ciclos: amanecer, mediodía, atardecer]
+>     I --> L
+>     J --> L
+>     K --> L
+>

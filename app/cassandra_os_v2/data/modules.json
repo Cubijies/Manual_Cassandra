@@ -1,0 +1,146 @@
+[
+  {
+    "id": "MOD-KIR",
+    "title": "KIR - Primeras 72 Horas",
+    "status": "in_progress",
+    "phase": "0-72h",
+    "description": "Núcleo de respuesta rápida para crisis inmediata.",
+    "notes": [
+      "KIR-00",
+      "KIR-01",
+      "KIR-02",
+      "KIR-03",
+      "KIR-04",
+      "KIR-05",
+      "KIR-06",
+      "KIR-07",
+      "KIR-08"
+    ],
+    "routes": [
+      "ROUTE-KIR-00-ASSESSMENT",
+      "ROUTE-KIR-01-WATER",
+      "ROUTE-KIR-02-SHELTER-COLD",
+      "ROUTE-KIR-03-FIRE",
+      "ROUTE-KIR-04-FOOD",
+      "ROUTE-KIR-05-ABCDE",
+      "ROUTE-KIR-06-ORIENTATION",
+      "ROUTE-KIR-07-SECURITY",
+      "ROUTE-KIR-08-SIGNALING"
+    ]
+  },
+  {
+    "id": "MOD-WATER",
+    "title": "Agua Segura y Obtención de Agua",
+    "status": "complete",
+    "phase": "0-72h / 7d",
+    "description": "Obtención, pretratamiento, filtración, desinfección, potabilización y gestión comunitaria del agua.",
+    "notes": [
+      "KIR-01",
+      "PC-2.5",
+      "PC-2.6",
+      "NPE-2.5.1",
+      "NPE-2.5.2",
+      "NPE-2.5.3",
+      "NPE-2.5.4",
+      "NPE-2.5.5",
+      "NPE-2.5.6",
+      "NPE-2.5.7",
+      "NPE-2.5.8",
+      "NPE-2.5.9",
+      "NTA-2.5.1",
+      "NTA-2.5.2",
+      "NTA-2.5.3",
+      "NTA-2.5.4",
+      "NTA-2.5.5",
+      "NTR-2.5.1",
+      "NTR-2.5.2",
+      "NTR-2.5.3",
+      "NTR-2.5.4",
+      "NTR-2.5.5",
+      "NTAG-2.5.1"
+    ],
+    "routes": [
+      "ROUTE-KIR-01-WATER"
+    ]
+  },
+  {
+    "id": "MOD-SHELTER",
+    "title": "Refugio, Frío y Protección Ambiental",
+    "status": "complete",
+    "phase": "0-72h",
+    "description": "Refugio inmediato, protección contra viento, humedad e hipotermia.",
+    "notes": [
+      "KIR-02", "PC-14.6"
+    ],
+    "routes": [
+      "ROUTE-KIR-02-SHELTER-COLD"
+    ]
+  },
+  {
+    "id": "MOD-FIRE",
+    "title": "Fuego de Emergencia",
+    "status": "in_progress",
+    "phase": "0-72h",
+    "description": "Encendido, mantenimiento, seguridad y uso del fuego en crisis.",
+    "notes": [
+      "KIR-03", "PC-14.3"
+    ],
+    "routes": [
+      "ROUTE-KIR-03-FIRE"
+    ]
+  },
+  {
+    "id": "MOD-MEDICAL",
+    "title": "Primeros Auxilios y Salud de Crisis",
+    "status": "in_progress",
+    "phase": "0-72h",
+    "description": "ABCDE, hemorragias, quemaduras, fracturas, shock y estabilización.",
+    "notes": [
+      "KIR-05"
+    ],
+    "routes": [
+      "ROUTE-KIR-05-ABCDE"
+    ]
+  },
+{
+  "id": "MOD-SURVIVAL-14",
+  "title": "Supervivencia y Adaptación al Medio",
+  "status": "in_progress",
+  "phase": "0-72h / 7d / 30d",
+  "description": "Habilidades integradas de supervivencia civil: navegación, agua, fuego, refugio, caza, movimiento, señalización, higiene, fisiología, psicología, familia y escenarios ecuatorianos.",
+  "notes": [
+    "PC-14.0",
+    "PC-14.1",
+    "PC-14.2",
+    "PC-14.3",
+    "PC-14.4",
+    "PC-14.6",
+    "PC-14.7",
+    "PC-14.8",
+    "PC-14.9",
+    "PC-14.10",
+    "PC-14.11",
+    "PC-14.12",
+    "PC-14.13",
+    "PC-14.14",
+    "PC-14.15",
+    "NPE-14.16.1",
+    "NPE-14.16.2",
+    "NPE-14.16.3",
+    "NPE-14.16.6",
+    "NTA-14.16.4",
+    "NTA-14.16.5",
+    "NTA-14.16.8",
+    "NTR-14.16.7"
+  ],
+  "routes": [
+    "ROUTE-KIR-00-ASSESSMENT",
+    "ROUTE-KIR-01-WATER",
+    "ROUTE-KIR-02-SHELTER-COLD",
+    "ROUTE-KIR-03-FIRE",
+    "ROUTE-KIR-06-ORIENTATION",
+    "ROUTE-KIR-07-SECURITY",
+    "ROUTE-KIR-08-SIGNALING"
+  ]
+}
+]
