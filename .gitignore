@@ -1,0 +1,7 @@
+# Corpus local: originales, derivados textuales, índices y auditorías voluminosas.
+# Se conservan fuera de Git por tamaño, trazabilidad y derechos de las fuentes.
+corpus_local/
+
+# Temporales de Python
+__pycache__/
+*.py[cod]
